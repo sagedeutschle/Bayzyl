@@ -42,6 +42,8 @@ export function createPageViews(siteRoot) {
   const routes = publicRoutes(siteRoot);
   const counters = new Map([...new Set(routes.values())].sort().map(page => [page, 0]));
   const started = Math.floor(Date.now() / 1000);
+  let probesRejected = 0;
+  let probesThrottled = 0;
 
   return {
     // Called only after reading an HTML file successfully, before sending its 200 response.
@@ -55,8 +57,16 @@ export function createPageViews(siteRoot) {
 
       res.once('finish', () => counters.set(page, counters.get(page) + 1));
     },
+    recordProbe(throttled) {
+      if (throttled) probesThrottled++;
+      else probesRejected++;
+    },
     exposition() {
       return [
+        '# HELP helmfort_web_probes_total Rejected probe requests by response status.',
+        '# TYPE helmfort_web_probes_total counter',
+        `helmfort_web_probes_total{status="404"} ${probesRejected}`,
+        `helmfort_web_probes_total{status="429"} ${probesThrottled}`,
         '# HELP prismet_page_views_collection_start_seconds Unix time at which this process began counting.',
         '# TYPE prismet_page_views_collection_start_seconds gauge',
         `prismet_page_views_collection_start_seconds ${started}`,

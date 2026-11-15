@@ -122,8 +122,10 @@ export function createBoundedCache(maxEntries) {
 }
 
 const rateBuckets = createBoundedCache(MAX_RATE_BUCKETS);
+const probeBuckets = createBoundedCache(4096);
 const editApi = createEditApi({ clientAddress, sendJSON });   // prismet.xyz/edit: PIN session + GitHub proxy (edit-api.js)
 const RATE_LIMITS = {
+  probe: { max: 5, windowMs: 60_000 },
   steam: { max: 12, windowMs: 60_000 },
   wordle: { max: 30, windowMs: 60_000 },
   debtRead: { max: 30, windowMs: 60_000 },
@@ -201,17 +203,18 @@ function rateLimited(action, req, res) {
   const config = RATE_LIMITS[action] || RATE_LIMITS.static;
   const key = `${action}:${ip}`;
   const now = Date.now();
-  const bucket = rateBuckets.get(key);
+  const buckets = action === 'probe' ? probeBuckets : rateBuckets;
+  const bucket = buckets.get(key);
 
   if (!bucket || now - bucket.start >= config.windowMs) {
-    rateBuckets.set(key, { start: now, count: 1 });
+    buckets.set(key, { start: now, count: 1 });
     return false;
   }
   if (bucket.count >= config.max) {
     return true;
   }
   bucket.count += 1;
-  rateBuckets.set(key, bucket);
+  buckets.set(key, bucket);
   return false;
 }
 
@@ -617,6 +620,9 @@ async function handleWordle(req, res, url, wordleService) {
   }
 }
 
+// These path components have no public use on this site.
+const probePath = /(?:^|\/)(?:\.git|\.svn|\.aws|\.ssh|\.env(?:\.[^/]*)?|wp-login\.php|xmlrpc\.php|phpmyadmin)(?:\/|$)/i;
+
 async function routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews) {
   if (!req.url) return sendText(req, res, 400, 'Bad request.');
   setCorsIfAllowed(req, res);
@@ -629,6 +635,20 @@ async function routeRequest(req, res, projectFeed, debtService, arcadeApi, wordl
     return;
   }
   const method = req.method?.toUpperCase() || 'GET';
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch {
+    return sendText(req, res, 400, 'Bad request.');
+  }
+  if (probePath.test(decodedPath)) {
+    const throttled = rateLimited('probe', req, res);
+    pageViews?.recordProbe?.(throttled);
+    return throttled
+      ? sendText(req, res, 429, 'Too many requests.', { 'retry-after': '60' })
+      : sendText(req, res, 404, 'Not found.');
+  }
 
   if (url.pathname === '/shorepact/play' || url.pathname.startsWith('/shorepact/play/')) {
     return serveShorepact(req, res, url);

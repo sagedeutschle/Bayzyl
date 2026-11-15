@@ -50,9 +50,9 @@ try {
   await new Promise((resolve) => server.close(resolve));
 }
 
-// This script already gates the site's main workflow. Keep the date-specific
-// daily service and HTTP regressions in that gate without a separate CI path.
+// Run the HTTP, probe-filter and daily service regressions in the release gate.
 execFileSync(process.execPath, ['--test',
+  fileURLToPath(new URL('../../server/test/page-views.test.js', import.meta.url)),
   fileURLToPath(new URL('../../server/test/wordle-daily.test.js', import.meta.url)),
   fileURLToPath(new URL('../../server/test/wordle-routes.test.js', import.meta.url)),
 ], { stdio: 'inherit' });

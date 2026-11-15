@@ -98,3 +98,31 @@ test('the public page counters remain available when a partial build has no work
   assert.match(text, /^prismet_page_views_total\{page="\/"\} 0$/m);
   assert.doesNotMatch(text, /page="\/work\//);
 });
+
+test('HELMFORT rejects probes before routing, throttles repeats and counts them privately', async t => {
+  const metrics = createPageViews(fileURLToPath(new URL('../site/', import.meta.url)));
+  const server = createPrismetServer({ pageViews: metrics });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const port = server.address().port;
+  for (const [path, method] of [
+    ['/sub/%2Egit/config', 'GET'], ['/api/edit/%2eenv.local', 'POST'],
+    ['/phpMyAdmin/', 'OPTIONS'], ['/shorepact/play/.SvN/entries', 'HEAD'],
+    ['/x%2f.git/config', 'GET'],
+  ]) {
+    const res = await send(port, path, { method });
+    assert.equal(res.status, 404, path);
+    assert.equal(res.headers['cache-control'], 'no-store');
+  }
+  const limited = await send(port, '/xmlrpc.php', { headers: { 'x-forwarded-for': '192.0.2.9' } });
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers['retry-after'], '60');
+  const second = await send(port, '/xmlrpc.php', { headers: { 'fly-client-ip': '192.0.2.12' } });
+  assert.equal(second.status, 404);
+  for (const path of ['/?path=/%2egit/config', '/healthz', '/.well-known/apple-app-site-association']) {
+    assert.equal((await send(port, path)).status, 200, path);
+  }
+  assert.ok(metrics.exposition().includes('helmfort_web_probes_total{status="404"} 6'));
+  assert.ok(metrics.exposition().includes('helmfort_web_probes_total{status="429"} 1'));
+});
