@@ -1,8 +1,8 @@
-<!-- Wording for the "The Long Now" project page and its card. Edit the text under each heading; keep the "## " lines.
+<!-- Wording for the "Be The Wizard King" project page and its card. Edit the text under each heading; keep the "## " lines.
      *gold highlight*, **bold**. Highlights are "- " lines. Facts are "- Label: Value" lines. -->
 
 ## title
-The Long Now
+Be The Wizard King
 
 ## subtitle
 
@@ -20,7 +20,7 @@ Design + engineering
 
 ## summary
 
-The Long Now explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement is the floating castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.
+Be The Wizard King explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement is the floating castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.
 
 The Godot project continues to evolve through pixel-art, animation and scenery work. The gallery preserves earlier prototypes, including the same river scene dressed for different eras and later castle and settlement interiors.
 

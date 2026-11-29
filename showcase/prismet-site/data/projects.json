@@ -843,7 +843,7 @@
         "assets/worlds/long-now-dyson.webp"
       ],
       "shotAlts": [
-        "The medieval era of The Long Now, seen from above: a pixel-art river with a wooden bridge and a campfire on a sandbank, two huts, crops and a pink blossom tree on one bank, and a two-towered stone gatehouse on the other.",
+        "The medieval era of Be The Wizard King, seen from above: a pixel-art river with a wooden bridge and a campfire on a sandbank, two huts, crops and a pink blossom tree on one bank, and a two-towered stone gatehouse on the other.",
         "The same scene dressed for its industrial era: three brick factories with smoking chimneys, one of them over the river, and a metal rail across the water where the bridge was.",
         "The same scene in the far-future Dyson era: golden orbital rings and radiating constructs above the river."
       ],
@@ -882,43 +882,43 @@
       "portfolio": [
         {
           "src": "assets/portfolio/the-long-now/stone-era.webp",
-          "alt": "Early Long Now prototype scene with tents, forage, trees and a river crossing.",
+          "alt": "Early prototype scene with tents, forage, trees and a river crossing.",
           "caption": "Before the first city",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-medieval.webp",
-          "alt": "Early Long Now medieval prototype scene with huts, a river bridge and a gate.",
+          "alt": "Early prototype of the medieval era, with huts, a river bridge and a gate.",
           "caption": "A bridge into the medieval era",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-industrial.webp",
-          "alt": "Early Long Now industrial prototype scene with factories and a rail crossing.",
+          "alt": "Early prototype of the industrial era, with factories and a rail crossing.",
           "caption": "The industrial turn",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-dyson.webp",
-          "alt": "Early Long Now far-future prototype scene with large golden energy structures.",
+          "alt": "Early prototype of the far-future era, with large golden energy structures.",
           "caption": "A far-future horizon",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/castle-hall.webp",
-          "alt": "September Long Now prototype showing the castle hall, pixel-art characters and travel controls.",
+          "alt": "September prototype showing the castle hall, pixel-art characters and travel controls.",
           "caption": "The Wizard King’s castle",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/settlement-valley.webp",
-          "alt": "September Long Now prototype with named fictional settlers foraging beside a river and settlement controls.",
+          "alt": "September prototype with named fictional settlers foraging beside a river and settlement controls.",
           "caption": "Life in the valley",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/gaming-parlor.webp",
-          "alt": "September Long Now prototype showing the furnished gaming parlor and travel controls.",
+          "alt": "September prototype showing the furnished gaming parlor and travel controls.",
           "caption": "Inside the gaming parlor",
           "evidence": "Historical prototype"
         }
