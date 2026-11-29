@@ -134,7 +134,7 @@ public final class ShapeCommandParser {
             return shapeArgs;
         }
         String last = shapeArgs[shapeArgs.length - 1];
-        if (last.contains(":")) {
+        if (last.contains(":") && !last.toLowerCase(Locale.ROOT).startsWith("minecraft:") && !last.startsWith("##")) {
             return shapeArgs;
         }
         if (!BlockMask.isResolvable(last)) {

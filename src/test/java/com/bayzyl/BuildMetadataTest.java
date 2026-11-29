@@ -52,8 +52,9 @@ class BuildMetadataTest {
                 throw new AssertionError("plugin.yml in the jar is not valid YAML", invalid);
             }
             assertEquals(jar.getManifest().getMainAttributes().getValue("Implementation-Version"), descriptor.getString("version"));
+            assertEquals("26.3", descriptor.getString("api-version"));
             assertEquals(CommandRegistry.getAllCommands().size(), descriptor.getConfigurationSection("commands").getKeys(false).size());
-            assertEquals("/redstoneaudit [clear|show <n>|page <n>]", descriptor.getString("commands.redstoneaudit.usage"));
+            assertEquals("/redstoneaudit [clear|show <n>|page <n>|fix <n>|suggest [page]]", descriptor.getString("commands.redstoneaudit.usage"));
         }
     }
 

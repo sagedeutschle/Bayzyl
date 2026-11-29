@@ -176,7 +176,7 @@ public final class BlockMask {
     }
 
     private static Tag<Material> resolveTag(String name) {
-        NamespacedKey key = NamespacedKey.minecraft(name);
+        NamespacedKey key = NamespacedKey.fromString(name);
         if (key == null) {
             return null;
         }

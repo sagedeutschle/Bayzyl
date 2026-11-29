@@ -6,8 +6,7 @@ import com.bayzyl.generation.GeneratorResult;
 import com.bayzyl.generation.VanillaContentRegistry;
 import com.bayzyl.safety.OperationLimits;
 import com.bayzyl.safety.WorkEstimate;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
+import com.bayzyl.platform.PlatformChat;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -25,7 +24,6 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.event.server.ServerListPingEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -914,11 +912,6 @@ public final class BayzylListener implements Listener {
         brushMenuService.handleDrag(event);
     }
 
-    @EventHandler(ignoreCancelled = false)
-    public void onAsyncChat(AsyncChatEvent event) {
-        brushMenuService.handleChat(event);
-    }
-
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCommandPreprocess(PlayerCommandPreprocessEvent event) {
         String message = event.getMessage();
@@ -1260,7 +1253,7 @@ public final class BayzylListener implements Listener {
     }
 
     private void sendActionBar(Player player, String message) {
-        player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(message));
+        PlatformChat.actionBar(player, message);
     }
 
     private int updateBrushProgress(Map<UUID, BrushProgress> progressMap, UUID playerId, String signature, int delta) {

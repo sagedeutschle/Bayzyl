@@ -50,14 +50,16 @@ final class CommandAccessPolicyTest {
     }
 
     @Test
-    void redstoneAuditIsReadOnlyAndNeedsOnlyUse() {
-        for (String[] args : new String[][]{{}, {"clear"}, {"show", "1"}, {"page", "2"}}) {
+    void auditInspectionAndAdviceNeedUseAndBothFixRoutesRequireEdit() {
+        for (String[] args : new String[][]{{}, {"clear"}, {"show", "1"}, {"page", "2"}, {"suggest", "1"}}) {
             assertEquals(CommandCapability.USE, policy.requiredCapability("redstoneaudit", args));
             String[] bzlArgs = new String[args.length + 1];
             bzlArgs[0] = "audit";
             System.arraycopy(args, 0, bzlArgs, 1, args.length);
             assertEquals(CommandCapability.USE, policy.requiredCapability("bzl", bzlArgs));
         }
+        assertEquals(CommandCapability.EDIT, policy.requiredCapability("bayzyl:redstoneaudit", new String[]{"Fix", "1"}));
+        assertEquals(CommandCapability.EDIT, policy.requiredCapability("bayzyl", new String[]{"Audit", "FIX", "1"}));
     }
 
     @Test

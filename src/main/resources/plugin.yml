@@ -1,7 +1,7 @@
 name: Bayzyl
 version: ${version}
 main: com.bayzyl.Bayzyl
-api-version: 1.21
+api-version: '26.3'
 softdepend: [WorldEdit, FastAsyncWorldEdit]
 commands:
   bzl:
@@ -314,8 +314,8 @@ commands:
     description: Resume interrupted command after server restart
     usage: /resume
   redstoneaudit:
-    description: Find the most likely static wiring faults in the selected redstone machine
-    usage: /redstoneaudit [clear|show <n>|page <n>]
+    description: Find wiring faults, repair a numbered result, or suggest circuit improvements
+    usage: /redstoneaudit [clear|show <n>|page <n>|fix <n>|suggest [page]]
   agitate:
     description: Trigger physics on stuck fluid blocks in the current selection
     usage: /agitate

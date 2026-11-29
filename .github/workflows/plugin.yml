@@ -8,6 +8,8 @@ on:
   pull_request:
     paths:
       - 'src/**'
+      - 'platforms/**'
+      - 'docs/install/**'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -19,6 +21,8 @@ on:
   push:
     paths:
       - 'src/**'
+      - 'platforms/**'
+      - 'docs/install/**'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -39,9 +43,9 @@ concurrency:
 
 jobs:
   build:
-    name: Build, test, archive the jar
+    name: Build and test the three editions
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -49,10 +53,10 @@ jobs:
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
       - name: Build and test (runs the whole Gradle build, tests included)
-        run: ./gradlew build --console=plain
+        run: ./gradlew build --console=plain --max-workers=2
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -94,3 +98,13 @@ jobs:
       # lose the candidate; it still fails the run.
       - name: Reproducibility check (two isolated offline builds must give byte-identical jars)
         run: scripts/verify-reproducible.sh
+      - name: Build Fabric and package the three install ZIPs
+        run: |
+          (cd platforms/fabric && ./gradlew build --console=plain)
+          python3 scripts/package-release.py build/release
+      - name: Upload install ZIPs and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bayzyl-mc26.3-install-zips
+          path: build/release/
+          if-no-files-found: error

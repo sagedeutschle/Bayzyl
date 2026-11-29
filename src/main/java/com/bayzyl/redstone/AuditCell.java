@@ -15,7 +15,7 @@ import java.util.Objects;
 public record AuditCell(AuditKind kind, Side facing, boolean conductor, boolean source, boolean analogSource,
                         boolean receiver, boolean pistonLike, boolean readable, Map<Side, WireLink> wire) {
 
-    public enum AuditKind { EMPTY, BLOCK, DUST, REPEATER, COMPARATOR, OBSERVER, TORCH, WALL_TORCH }
+    public enum AuditKind { EMPTY, BLOCK, DUST, REPEATER, COMPARATOR, OBSERVER, TORCH, WALL_TORCH, LAMP }
 
     /** A dust side: no connection, a connection on the same level (or stepping down), or one stepping up. */
     public enum WireLink { NONE, SIDE, UP }
@@ -91,6 +91,10 @@ public record AuditCell(AuditKind kind, Side facing, boolean conductor, boolean 
     /** Something that acts when powered (lamp, door, note block, TNT, rail, bell, ...). */
     public static AuditCell receiverBlock(boolean conductor) {
         return new AuditCell(AuditKind.BLOCK, null, conductor, false, false, true, false, false, Map.of());
+    }
+
+    public static AuditCell lamp() {
+        return new AuditCell(AuditKind.LAMP, null, true, false, false, true, false, false, Map.of());
     }
 
     /** A piston, dispenser, or dropper: powered also through quasi-connectivity. */

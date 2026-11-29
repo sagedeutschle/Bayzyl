@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.3
+
+- Target Minecraft Java 26.3 and Java 25. Paper, Spigot/CraftBukkit and Fabric now have individual install ZIPs.
+- Use the current block catalog in editing, masks, palettes and brush inputs. Complete namespaced and weighted materials, grow all three poplar varieties, and clean up red shrubs and shelf mushrooms.
+- Inspect wiring with `/redstoneaudit`, repair an eligible backwards repeater with `fix <n>`, and get indicator or latency suggestions with `suggest`. Repeater repairs support undo and redo.
+
 ## 0.2.0-alpha.2 — 2026-10-04
 
 Builder reliability pre-release. [Full update notes](docs/releases/0.2.0-alpha.2.md).

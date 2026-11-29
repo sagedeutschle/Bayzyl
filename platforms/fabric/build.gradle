@@ -1,0 +1,36 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.6'
+}
+
+version = '0.2.0-alpha.3'
+group = 'com.bayzyl'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.167.0+26.3'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// Compile the same topology model and detectors as the Paper plugin.
+sourceSets.main.java {
+    srcDir '../../src/main/java'
+    include 'com/bayzyl/fabric/**', 'com/bayzyl/redstone/Audit*.java',
+            'com/bayzyl/redstone/*Detector.java', 'com/bayzyl/redstone/Side.java',
+            'com/bayzyl/redstone/Topology.java', 'com/bayzyl/redstone/RedstoneAuditService.java',
+            'com/bayzyl/redstone/RedstoneAuditSnapshot.java'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+jar {
+    from('../../LICENSE')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

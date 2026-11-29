@@ -301,29 +301,24 @@ public final class GeneratorCommandParser {
 
     private static TreeType parseTreeType(String value) {
         String normalized = value.toUpperCase(Locale.ROOT).replace('-', '_');
-        return switch (normalized) {
-            case "OAK", "TREE" -> TreeType.TREE;
-            case "BIG_OAK", "BIGTREE", "BIG_TREE" -> TreeType.BIG_TREE;
-            case "BIRCH" -> TreeType.BIRCH;
-            case "REDWOOD", "SPRUCE" -> TreeType.REDWOOD;
-            case "TALL_REDWOOD", "TALL_SPRUCE" -> TreeType.TALL_REDWOOD;
-            case "JUNGLE" -> TreeType.JUNGLE;
-            case "SMALL_JUNGLE", "JUNGLE_BUSH" -> TreeType.SMALL_JUNGLE;
-            case "COCOA_TREE", "JUNGLE_TREE" -> TreeType.COCOA_TREE;
-            case "ACACIA" -> TreeType.ACACIA;
-            case "DARK_OAK" -> TreeType.DARK_OAK;
-            case "RED_MUSHROOM" -> TreeType.RED_MUSHROOM;
-            case "BROWN_MUSHROOM" -> TreeType.BROWN_MUSHROOM;
-            case "MEGA_REDWOOD", "MEGA_SPRUCE" -> TreeType.MEGA_REDWOOD;
-            case "CHORUS_PLANT", "CHORUS" -> TreeType.CHORUS_PLANT;
-            case "CRIMSON_FUNGUS", "CRIMSON" -> TreeType.CRIMSON_FUNGUS;
-            case "WARPED_FUNGUS", "WARPED" -> TreeType.WARPED_FUNGUS;
-            case "AZALEA" -> TreeType.AZALEA;
-            case "MANGROVE" -> TreeType.MANGROVE;
-            case "TALL_MANGROVE" -> TreeType.TALL_MANGROVE;
-            case "CHERRY" -> TreeType.CHERRY;
-            default -> throw new IllegalArgumentException("Unknown tree type: " + value);
+        String type = switch (normalized) {
+            case "OAK" -> "TREE";
+            case "BIG_OAK", "BIGTREE" -> "BIG_TREE";
+            case "SPRUCE" -> "REDWOOD";
+            case "TALL_SPRUCE" -> "TALL_REDWOOD";
+            case "JUNGLE_BUSH" -> "SMALL_JUNGLE";
+            case "JUNGLE_TREE" -> "COCOA_TREE";
+            case "MEGA_SPRUCE" -> "MEGA_REDWOOD";
+            case "CHORUS" -> "CHORUS_PLANT";
+            case "CRIMSON" -> "CRIMSON_FUNGUS";
+            case "WARPED" -> "WARPED_FUNGUS";
+            default -> normalized;
         };
+        try {
+            return TreeType.valueOf(type);
+        } catch (IllegalArgumentException unknown) {
+            throw new IllegalArgumentException("Unknown tree type: " + value);
+        }
     }
 
     private static Biome parseBiome(String value) {

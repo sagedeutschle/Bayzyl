@@ -7,7 +7,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemFlag;
@@ -549,16 +548,15 @@ public final class BrushMenuService {
     }
 
     /**
-     * Routed from BayzylListener's AsyncChatEvent handler. If the player has a
+     * If the player has a
      * pending Save & Equip request, intercept the message as the brush name
      * and apply the save+equip flow on the main thread.
      *
      * Returns true if the chat message was consumed.
      */
-    public boolean handleChat(AsyncChatEvent event) {
-        Player player = event.getPlayer();
+    public boolean handleChat(Player player, String input) {
         if (player == null) return false;
-        String message = event.signedMessage().message().trim();
+        String message = input.trim();
 
         PendingMaterialSearch pendingSearch = pendingMaterialSearches.get(player.getUniqueId());
         if (pendingSearch != null) {
@@ -566,7 +564,6 @@ public final class BrushMenuService {
                 pendingMaterialSearches.remove(player.getUniqueId());
                 return false;
             }
-            event.setCancelled(true);
             pendingMaterialSearches.remove(player.getUniqueId());
             if (message.isBlank() || message.equalsIgnoreCase("cancel") || message.equalsIgnoreCase("abort")) {
                 Bukkit.getScheduler().runTask(plugin, () -> {
@@ -590,7 +587,6 @@ public final class BrushMenuService {
             pendingSaves.remove(player.getUniqueId());
             return false;
         }
-        event.setCancelled(true);
         pendingSaves.remove(player.getUniqueId());
 
         if (message.isBlank() || message.equalsIgnoreCase("cancel") || message.equalsIgnoreCase("abort")) {
@@ -885,7 +881,7 @@ public final class BrushMenuService {
     private List<Material> materialPickerMaterials(String query) {
         List<Material> materials = new ArrayList<>();
         for (Material material : Material.values()) {
-            if (!material.isBlock() || material == Material.AIR) {
+            if (material.isLegacy() || !material.isBlock() || !material.isItem() || material.isAir()) {
                 continue;
             }
             materials.add(material);

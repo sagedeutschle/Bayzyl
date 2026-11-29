@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.bayzyl'
-version = '0.2.0-alpha.2'
+version = '0.2.0-alpha.3'
 
 /**
  * Short commit of HEAD, with "-dirty" when a plugin build input has uncommitted changes, or "unknown" without
@@ -11,7 +11,7 @@ version = '0.2.0-alpha.2'
  * edits under showcase/ must not mark the jar dirty.
  */
 abstract class GitRevision implements ValueSource<String, GitRevision.Params> {
-    static final String[] PLUGIN_INPUTS = ['src', 'build.gradle', 'settings.gradle', 'gradle.properties', 'gradle', 'gradlew', 'scripts']
+    static final String[] PLUGIN_INPUTS = ['src', 'build.gradle', 'settings.gradle', 'gradle.properties', 'gradle', 'gradlew', 'scripts', 'platforms/bukkit']
 
     interface Params extends ValueSourceParameters {
         DirectoryProperty getProjectDir()
@@ -50,7 +50,7 @@ abstract class GitRevision implements ValueSource<String, GitRevision.Params> {
 def bayzylRevision = providers.gradleProperty('bayzyl.revision')
         .orElse(providers.of(GitRevision) { parameters.projectDir.set(layout.projectDirectory) })
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
 }
@@ -63,12 +63,12 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT'
-    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.4.0'
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.265-stable'
+    compileOnly 'com.sk89q.worldedit:worldedit-bukkit:7.4.6'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
-    testImplementation 'io.papermc.paper:paper-api:1.21-R0.1-SNAPSHOT'
-    testImplementation 'org.mockito:mockito-core:5.12.0'
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.265-stable'
+    testImplementation 'org.mockito:mockito-core:5.24.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
 }
 

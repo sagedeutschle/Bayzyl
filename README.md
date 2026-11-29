@@ -2,7 +2,7 @@
 
 > Just stuff I thought would be useful for the things I want to do. If you think they will be useful for you too feel free to use them as well, just PLEASE dont try and sell it, helpful code should be for everyone. If you use this as a part of another free program credit would be nice smile :).
 
-**An in-game building toolkit for Paper servers.**
+**An in-game building toolkit for Minecraft Java Edition.**
 
 Selections, brushes, shapes, shared kits, and builder profiles — with a command surface that aims to be approachable for newer builders while staying useful for those already comfortable in WorldEdit or FAWE.
 
@@ -10,13 +10,15 @@ Selections, brushes, shapes, shared kits, and builder profiles — with a comman
 
 *Every frame above is one real Bayzyl command on a clean Paper 1.21.4 server with no WorldEdit installed. Renders use vanilla textures.*
 
-## Current update: 0.2.0-alpha.2
+## Minecraft 26.3 downloads
 
-[Download the pre-release](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.2) · [Update notes](docs/releases/0.2.0-alpha.2.md) · [Changelog](CHANGELOG.md)
+| Paper | Spigot and CraftBukkit | Fabric and Essential-hosted Fabric worlds |
+| --- | --- | --- |
+| [Download Paper ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Paper.zip) | [Download Bukkit ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Bukkit.zip) | [Download Fabric ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Fabric.zip) |
 
-This alpha adds durable clipboard recovery, `/resume` for interrupted copies, and a read-only Redstone Audit (`/redstoneaudit` or `/bzl audit`). It also adds stricter edit limits, permission checks, safer shutdown, partial undo history for cancelled edits, and fixes for clipboard transforms, brush codes, and shared kit overwrites.
+Paper and Bukkit include the full plugin. Fabric includes its own selection, editing, shape, clipboard, session history and Redstone Audit commands. Each ZIP includes installation instructions. [Release notes and checksums](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.3).
 
-Use a backed-up test world first. This remains an alpha; undo is not a full world backup. The [release notes](docs/releases/0.2.0-alpha.2.md#known-limits) describe recovery, entity, and compatibility limits.
+Redstone Audit can now turn a backwards repeater in a source-to-lamp circuit and show where a signal indicator or timing change might help. Select the circuit with both corners, then run `/redstoneaudit`. Inspect an eligible result with `/redstoneaudit show 1`, apply it with `/redstoneaudit fix 1`, or ask for ideas with `/redstoneaudit suggest`.
 
 ---
 
@@ -35,7 +37,7 @@ Bayzyl is designed to play nicely with [WorldEdit](https://enginehub.org/worlded
 
 ---
 
-## Features
+## Paper and Bukkit commands
 
 ### Selection & navigation
 `/wand` `/selcorners` `/selswap` `/selsave` `/selload` `/selcenter` `/expand` `/contract` `/whereami` `/ruler` `/measure` `/surface` `/ascend` `/descend` `/align` `/ceil` `/centerme` `/thru` `/unstick`
@@ -86,19 +88,13 @@ In game, `/bzlhelp` pages every command, and the tab panel shows live server mem
 
 ## Install
 
-1. Back up your worlds and `plugins/Bayzyl/`, then stop the server.
-2. Download `bayzyl-0.2.0-alpha.2.jar` and its SHA-256 file from the [pre-release](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.2). Verify the checksum.
-3. Replace the old Bayzyl JAR in your server’s `plugins/` folder; keep only one Bayzyl JAR.
-4. Start the server and check its log for version `0.2.0-alpha.2`.
-5. *(Optional)* WorldEdit enables schematic file import/export and supported shape adapters.
+Choose the package for your Minecraft Java 26.3 server or host instance. Use Java 25. Stop the host, back up your world and Bayzyl data, extract the ZIP and follow its `INSTALL.md`.
 
-**Requirements**
+- [Paper installation](docs/install/Paper.md)
+- [Spigot and CraftBukkit installation](docs/install/Bukkit.md)
+- [Fabric and Essential installation](docs/install/Fabric.md)
 
-- Release target: Paper **1.21.11** with **Java 21**. See the release assets for the exact build receipt and runtime checks.
-- The existing screenshots show alpha.1 on Paper 1.21.4; they are not new-release test evidence.
-- WorldEdit is optional. FAWE, Folia, Minecraft 26.x, and other server versions are not verified for this release.
-
-Spigot, Folia, Forge, and Fabric ports are on the v2 roadmap.
+For Paper 1.21.11 running Java 21, download the [previous release](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.2).
 
 ---
 
@@ -114,7 +110,7 @@ Spigot, Folia, Forge, and Fabric ports are on the v2 roadmap.
 /bzlhelp                     # browse all topics
 ```
 
-Block distributions work everywhere a block is accepted:
+Paper and Bukkit accept weighted distributions for edits and masks for brushes.
 
 ```
 /set 60%stone,30%cobblestone,10%mossy_cobblestone
@@ -131,7 +127,7 @@ cd Bayzyl
 ./gradlew build
 ```
 
-The compiled jar lands in `build/libs/`. Requires Java 21+.
+Use Java 25. The Paper JAR lands in `build/libs/` and the Bukkit JAR in `platforms/bukkit/build/libs/`. Build the Fabric edition with `(cd platforms/fabric && ./gradlew build)`. To package the three builds with their install guides, run `python3 scripts/package-release.py build/release`.
 
 Design notes for individual systems live in [`docs/`](docs/): [detail brushes](docs/DETAIL_BRUSHES.md), [parametric noise brushes](docs/PARAMETRIC_NOISE_BRUSHES.md), and [WorldEdit parity](docs/TOOL_WORLDEDIT_PARITY.md). A Python [terrain schematic generator](terrain_schematic_generator/) is included as an experimental tool.
 
@@ -144,7 +140,7 @@ Planned v2 work, highlights:
 - **BzlBlender** — optional Fabric companion mod for client-side ghost rendering and floating GUI panels
 - **Vanilla generator tools** — Bayzyl-style wrappers around `/place feature`, bounded chunk regen, parametric noise brushes
 - **Server maintenance pillar** — tick profiling, build impact reports, optimization suggestions
-- Multi-platform ports: Spigot, Folia, Forge, Fabric
+- Further platform work: Folia, Forge and broader Fabric command coverage
 
 ---
 

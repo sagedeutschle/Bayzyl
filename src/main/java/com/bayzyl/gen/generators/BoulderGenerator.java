@@ -4,6 +4,7 @@ import com.bayzyl.gen.env.EnvironmentSample;
 import com.bayzyl.gen.palette.TerrainPalette;
 import com.bayzyl.gen.primitives.FbmNoise;
 import com.bayzyl.gen.primitives.Worley;
+import com.bayzyl.EditUtil;
 import org.bukkit.Material;
 import org.bukkit.World;
 
@@ -99,11 +100,7 @@ public final class BoulderGenerator implements GenBrushGenerator {
     }
 
     private Material parseMaterial(String name, Material fallback) {
-        try {
-            return Material.valueOf(name.trim().toUpperCase(java.util.Locale.ROOT)
-                    .replace("MINECRAFT:", ""));
-        } catch (IllegalArgumentException ex) {
-            return fallback;
-        }
+        Material material = EditUtil.parseBlock(name);
+        return material == null ? fallback : material;
     }
 }

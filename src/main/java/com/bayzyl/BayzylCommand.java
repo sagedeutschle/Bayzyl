@@ -414,6 +414,7 @@ DecoyTabListService decoyTabListService,
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         String cmd = command.getName().toLowerCase(Locale.ROOT);
         boolean candidateFiltered = cmd.equals("bzl") || cmd.equals("bayzyl")
+                || cmd.equals("redstoneaudit")
                 || cmd.equals("brush") || cmd.equals("bzltoggle")
                 || cmd.equals("kit") || cmd.equals("kitmake") || cmd.equals("kitupdate")
                 || cmd.equals("kitconfirm");
@@ -423,6 +424,13 @@ DecoyTabListService decoyTabListService,
         if (cmd.equals("bzltoggle")) {
             List<String> suggestions = commandAccessPolicy.toggleSuggestions(args);
             return filterProspectiveSuggestions(sender, cmd, args, suggestions);
+        }
+        boolean nestedAudit = (cmd.equals("bzl") || cmd.equals("bayzyl")) && args.length > 1 && args[0].equalsIgnoreCase("audit");
+        if (cmd.equals("redstoneaudit") || nestedAudit) {
+            String[] auditArgs = nestedAudit ? stripFirstArg(args) : args;
+            List<String> choices = redstoneAuditCommand == null ? SuggestionUtil.redstoneAuditSuggestions(auditArgs)
+                    : redstoneAuditCommand.completions(sender, auditArgs);
+            return filterProspectiveSuggestions(sender, cmd, args, choices);
         }
         if (cmd.equals("bzlhelp") || cmd.equals("bayzylhelp") || cmd.equals("bzyzylhelp")) {
             return suggestBzlHelpArgs(args);
@@ -1001,7 +1009,7 @@ DecoyTabListService decoyTabListService,
         return true;
     }
 
-    /** Connects the read-only redstone audit; until then the audit commands report that it is unavailable. */
+    /** Connects the redstone audit; until then the audit commands report that it is unavailable. */
     public void setRedstoneAuditCommand(com.bayzyl.redstone.RedstoneAuditCommand redstoneAuditCommand) {
         this.redstoneAuditCommand = redstoneAuditCommand;
     }
@@ -3827,7 +3835,7 @@ DecoyTabListService decoyTabListService,
         int optionStart = switch (mode) {
             case REPLACE -> -1;
             case RESTORE -> 1;
-            case VEGETATION, DECAY -> args.length >= 2 && !args[1].contains(":") ? 2 : 1;
+            case VEGETATION, DECAY -> args.length >= 2 && !isPatternBrushOption(args[1]) ? 2 : 1;
             default -> 2;
         };
 
@@ -3841,7 +3849,7 @@ DecoyTabListService decoyTabListService,
             case REPLACE -> {
                 optionStart = args.length;
                 for (int i = 1; i < args.length; i++) {
-                    if (args[i].contains(":")) {
+                    if (isPatternBrushOption(args[i])) {
                         optionStart = i;
                         break;
                     }
@@ -3861,14 +3869,14 @@ DecoyTabListService decoyTabListService,
             case RESTORE -> {
             }
             case VEGETATION -> {
-                if (args.length >= 2 && !args[1].contains(":")) {
+                if (args.length >= 2 && !isPatternBrushOption(args[1])) {
                     palette = vegetationPalette(args[1]);
                 } else {
                     palette = vegetationPalette("grass");
                 }
             }
             case DECAY -> {
-                if (args.length >= 2 && !args[1].contains(":")) {
+                if (args.length >= 2 && !isPatternBrushOption(args[1])) {
                     to = requireBlock(args[1]);
                 }
             }
@@ -3909,6 +3917,15 @@ DecoyTabListService decoyTabListService,
             mask = BlockMask.parse(maskRaw);
         }
         return new PatternBrushSettings(mode, fromMask, to, palette, size, density, mask);
+    }
+
+    private static boolean isPatternBrushOption(String token) {
+        int separator = token.indexOf(':');
+        if (separator < 0) return false;
+        return switch (token.substring(0, separator).toLowerCase(Locale.ROOT)) {
+            case "r", "radius", "size", "density", "strength", "chance", "mask", "palette" -> true;
+            default -> false;
+        };
     }
 
     private Material requireBlock(String raw) {
@@ -3953,7 +3970,7 @@ DecoyTabListService decoyTabListService,
             case "grass", "meadow" -> List.of(Material.SHORT_GRASS, Material.FERN);
             case "flowers", "flower" -> List.of(Material.DANDELION, Material.POPPY, Material.AZURE_BLUET, Material.OXEYE_DAISY, Material.CORNFLOWER);
             case "mushroom", "mushrooms" -> List.of(Material.BROWN_MUSHROOM, Material.RED_MUSHROOM);
-            case "sapling", "saplings" -> List.of(Material.OAK_SAPLING, Material.BIRCH_SAPLING, Material.SPRUCE_SAPLING, Material.JUNGLE_SAPLING);
+            case "sapling", "saplings" -> List.of(Material.OAK_SAPLING, Material.BIRCH_SAPLING, Material.SPRUCE_SAPLING, Material.JUNGLE_SAPLING, Material.POPLAR_SAPLING);
             default -> parsePaletteArg(raw);
         };
     }
@@ -8723,10 +8740,12 @@ DecoyTabListService decoyTabListService,
             case "nightvision", "ghosthand" -> suggestToggleArgs(args);
             case "unstick" -> suggestUnstickArgs(args);
             case "align" -> suggestAlignArgs(args);
-            case "mask" -> filterPrefix(List.of("none", "all", "solid", "air"), lastArg(args));
-            case "gmask" -> args.length <= 1
-                    ? filterPrefix(List.of("none", "status", "stone", "dirt", "grass_block", "air"), lastArg(args))
-                    : SuggestionUtil.blockSuggestions(lastArg(args));
+            case "mask", "gmask" -> {
+                String prefix = lastArg(args);
+                List<String> options = new ArrayList<>(SuggestionUtil.maskSuggestions(prefix));
+                options.addAll(filterPrefix(cmd.equals("gmask") ? List.of("none", "status") : List.of("none", "any"), prefix));
+                yield options;
+            }
             case "material" -> SuggestionUtil.blockSuggestions(lastArg(args));
             case "size" -> filterPrefix(List.of("1", "3", "5", "8", "12", "16"), lastArg(args));
             case "density" -> filterPrefix(List.of("0.1", "0.2", "0.35", "0.5", "0.8", "1.0"), lastArg(args));
@@ -9344,8 +9363,8 @@ DecoyTabListService decoyTabListService,
         }
         if (args.length >= 3 && args[0].equalsIgnoreCase("paint")) {
             String current = args[args.length - 1];
-            if (current.toLowerCase(Locale.ROOT).startsWith("mask:")) {
-                return SuggestionUtil.maskSuggestions(current);
+            if (current.toLowerCase(Locale.ROOT).startsWith("mask:") || current.toLowerCase(Locale.ROOT).startsWith("palette:")) {
+                return SuggestionUtil.blockSuggestions(current);
             }
             return filterPrefix(List.of("size:5", "size:8", "size:12", "density:0.2", "density:0.3", "density:0.5", "density:0.8", "mask:"), current);
         }
@@ -9354,8 +9373,8 @@ DecoyTabListService decoyTabListService,
         }
         if (args.length >= 3 && PatternBrushMode.parse(args[0]) != null) {
             String current = args[args.length - 1];
-            if (current.toLowerCase(Locale.ROOT).startsWith("mask:")) {
-                return SuggestionUtil.maskSuggestions(current);
+            if (current.toLowerCase(Locale.ROOT).startsWith("mask:") || current.toLowerCase(Locale.ROOT).startsWith("palette:")) {
+                return SuggestionUtil.blockSuggestions(current);
             }
             return filterPrefix(List.of("size:5", "size:8", "size:12", "density:0.2", "density:0.35", "density:0.5", "density:0.8", "mask:", "palette:"), current);
         }
@@ -9454,9 +9473,6 @@ DecoyTabListService decoyTabListService,
         }
         if (sub.equals("selectionparticles")) {
             return suggestSelectionParticlesArgs(remapped);
-        }
-        if (sub.equals("audit")) {
-            return SuggestionUtil.redstoneAuditSuggestions(remapped);
         }
         if (sub.equals("tool")) {
             return suggestToolArgs(remapped);
@@ -9648,6 +9664,11 @@ DecoyTabListService decoyTabListService,
         int relIdx = args.length - 1 - typeArgIndex; // 1-based position within the type's tail.
         String current = args[args.length - 1];
 
+        if (current.toLowerCase(Locale.ROOT).startsWith("mask:")
+                || ((type == com.bayzyl.gen.GenBrushType.BOULDER || type == com.bayzyl.gen.GenBrushType.SCREE)
+                && current.toLowerCase(Locale.ROOT).startsWith("block:"))) {
+            return SuggestionUtil.blockSuggestions(current);
+        }
         // Position 1 (relIdx == 1): cave subtype for /brush gen cave, or first option for others.
         if (relIdx == 1) {
             if (type == com.bayzyl.gen.GenBrushType.CAVE) {
@@ -9656,10 +9677,6 @@ DecoyTabListService decoyTabListService,
                 return filterPrefix(merged, current);
             }
             return filterPrefix(perTypeOptions(type), current);
-        }
-        // Any further position: options + mask blocks if mask: prefix.
-        if (current.toLowerCase(Locale.ROOT).startsWith("mask:")) {
-            return SuggestionUtil.maskSuggestions(current);
         }
         return filterPrefix(perTypeOptions(type), current);
     }

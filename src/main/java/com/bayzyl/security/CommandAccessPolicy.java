@@ -43,6 +43,9 @@ public final class CommandAccessPolicy {
         if (root.equals("bzl")) {
             return requiredBzlCapability(safeArgs);
         }
+        if (root.equals("redstoneaudit")) {
+            return requiredAuditCapability(safeArgs, 0);
+        }
         if (root.equals("brush")) {
             return requiredBrushCapability(safeArgs, 0);
         }
@@ -177,11 +180,16 @@ public final class CommandAccessPolicy {
             return requiredBrushCapability(args, 1);
         }
         return switch (sub) {
+            case "audit" -> requiredAuditCapability(args, 1);
             case "env" -> CommandCapability.RUNTIME;
             case "ramalert", "authority", "commandauthority", "debug" -> CommandCapability.RUNTIME;
             case "naturalize", "cleanup", "palette", "tool" -> CommandCapability.EDIT;
             default -> CommandCapability.USE;
         };
+    }
+
+    private CommandCapability requiredAuditCapability(String[] args, int index) {
+        return args.length > index && args[index].equalsIgnoreCase("fix") ? CommandCapability.EDIT : CommandCapability.USE;
     }
 
     private CommandCapability requiredBrushCapability(String[] args, int kindIndex) {
