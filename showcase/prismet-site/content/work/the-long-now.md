@@ -20,7 +20,7 @@ Design + engineering
 
 ## summary
 
-Be The Wizard King explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement is the floating castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.
+Be The Wizard King explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement floats the castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.
 
 The Godot project continues to evolve through pixel-art, animation and scenery work. The gallery preserves earlier prototypes, including the same river scene dressed for different eras and later castle and settlement interiors.
 
