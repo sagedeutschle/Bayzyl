@@ -1,0 +1,66 @@
+const escape = (text) => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const media = (file) => '/shop/media/' + file;
+
+function card(product, featured = false) {
+  const { id, title, price, platform, description, frames } = product;
+  const first = frames[0];
+  const isFree = price === 'Free';
+  const sample = product.sample ? `<a class="sample" href="${escape(product.url)}#demo">${escape(product.sample)}</a>`
+    : id === 'virtual-desktop-for-mac' ? '<a class="sample" href="/virtual-desktop/index.html">Watch the Mac demo</a>' : '';
+  return `<article class="product${featured ? ' feature' : ''}" id="${id}" aria-labelledby="${id}-title">
+    <a class="art" href="${media(first.image)}" data-preview aria-label="Preview ${escape(title)} screenshots">
+      <img src="${media(product.thumbnail)}" width="${first.width}" height="${first.height}" alt="${escape(first.caption)}" ${featured ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      <span class="view-label" aria-hidden="true">View images <b>↗</b></span>
+    </a>
+    <div class="product-copy">
+      <p class="format">${escape(platform)}</p>
+      <div class="name-price"><h3 id="${id}-title">${escape(title)}</h3><span>${price}</span></div>
+      <p class="description">${escape(description)}</p>
+      <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? 'Play '+title+' free on itch.io' : 'View '+title+' on itch.io')}">${isFree ? 'Play free' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>${sample}</div>
+    </div>
+    <template class="product-images">${frames.map(f => `<a href="${media(f.image)}">${escape(f.caption)}</a>`).join('')}</template>
+  </article>`;
+}
+
+const groups = [
+  ['games', 'Games', ''],
+  ['assets', 'Game assets', ''],
+  ['tools', 'Mac utility', ''],
+  ['wallpapers', 'LiveDesk wallpapers', 'Animated desktops for KDE Plasma 6 on Linux. Each includes a free visual preview.'],
+];
+
+export function renderShop(products) {
+  return `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12231f"><meta name="description" content="Play Settlers Creed for free. Browse Prismet’s downloadable games, game assets, Mac utility and animated KDE wallpapers, with prices and free samples on itch.io.">
+<title>Games, tools &amp; wallpapers · Prismet Shop</title>
+<link rel="canonical" href="https://prismet.xyz/shop"><meta property="og:title" content="Prismet Shop · Games, tools &amp; wallpapers">
+<meta property="og:description" content="Browse Prismet’s games, asset packs, Mac utility and animated KDE wallpapers.">
+<meta property="og:image" content="https://prismet.xyz/shop/media/littlebigville-1.webp">
+<link rel="icon" href="/prismet-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/shop/catalog.css"><script defer src="/shop/gallery.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to products</a>
+<header class="site-bar"><div class="shell bar-inner">
+  <a class="brand" href="/"><img width="42" height="28" src="/prismet-mark.svg" alt="">Prismet</a>
+  <nav aria-label="Prismet"><a href="/">Portfolio</a><a href="/shop" aria-current="page">Shop</a><a href="https://gtrktscrb.itch.io">itch.io <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<div class="intro"><div class="shell">
+  <h1>Games, tools <i>&amp;</i> wallpapers.</h1>
+  <nav class="departments" aria-label="Browse products">${groups.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav>
+</div></div>
+${groups.map(([id,name,description])=>{
+  const entries=products.filter(p=>p.section===id);
+  return `<section class="department shell" id="${id}" aria-labelledby="${id}-heading">
+    <div class="section-header"><h2 id="${id}-heading">${name}</h2>${description?`<p>${description}</p>`:''}</div>
+    <div class="products ${id}">${entries.map(p=>card(p, id==='games' && p.id==='littlebigville')).join('\n')}</div>
+  </section>`;
+}).join('\n')}
+</main>
+<footer class="site-footer"><div class="shell"><a class="brand" href="/">Prismet</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="preview" aria-labelledby="preview-title"><div class="dialog-head"><h2 id="preview-title"></h2><button type="button" data-close>Close</button></div>
+<figure><img id="preview-image" width="1280" height="800" alt=""><figcaption aria-live="polite"></figcaption></figure>
+<div class="dialog-controls"><button type="button" data-step="-1">← Previous</button><p id="frame-number"></p><button type="button" data-step="1">Next →</button></div></dialog>
+</body></html>`;
+}

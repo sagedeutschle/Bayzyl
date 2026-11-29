@@ -1,0 +1,323 @@
+[
+  {
+    "id": "littlebigville",
+    "section": "games",
+    "title": "Littlebigville",
+    "platform": "Offline desktop browser",
+    "description": "Play as Pip, a field mouse in a village of 30 neighbors. Fish the creek, plant vegetables and build a cottage across the footbridge.",
+    "price": "$15",
+    "url": "https://gtrktscrb.itch.io/littlebigville",
+    "thumbnail": "littlebigville-1.webp",
+    "frames": [
+      {
+        "image": "littlebigville-1.webp",
+        "width": 1280,
+        "height": 800,
+        "caption": "Pip and the villagers on the green"
+      },
+      {
+        "image": "littlebigville-2.webp",
+        "width": 1280,
+        "height": 800,
+        "caption": "Fishing at the village pond"
+      }
+    ]
+  },
+  {
+    "id": "settlers-creed",
+    "section": "games",
+    "title": "Settlers Creed",
+    "platform": "Browser · solo strategy",
+    "description": "Trade resources, lay roads and race up to three bots to ten points. Learn your first turn on the island and return to your saved table.",
+    "price": "Free",
+    "url": "https://gtrktscrb.itch.io/settlers-creed",
+    "thumbnail": "settlers-creed-card.webp",
+    "frames": [
+      {
+        "image": "settlers-creed-1.webp",
+        "width": 1280,
+        "height": 882,
+        "caption": "The Stained Glass island board"
+      },
+      {
+        "image": "settlers-creed-2.webp",
+        "width": 1280,
+        "height": 882,
+        "caption": "Choosing a trade on the Painted Wood board"
+      }
+    ]
+  },
+  {
+    "id": "third-shift-saints",
+    "section": "games",
+    "title": "Third Shift Saints",
+    "platform": "Offline desktop browser",
+    "description": "Carry a clinic’s last medicine through five districts under curfew. Parry obstacles and fight 17 bosses in this pixel-art run-and-gun.",
+    "price": "$3.99",
+    "url": "https://gtrktscrb.itch.io/third-shift-saints",
+    "thumbnail": "third-shift-saints-card.webp",
+    "frames": [
+      {
+        "image": "third-shift-saints-1.webp",
+        "width": 480,
+        "height": 270,
+        "caption": "A confrontation on a rain-dark city street"
+      },
+      {
+        "image": "third-shift-saints-2.webp",
+        "width": 480,
+        "height": 270,
+        "caption": "A fight in the glasshouse"
+      }
+    ]
+  },
+  {
+    "id": "artorias-godot-companion",
+    "section": "assets",
+    "title": "Artorias for Godot",
+    "platform": "Godot 4 · transparent PNGs",
+    "description": "Give players a wizard cat who offers hints, blinks and grooms. The kit includes eight poses and a drop-in Godot companion scene.",
+    "price": "$9",
+    "url": "https://gtrktscrb.itch.io/artorias-godot-companion",
+    "thumbnail": "artorias-godot-companion-card.webp",
+    "frames": [
+      {
+        "image": "artorias-godot-companion-1.webp",
+        "width": 844,
+        "height": 940,
+        "caption": "Artorias in his wizard hat"
+      },
+      {
+        "image": "artorias-godot-companion-2.webp",
+        "width": 960,
+        "height": 592,
+        "caption": "Eight poses from the companion pack"
+      }
+    ],
+    "sample": "Try the sit-and-blink sample"
+  },
+  {
+    "id": "civilian-traffic-sprites",
+    "section": "assets",
+    "title": "Civilian Traffic Sprites",
+    "platform": "PNG sprite sheets · JSON pivots",
+    "description": "Add a sedan, taxi, cable van and bus to an isometric road. Each vehicle has eight directions at two camera angles.",
+    "price": "$4.99",
+    "url": "https://gtrktscrb.itch.io/civilian-traffic-sprites",
+    "thumbnail": "civilian-traffic-sprites-card.webp",
+    "frames": [
+      {
+        "image": "civilian-traffic-sprites-1.webp",
+        "width": 1280,
+        "height": 760,
+        "caption": "Four vehicles crossing an isometric intersection"
+      },
+      {
+        "image": "civilian-traffic-sprites-2.webp",
+        "width": 1280,
+        "height": 690,
+        "caption": "Vehicle direction and pitch variations"
+      }
+    ],
+    "sample": "Get the free taxi"
+  },
+  {
+    "id": "settlers-creed-tabletop-audio",
+    "section": "assets",
+    "title": "Settlers Creed Tabletop Audio",
+    "platform": "319 WAV effects · 11 music loops",
+    "description": "Score a tabletop game with dice rolls, trades and piece placements. Matching event names let you switch between eleven sound palettes.",
+    "price": "$12",
+    "url": "https://gtrktscrb.itch.io/settlers-creed-tabletop-audio",
+    "thumbnail": "settlers-creed-tabletop-audio-card.webp",
+    "frames": [
+      {
+        "image": "settlers-creed-tabletop-audio-1.webp",
+        "width": 1200,
+        "height": 800,
+        "caption": "The same trade cue in four sound palettes"
+      },
+      {
+        "image": "settlers-creed-tabletop-audio-2.webp",
+        "width": 1200,
+        "height": 800,
+        "caption": "Durations of the eleven looping scores"
+      }
+    ],
+    "sample": "Hear the preview & get 29 effects"
+  },
+  {
+    "id": "virtual-desktop-for-mac",
+    "section": "tools",
+    "title": "Virtual Desktop for Mac",
+    "platform": "Apple silicon Mac · macOS 14+",
+    "description": "Keep notes, terminals or references on an extra virtual display. Open its overview from the menu bar, then zoom or enter the display to work.",
+    "price": "$5.99",
+    "url": "https://gtrktscrb.itch.io/virtual-desktop-for-mac",
+    "thumbnail": "virtual-desktop-for-mac-card.webp",
+    "frames": [
+      {
+        "image": "virtual-desktop-for-mac-1.webp",
+        "width": 1280,
+        "height": 640,
+        "caption": "The Mac menu-bar viewer with six reference windows"
+      },
+      {
+        "image": "virtual-desktop-for-mac-2.webp",
+        "width": 1280,
+        "height": 640,
+        "caption": "A closer view inside the virtual display"
+      }
+    ]
+  },
+  {
+    "id": "livedesk-night-city",
+    "section": "wallpapers",
+    "title": "Night City",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Elevated trains, traffic and shifting weather animate two neon districts. Set a different view on each monitor.",
+    "price": "$8",
+    "url": "https://gtrktscrb.itch.io/livedesk-night-city",
+    "thumbnail": "livedesk-night-city-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-night-city-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The neon-lit west avenue"
+      },
+      {
+        "image": "livedesk-night-city-2.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The east district in haze"
+      }
+    ],
+    "sample": "Free visual preview"
+  },
+  {
+    "id": "livedesk-bramblewick",
+    "section": "wallpapers",
+    "title": "Bramblewick",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Watch villagers cross shop-lined bridges over a gorge. Pan between districts as daylight gives way to lanterns.",
+    "price": "$5",
+    "url": "https://gtrktscrb.itch.io/livedesk-bramblewick",
+    "thumbnail": "livedesk-bramblewick-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-bramblewick-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "Shop-lined bridges over the village gorge"
+      },
+      {
+        "image": "livedesk-bramblewick-2.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The western village after dark in rain"
+      }
+    ],
+    "sample": "Free visual preview"
+  },
+  {
+    "id": "livedesk-asterport",
+    "section": "wallpapers",
+    "title": "Asterport",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Eight ships travel between an orbital ring city and Kepler Shipyard. Choose either station or see both above the planet.",
+    "price": "$5",
+    "url": "https://gtrktscrb.itch.io/livedesk-asterport",
+    "thumbnail": "livedesk-asterport-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-asterport-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The ring station above a planet"
+      },
+      {
+        "image": "livedesk-asterport-2.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "Kepler Shipyard in daylight"
+      }
+    ],
+    "sample": "Free visual preview"
+  },
+  {
+    "id": "livedesk-canopy",
+    "section": "wallpapers",
+    "title": "Canopy",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Gliders and birds pass between treehouse neighborhoods on floating islands. After dusk, lights trace the footbridges.",
+    "price": "$5",
+    "url": "https://gtrktscrb.itch.io/livedesk-canopy",
+    "thumbnail": "livedesk-canopy-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-canopy-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "Treehouse villages and bridges on floating islands"
+      },
+      {
+        "image": "livedesk-canopy-2.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The eastern canopy in snow"
+      }
+    ],
+    "sample": "Free visual preview"
+  },
+  {
+    "id": "livedesk-pelagia",
+    "section": "wallpapers",
+    "title": "Pelagia",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Look into an underwater settlement of divers, mantas and small submarines. Choose clear water or bioluminescent plankton.",
+    "price": "$5",
+    "url": "https://gtrktscrb.itch.io/livedesk-pelagia",
+    "thumbnail": "livedesk-pelagia-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-pelagia-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The underwater settlement in clear water"
+      },
+      {
+        "image": "livedesk-pelagia-2.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "The eastern reef lit by plankton"
+      }
+    ],
+    "sample": "Free visual preview"
+  },
+  {
+    "id": "livedesk-signal-garden",
+    "section": "wallpapers",
+    "title": "Signal Garden",
+    "platform": "KDE Plasma 6 · Linux",
+    "description": "Moonlight falls over swaying sage or amber leaves. Keep the desktop clock in view or hide it for a quieter scene.",
+    "price": "$5",
+    "url": "https://gtrktscrb.itch.io/livedesk-signal-garden",
+    "thumbnail": "livedesk-signal-garden-card.webp",
+    "frames": [
+      {
+        "image": "livedesk-signal-garden-1.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "Amber leaves beneath the moon"
+      },
+      {
+        "image": "livedesk-signal-garden-2.webp",
+        "width": 705,
+        "height": 940,
+        "caption": "Signal Garden on a portrait monitor with the clock visible"
+      }
+    ],
+    "sample": "Free visual preview"
+  }
+]

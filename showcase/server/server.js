@@ -307,7 +307,7 @@ function safeStaticPath(urlPath, staticRoot) {
   if (rel === 'virtual-desktop' || rel === 'virtual-desktop/') rel = 'virtual-desktop/index.html';
   if (rel === 'steam') rel = 'steam.html';
   if (rel === 'debt') rel = 'debt.html';
-  if (/^(arcade|tools)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;
+  if (/^(arcade|tools|shop)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;
   if (isArcadeGamePath('/' + rel)) rel = 'arcade/game.html';
   if (rel === 'edit' || rel === 'privacy' || rel === 'support' || rel === 'scam') rel = `${rel}.html`;   // pages shipped by the site build (site/)
   if (/^shorepact\/(privacy|support)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;   // App Store privacy and support pages (pages/shorepact/)

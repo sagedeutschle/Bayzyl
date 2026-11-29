@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { loadSite, loadWork } from './content.mjs';
 import { renderSite } from './pages/lib/render.js';
+import { renderShop } from './shop.mjs';
 import { themeCss } from './pages/lib/theme.js';
 import { stylesCss } from './pages/lib/styles.js';
 
@@ -86,6 +87,7 @@ copyFileSync(join(SHOWCASE, 'assets/icons/favicon.ico'), join(DIST, 'favicon.ico
 // pages/: standalone pages shipped as they are (the editor at /edit with the renderer it shares with this build in
 // lib/; later /privacy and /support). The server maps the extension-less routes to these files.
 if (existsSync(join(HERE, 'pages'))) cpSync(join(HERE, 'pages'), DIST, { recursive: true });
+writeFileSync(join(DIST, 'shop.html'), renderShop(readData('shop.json')));
 const OG_URL = `https://prismet.xyz/${versioned('assets/og.jpg', join(DIST, 'assets/og.jpg'))}`;
 
 // ── pages ───────────────────────────────────────────────────────────────────────────────────
