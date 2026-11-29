@@ -984,11 +984,11 @@ public final class BayzylListener implements Listener {
 
         if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
             selectionManager.setPos1(player.getUniqueId(), block.getLocation());
-            ChatOutput.send(player, ChatColor.WHITE + "Pos1 set to " + format(block.getLocation()));
+            ChatOutput.send(player, ChatColor.WHITE + "Corner 1 set to " + format(block.getLocation()));
             event.setCancelled(true);
         } else if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
             selectionManager.setPos2(player.getUniqueId(), block.getLocation());
-            ChatOutput.send(player, ChatColor.WHITE + "Pos2 set to " + format(block.getLocation()));
+            ChatOutput.send(player, ChatColor.WHITE + "Corner 2 set to " + format(block.getLocation()));
             event.setCancelled(true);
         }
     }

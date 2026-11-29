@@ -29,7 +29,7 @@ final class CommandAccessPolicyTest {
         Set<String> registered = new LinkedHashSet<>();
         CommandRegistry.getAllCommands().forEach(spec -> registered.add(spec.name()));
 
-        assertEquals(110, registered.size(), "security review must cover the complete command surface");
+        assertEquals(116, registered.size(), "security review must cover the complete command surface");
         assertEquals(registered, policy.explicitRootCapabilities().keySet());
         registered.forEach(root -> assertNotNull(policy.requiredCapability(root, new String[0]), root));
     }

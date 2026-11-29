@@ -1,8 +1,8 @@
 pages:
   1:
-    - "&a&lBayzyl &f| &6Page 1/16"
+    - "&a&lBayzyl &f| &6Page 1/%PAGE_COUNT%"
     - "&6/wand &f- &bGet the selection wand."
-    - "&fRight click with the wand to set position 1. Left click sets position 2."
+    - "&fLeft-click a block with the wand to mark corner 1. Right-click a block to mark corner 2."
     - "&bPosition 1 & 2 mark opposite corners of a selection."
     - "&6/bzl &for &6/bayzyl &f— Main command root."
     - "&6/bzlhelp <page/topic>"
@@ -14,7 +14,7 @@ pages:
     - "&6Position 1 and 2 have aliases of&f: &bpos1 &fand &bpos2."
     - "&b'Live' usually refers to operations that happen outside of the clipboard."
   2:
-    - "&a&lSelection &f| &6Page 2/16"
+    - "&a&lSelection &f| &6Page 2/%PAGE_COUNT%"
     - "&bA selection is a cuboid region you outline with the wand."
     - "&bMany commands only affect blocks inside the selection."
     - "&6/selcorners &f— Show's s<x,y,z> coordinates of pos1 & pos2."
@@ -25,7 +25,7 @@ pages:
     - "Quickly create a selection at your current target or player location."
     - "&4When making a /select cube at:player, understand the selection expands out from you in all directions."
   3:
-    - "&a&lSelection Tools &f| &6Page 3/16"
+    - "&a&lSelection Tools &f| &6Page 3/%PAGE_COUNT%"
     - "&6/expand <amount> <direction> &f— Grow the selection outward."
     - "&6/contract <amount> <direction> &f— Shrink the selection inward."
     - "&6/expand all <amount> &f/ &6/contract all <amount> &f— Grow or shrink in every direction at once."
@@ -34,7 +34,7 @@ pages:
     - "&6/selcenter &f— Mark the exact center of the selection with particles."
     - "&6/redstoneaudit &f(or &6/bzl audit&f) &f— Rank likely wiring faults in the selected redstone. &6/redstoneaudit clear &fremoves the markers."
   4:
-    - "&a&lVisuals &f& &aQuality of Life &f| &6Page 4/16"
+    - "&a&lVisuals &f& &aQuality of Life &f| &6Page 4/%PAGE_COUNT%"
     - "&bNifty tools to make life easier."
     - "&6/nightvision &f— Toggle's nightvision on and off."
     - "&6/ghosthand &f(or &6/gh&f) &f— Click through containers, buttons, and doors instead of using them."
@@ -45,7 +45,7 @@ pages:
     - "&6/bzl selectionparticles <on|off> &f— Same toggle, namespaced."
     - "&6/bzl selectionparticles color <COLOR> &f— Change selection particle color."
   5:
-    - "&a&lNavigation &f| &6Page 5/16"
+    - "&a&lNavigation &f| &6Page 5/%PAGE_COUNT%"
     - "&bFast ways to move around."
     - "&6/whereami &f— Ping your current coordinates and other helpful info."
     - "&6/surface &f— Pop up to the nearest open surface above you."
@@ -56,7 +56,7 @@ pages:
     - "&6/ceil &f— Show how much headroom is above you."
     - "&6/centerme &f— Center yourself on the block you're standing on."
   6:
-    - "&a&lEditing &f& &aRecovery &f| &6Page 6/16"
+    - "&a&lEditing &f& &aRecovery &f| &6Page 6/%PAGE_COUNT%"
     - "&bThese commands edit your selection."
     - "&6/undo &f/ &6/redo &f— Step backward or forward through your edits."
     - "&6/set <BLOCK> &f— Fill the selection with one block mix."
@@ -69,7 +69,7 @@ pages:
     - "&bMask&f:<block,..> &f— The mask can be used on many functions to limit them to only effect certain blocks "
     - "(e.g. &6/set stone mask:dirt&f)."
   7:
-    - "&a&lClipboard &f& &aTransformation &f| &6Page 7/16"
+    - "&a&lClipboard &f& &aTransformation &f| &6Page 7/%PAGE_COUNT%"
     - "&bIts copy and paste."
     - "&6/copy &f— Copy the current selection to your clipboard."
     - "&6/cut &f— Copy the selection and remove it from the world."
@@ -84,7 +84,7 @@ pages:
     - "&fDefaults to the direction you are facing."
     - "&6/clipboardinfo &f- Gives you the LxWxH and the location of the origin."
   8:
-    - "&a&lFlags &f& &aAnchors &f| &6Page 8/16"
+    - "&a&lFlags &f& &aAnchors &f| &6Page 8/%PAGE_COUNT%"
     - "&bFlags are short adjectives you can apply to commands to change how they behave."
     - "&bExample: &6/paste -a rotation:90"
     - "&&bPaste while skipping air blocks and rotate 90 degrees."
@@ -98,7 +98,7 @@ pages:
     - "&bmask:<block,...> &f— Limit a command to only effecting specified blocks."
     - "&6confirm:true &f— Required for big or risky edits."
   9:
-    - "&a&lShapes &f& &aFormula's &f| &6Page 9/16"
+    - "&a&lShapes &f& &aFormula's &f| &6Page 9/%PAGE_COUNT%"
     - "&bShape commands build geometric shapes &6at: &bthe location you specify."
     - "&6/sphere <BLOCK> <radius> &f— Solid sphere."
     - "&6/hsphere <BLOCK> <radius> &f— Hollow sphere."
@@ -111,7 +111,7 @@ pages:
     - "&6/generate <BLOCK> <expression> &f— Fill a selection from a math formula. Aliases: &6/g  /gen"
     - "&6/generatebiome <BIOME> [shape|expression] &f— Sculpt biome volumes. Aliases: &6/genbiome  /gbiome"
   10:
-    - "&a&lTools, &f& &aNature &f| &6Page 10/16"
+    - "&a&lTools, &f& &aNature &f| &6Page 10/%PAGE_COUNT%"
     - "&6--- Nature ---"
     - "&6/naturalize [depth:<n>] &f— Turn a selected area into more natural terrain."
     - "&6/forestgen [size] [type] [density] at:<...>"
@@ -127,7 +127,7 @@ pages:
     - "&6/bzl palette analyze"
     - "&6/bzl palette swap <from> <to> &f— Inspect or swap the block mix in a selection."
   11:
-    - "&a&lNudge &f| &6Page 11/16"
+    - "&a&lNudge &f| &6Page 11/%PAGE_COUNT%"
     - "&bNudge lets you slide your active selection by scrolling the mouse wheel."
     - "&bHow to use&f: &61) &fmake a selection  &62) &fhold the wand  &63) &fsneak  &64) &fface a direction  &65) &fscroll"
     - "&6/nudge status &f— Show your current nudge settings."
@@ -136,7 +136,7 @@ pages:
     - "&6/nudge vertical <jump|look|off> &f— Control vertical nudge behavior."
     - "&6/nudge reset &f— Restore defaults."
   12:
-    - "&a&lProfiles &f& &aWorkflow Presets &f| &6Page 12/16"
+    - "&a&lProfiles &f& &aWorkflow Presets &f| &6Page 12/%PAGE_COUNT%"
     - "&bA profile saves your &f&lALL &bcurrent personal toggles, settings, and/or tools so you can quickly change setups for different tasks."
     - "&f&lThree types&f: &6config &f= your toggles and settings, &6toolbar &f= your Bayzyl hotbar tools, &6combined &f= both."
     - "&6/profile save <name> [type:config|toolbar|combined] [overwrite:true]"
@@ -147,7 +147,7 @@ pages:
     - "&6/profile delete <name> &f— Remove a saved profile."
     - "&bProfiles are personal to you, kits are all server wide."
   13:
-    - "&a&lKits &f| &6Page 13/16"
+    - "&a&lKits &f| &6Page 13/%PAGE_COUNT%"
     - "&bKits are public item sets."
     - "&6/kit <name> &f/ &6/kit load <name> &f— Load a kit into your inventory."
     - "&6/kitlist [page] &f— Browse kits by theme."
@@ -163,7 +163,7 @@ pages:
     - "&6/bzl <kitname> &fand sometimes &6/<kitname> &f— Direct shortcuts when the kit name is free."
     - "Deleted default kits can always be brought back with &6/kit restoredefaults&b."
   14:
-    - "&a&lBrushes &f| &6Page 14/16"
+    - "&a&lBrushes &f| &6Page 14/%PAGE_COUNT%"
     - "&bBrushes let you save, load, and bind reusable setups."
     - "&6/brush save <name> &f— Save the brush you are holding."
     - "&6/brush load <name> &f— Load a saved brush into your hand."
@@ -188,7 +188,7 @@ pages:
     - "&6/brush vegetation [palette] [size:<n>] [density:<n>] [mask:<blocks>] &f— Bind a vegetation brush."
     - "&6/brush decay [block] [size:<n>] [density:<n>] [mask:<blocks>] &f— Bind a decay brush."
   15:
-    - "&a&lBrushes &f| &6Page 15/16"
+    - "&a&lBrushes &f| &6Page 15/%PAGE_COUNT%"
     - "&bThese brush types use your selection, target, or block choice to shape terrain."
     - "&6/brush erase <radius> [r:<n>] [mask:<blocks>] [surface:on|off] [selection:only] [carve:on|off] [bedrock:on|off] &f— Bind an eraser brush."
     - "&6/brush smooth <radius> [iterations|power] [bedrock:on|off] &f— Bind a smoothing brush."
@@ -207,7 +207,7 @@ pages:
     - "&6/density <0.0-1.0> &f— Change brush density."
     - "&6/none &f— Clear the brush from your hand."
   16:
-    - "&a&lTab Menu &f& &aRuntime &f| &6Page 16/16"
+    - "&a&lTab Menu &f& &aRuntime &f| &6Page 16/%PAGE_COUNT%"
     - "&bThe tab menu an info panel that appears when you hold tab."
     - "&6/tabmenu status &f— Show which tab modules are on."
     - "&6/tabmenu off &f— Turn off all tab menu modules."
@@ -221,7 +221,7 @@ pages:
     - "&6/bzl env history <count> &f— Set how many steps are kept in memory to undo/redo."
     - "&bBackends: &fEdit &f= %EDIT_BACKEND%  &b| &fShapes &f= %SHAPE_BACKEND%"
   17:
-    - "&a&lUnsorted &f& &aNew Commands &f| &6Page 17"
+    - "&a&lUnsorted &f& &aNew Commands &f| &6Page 17/%PAGE_COUNT%"
     - "&bShortcut commands and tweaks that haven't been folded into the main help yet."
     - "&6--- Top-level shortcuts ---"
     - "&6/accent <color|reset|status|#RRGGBB> &f— Set the Bayzyl menu accent color. Same as &6/bzl env accent&f."

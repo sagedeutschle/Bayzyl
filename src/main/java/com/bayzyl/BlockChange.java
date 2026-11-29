@@ -39,8 +39,16 @@ public final class BlockChange {
         return applyPhysics;
     }
 
-    void restore(BlockData data) {
+    public void restore(BlockData data) {
         Block block = location.getBlock();
+        if (isSign(data) && block.getType() != data.getMaterial() && block.getState() instanceof org.bukkit.block.Sign sign
+                && com.bayzyl.planning.BuildPlan.matchingSigns(data.getMaterial().getKey().toString(), sign.getType().getKey().toString())) {
+            // The snapshot includes both text sides, wax, dye, glow and plugin metadata. Preserve the
+            // live contents even if a player edited the sign between refit and undo.
+            sign.setBlockData(data);
+            if (!sign.update(true, applyPhysics)) throw new IllegalStateException("Could not restore sign at " + location);
+            return;
+        }
         if (applyPhysics && data instanceof Repeater repeater) {
             // A switch can change while this rotation is on the undo/redo stack.
             Boolean powered = RepeaterInputPower.read(block.getRelative(repeater.getFacing()).getBlockData());
@@ -51,5 +59,10 @@ public final class BlockChange {
             }
         }
         block.setBlockData(data, applyPhysics);
+    }
+
+    private static boolean isSign(BlockData data) {
+        return data instanceof org.bukkit.block.data.type.Sign || data instanceof org.bukkit.block.data.type.WallSign
+                || data instanceof org.bukkit.block.data.type.HangingSign || data instanceof org.bukkit.block.data.type.WallHangingSign;
     }
 }

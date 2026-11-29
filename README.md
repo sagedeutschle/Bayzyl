@@ -100,15 +100,9 @@ For Paper 1.21.11 running Java 21, download the [previous release](https://githu
 
 ## Quick start
 
-```
-/wand                        # get the selection wand
-/sphere stone 12             # build a stone sphere centered on you
-/brush sphere stone 5        # bind a stone-sphere brush to your held item
-/mask grass_block,dirt       # mask: only affect grass and dirt
-/paste at:target             # paste your clipboard at the block you're looking at
-/oops                        # undo and broadcast
-/bzlhelp                     # browse all topics
-```
+In the 0.3.0-alpha.1 build, mark opposite corners with `/bayzyl corner1` and `/bayzyl corner2`. Type `/bayzyl measure` to check the area, `/bayzyl set poplar_planks` to fill it and `/bayzyl undo` to reverse the edit. Type `/bayzyl help find water` to search for a command.
+
+Road Planner and Refit preview changes before you apply them. Build Phases lists the supports and items needed to reproduce a build. Leak Test, Walk Test and Vibration Map trace potential water flow, ground routes and sculk signals. [Builder guide](docs/builder-guide.md) · [Full plugin command index](docs/plugin-commands.md).
 
 Paper and Bukkit accept weighted distributions for edits and masks for brushes.
 

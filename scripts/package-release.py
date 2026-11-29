@@ -11,8 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def pack(destination, edition, jar):
     with ZipFile(destination, "w") as archive:
-        for name, path in (("INSTALL.md", ROOT / "docs/install" / f"{edition}.md"),
-                           ("LICENSE", ROOT / "LICENSE"), (jar.name, jar)):
+        files = [("INSTALL.md", ROOT / "docs/install" / f"{edition}.md"),
+                 ("BUILDER-GUIDE.md", ROOT / "docs/builder-guide.md"),
+                 ("LICENSE", ROOT / "LICENSE"), (jar.name, jar)]
+        if edition != "Fabric":
+            files.append(("COMMANDS.md", ROOT / "docs/plugin-commands.md"))
+        for name, path in files:
             entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16

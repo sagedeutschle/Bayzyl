@@ -1,6 +1,7 @@
 package com.bayzyl.security;
 
 import com.bayzyl.ToolType;
+import com.bayzyl.planning.CommandNames;
 
 import java.util.Collections;
 import java.util.ArrayList;
@@ -13,7 +14,11 @@ import java.util.function.Predicate;
 
 public final class CommandAccessPolicy {
     private static final Map<String, CommandCapability> ROOT_CAPABILITIES = buildRootCapabilities();
-    private static final Map<String, String> ALIASES = Map.ofEntries(
+    private static final Map<String, String> ALIASES = buildAliases();
+
+    private static Map<String, String> buildAliases() {
+        var aliases = new LinkedHashMap<>(CommandNames.ALIASES);
+        aliases.putAll(Map.ofEntries(
             Map.entry("bayzyl", "bzl"),
             Map.entry("bayzylhelp", "bzlhelp"),
             Map.entry("bzyzylhelp", "bzlhelp"),
@@ -33,7 +38,9 @@ public final class CommandAccessPolicy {
             Map.entry("bzlauthority", "authority"),
             Map.entry("commandauthority", "authority"),
             Map.entry("bzltool", "tool")
-    );
+        ));
+        return Map.copyOf(aliases);
+    }
 
     public CommandCapability requiredCapability(String command, String[] args) {
         String root = normalizeCommand(command);
@@ -42,6 +49,10 @@ public final class CommandAccessPolicy {
 
         if (root.equals("bzl")) {
             return requiredBzlCapability(safeArgs);
+        }
+        if (root.equals("roadplan") || root.equals("refit")) {
+            return safeArgs.length > 0 && safeArgs[0].equalsIgnoreCase("apply")
+                    ? CommandCapability.EDIT : CommandCapability.USE;
         }
         if (root.equals("redstoneaudit")) {
             return requiredAuditCapability(safeArgs, 0);
@@ -184,7 +195,11 @@ public final class CommandAccessPolicy {
             case "env" -> CommandCapability.RUNTIME;
             case "ramalert", "authority", "commandauthority", "debug" -> CommandCapability.RUNTIME;
             case "naturalize", "cleanup", "palette", "tool" -> CommandCapability.EDIT;
-            default -> CommandCapability.USE;
+            default -> {
+                String leaf = ALIASES.getOrDefault(sub, sub);
+                yield !leaf.equals("bzl") && ROOT_CAPABILITIES.containsKey(leaf)
+                        ? requiredCapability(leaf, Arrays.copyOfRange(args, 1, args.length)) : CommandCapability.USE;
+            }
         };
     }
 
@@ -222,7 +237,7 @@ public final class CommandAccessPolicy {
                 "clearclipboard", "clipboardinfo", "trailclear", "selcorners", "selswap",
                 "selsave", "selload", "selcenter", "pos1", "pos2", "bubu", "lol",
                 "select", "expand", "contract", "unstick", "thru", "tabmenu", "wand",
-                "nightvision", "particlevisualtoggle", "resume", "redstoneaudit");
+                "nightvision", "particlevisualtoggle", "resume", "redstoneaudit", "roadplan", "refit", "buildphases", "leaktest", "walktest", "vibrationmap");
         map(capabilities, CommandCapability.EDIT,
                 "set", "replace", "copy", "cut", "paste", "move", "stack", "rotate", "flip",
                 "sphere", "hsphere", "dome", "hdome", "bowl", "hbowl", "cyl", "hcyl",

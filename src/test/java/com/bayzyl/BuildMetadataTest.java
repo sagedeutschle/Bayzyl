@@ -19,11 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BuildMetadataTest {
 
     @Test
-    void builtJarCarriesOneZeroPointTwoVersionInManifestAndDescriptor() throws IOException {
+    void builtJarCarriesTheProjectVersionInManifestAndDescriptor() throws IOException {
         try (JarFile jar = builtJar()) {
             String manifestVersion = jar.getManifest().getMainAttributes().getValue("Implementation-Version");
             assertNotNull(manifestVersion);
-            assertTrue(manifestVersion.startsWith("0.2."), manifestVersion);
+            assertEquals(System.getProperty("bayzyl.version"), manifestVersion);
             assertEquals("version: " + manifestVersion, descriptorVersionLine(jar));
         }
     }
@@ -74,7 +74,7 @@ class BuildMetadataTest {
     @Test
     void buildInfoReadsTheBuiltJar() {
         BuildInfo info = BuildInfo.of(Path.of(System.getProperty("bayzyl.jar")).toFile());
-        assertTrue(info.version().startsWith("0.2."), info.toString());
+        assertEquals(System.getProperty("bayzyl.version"), info.version());
     }
 
     static JarFile builtJar() throws IOException {

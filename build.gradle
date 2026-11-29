@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.bayzyl'
-version = '0.2.0-alpha.3'
+version = '0.3.0-alpha.1'
 
 /**
  * Short commit of HEAD, with "-dirty" when a plugin build input has uncommitted changes, or "unknown" without
@@ -102,5 +102,6 @@ tasks.test {
     useJUnitPlatform()
     // Metadata and reproducibility tests inspect the real jar, never a stale one.
     dependsOn tasks.jar
+    systemProperty 'bayzyl.version', project.version.toString()
     systemProperty 'bayzyl.jar', tasks.jar.archiveFile.get().asFile.absolutePath
 }

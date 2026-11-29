@@ -29,7 +29,7 @@ final class BuilderSession {
 
     private record Cell(BlockPos offset, BlockImage image) {}
     private record Clipboard(BlockPos size, List<Cell> cells) {}
-    private record Change(BlockPos pos, BlockImage before, BlockImage after) {}
+    record Change(BlockPos pos, BlockImage before, BlockImage after) {}
     private record Action(ResourceKey<Level> world, List<Change> changes, boolean repeaterRepair) {}
 
     void corner(ServerLevel level, int index, BlockPos pos) {
@@ -46,6 +46,18 @@ final class BuilderSession {
             throw error("Set both corners in this dimension with /pos1 and /pos2, or use /wand.");
         }
         return Region.between(first, second);
+    }
+
+    BlockPos corner(ServerLevel level, boolean primary) throws CommandSyntaxException {
+        selection(level);
+        return primary ? first : second;
+    }
+
+    int applyPlan(ServerLevel level, List<Change> changes) throws CommandSyntaxException {
+        if (changes.size() > MAX_EDIT) throw error("The plan is too large.");
+        long bytes = 0;
+        for (Change change : changes) bytes = addData(addData(bytes, change.before()), change.after());
+        return apply(level, changes, false);
     }
 
     private static void checkEdit(ServerLevel level, Region region, boolean confirm) throws CommandSyntaxException {
