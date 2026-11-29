@@ -49,3 +49,5 @@ details { background: var(--panel); border: 1px solid var(--line); border-radius
 summary { cursor: pointer; padding: .75rem 0; font-weight: 600; min-height: 44px; }
 details p { margin: 0 0 1rem; color: var(--ink2); }
 footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink2); font-size: .9rem; }
+
+.product-icon { display: block; border-radius: 12px; margin-bottom: 1rem; }

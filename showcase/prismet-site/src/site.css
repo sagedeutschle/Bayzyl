@@ -880,3 +880,7 @@ footer a:hover { color: var(--ink); }
   .project-story .story-body p { max-width:65ch; }
   .project-chapter .chapter-story { align-items:flex-start;flex-direction:column;gap:7px; }
 }
+
+.chapter-icon { width: 100%; height: auto; border-radius: 18%; }
+#work .row-thumb.app-icon { width: auto; max-width: 100%; aspect-ratio: 1; border: 0; border-radius: 18%; }
+.work-app-icon { display: block; border-radius: 18%; margin-bottom: .65rem; }

@@ -248,6 +248,8 @@
     },
     {
       "slug": "shorepact",
+      "appIcon": "/shorepact/media/settlers-creed-icon",
+      "appIconAlt": "Settlers Creed coastal tower with a red flag and golden road",
       "beam": "apps",
       "stack": [
         "SwiftUI",
@@ -257,7 +259,11 @@
       ],
       "links": [
         {
-          "label": "Meet Shorepact",
+          "label": "Play free on itch.io",
+          "href": "https://gtrktscrb.itch.io/settlers-creed"
+        },
+        {
+          "label": "Meet Settlers Creed",
           "href": "/shorepact"
         },
         {
@@ -276,36 +282,36 @@
         "assets/portfolio/refresh-20261111/shorepact/iphone-coast.webp"
       ],
       "shotAlts": [
-        "Original Shorepact on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
-        "Original Shorepact on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
-        "Original Shorepact on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
-        "Shorepact Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
+        "Original Settlers Creed on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
+        "Original Settlers Creed on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
+        "Original Settlers Creed on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
+        "Settlers Creed Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
         "Breakwater Run in the neon theme, with three rolled dice and cargo choices in a local sample round.",
-        "Shorepact Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
-        "Shorepact on iPhone with a raised island board, player standings and resource cards."
+        "Settlers Creed Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
+        "Settlers Creed on iPhone with a raised island board, player standings and resource cards."
       ],
       "portfolio": [
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/board-blockprint.webp",
-          "alt": "Original Shorepact on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
+          "alt": "Original Settlers Creed on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
           "caption": "The original coast in Block Print",
           "evidence": "Native Mac 1.1 candidate · legal sample game"
         },
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/board-neon.webp",
-          "alt": "Original Shorepact on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
+          "alt": "Original Settlers Creed on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
           "caption": "The coast, lit in neon",
           "evidence": "Native Mac 1.1 candidate · legal sample game"
         },
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/board-stainedglass.webp",
-          "alt": "Original Shorepact on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
+          "alt": "Original Settlers Creed on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
           "caption": "A table of Stained Glass",
           "evidence": "Native Mac 1.1 candidate · legal sample game"
         },
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/01-home-blockprint.webp",
-          "alt": "Shorepact Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
+          "alt": "Settlers Creed Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
           "caption": "A game night in Block Print",
           "evidence": "Native Mac 1.1 candidate · sample game state"
         },
@@ -317,13 +323,13 @@
         },
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/02-library-paintedwood.webp",
-          "alt": "Shorepact Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
+          "alt": "Settlers Creed Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
           "caption": "Four ways to gather around the table",
           "evidence": "Native Mac 1.1 candidate · sample game state"
         },
         {
           "src": "assets/portfolio/refresh-20261111/shorepact/iphone-coast.webp",
-          "alt": "Shorepact on iPhone with a raised island board, player standings and resource cards.",
+          "alt": "Settlers Creed on iPhone with a raised island board, player standings and resource cards.",
           "caption": "The same coast, in your hand",
           "evidence": "Native iPhone 1.1 candidate · simulator"
         }

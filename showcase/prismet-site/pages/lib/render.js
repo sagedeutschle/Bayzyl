@@ -102,21 +102,22 @@ const mark = (size = 28) => `<svg class="mark" width="${size}" height="${size}" 
   <path d="M31 9 49 48H13Z" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linejoin="round"/>
 </svg>`;
 
-const head = ({ title, desc, root = '', noindex = false, url = '' }) => `<meta charset="utf-8">
+const head = ({ title, desc, root = '', noindex = false, url = '', project = null }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${OG_URL}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(plain(site('og.image_alt')))}">
+<meta property="og:image" content="${project?.appIcon ? `https://prismet.xyz${esc(project.appIcon)}.png` : OG_URL}">
+<meta property="og:image:width" content="${project?.appIcon ? 1024 : 1200}">
+<meta property="og:image:height" content="${project?.appIcon ? 1024 : 630}">
+<meta property="og:image:alt" content="${esc(project?.appIconAlt || plain(site('og.image_alt')))}">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">${url ? `\n<meta property="og:url" content="https://prismet.xyz/${esc(url)}">` : ''}
+<meta name="twitter:card" content="${project?.appIcon ? 'summary' : 'summary_large_image'}">${url ? `\n<meta property="og:url" content="https://prismet.xyz/${esc(url)}">` : ''}
 <meta name="theme-color" content="#0F161D" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E4E8EA" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/svg+xml" href="${root}${FAVICON}">
+${project?.appIcon ? `<link rel="icon" type="image/png" sizes="64x64" href="${esc(project.appIcon)}-64.png">
+<link rel="apple-touch-icon" href="${esc(project.appIcon)}-192.png">` : `<link rel="icon" type="image/svg+xml" href="${root}${FAVICON}">`}
 <link rel="preload" href="${root}assets/fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 ${PREVIEW ? GOOGLE_FONTS + '\n' : ''}<link rel="stylesheet" href="${root}${CSS_URL}">${PREVIEW ? `\n<link rel="stylesheet" href="${root}editor.css">` : ''}
 <script src="${root}${JS_URL}"></script>`;
@@ -459,11 +460,12 @@ const projectStory = (p) => {
     <div class="story-outcome"><h3${T('story.outcome').a}>${T('story.outcome').h}</h3><p${story.outcome.a}>${story.outcome.h}</p>${portfolioOf(p).length ? `<a class="link" href="#portfolio-${p.slug}"${T('story.gallery').a}>${T('story.gallery').h} ↑</a>` : ''}</div></div>
   </section>`;
 };
+const appIcon = (p, cls) => `<img class="${cls}" src="${esc(p.appIcon)}-192.png" width="64" height="64" loading="lazy" decoding="async" alt="">`;
 const portfolioChapter = (p, index, isOff = false) => {
   const title = P(p.slug, 'title'), sub = P(p.slug, 'subtitle'), st = status(p), tl = typeLine(p);
   const story = storyOf(p);
   return `<article class="project-chapter feature${off(isOff)}" data-slug="${p.slug}" data-room="${p.room || 'cabinet'}" style="${hue(p.beam)}">
-  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div class="chapter-name"><p class="typeline"${tl.a}>${tl.h}</p><h3><a href="${href(p)}"${title.a}>${title.h}</a></h3><p class="chapter-stack">${(p.stack || []).slice(0, 4).map(esc).join(' · ')}</p></div><div class="chapter-description"><p${sub.a}>${sub.h}</p><p class="access"><span class="plaque status"${st.a}>${st.h}</span><a class="link" href="${href(p)}"${T('selected.read_more').a}>${T('selected.read_more').h}</a>${accessLinks(p)}</p></div></div>
+  <div class="chapter-heading">${p.appIcon ? appIcon(p, 'chapter-icon') : `<span class="chapter-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>`}<div class="chapter-name"><p class="typeline"${tl.a}>${tl.h}</p><h3><a href="${href(p)}"${title.a}>${title.h}</a></h3><p class="chapter-stack">${(p.stack || []).slice(0, 4).map(esc).join(' · ')}</p></div><div class="chapter-description"><p${sub.a}>${sub.h}</p><p class="access"><span class="plaque status"${st.a}>${st.h}</span><a class="link" href="${href(p)}"${T('selected.read_more').a}>${T('selected.read_more').h}</a>${accessLinks(p)}</p></div></div>
   ${portfolioGallery(p) || `<a class="chapter-fallback" href="${href(p)}">${doorModule(p)}</a>`}
   ${story ? `<div class="chapter-story"><p${story.focus.a}>${story.focus.h}</p><a class="link" href="${href(p)}#engineering-story"${T('story.read').a}>${T('story.read').h} →</a></div>` : ''}
 </article>`;
@@ -495,7 +497,7 @@ const threadSlugs = (p) => (p.related || []).filter((s) => bySlug[s] && shown.in
 const row = (p) => {
   const title = P(p.slug, 'title'), sub = P(p.slug, 'subtitle'), st = status(p), tl = typeLine(p);
   const links = accessOf(p);
-  const thumb = p.cover ? img(thumbOf(p.cover), { cls: 'row-thumb', alt: '', sizesAttr: '72px' }) : '<span class="row-thumb blank" aria-hidden="true"></span>';
+  const thumb = p.appIcon ? appIcon(p, 'row-thumb app-icon') : p.cover ? img(thumbOf(p.cover), { cls: 'row-thumb', alt: '', sizesAttr: '72px' }) : '<span class="row-thumb blank" aria-hidden="true"></span>';
   const rel = threadSlugs(p);
   return `<div class="row card${off(p.hidden)}" data-slug="${p.slug}" data-beam="${p.beam}" data-group="${tierOf(p)}" data-seek="${esc(seekWords(p))}"${rel ? ` data-related="${rel}"` : ''} style="${hue(p.beam)}">
     <span class="row-tick" aria-hidden="true"></span>
@@ -796,7 +798,7 @@ ${marginArt()}
 <main id="main" data-room="${p.room || 'cabinet'}" data-beam="${p.beam}" style="${hue(p.beam)}">
   <div class="wrap p-head">
     <p class="crumbs"><a href="../index.html#work">${T('nav.work').h}</a> <span>/</span> <a href="../index.html#${p.beam}">${b.h}</a></p>
-    <h1${title.a}>${title.h}</h1>
+    ${p.appIcon ? appIcon(p, 'work-app-icon') : ''}<h1${title.a}>${title.h}</h1>
     <p class="sub"${sub.a}>${sub.h}</p>
     <div class="row"><span class="plaque status"${st.a}>${st.h}</span>${accessLinks(p, '../', true).replace(/class="link"/g, 'class="btn"')}</div>
   </div>
@@ -827,7 +829,7 @@ ${marginArt()}
 ${footer('../')}
 ${hasPortfolio ? imageViewer() : ''}
 ${scripts('../')}`;
-  emit(`work/${s}.html`, `<!doctype html><html lang="en"><head>${head({ title: `${plain(work(s, 'title'))} · Prismet`, desc: plain(work(s, 'subtitle')), root: '../', url: `work/${s}.html` })}</head><body>${body}</body></html>`);
+  emit(`work/${s}.html`, `<!doctype html><html lang="en"><head>${head({ title: `${plain(work(s, 'title'))} · Prismet`, desc: plain(work(s, 'subtitle')), root: '../', url: `work/${s}.html`, project: p })}</head><body>${body}</body></html>`);
 });
 
 // Hidden records keep a one-line stub at their old URL, so links from elsewhere don't 404.

@@ -32,7 +32,9 @@ try {
     const page = await fetch(base + route);
     assert.equal(page.status, 200, `${route} has a static destination`);
     assert.match(page.headers.get('content-type'), /text\/html/);
-    assert.match(await page.text(), /Shorepact/);
+    const html = await page.text();
+    assert.match(html, /Settlers Creed/);
+    assert.match(html, /rel="icon"[^>]+settlers-creed-icon-64\.png/);
   }
   assert.equal((await fetch(base + '/shorepact/legal.css')).status, 200, 'Shorepact pages load their stylesheet');
   const association = await fetch(base + '/.well-known/apple-app-site-association');
