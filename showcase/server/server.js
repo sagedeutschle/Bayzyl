@@ -304,6 +304,7 @@ function setCorsIfAllowed(req, res) {
 
 function safeStaticPath(urlPath, staticRoot) {
   let rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  if (rel === 'virtual-desktop' || rel === 'virtual-desktop/') rel = 'virtual-desktop/index.html';
   if (rel === 'steam') rel = 'steam.html';
   if (rel === 'debt') rel = 'debt.html';
   if (/^(arcade|tools)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;
