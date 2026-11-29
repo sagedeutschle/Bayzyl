@@ -14,11 +14,9 @@ Selections, brushes, shapes, shared kits, and builder profiles — with a comman
 
 | Paper | Spigot and CraftBukkit | Fabric and Essential-hosted Fabric worlds |
 | --- | --- | --- |
-| [Download Paper ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Paper.zip) | [Download Bukkit ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Bukkit.zip) | [Download Fabric ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Fabric.zip) |
+| [Download Paper ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Paper.zip) | [Download Bukkit ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Bukkit.zip) | [Download Fabric ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Fabric.zip) |
 
-Paper and Bukkit include the full plugin. Fabric includes its own selection, editing, shape, clipboard, session history and Redstone Audit commands. Each ZIP includes installation instructions. [Release notes and checksums](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.3).
-
-Redstone Audit can now turn a backwards repeater in a source-to-lamp circuit and show where a signal indicator or timing change might help. Select the circuit with both corners, then run `/redstoneaudit`. Inspect an eligible result with `/redstoneaudit show 1`, apply it with `/redstoneaudit fix 1`, or ask for ideas with `/redstoneaudit suggest`.
+All three ZIPs include Road Planner, Refit, Build Phases, Leak Test, Walk Test, Vibration Map and Redstone Audit. Paper and Bukkit include the full plugin command set. For an Essential-hosted Fabric world, install the Fabric edition on the host. [Release notes and checksums](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.3.0-alpha.1).
 
 ---
 
