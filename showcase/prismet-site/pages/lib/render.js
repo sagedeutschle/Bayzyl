@@ -143,7 +143,7 @@ const bar = (root = '') => {
 
 const footer = (root = '') => `<footer><div class="wrap">
   <span${T('footer.copyright').a}>${T('footer.copyright').h}</span>
-  <nav aria-label="Footer"><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a></nav>
+  <nav aria-label="Footer"><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a></nav>
 </div></footer>`;
 
 const factRows = (slug, extra = [], limit = Infinity) => [...extra, ...factPairs(work(slug, 'facts')).map(([k, v], i) => ({
@@ -613,6 +613,7 @@ const SECTIONS = {
     <ul class="hire-list">${GIGS.map(([id, h]) => { const t = k(`hire.${id}.title`), s = k(`hire.${id}.sub`); return `<li style="--h:var(--${h})"><i></i><span><span${t.a}>${t.h}</span><small${s.a}>${s.h}</small></span></li>`; }).join('')}</ul>
     <h4${k('hire.doors_title').a}>${k('hire.doors_title').h}</h4>
     <ul class="doors-list">
+      <li><a href="${esc(owner.itch)}"><strong>itch.io</strong><span${k('hire.door_itch').a}>${k('hire.door_itch').h}</span>${arrow}</a></li>
       <li><a href="${esc(owner.linkedin)}"><strong>LinkedIn</strong><span${k('hire.door_linkedin').a}>${k('hire.door_linkedin').h}</span>${arrow}</a></li>
       <li><a href="${esc(owner.github)}"><strong>GitHub</strong><span${k('hire.door_github').a}>${k('hire.door_github').h}</span>${arrow}</a></li>
       <li><a href="${esc(owner.fiverr)}"><strong>Fiverr</strong><span${k('hire.door_fiverr').a}>${k('hire.door_fiverr').h}</span>${arrow}</a></li>

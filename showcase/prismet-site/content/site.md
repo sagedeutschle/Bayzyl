@@ -270,7 +270,10 @@ Live
 Skills, with the project that proves each
 
 ## hire.doors_title
-Three doors
+Profiles
+
+## hire.door_itch
+Games and downloads
 
 ## hire.door_linkedin
 Roles and collaborations
@@ -430,7 +433,7 @@ Helm gives clocks, system meters and small desktop games a common instrument lan
 A night view of a Minecraft server build: a giant tree hung with lanterns on a stone plinth, a walled farm village with a white beacon beam, cherry trees, a lit castle with a red beam, a dark tower lit purple and a snowy ridge under a starry sky.
 
 ## og.image_alt
-Prismet portfolio share card showing Sage Deutschle and six connected project categories.
+Prismet share card: Sage Deutschle, games for iPhone, Mac and the browser, Mac tools and Minecraft plugins, with six colored lines for the portfolio sections.
 
 ## seek.label
 Find a record
