@@ -134,7 +134,7 @@ public final class HistoryService {
             if (gmask.matches(change.getBefore().getMaterial())) {
                 kept.add(change);
             } else {
-                change.getLocation().getBlock().setBlockData(change.getBefore(), false);
+                change.restore(change.getBefore());
             }
         }
         return kept;
@@ -192,7 +192,7 @@ public final class HistoryService {
                 List<BlockChange> blockChanges = action.getChanges();
                 for (int index = blockChanges.size() - 1; index >= 0; index--) {
                     BlockChange change = blockChanges.get(index);
-                    change.getLocation().getBlock().setBlockData(change.getBefore(), false);
+                    change.restore(change.getBefore());
                 }
                 undoEntities(action.getEntityChanges(), true);
                 refreshBiomeChunks(action);
@@ -234,7 +234,7 @@ public final class HistoryService {
                         List<BlockChange> blockChanges = currentAction.getChanges();
                         if (changeIndex >= 0) {
                             BlockChange change = blockChanges.get(changeIndex--);
-                            change.getLocation().getBlock().setBlockData(change.getBefore(), false);
+                            change.restore(change.getBefore());
                             processedThisTick++;
                             processedTotal++;
                         }
@@ -311,7 +311,7 @@ public final class HistoryService {
             int redone = 0;
             for (EditAction action : actions) {
                 for (BlockChange change : action.getChanges()) {
-                    change.getLocation().getBlock().setBlockData(change.getAfter(), false);
+                    change.restore(change.getAfter());
                 }
                 if (!action.getBiomeChanges().isEmpty()) {
                     BiomeCommandUtil.applyHistory(action.getBiomeChanges(), false);
@@ -357,7 +357,7 @@ public final class HistoryService {
                         List<BlockChange> blockChanges = currentAction.getChanges();
                         if (changeIndex < blockChanges.size()) {
                             BlockChange change = blockChanges.get(changeIndex++);
-                            change.getLocation().getBlock().setBlockData(change.getAfter(), false);
+                            change.restore(change.getAfter());
                             processedThisTick++;
                             processedTotal++;
                         }

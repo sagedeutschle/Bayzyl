@@ -111,6 +111,7 @@ final class ToolManagerGenBrushSafetyTest {
     private static ToolManager tools() {
         Bayzyl plugin = mock(Bayzyl.class);
         when(plugin.getName()).thenReturn("Bayzyl");
+        when(plugin.namespace()).thenReturn("bayzyl");
         var registry = new com.bayzyl.detail.DetailBrushPresetRegistry();
         return new ToolManager(plugin, new com.bayzyl.detail.DetailBrushSafety(registry));
     }

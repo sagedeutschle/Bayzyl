@@ -367,8 +367,11 @@ public final class ClipboardTransforms {
         }
     }
 
-    /** A horizontal mirror swaps the left/right sense of door hinges and double chests. */
+    /** Horizontal mirrors reverse the handedness of doors, double chests and shelf chains. */
     private static void flipHandedness(BlockData data) {
+        if (data instanceof org.bukkit.block.data.type.Shelf shelf) {
+            com.bayzyl.platform.PlatformShelves.mirrorChain(shelf);
+        }
         if (data instanceof Door door) {
             door.setHinge(door.getHinge() == Door.Hinge.LEFT ? Door.Hinge.RIGHT : Door.Hinge.LEFT);
         }

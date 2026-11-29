@@ -84,7 +84,7 @@ public final class EditAction {
             org.bukkit.block.data.BlockData beforeI = interner.intern(original.getBefore());
             org.bukkit.block.data.BlockData afterI = interner.intern(original.getAfter());
             if (beforeI != original.getBefore() || afterI != original.getAfter()) {
-                changes.set(i, new BlockChange(original.getLocation(), beforeI, afterI));
+                changes.set(i, new BlockChange(original.getLocation(), beforeI, afterI, original.appliesPhysics()));
                 rewritten++;
             }
         }

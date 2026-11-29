@@ -159,6 +159,9 @@ public final class PersistentEditHistoryService {
             writeLocation(path + "." + i + ".location", change.getLocation());
             yaml.set(path + "." + i + ".before", change.getBefore().getAsString());
             yaml.set(path + "." + i + ".after", change.getAfter().getAsString());
+            if (change.appliesPhysics()) {
+                yaml.set(path + "." + i + ".physics", true);
+            }
         }
     }
 
@@ -182,7 +185,7 @@ public final class PersistentEditHistoryService {
             try {
                 BlockData beforeData = Bukkit.createBlockData(before);
                 BlockData afterData = Bukkit.createBlockData(after);
-                changes.add(new BlockChange(location, beforeData, afterData));
+                changes.add(new BlockChange(location, beforeData, afterData, yaml.getBoolean(path + "." + key + ".physics")));
             } catch (IllegalArgumentException ignored) {
             }
         }

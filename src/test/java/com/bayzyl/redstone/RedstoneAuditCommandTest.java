@@ -5,15 +5,18 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
+import org.bukkit.World;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeast;
@@ -40,7 +43,7 @@ class RedstoneAuditCommandTest {
         ClickEvent click = clickOf(first);
         assertNotNull(click, "each result is clickable");
         assertEquals(ClickEvent.Action.RUN_COMMAND, click.action());
-        assertEquals("/redstoneaudit show 1", click.value());
+        assertEquals("/redstoneaudit show 1", assertInstanceOf(ClickEvent.Payload.Text.class, click.payload()).value());
     }
 
     @Test
@@ -134,8 +137,49 @@ class RedstoneAuditCommandTest {
 
     @Test
     void suggestsSubcommands() {
-        assertEquals(List.of("clear", "page", "show"), com.bayzyl.SuggestionUtil.redstoneAuditSuggestions(new String[]{""}));
+        assertEquals(List.of("clear", "fix", "page", "show", "suggest"), com.bayzyl.SuggestionUtil.redstoneAuditSuggestions(new String[]{""}));
         assertEquals(List.of("show"), com.bayzyl.SuggestionUtil.redstoneAuditSuggestions(new String[]{"sh"}));
+    }
+
+    @Test
+    void repairsOnlyTheAuditedFindingAndRechecksWorldBoundsAndNeighbors() {
+        RedstoneAuditSnapshot machine = AuditRepairTest.backwards(4).build();
+        UUID worldId = UUID.randomUUID();
+        Capture original = Capture.of(machine, worldId);
+        AtomicReference<Capture> current = new AtomicReference<>(original);
+        List<AuditRepair> applied = new ArrayList<>();
+        Player player = player();
+        World world = mock(World.class);
+        when(player.getWorld()).thenReturn(world);
+        when(world.getUID()).thenReturn(worldId);
+        RedstoneAuditCommand command = new RedstoneAuditCommand(RedstoneAuditService.standard(),
+                unused -> current.get(), RedstoneAuditCommand.MarkerSink.NONE, (who, id, plan) -> {
+                    applied.add(plan);
+                    return null;
+                });
+
+        for (Capture stale : List.of(Capture.refused("Unloaded circuit."),
+                Capture.of(machine, UUID.randomUUID()), Capture.of(AuditRepairTest.backwards(5).build(), worldId),
+                Capture.of(AuditRepairTest.backwards(4).put(3, 1, 1, AuditCell.EMPTY).build(), worldId))) {
+            current.set(original);
+            command.handle(player, new String[0]);
+            current.set(stale);
+            command.handle(player, new String[]{"fix", "1"});
+        }
+        current.set(original);
+        command.handle(player, new String[0]);
+        assertEquals(List.of("1"), command.completions(player, new String[]{"fix", ""}));
+        assertEquals(List.of("1", "2"), command.completions(player, new String[]{"show", ""}));
+        command.handle(player, new String[]{"suggest"});
+        command.handle(player, new String[]{"fix", "2"});
+        command.handle(player, new String[]{"fix", "1", "extra"});
+        when(world.getUID()).thenReturn(UUID.randomUUID());
+        command.handle(player, new String[]{"fix", "1"});
+        assertTrue(applied.isEmpty());
+        when(world.getUID()).thenReturn(worldId);
+        command.handle(player, new String[]{"fix", "1"});
+        command.handle(player, new String[]{"fix", "1"});
+        assertEquals(List.of(new AuditRepair(Layout.at(2, 1, 1), Side.EAST)), applied);
     }
 
     // ---- helpers -------------------------------------------------------------------------------------------------

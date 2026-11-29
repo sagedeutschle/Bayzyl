@@ -14,14 +14,7 @@ public final class SuggestionUtil {
     private static final List<String> PALETTE_COMMANDS = List.of("analyze", "swap");
 
     public static List<String> maskSuggestions(String token) {
-        if (token == null) return Collections.emptyList();
-        String t = token.toLowerCase(Locale.ROOT);
-        List<String> opts = List.of("none", "all", "solid", "air");
-        List<String> out = new ArrayList<>();
-        for (String s : opts) {
-            if (s.startsWith(t)) out.add(s);
-        }
-        return out;
+        return blockSuggestions(token);
     }
 
     public static List<String> suggest(String command, String[] args) {
@@ -48,7 +41,7 @@ public final class SuggestionUtil {
         }
     }
 
-    private static final List<String> REDSTONE_AUDIT_ACTIONS = List.of("clear", "page", "show");
+    private static final List<String> REDSTONE_AUDIT_ACTIONS = List.of("clear", "fix", "page", "show", "suggest");
 
     /** Completions for {@code /redstoneaudit} and {@code /bzl audit} (arguments after the command or "audit"). */
     public static List<String> redstoneAuditSuggestions(String[] args) {
@@ -61,18 +54,40 @@ public final class SuggestionUtil {
     public static List<String> blockSuggestions(String prefix) {
         if (prefix == null) return Collections.emptyList();
         String p = prefix.toLowerCase(Locale.ROOT);
+        // Complete the current element while preserving its option, distribution and weight.
+        int start = 0;
+        for (String option : List.of("mask:", "palette:", "block:")) {
+            if (p.startsWith(option)) start = option.length();
+        }
+        start = Math.max(start, p.lastIndexOf(',') + 1);
+        int percent = p.indexOf('%', start);
+        if (percent > start && p.substring(start, percent).matches("[0-9]+(?:\\.[0-9]+)?")) start = percent + 1;
+        String head = p.substring(0, start);
+        String partial = p.substring(start);
         LinkedHashSet<String> out = new LinkedHashSet<>();
+        if (partial.startsWith("##")) {
+            String marker = partial.startsWith("##*") ? "##*" : "##";
+            String tagPrefix = partial.substring(marker.length());
+            for (org.bukkit.Tag<Material> tag : org.bukkit.Bukkit.getTags("blocks", Material.class)) {
+                org.bukkit.NamespacedKey key = tag.getKey();
+                if (key.getNamespace().equals("minecraft") && key.getKey().startsWith(tagPrefix)) {
+                    out.add(head + marker + key.getKey());
+                }
+                if (key.toString().startsWith(tagPrefix)) out.add(head + marker + key);
+            }
+            return out.stream().sorted().toList();
+        }
         for (Material material : Material.values()) {
             if (material.isLegacy() || (!material.isBlock() && material != Material.AIR)) {
                 continue;
             }
             String plain = material.name().toLowerCase(Locale.ROOT);
-            if (plain.startsWith(p)) {
-                out.add(plain);
+            if (plain.startsWith(partial)) {
+                out.add(head + plain);
             }
             String namespaced = "minecraft:" + plain;
-            if (namespaced.startsWith(p)) {
-                out.add(namespaced);
+            if (namespaced.startsWith(partial)) {
+                out.add(head + namespaced);
             }
         }
         ArrayList<String> results = new ArrayList<>(out);

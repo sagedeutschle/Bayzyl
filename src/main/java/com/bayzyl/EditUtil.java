@@ -78,8 +78,8 @@ public final class EditUtil {
             }
         }
         if (!token.matches("[a-z0-9_]+")) return null;
-        Material material = Material.matchMaterial(token);
-        if (material == null) {
+        Material material = Material.getMaterial(token.toUpperCase(Locale.ROOT));
+        if (material == null || material.isLegacy()) {
             return null;
         }
         if (material == Material.AIR) {

@@ -73,11 +73,11 @@ public final class MessageThemeService {
         }
 
         if (value.startsWith("#")) {
-            try {
-                return net.md_5.bungee.api.ChatColor.of(value).toString();
-            } catch (IllegalArgumentException ex) {
-                return ChatColor.GREEN.toString();
+            StringBuilder code = new StringBuilder().append(ChatColor.COLOR_CHAR).append('x');
+            for (int i = 1; i < value.length(); i++) {
+                code.append(ChatColor.COLOR_CHAR).append(value.charAt(i));
             }
+            return code.toString();
         }
 
         try {

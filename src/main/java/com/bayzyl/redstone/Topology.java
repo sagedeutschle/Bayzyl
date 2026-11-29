@@ -32,6 +32,15 @@ final class Topology {
     record Network(Set<AuditPosition> dust, Map<AuditPosition, List<Link>> links, boolean unknown) {
     }
 
+    static boolean clearDiodeSides(RedstoneAuditSnapshot snapshot, AuditPosition position, AuditCell diode) {
+        for (Side side : Side.HORIZONTAL) {
+            if (side.perpendicularTo(diode.facing()) && !snapshot.at(position.relative(side)).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // ---- conductors --------------------------------------------------------------------------------------------
 
     /** Can anything around the conductor at {@code pos} (other than {@code except}) power it? */
