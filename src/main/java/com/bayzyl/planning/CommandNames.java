@@ -54,6 +54,7 @@ public final class CommandNames {
                     Map.entry("set", "/bayzyl set poplar_planks"),
                     Map.entry("replace", "/bayzyl replace cobblestone stone_bricks"),
                     Map.entry("cyl", "/bayzyl cylinder glass 3 5"),
+                    Map.entry("hcyl", "/bayzyl hollowcylinder glass 3 5"),
                     Map.entry("hsphere", "/bayzyl hollowsphere glass 4"));
 
     public static String display(String canonical) {
