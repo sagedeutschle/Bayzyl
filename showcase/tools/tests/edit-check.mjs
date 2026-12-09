@@ -150,10 +150,10 @@ if (existsSync(join(SITE, 'dist/edit/assets.json'))) {
     url: (p) => { if (!p) return null; const f = manifest.files[p]; if (!f) throw new Error(`missing image: ${p}`); return `${p}?v=${f[2]}`; } };
   const st = createStore({ storage: memory() }); st.load(published());
   const cssUrl = readFileSync(join(SITE, 'dist/index.html'), 'utf8').match(/href="(site\.css\?v=[0-9a-f]+)"/)[1];
-  const out = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { css: cssUrl, js: manifest.urls.js, og: manifest.urls.og }, styles: st.docs.styles, pages: st.docs.pages });
+  const out = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { ...manifest.urls, css: cssUrl }, styles: st.docs.styles, pages: st.docs.pages });
   for (const [path, html] of out.pages) { assert.equal(html, readFileSync(join(SITE, 'dist', path), 'utf8'), `${path}: the editor's render differs from the build's`); checks++; }
   assert.equal(out.missing.size, 0); checks++;
-  const ed = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { css: 'site.css', js: manifest.urls.js, og: manifest.urls.og }, edit: true });
+  const ed = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { ...manifest.urls, css: 'site.css' }, edit: true });
   assert.match(ed.pages.get('index.html'), /data-edit="hero\.title"/, 'edit mode labels the wording'); assert.ok(!ed.pages.get('index.html').includes('editor.js'), 'edit mode loads no preview editor'); checks += 2;
 } else console.log('  (skipped the render check: build first to compare with dist/)');
 

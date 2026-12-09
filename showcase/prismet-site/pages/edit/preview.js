@@ -35,7 +35,7 @@ export function createPreview({ frame, stage, store, manifest, media, baseCss, o
     const d = store.docs;
     let out;
     media.missing.clear();
-    try { out = renderSite({ data: d.projects, site: d.site, work: d.work, assets, urls: { css: 'site.css', js: manifest.urls.js, og: manifest.urls.og }, styles: d.styles, pages: d.pages, drafts: true, edit: mode === 'edit' }); }
+    try { out = renderSite({ data: d.projects, site: d.site, work: d.work, assets, urls: { ...manifest.urls, css: 'site.css' }, styles: d.styles, pages: d.pages, drafts: true, edit: mode === 'edit' }); }
     catch (e) { say(`The preview could not render: ${e.message}. Undo the last change.`, 'warn'); return; }
     pages = out.pages; missing = out.missing;
     if (!pages.has(page)) page = 'index.html';

@@ -90,6 +90,7 @@ if (existsSync(join(HERE, 'pages'))) cpSync(join(HERE, 'pages'), DIST, { recursi
 writeFileSync(join(DIST, 'shop.html'), renderShop(readData('shop.json')));
 const OG_URL = `https://prismet.xyz/${versioned('assets/og.jpg', join(DIST, 'assets/og.jpg'))}`;
 const prismPath = 'art/wizard-prism.webp';
+const sharedUrls = { js: JS_URL, og: OG_URL, prism: versioned(prismPath, join(DIST, prismPath)) };
 
 // ── pages ───────────────────────────────────────────────────────────────────────────────────
 const { pages, missing, shown, projects } = renderSite({
@@ -97,7 +98,7 @@ const { pages, missing, shown, projects } = renderSite({
   site: loadSite(),
   work: Object.fromEntries(data.projects.map((p) => [p.slug, loadWork(p.slug)])),
   assets: { size: (p) => sizeOf(join(SHOWCASE, p)), has: (p) => existsSync(join(SHOWCASE, p)), url: asset },
-  urls: { css: CSS_URL, js: JS_URL, og: OG_URL, prism: versioned(prismPath, join(DIST, prismPath)) },
+  urls: { ...sharedUrls, css: CSS_URL },
   styles,
   pages: sitePages,
   preview: PREVIEW,
@@ -114,7 +115,7 @@ if (!PREVIEW) {
   // [width, height, version, 1 when the file is on the site]
   const files = Object.fromEntries(all.map(([p, abs]) => { const { w, h } = sizeOf(abs); return [p, [w, h, hashOf(abs), copied.has(p) ? 1 : 0]]; }));
   mkdirSync(join(DIST, 'edit'), { recursive: true });
-  writeFileSync(join(DIST, 'edit/assets.json'), JSON.stringify({ urls: { js: JS_URL, og: OG_URL }, files }));
+  writeFileSync(join(DIST, 'edit/assets.json'), JSON.stringify({ urls: sharedUrls, files }));
 }
 
 if (missing.size) {
