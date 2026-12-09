@@ -19,7 +19,8 @@ here; `node_modules/` and `site/` are ignored.
 The daily-word candidate fetches the date-addressed public Wordle JSON response directly,
 validates its five-letter solution and exact `print_date`, and returns only the existing
 `{answer,date,sourceName}` contract. `/api/wordle` keeps the New York date for existing clients;
-`/api/wordle?date=YYYY-MM-DD` selects the player's local date. Only dates currently active
+`/api/wordle?date=YYYY-MM-DD` selects the player's local date; the web Arcade's Wordgame daily
+board asks this way. Only dates currently active
 somewhere from UTC-12 to UTC+14 are accepted; malformed, duplicate, nonexistent or inactive
 dates return 400. HEAD validates the date without fetching. Successful replies are cached
 by date for at most five minutes, with at most three entries and three in-flight requests;

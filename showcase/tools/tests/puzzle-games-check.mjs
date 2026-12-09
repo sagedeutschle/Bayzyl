@@ -6,6 +6,7 @@ import sudoku from '../../prismet-site/pages/arcade/games/sudoku.js';
 import nonogram from '../../prismet-site/pages/arcade/games/nonogram.js';
 import cube from '../../prismet-site/pages/arcade/games/rubiks-cube.js';
 import word, { evaluate } from '../../prismet-site/pages/arcade/games/wordle.js';
+import { localDate, fetchDailyWord } from '../../prismet-site/pages/arcade/daily-word.js';
 import { SUDOKU, NONOGRAMS } from '../../prismet-site/pages/arcade/games/puzzle-data.js';
 
 const native=JSON.parse(readFileSync(new URL('./fixtures/puzzles/native-parity.json',import.meta.url)));
@@ -101,4 +102,35 @@ assert.deepEqual(evaluate('apple','alley'), ['correct','present','absent','prese
 assert.equal(word.status(word.apply(wo, { type: 'guess', value: 'apple' })), 'won');
 assert.equal(word.apply(wo, { type: 'guess', value: 'zzzzz' }).rows.length, 0);
 assert.equal(word.validate({ ...wo, answer: '<html>' }), false);
-console.log('✓ puzzle-games: six native rule ports, bundled data, terminal states, immutable actions and invalid-save rejection');
+
+// The daily board plays the word the site's feed gives for the player's date. Only such a board carries the daily mark.
+const dw = word.initial('1', { answer: 'fjord', daily: true });
+assert.equal(dw.answer, 'fjord');
+assert.equal(dw.daily, true, 'A board made from the feed carries the daily mark');
+assert.equal(word.validate(dw), true);
+assert.equal(word.status(word.apply(dw, { type: 'guess', value: 'fjord' })), 'won', 'The day\'s word is accepted although the built-in lists lack it');
+assert.equal(word.apply(dw, { type: 'guess', value: 'crane' }).daily, true, 'A guess keeps the daily mark');
+assert.equal('daily' in word.initial('1', { answer: 'apple' }), false, 'Free and challenge boards carry no daily mark');
+assert.equal('daily' in word.initial('1', { daily: true }), false, 'A built-in word is never marked as the day\'s word');
+assert.equal(word.validate({ ...dw, daily: 'yes' }), false);
+assert.equal(word.validate({ ...dw, daily: false }), false);
+
+assert.equal(localDate(new Date(2026, 11, 9, 23, 59)), '2026-12-09', 'The date is the player\'s own calendar day');
+assert.equal(localDate(new Date(2027, 0, 1, 0, 0)), '2027-01-01');
+const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+const asked = [];
+assert.equal(await fetchDailyWord('2026-12-09', { fetchImpl: async (url) => { asked.push(url); return reply(200, { answer: 'FJORD', date: '2026-12-09', sourceName: 'Daily' }); } }), 'fjord');
+assert.deepEqual(asked, ['/api/wordle?date=2026-12-09'], 'One request to this site\'s own feed, for the player\'s date');
+const refused = (fetchImpl, code, label, options = {}) => assert.rejects(fetchDailyWord('2026-12-09', { fetchImpl, ...options }), (error) => error.code === code, label);
+await refused(async () => reply(200, { answer: 'fjord', date: '2026-12-08' }), 'unavailable', 'A word for another day is refused');
+await refused(async () => reply(200, { answer: 'fjords', date: '2026-12-09' }), 'unavailable', 'Only a five-letter word is a daily word');
+await refused(async () => reply(200, { date: '2026-12-09' }), 'unavailable', 'A reply without a word is refused');
+let held;
+await refused(async (url, { signal }) => { held = signal; return reply(502, { ok: false }); }, 'unavailable', 'The feed is down');
+assert.equal(held.aborted, true, 'A refused reply is released, not left open with its body unread');
+await refused(async () => reply(429, { ok: false }), 'unavailable', 'Too many requests');
+await refused(async () => reply(400, { ok: false }), 'expired', 'The feed no longer serves that day');
+await refused(async () => { throw new TypeError('offline'); }, 'unavailable', 'No connection');
+await refused(async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('not JSON'); } }), 'unavailable', 'A reply that is not JSON is refused');
+await refused((url, { signal }) => new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(new Error('aborted')))), 'unavailable', 'A request that hangs ends at the time limit', { timeoutMs: 20 });
+console.log('✓ puzzle-games: six native rule ports, bundled data, terminal states, immutable actions, invalid-save rejection and the daily word reader');
