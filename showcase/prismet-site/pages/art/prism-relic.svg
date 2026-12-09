@@ -8,10 +8,6 @@
     <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
       <path fill="#ddd2ff" fill-opacity=".22" d="M0 0h1v1H0zm2 2h1v1H2z"/>
     </pattern>
-    <g id="glint">
-      <path fill="#a99bd1" d="M0-4h1v3h1v1h2v1H2v1H1v3H0V2h-1V1h-3V0h3v-1h1z"/>
-      <path fill="#f5eeff" d="M0-1h1v1h1v1H1v1H0V1h-1V0h1z"/>
-    </g>
   </defs>
 
   <!-- A wide optical fan. The six bands touch at the crystal and break into pixels at the tips. -->
@@ -84,8 +80,4 @@
   <path d="M85 74h8v-1h13v-2h9v-2h8v-2h8v-2h10v1h-9v2h-8v2h-8v2h-9v2H95v1H85z" fill="#e0cde7"/>
   <path d="M86 80h18v-1h13v-2h14v-3h12v-2h7v2h-7v2h-12v3h-13v2h-14v1H87z" fill="#554958"/>
 
-  <!-- Pixel flecks surrounding the relic are intentionally sparse. -->
-  <g><use href="#glint" x="59" y="56"/><use href="#glint" x="183" y="49"/><use href="#glint" x="173" y="143"/></g>
-  <path fill="#b4a8cc" d="M70 40h2v2h-2zm-19 39h2v2h-2zm113-30h2v2h-2zm26 69h2v2h-2zm-145-9h1v1h-1z"/>
-  <path fill="#817489" d="M74 31h1v2h-1zm-7 53h2v1h-2zm108-16h2v2h-2zm-13 78h2v1h-2z"/>
 </svg>

@@ -1,4 +1,4 @@
-// prismet.xyz — theme, the register (wing filter, seek line, threads), the hall plan's lantern, the bench stepper, the
+// prismet.xyz — theme, the register (wing filter, seek line, threads), the castle lanterns, the bench stepper, the
 // Wordgame note. No dependencies.
 // Loaded in <head> without defer so the saved theme applies before first paint; everything that touches the DOM
 // waits for DOMContentLoaded.
@@ -46,68 +46,6 @@
       store.set('prismet.theme', root.dataset.theme);
       tint(); labelToggle();
     });
-
-    // The hall plan: fixed navigation, with responsive glass and light in its centre.
-    const plan = document.getElementById('plan');
-    if (plan && !plan.classList.contains('plan-strip')) {
-      if (motionOK()) {
-        let drawn = false;
-        try { drawn = sessionStorage.getItem('prismet.plan') === '1'; } catch { /* no session storage */ }
-        if (!drawn) { plan.classList.add('draw'); try { sessionStorage.setItem('prismet.plan', '1'); } catch { /* ignore */ } }
-      }
-      const svg = plan.querySelector('svg');
-      const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-      const lantern = (wing) => {
-        if (!wing || !motionOK()) { plan.style.setProperty('--lo', '.55'); plan.style.setProperty('--lx', '50%'); plan.style.setProperty('--ly', '50%'); return; }
-        const r = wing.querySelector('.room').getBBox(), vb = svg.viewBox.baseVal;
-        plan.style.setProperty('--lx', `${((r.x + r.width / 2) / vb.width * 100).toFixed(1)}%`);
-        plan.style.setProperty('--ly', `${((r.y + r.height / 2) / vb.height * 100 * (svg.clientHeight / plan.clientHeight)).toFixed(1)}%`);
-        plan.style.setProperty('--lo', '.9');
-      };
-      plan.querySelectorAll('a.wing').forEach((w) => {
-        w.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch' && finePointer.matches) lantern(w); });
-        w.addEventListener('focus', () => lantern(w));
-        w.addEventListener('pointerleave', () => lantern(null));
-        w.addEventListener('blur', () => lantern(null));
-      });
-
-      // One update per pointer frame, never a perpetual animation loop. CSS eases to the new pose.
-      let lightFrame = 0, pointerX = 0, pointerY = 0;
-      const opticsProperties = ['--prism-x', '--prism-y', '--prism-turn', '--fan-turn', '--fan-spread', '--prism-light'];
-      const resetOptics = () => {
-        if (lightFrame) cancelAnimationFrame(lightFrame);
-        lightFrame = 0;
-        opticsProperties.forEach((name) => plan.style.removeProperty(name));
-        lantern(null);
-      };
-      svg.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch' || !finePointer.matches || !motionOK() || document.hidden) return;
-        const rect = svg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        pointerX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-        pointerY = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-        if (lightFrame) return;
-        lightFrame = requestAnimationFrame(() => {
-          lightFrame = 0;
-          plan.style.setProperty('--prism-x', `${(pointerX * 7).toFixed(2)}px`);
-          plan.style.setProperty('--prism-y', `${(pointerY * 5).toFixed(2)}px`);
-          plan.style.setProperty('--prism-turn', `${(pointerX * 7).toFixed(2)}deg`);
-          plan.style.setProperty('--fan-turn', `${(pointerY * 15).toFixed(2)}deg`);
-          plan.style.setProperty('--fan-spread', (1.15 + pointerX * .22).toFixed(2));
-          plan.style.setProperty('--prism-light', '.85');
-        });
-      });
-      svg.addEventListener('pointerleave', resetOptics);
-      svg.addEventListener('pointercancel', resetOptics);
-      window.addEventListener('blur', resetOptics);
-      document.addEventListener('visibilitychange', resetOptics);
-      window.addEventListener('resize', resetOptics);
-      finePointer.addEventListener('change', resetOptics);
-      reducedMotion.addEventListener('change', () => {
-        if (!motionOK()) plan.classList.remove('draw');
-        resetOptics();
-      });
-    }
 
     // The entrance relic follows the pointer slightly on fine-pointer displays.
     const relic = document.querySelector('[data-relic-motion] .hero-relic');
@@ -210,7 +148,7 @@
       gallery.classList.add('is-ready'); refresh();
     });
 
-    // The register: the wing (plan, chips, #hash) and the seek line compose into one view. Only the wing reaches the URL.
+    // The register: the wing (books, chips, #hash) and the seek line compose into one view. Only the wing reaches the URL.
     const ledger = document.getElementById('grid');
     if (ledger) {
       const rows = [...ledger.querySelectorAll('.row')];
