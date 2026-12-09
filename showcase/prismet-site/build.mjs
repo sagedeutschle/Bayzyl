@@ -89,6 +89,7 @@ copyFileSync(join(SHOWCASE, 'assets/icons/favicon.ico'), join(DIST, 'favicon.ico
 if (existsSync(join(HERE, 'pages'))) cpSync(join(HERE, 'pages'), DIST, { recursive: true });
 writeFileSync(join(DIST, 'shop.html'), renderShop(readData('shop.json')));
 const OG_URL = `https://prismet.xyz/${versioned('assets/og.jpg', join(DIST, 'assets/og.jpg'))}`;
+const prismPath = 'art/wizard-prism.webp';
 
 // ── pages ───────────────────────────────────────────────────────────────────────────────────
 const { pages, missing, shown, projects } = renderSite({
@@ -96,7 +97,7 @@ const { pages, missing, shown, projects } = renderSite({
   site: loadSite(),
   work: Object.fromEntries(data.projects.map((p) => [p.slug, loadWork(p.slug)])),
   assets: { size: (p) => sizeOf(join(SHOWCASE, p)), has: (p) => existsSync(join(SHOWCASE, p)), url: asset },
-  urls: { css: CSS_URL, js: JS_URL, og: OG_URL },
+  urls: { css: CSS_URL, js: JS_URL, og: OG_URL, prism: versioned(prismPath, join(DIST, prismPath)) },
   styles,
   pages: sitePages,
   preview: PREVIEW,

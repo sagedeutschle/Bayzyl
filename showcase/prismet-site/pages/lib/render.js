@@ -8,7 +8,7 @@
 //   work     { slug: content/work/<slug>.md as { key: text } }
 //   assets   { size(p) → { w, h }, has(p) → boolean, url(p) → the URL to write for p (throws when p is missing) };
 //            p is a path under showcase/, such as assets/minecraft/x.webp
-//   urls     { css, js, og }: the URLs of site.css, site.js and the share image
+//   urls     { css, js, og, prism? }: stylesheet, script, share image and entrance illustration
 //   styles   data/styles.json, parsed (optional): the wording it styles is marked so its rules can find it
 //   pages    data/pages.json, parsed (optional): sections added to the home page and whole pages, built from the
 //            section library (sections.js). drafts: true also renders pages still marked draft (the editor's preview)
@@ -479,7 +479,7 @@ function skills() {
 const GIGS = [['mc-plugin', 'minecraft'], ['mc-server', 'minecraft'], ['ios-app', 'apps'], ['web-tool', 'web'], ['ai-agents', 'ai'], ['linux-desktop', 'desktop']];
 const tileFor = { 'steam-rewind': 'steamrewind', 'debt-clock': 'debtclock', 'uncle-scam': 'unclescam' };
 const k = (key, vars) => T(key, vars);
-const heroRelic = () => '<img class="hero-relic" src="art/wizard-prism.webp" width="1152" height="768" alt="A white beam enters a glass prism from the left and fans into a rainbow on the right. An embroidered indigo wizard hat sits on its tip.">';
+const heroRelic = () => `<img class="hero-relic" src="${esc(urls.prism || 'art/wizard-prism.webp')}" width="1152" height="768" alt="An indigo wizard hat embroidered with stars sits low on a glass prism. Just below its wide brim, a white beam passes through the glass and fans into a rainbow on the right.">`;
 
 const sec = (id, attrs, inner) => (hiddenSections.has(id) && !ANNOTATE ? '' :
   `<section id="${id}" data-section="${id}" class="home-section${off(hiddenSections.has(id))}" ${attrs}>${inner}</section>`);
