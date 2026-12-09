@@ -1,5 +1,31 @@
 # prismet.xyz — handoff (2026-10-03)
 
+## Daily puzzle second source — 2026-12-09
+
+`/api/wordle` had one source. If the date-addressed fetch failed (blocked address, outage,
+changed format), every app got 502 and the daily broker's published copy went unused. The
+service now reads that copy as a second source when the first fetch fails: a public storage
+object (`DAILY_WORD_FALLBACK_URL` in `server/wordle-daily.js`) that the daily broker fills
+each night from at least two independent publishers.
+
+Rules: the copy is used only when it holds a five-letter answer for exactly the requested
+date (it holds the New York date only, so other active dates still return 502 during an
+outage); the JSON body stays `{answer,date,sourceName:"Daily"}`; a second-source reply adds
+the header `x-daily-origin: fallback` and one server log line; that answer is cached for at
+most one minute so the first source is retried; both fetches share the one request deadline
+(3.6 s and 2.4 s by default). `WORDLE_FALLBACK_URL=off` disables it. No secret, dependency
+or migration is involved.
+
+Evidence before release (branch `claude/wordle-feed-fallback-20261209`, based on main
+`25dab4c`): the 17 existing server tests passed unchanged and 12 new tests passed after a
+red run (10 failed on the missing feature); the product-route check passed; `gate.sh` passed
+against a local server with `GATE_WORDLE=require`. A live run with the first source stubbed
+to fail served the New York date from the real published copy in under one second, with the
+same fingerprint as the live feed, and refused a date the copy does not hold; no answer was
+printed. The checks do not establish how the deployed server behaves when the first source
+really fails: watch for the `x-daily-origin: fallback` header and the server log line.
+Sage authorized the release on 2026-12-09. A normal revert restores the single source.
+
 ## Exact daily puzzle — 2026-11-02 local candidate
 
 The daily endpoint candidate reads the public date-addressed Wordle JSON response
