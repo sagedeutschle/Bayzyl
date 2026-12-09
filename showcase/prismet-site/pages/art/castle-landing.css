@@ -1,0 +1,54 @@
+/* Each landing keeps its own content layout. The photograph on Build Big uses only the castle's outer pillars. */
+.castle-landing :is(.library-heading, .tools-home > .arcade-intro, .intro) {
+  color: #f3eff9;
+  --ground: #18171f;
+  --ink: #f3eff9;
+  --ink-2: #ddd9e9;
+  --ink-3: #c4bfd2;
+  --brass: #b5abd0;
+  --brass-ink: #d4c8eb;
+  --on-brass: #191621;
+  --accent: #d4c8eb;
+  --rule: #777080;
+  background-color: #18171f;
+  background-image: linear-gradient(90deg, #14131bd9, #14131b55 46%, #14131b0d 75%),
+    url("castle-hall.webp");
+  background-position: center, center 42%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-block: 1px solid #49434f;
+}
+.castle-landing .library-heading {
+  padding: clamp(16px, 2.6vw, 35px) clamp(14px, 3.7vw, 56px);
+}
+.castle-landing .tools-home > .arcade-intro {
+  padding: clamp(22px, 4.5vw, 65px) clamp(16px, 5.4vw, 76px);
+}
+.castle-landing .intro { padding-bottom: .15rem; }
+.castle-landing .intro .departments { border-bottom: 0; }
+.castle-landing .intro .departments a { color: #f3eff9; }
+@media (min-width: 75rem) {
+  .castle-landing .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("castle-hall.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(90deg, #000 0%, #000 2.5%, transparent 7%, transparent 93%, #000 97.5%, #000 100%);
+  }
+}
+@media (max-width: 38rem) {
+  .castle-landing :is(.library-heading, .tools-home > .arcade-intro, .intro) {
+    background-position: center, 67% 32%;
+    background-size: cover, auto 158%;
+  }
+}
+@media print {
+  .castle-landing :is(.library-heading, .tools-home > .arcade-intro, .intro) {
+    background: none; color: #18171f; border: 0;
+    --ink: #18171f; --ink-2: #302e38; --brass-ink: #49434f; --ground: #fff;
+  }
+  .castle-landing .intro .departments a { color: inherit; }
+  .castle-landing .hero::before { content: none; }
+}

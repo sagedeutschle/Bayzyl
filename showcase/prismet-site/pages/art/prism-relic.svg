@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 240 160" shape-rendering="crispEdges">
+  <title>Prismet</title>
+  <desc>A bent lilac wizard hat on a triangular glass prism. A shaft of white light splits into a six-color spectrum.</desc>
+  <defs>
+    <linearGradient id="incoming" x2="100%" y2="0">
+      <stop stop-color="#e9e5ff" stop-opacity="0"/><stop offset=".27" stop-color="#e9e5ff"/><stop offset="1" stop-color="#fffcff"/>
+    </linearGradient>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#ddd2ff" fill-opacity=".22" d="M0 0h1v1H0zm2 2h1v1H2z"/>
+    </pattern>
+    <g id="glint">
+      <path fill="#a99bd1" d="M0-4h1v3h1v1h2v1H2v1H1v3H0V2h-1V1h-3V0h3v-1h1z"/>
+      <path fill="#f5eeff" d="M0-1h1v1h1v1H1v1H0V1h-1V0h1z"/>
+    </g>
+  </defs>
+
+  <!-- A wide optical fan. The six bands touch at the crystal and break into pixels at the tips. -->
+  <g>
+    <path d="m147 108 81-34h7v2h-4v3l-84 30z" fill="#f589a0"/>
+    <path d="m147 108 84-29h5v2h-3v3l-86 25z" fill="#f7b58b"/>
+    <path d="m147 109 86-25h4v2h-3v3l-87 21z" fill="#e4d995"/>
+    <path d="m147 109 87-20h5v2h-3v3l-89 17z" fill="#95d9b6"/>
+    <path d="m147 110 89-16h4v2h-3v3l-90 13z" fill="#8ebfe5"/>
+    <path d="m147 111 90-12h3v4h-4v1l-89 9z" fill="#b097ea"/>
+    <path d="m176 97 37-16h4l-40 17zm8 9 32-5h5l-37 6z" fill="#fff4f8" opacity=".48"/>
+    <path d="M232 71h3v1h-3zm5 5h2v1h-2z" fill="#f589a0"/>
+    <path d="M232 105h4v1h-4z" fill="#b097ea"/>
+  </g>
+
+  <!-- Beveled lateral face and the dark metal-colored silhouette around the glass. -->
+  <path d="m111 51 13-4 55 86v5l-14 9H58v-4z" fill="#211c32"/>
+  <path d="m112 54 11-4 53 83-12 8z" fill="#8178aa"/>
+  <path d="m116 57 5-2 51 76-8 5z" fill="#665b85"/>
+  <path d="m125 59 47 73-1 2-39-54z" fill="#cabce4"/>
+  <path d="m139 88 11 14 15 32-10-16z" fill="#a493c2"/>
+
+  <!-- Front face, glass inclusions and reflections. -->
+  <path d="m111 54 53 89H61z" fill="#d2c6e9"/>
+  <path d="m111 61 47 79H67z" fill="#403d59"/>
+  <path d="m111 62-3 49-40 28z" fill="#6d6689"/>
+  <path d="m110 65-9 44-28 22z" fill="#82799d"/>
+  <path d="m109 67-22 43 8-10 14-21z" fill="#b5aacd"/>
+  <path d="m107 87-9 17 5-3 5-12z" fill="#d3c6e3"/>
+  <path d="m110 73 7 47 36 17-15-33z" fill="#4c496b"/>
+  <path d="m116 88 6 25 28 21-17-18z" fill="#706988"/>
+  <path d="m112 103-20 27 31-9 20 14-29-3-39 7 26-15z" fill="#57516e"/>
+  <path d="m67 140 32-9-8 6 26-3 37 6z" fill="#9387ae"/>
+  <path d="m105 87-8 19-15 12 11-16z" fill="url(#grain)"/>
+  <path d="m115 80 22 35-12-8z" fill="url(#grain)"/>
+  <path d="m159 140-18-30 7 17z" fill="#c7b5dc"/>
+  <path d="m62 143 102-1 11-7v2l-11 8H61z" fill="#897e9e"/>
+  <path d="M66 142h59v1H66zm64 0h22v1h-22z" fill="#f3e6fa"/>
+  <path d="m72 126 10-18h1l-7 15z" fill="#f9f3ff"/>
+
+  <!-- A single beam enters the left face. Its soft reflected colors remain visible inside the glass. -->
+  <path d="m0 132 80-18-1 5-79 16z" fill="#645d78" opacity=".6"/>
+  <path d="m0 131 81-18-2 4L0 134z" fill="url(#incoming)"/>
+  <path d="m80 114 68-8 1 1-70 10z" fill="#f6efff"/>
+  <path d="m79 117 70-10 2 4z" fill="#e8c0d9" opacity=".72"/>
+  <path d="m80 117 71-6 1 2z" fill="#bfc9e5" opacity=".7"/>
+  <path d="M76 115h2v-2h2v-2h1v3h2v2h-3v2h-2v-2h-2z" fill="#fff6ff"/>
+
+  <!-- Bent wizard's hat. Stepped contours and broad planes of four cloth values hold at game resolution. -->
+  <path d="M77 79v-3h4v-3h5v-4h4v-7h3v-8h3V43h3V31h5v-6h5v-5h8v-4h12v-3h14v2h7v3h6v4h5v5h4v9h-5v-4h-6v-3h-10v2h-7v3h-5v6h-3v8h2v7h4v5h7v2h8v4h4v6h-5v4h-11v2h-11v2h-16v2H87v-2h-7v-2z" fill="#262235"/>
+  <path d="M87 73h5v-8h3v-9h3V45h3V33h5v-6h6v-5h8v-4h12v-2h10v2h8v3h5v4h4v4h-6v-3h-10v1h-7v3h-6v5h-4v7h-2v10h2v6h5v6l-6 5-21 6z" fill="#80749d"/>
+  <path d="M103 40v-7h5v-5h6v-4h8v-4h11v-2h7v2h7v3h-15v2h-9v3h-8v4h-5v6h-4v5h-4z" fill="#aa9bc5"/>
+  <path d="M110 29h4v-4h7v-3h7v-2h9v2h-7v2h-7v3h-8v4h-5z" fill="#d8c8e7"/>
+  <path d="M102 44h3v-5h7v-3h8v-4h7v-3h9v-2h6v2h-6v3h-6v5h-5v7h-4v2h-8v2h-7v4h-5z" fill="#695e81"/>
+  <path d="M100 48h3v4h3v3h8v-2h6v-6h4v8h3v7l-11 8-21-3v-4h3v-7h2z" fill="#6b607f"/>
+  <path d="M103 47h3v4h3v2h6v2h-8v-2h-4zM96 61h3v-4h3v-3h2v3h-2v4h-3v4h-4z" fill="#a494b7"/>
+  <path d="M120 49v-5h4v-6h3v-3h2v4h-2v7h-2v7zM145 23h7v2h4v3h3v3h-4v-3h-4v-2h-6z" fill="#51485f"/>
+  <path d="M108 35h5v3h-3v7h-6v4h-2v-7h4v-5h2z" fill="url(#grain)"/>
+  <path d="M93 64h8v-2h10v-3h8v-3h7v2h5v4h4v3h-9v2h-9v3h-10v2H91l-3 1v-4h3v-3h2z" fill="#423b53"/>
+  <path d="M91 67h10v-2h8v-2h6v2h-5v2h-9v2H90z" fill="#9580a6"/>
+  <path d="M123 58h3v2h4v2h-8v3h-8v-2h5v-3h4z" fill="#65556e"/>
+  <!-- A hammered silver square buckle, deliberately tipped into a diamond. -->
+  <path d="M109 65h2v-2h3v-2h3v2h2v3h-2v2h-3v2h-3v-2h-2z" fill="#d6c6dc"/>
+  <path d="M112 65h2v-2h2v2h1v1h-3v2h-2z" fill="#4b4259"/>
+  <path d="M110 65h2v-2h3v-1h2v2h-3v1h-2v2h-2z" fill="#f1e1ea"/>
+
+  <!-- Front and underside of the brim. -->
+  <path d="M80 76h5v-3h8v-1h12v-2h10v-2h9v-2h7v-3h9v1h8v3h4v3h-8v3h-14v3h-15v2H99v2H85v-2h-5z" fill="#aa99ba"/>
+  <path d="M81 77h10v-1h11v-1h12v-2h12v-3h8v-2h10v-2h4v3h-5v3h-13v3h-14v2h-14v2H87v-1h-6z" fill="#766982"/>
+  <path d="M85 74h8v-1h13v-2h9v-2h8v-2h8v-2h10v1h-9v2h-8v2h-8v2h-9v2H95v1H85z" fill="#e0cde7"/>
+  <path d="M86 80h18v-1h13v-2h14v-3h12v-2h7v2h-7v2h-12v3h-13v2h-14v1H87z" fill="#554958"/>
+
+  <!-- Pixel flecks surrounding the relic are intentionally sparse. -->
+  <g><use href="#glint" x="59" y="56"/><use href="#glint" x="183" y="49"/><use href="#glint" x="173" y="143"/></g>
+  <path fill="#b4a8cc" d="M70 40h2v2h-2zm-19 39h2v2h-2zm113-30h2v2h-2zm26 69h2v2h-2zm-145-9h1v1h-1z"/>
+  <path fill="#817489" d="M74 31h1v2h-1zm-7 53h2v1h-2zm108-16h2v2h-2zm-13 78h2v1h-2z"/>
+</svg>

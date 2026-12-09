@@ -1,13 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Prismet">
-  <rect width="64" height="64" rx="8" fill="#0F161D"/>
-  <path d="M41 30 63 15V20Z" fill="#EF6573"/>
-  <path d="M41 30 63 20V25Z" fill="#F4A24D"/>
-  <path d="M41 30 63 25V30Z" fill="#E7CA65"/>
-  <path d="M41 30 63 30V35Z" fill="#69BB84"/>
-  <path d="M41 30 63 35V40Z" fill="#64A2DA"/>
-  <path d="M41 30 63 40V45Z" fill="#A27CDE"/>
-  <path d="M41 30 63 15" fill="none" stroke="#C9A260" stroke-width="1.5"/>
-  <path d="M2 30H21" fill="none" stroke="#E6E1D4" stroke-width="3"/>
-  <path d="M21 30H41" fill="none" stroke="#E6E1D4" stroke-width="1.5" opacity=".55"/>
-  <path d="M31 9 49 48H13Z" fill="none" stroke="#C9A260" stroke-width="3" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <title>Prismet</title>
+  <path fill="#f38fa1" d="m42 44 22-13v4l-22 10z"/>
+  <path fill="#f3b985" d="m42 44 22-9v3l-22 7z"/>
+  <path fill="#e7db93" d="m42 44 22-6v3l-22 5z"/>
+  <path fill="#96d8ae" d="m42 45 22-4v3l-22 3z"/>
+  <path fill="#8cbfe8" d="m42 45 22-1v3H42z"/>
+  <path fill="#bb9aeb" d="m42 45 22 2v3l-22-3z"/>
+  <path fill="#272337" d="M30 21h5l19 32v3l-5 4H8z"/>
+  <path fill="#998db0" d="m33 24 2-1 17 31-4 3z"/>
+  <path fill="#dfd6ed" d="m31 24 18 33H11z"/>
+  <path fill="#5f586f" d="m31 29 14 25H16z"/>
+  <path fill="#9287a6" d="M31 29v15L16 54z"/>
+  <path fill="#413c54" d="m31 35 1 11 10 7-15-4-7 4 11-15z"/>
+  <path fill="#fffcff" d="m0 49 21-5 20-2 1 2-21 2-21 6z"/>
+  <path fill="#2d2638" d="M16 30v-2h3v-3h2v-4h2v-6h2V9h3V6h4V4h5V2h7v2h4v2h3v3h2v4h-3v-2h-4V9h-5v2h-3v2h-2v6h1v3h3v2h5v2h2v3h-4v2h-7v2h-9v1h-9v-2h-2z"/>
+  <path fill="#9788af" d="M22 26v-4h2v-6h2v-5h3V8h4V6h5V4h5v2h4v2h-7v2h-4v3h-2v5h1v5l-6 3z"/>
+  <path fill="#d9c9e9" d="M26 16v-5h3V8h4V6h5V4h5v2h-5v2h-5v2h-4v5h-2v1z"/>
+  <path fill="#5e546f" d="M24 20h2v2h4v-5h2v-4h3v4h-1v4h2v3l-12 3z"/>
+  <path fill="#d2bfcf" d="M29 25h2v-2h3v2h-2v2h-3z"/>
+  <path fill="#b59ec0" d="M18 29h7v-1h6v-2h7v-2h4v2h3v2h-6v1h-6v2H22v1h-4z"/>
+  <path fill="#776782" d="M20 31h7v-1h6v-2h6v-1h5v2h-5v1h-6v2H21z"/>
 </svg>

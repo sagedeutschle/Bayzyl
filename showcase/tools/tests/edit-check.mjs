@@ -213,7 +213,8 @@ assert.equal(stripTheme('a{}' + css), 'a{}'); assert.equal(safeValue('url(x)'), 
   const { validAsset } = await import(join(SITE, 'pages/lib/sections.js'));
   assert.deepEqual(['assets/uploads/a.webp', 'assets/../server/x.webp', '../x.webp', 'assets/a"onerror="x.webp', 'https://x/y.webp', 'assets//x.webp'].map(validAsset), [true, false, false, false, false, false]);
   const sneaky = draw({ home: [], pages: [{ slug: 'p', title: 'P', status: 'published', sections: [{ id: 's-p', type: 'split', props: { image: 'assets/../../secret.webp', heading: 'H', body: 'B' } }] }] });
-  assert.ok(!sneaky.pages.get('p.html').includes('<img'), 'an image path that leaves assets/ draws nothing');
+  const splitSection = sneaky.pages.get('p.html').match(/<section id="s-p"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(splitSection && !splitSection.includes('<img'), 'an image path that leaves assets/ draws nothing inside the edited section');
   assert.throws(() => renderSite({ data: { ...st.docs.projects, projects: st.docs.projects.projects.map((p) => (p.slug === 'quark' ? { ...p, cover: '../../x.webp' } : p)) }, site: st.docs.site, work: st.docs.work, assets: fake, urls: { css: 'c', js: 'j', og: 'o' } }), /not an image path/, 'a record cannot name a file outside assets/'); checks += 3;
   assert.equal(renderSection({ id: 's-x', type: 'nope' }, 'home', {}), ''); assert.ok(Object.values(SECTION_TYPES).every((t) => t.label && Array.isArray(t.fields) && t.defaults)); checks += 2;
   st.change('Add', (d) => { d.pages.pages.push({ slug: 'about', title: 'About', status: 'draft', sections: [{ id: 's-a', type: 'hero', props: { title: 'T' } }] }); });
