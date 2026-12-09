@@ -24,7 +24,7 @@ try {
     body { margin: 0; background: #18171d; color: #f3f1f6; font-family: Marcellus, Georgia, serif; text-align: center; }
     .hall { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; }
     main { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; }
-    .relic { width: 420px; height: 280px; object-fit: contain; }
+    .relic { width: 420px; height: auto; }
     .brand { margin: 7px 0 2px; font-size: 29px; color: #d4c9f1; }
     h1 { margin: 0; font-size: 83px; font-weight: 400; line-height: 1.17; letter-spacing: -.04em; }
     .caption { margin: 12px 0 32px; font-size: 28px; line-height: 1.38; color: #d8d6df; }
