@@ -221,7 +221,7 @@ button.engine-cell { cursor:pointer;min-height:40px; }
 .engine-cell.selected,.playing-card.selected { outline:3px solid var(--accent);outline-offset:-3px;box-shadow:inset 0 0 0 4px var(--ground); }
 .engine-cell:disabled { cursor:default; }
 .engine-cell.tone-empty { color:var(--ink-3);background:var(--ground); }
-.engine-cell.tone-gold { color:var(--brass-ink); }
+.engine-cell.tone-gold { color:var(--worlds-ink); }
 .engine-cell.tone-purple { background:#827097;color:#FFF4E2; }
 .engine-cell.tone-green { background:#4D895C;color:#FFF; }
 .engine-cell.tone-red { color:#EA7C86; }

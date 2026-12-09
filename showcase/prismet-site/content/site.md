@@ -384,7 +384,7 @@ The site also hosts services used by Prismet projects: a daily-word endpoint, mu
 
 ## colophon.p3
 
-Marcellus carries the names and prose, with Martian Mono for data. Both are open-licensed and served locally. The six wing colours follow the app’s colour wheel, around a purple-and-gold prism and crystal decoration.
+Marcellus carries the names and prose, with Martian Mono for data. Both are open-licensed and served locally. The six wing colours follow the app’s colour wheel. A prism in a wizard’s hat splits the light inside the pixel-art castle hall.
 
 ## footer.colophon
 Colophon
@@ -433,7 +433,7 @@ Helm gives clocks, system meters and small desktop games a common instrument lan
 A night view of a Minecraft server build: a giant tree hung with lanterns on a stone plinth, a walled farm village with a white beacon beam, cherry trees, a lit castle with a red beam, a dark tower lit purple and a snowy ridge under a starry sky.
 
 ## og.image_alt
-Prismet share card: Sage Deutschle, games for iPhone, Mac and the browser, Mac tools and Minecraft plugins, with six colored lines for the portfolio sections.
+Sage Deutschle’s Prismet portfolio. A glass prism in a wizard hat splits light into a rainbow inside a pixel-art castle hall.
 
 ## seek.label
 Find a record

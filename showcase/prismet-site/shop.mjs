@@ -33,16 +33,16 @@ export function renderShop(products) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12231f"><meta name="description" content="Play Settlers Creed for free. Browse Prismet’s downloadable games, game assets, Mac utility and animated KDE wallpapers, with prices and free samples on itch.io.">
+<meta name="theme-color" content="#19191C"><meta name="description" content="Play Settlers Creed for free. Browse Prismet’s downloadable games, game assets, Mac utility and animated KDE wallpapers, with prices and free samples on itch.io.">
 <title>Games, tools &amp; wallpapers · Prismet Shop</title>
 <link rel="canonical" href="https://prismet.xyz/shop"><meta property="og:title" content="Prismet Shop · Games, tools &amp; wallpapers">
 <meta property="og:description" content="Browse Prismet’s games, asset packs, Mac utility and animated KDE wallpapers.">
 <meta property="og:image" content="https://prismet.xyz/shop/media/littlebigville-1.webp">
-<link rel="icon" href="/prismet-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/shop/catalog.css"><script defer src="/shop/gallery.js"></script>
-</head><body>
+<link rel="icon" href="/prismet-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/shop/catalog.css"><script src="/site.js"></script><script defer src="/shop/gallery.js"></script>
+<link rel="stylesheet" href="/art/castle-landing.css"></head><body class="castle-landing">
 <a class="skip" href="#main">Skip to products</a>
 <header class="site-bar"><div class="shell bar-inner">
-  <a class="brand" href="/"><img width="42" height="28" src="/prismet-mark.svg" alt="">Prismet</a>
+  <a class="brand" href="/"><img width="36" height="36" src="/prismet-mark.svg" alt="">Prismet</a>
   <nav aria-label="Prismet"><a href="/">Portfolio</a><a href="/shop" aria-current="page">Shop</a><a href="https://gtrktscrb.itch.io">itch.io <span aria-hidden="true">↗</span></a></nav>
 </div></header>
 <main id="main">
