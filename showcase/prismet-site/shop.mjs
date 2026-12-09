@@ -42,7 +42,7 @@ export function renderShop(products) {
 <link rel="stylesheet" href="/art/castle-landing.css"></head><body class="castle-landing">
 <a class="skip" href="#main">Skip to products</a>
 <header class="site-bar"><div class="shell bar-inner">
-  <a class="brand" href="/"><img width="42" height="28" src="/prismet-mark.svg" alt="">Prismet</a>
+  <a class="brand" href="/"><img width="36" height="36" src="/prismet-mark.svg" alt="">Prismet</a>
   <nav aria-label="Prismet"><a href="/">Portfolio</a><a href="/shop" aria-current="page">Shop</a><a href="https://gtrktscrb.itch.io">itch.io <span aria-hidden="true">↗</span></a></nav>
 </div></header>
 <main id="main">
