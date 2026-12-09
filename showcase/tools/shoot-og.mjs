@@ -9,7 +9,7 @@ const file = (path) => new URL(path, import.meta.url);
 const asset = async (path, type) => 'data:' + type + ';base64,' + (await readFile(file(path))).toString('base64');
 const [hall, relic, font, data] = await Promise.all([
   asset('../prismet-site/pages/art/castle-hall.webp', 'image/webp'),
-  asset('../prismet-site/pages/art/prism-relic.svg', 'image/svg+xml'),
+  asset('../prismet-site/pages/art/wizard-prism.webp', 'image/webp'),
   asset('../assets/fonts/Marcellus.woff2', 'font/woff2'),
   readFile(file('../prismet-site/data/projects.json'), 'utf8'),
 ]);

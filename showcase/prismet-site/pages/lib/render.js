@@ -479,7 +479,7 @@ function skills() {
 const GIGS = [['mc-plugin', 'minecraft'], ['mc-server', 'minecraft'], ['ios-app', 'apps'], ['web-tool', 'web'], ['ai-agents', 'ai'], ['linux-desktop', 'desktop']];
 const tileFor = { 'steam-rewind': 'steamrewind', 'debt-clock': 'debtclock', 'uncle-scam': 'unclescam' };
 const k = (key, vars) => T(key, vars);
-const heroRelic = () => '<img class="hero-relic" src="art/prism-relic.svg" width="480" height="320" alt="A wizard’s hat perched on a glass prism that splits white light into a rainbow.">';
+const heroRelic = () => '<img class="hero-relic" src="art/wizard-prism.webp" width="1152" height="768" alt="A white beam enters a glass prism from the left and fans into a rainbow on the right. An embroidered indigo wizard hat sits on its tip.">';
 
 const sec = (id, attrs, inner) => (hiddenSections.has(id) && !ANNOTATE ? '' :
   `<section id="${id}" data-section="${id}" class="home-section${off(hiddenSections.has(id))}" ${attrs}>${inner}</section>`);
