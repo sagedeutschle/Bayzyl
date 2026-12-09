@@ -52,3 +52,103 @@
   .castle-landing .intro .departments a { color: inherit; }
   .castle-landing .hero::before { content: none; }
 }
+
+@media screen {
+  .castle-landing {
+    /* A translucent wash holds type contrast over the joints in the stone. */
+    --wall-wash: light-dark(rgb(242 241 245 / .88), rgb(22 21 25 / .72));
+    --wall-base: light-dark(#ebeaf0, #252427);
+    --wall: linear-gradient(var(--wall-wash), var(--wall-wash)), url("castle-masonry.webp");
+    --ledge: url("castle-shelf.webp") left 58% / 320px 40px repeat-x;
+    --ledge-depth: clamp(9px, 1vw, 14px);
+    --wall-joint: light-dark(rgb(52 48 62 / .25), rgb(225 218 241 / .16));
+  }
+
+  .castle-landing :is(.facet-grid, .library-toolbar, .cabinet, .tool-list, #try, #clubs, .products .feature) {
+    background-color: var(--wall-base);
+    background-image: var(--wall);
+    background-repeat: repeat;
+    background-size: auto, 320px 192px;
+  }
+  .castle-landing :is(.library-heading, .tools-home > .arcade-intro, .intro, .facet-grid, .facet-card,
+                       .cabinet, .tool-entry, .steps > .step, .split > .panel, .products .feature) {
+    position: relative;
+  }
+  .castle-landing :is(.library-heading, .tools-home > .arcade-intro, .intro, .facet-grid, .facet-card,
+                       .cabinet, .tool-entry, .steps > .step, .split > .panel, .products .feature)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--ledge-depth);
+    background: var(--ledge);
+    pointer-events: none;
+  }
+  .castle-landing .intro { padding-bottom: var(--ledge-depth); }
+  .castle-landing .library-heading { padding-bottom: calc(clamp(16px, 2.6vw, 35px) + var(--ledge-depth)); }
+  .castle-landing .tools-home > .arcade-intro { padding-bottom: calc(clamp(22px, 4.5vw, 65px) + var(--ledge-depth)); }
+
+  /* The arcade bays share one back wall and each row sits on a continuous ledge. */
+  .castle-landing .facet-grid { gap: 0; }
+  .castle-landing .facet-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding-bottom: var(--ledge-depth);
+  }
+  .castle-landing .facet-card:is(:hover, :active) { transform: none; }
+  .castle-landing .facet-card:is(:hover, :focus-within) {
+    background: color-mix(in srgb, var(--brass) 11%, transparent);
+  }
+  .castle-landing .facet-tile { height: 100%; }
+  .castle-landing .facet-tile:focus-visible { outline-offset: -4px; }
+  .castle-landing .facet-fav { opacity: 1; }
+  .castle-landing :is(.cabinet, .library-toolbar) {
+    border: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--wall-joint);
+  }
+  .castle-landing .cabinet { padding-bottom: calc(12px + var(--ledge-depth)); }
+
+  /* Carved courses divide the tool directory while each row remains one link. */
+  .castle-landing .tool-entry {
+    border: 0;
+    padding-inline: clamp(10px, 3.4vw, 45px);
+    padding-bottom: calc(36px + var(--ledge-depth));
+  }
+  .castle-landing .tool-entry > div { grid-column: 2; }
+  .castle-landing .tool-entry:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brass) 9%, transparent);
+  }
+  .castle-landing .tool-entry:focus-visible { outline-offset: -4px; }
+
+  /* Instructions and club information are set directly into the gallery walls. */
+  .castle-landing :is(.steps, .split) { gap: 0; }
+  .castle-landing :is(.steps > .step, .split > .panel) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-inline-start: 1px solid var(--wall-joint);
+    padding-bottom: calc(22px + var(--ledge-depth));
+  }
+  .castle-landing :is(.steps, .split) > :first-child { border-inline-start: 0; }
+  .castle-landing #clubs .panel h3, .castle-landing #try .step::before { color: var(--fg); }
+
+  /* The feature and preview frames support the work without tinting its art. */
+  .castle-landing .products .feature {
+    --wall-wash: rgb(24 23 28 / .66);
+    --wall: linear-gradient(var(--wall-wash), var(--wall-wash)), url("castle-masonry.webp");
+    --wall-base: #252427;
+    padding-bottom: var(--ledge-depth);
+  }
+  .castle-landing .product:not(.feature) > .art::after {
+    content: "";
+    display: block;
+    height: var(--ledge-depth);
+    background: var(--ledge);
+  }
+  .castle-landing .product:not(.feature) > .art {
+    box-sizing: content-box;
+    padding-bottom: var(--ledge-depth);
+  }
+  .castle-landing .product:not(.feature) .view-label { bottom: calc(.62rem + var(--ledge-depth)); }
+}

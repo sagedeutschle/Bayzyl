@@ -176,77 +176,21 @@ const off = (isOff) => (isOff ? ' is-off' : '');
 const tierOf = (p) => (featuredSlugs.includes(p.slug) ? 'principal' : p.tier === 'cabinet' ? 'cabinet' : 'records');
 const href = (p, root = '') => `${root}work/${p.slug}.html`;
 
-// ── the hall plan (hero + navigation): six wings around a rotunda, the prism in its floor ────
+// Six bound folios open the corresponding wing of the project register.
 function plan() {
-  // Surveyed, not sketched: every line ends on the surface it meets. Corridor walls start on the rotunda's circle and
-  // stop at the room's inner wall, which opens a doorway between them; the white beam runs on the cross axis from the
-  // inner ring to the prism's face; the beacon runs north from the rotunda to the court wall.
-  const W_ = 720, H_ = 540, cx = 360, cy = 270, R = 78, Ri = 60, half = 7;
-  const count = (id) => shown.filter((p) => p.beam === id).length;
-  const rooms = { desktop: [48, 60], apps: [48, 216], worlds: [48, 372], minecraft: [472, 60], web: [472, 216], ai: [472, 372] };
-  const rw = 200, rh = 108;
-  const f = (v) => String(Math.round(v * 10) / 10);
-  const wings = SPECTRUM.map((id, i) => {
-    const [rx, ry] = rooms[id], left = rx < cx;
-    const ex = left ? rx + rw : rx, ey = ry + rh / 2;          // the room's inner wall, at its middle
-    const dx = ex - cx, dy = ey - cy, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
-    // A wall `half` either side of the corridor's axis: from the rotunda's circle to the room's inner wall (x = ex).
-    const wall = (s) => {
-      const fx = cx + nx * s * half, fy = cy + ny * s * half, t0 = Math.sqrt(R * R - half * half), t1 = (ex - fx) / ux;
-      return [fx + ux * t0, fy + uy * t0, ex, fy + uy * t1];
-    };
-    const [a, b] = [wall(1), wall(-1)], top = Math.min(a[3], b[3]), bot = Math.max(a[3], b[3]);
-    // The room's walls, open where the corridor comes in.
-    const room = left
-      ? `M${ex} ${f(bot)}V${ry + rh}H${rx}V${ry}H${ex}V${f(top)}`
-      : `M${ex} ${f(top)}V${ry}H${rx + rw}V${ry + rh}H${ex}V${f(bot)}`;
-    const n = count(id), label = beamLabel(id), lead = shown.find((p) => p.beam === id);
-    return `<a class="wing" href="#work" data-beam="${id}" style="--i:${i}" aria-label="${esc(label.p)}: ${n} record${n === 1 ? '' : 's'}">
-      <path class="wall" d="M${f(a[0])} ${f(a[1])}L${f(a[2])} ${f(a[3])}" pathLength="1"/>
-      <path class="wall" d="M${f(b[0])} ${f(b[1])}L${f(b[2])} ${f(b[3])}" pathLength="1"/>
-      <path class="inlay" d="M${f(cx + ux * R)} ${f(cy + uy * R)}L${ex} ${ey}" stroke="var(--${id})" pathLength="1"/>
-      <rect class="room-fill" x="${rx}" y="${ry}" width="${rw}" height="${rh}"/>
-      <path class="room" d="${room}" pathLength="1"/>
-      <text class="room-name" x="${rx + rw / 2}" y="${ry + 46}" text-anchor="middle"${ed(`beam.${id}`, site(`beam.${id}`))}>${esc(label.p)}</text>
-      <text class="room-lead" x="${rx + rw / 2}" y="${ry + 74}" text-anchor="middle">${lead ? esc(plain(work(lead.slug, 'title'))) + (n > 1 ? ` + ${n - 1}` : '') : ''}</text>
-    </a>`;
+  const caption = T('plan.caption');
+  const books = SPECTRUM.map((id) => {
+    const entries = shown.filter((p) => p.beam === id);
+    const label = beamLabel(id);
+    const lead = entries[0] ? esc(plain(work(entries[0].slug, 'title'))) : '';
+    const others = entries.length > 1 ? ` <span class="wing-more">+ ${entries.length - 1}</span>` : '';
+    return `<li><a href="#work" data-beam="${id}" aria-label="${esc(label.p)}: ${entries.length} record${entries.length === 1 ? '' : 's'}">
+      <span class="folio-title"${label.a}>${label.h}</span>${lead ? `<small>${lead}${others}</small>` : ''}
+    </a></li>`;
   }).join('');
-  // Four piers carry the dome, standing in the ambulatory between the two rings on the diagonals, clear of every corridor.
-  const pd = (R + Ri) / 2 / Math.SQRT2;
-  const piers = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<rect class="pier" x="${f(cx + sx * pd - 4.5)}" y="${f(cy + sy * pd - 4.5)}" width="9" height="9" pathLength="1"/>`).join('');
-  // The prism: an equilateral triangle centred on the rotunda; the beam meets its left face on the cross axis.
-  const ph = 72, pw = 42, apex = cy - ph * 2 / 3, base = cy + ph / 3, face = cx - pw * (cy - apex) / ph;
-  return `<figure class="plan plan-strip" id="plan">
-<svg viewBox="0 0 ${W_} ${H_}" role="group" aria-label="${esc(T('plan.caption').p)}">
-  <defs><radialGradient id="prism-light"><stop stop-color="var(--ai-ink)" stop-opacity=".7"/><stop offset="1" stop-color="var(--ai-ink)" stop-opacity="0"/></radialGradient></defs>
-  <g class="g-court"><rect class="court" x="24" y="24" width="${W_ - 48}" height="${H_ - 48}" pathLength="1"/><rect class="court inner" x="34" y="34" width="${W_ - 68}" height="${H_ - 68}" pathLength="1"/></g>
-  <g class="g-rotunda">
-    <path class="beacon" d="M${cx} ${cy - R}V34" pathLength="1"/>
-    <circle class="rotunda" cx="${cx}" cy="${cy}" r="${R}" pathLength="1"/>
-    <circle class="rotunda inner" cx="${cx}" cy="${cy}" r="${Ri}" pathLength="1"/>
-    ${piers}
-    <g class="optics" aria-hidden="true">
-      <circle class="prism-halo" cx="${cx}" cy="${cy}" r="94" fill="url(#prism-light)"/>
-      <path class="beam-in" d="M${cx - Ri} ${cy}H${f(face)}"/>
-      <g class="refraction">
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 30}V${cy - 10}Z" fill="var(--ai-ink)"/>
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 10}V${cy + 10}Z" fill="var(--live)"/>
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy + 10}V${cy + 30}Z" fill="#7654AD"/>
-        <path class="refraction-edge" d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 30}"/>
-      </g>
-      <path class="prism" d="M${cx} ${f(apex)}L${cx + pw} ${f(base)}L${cx - pw} ${f(base)}Z" pathLength="1"/>
-      <path class="prism-facet" d="M${cx} ${f(apex)}V${f(base)}H${cx + pw}Z"/>
-      <path class="beam-in" d="M${f(face)} ${cy}H${f(2 * cx - face)}"/>
-    </g>
-  </g>
-  <g class="g-wings">${wings}</g>
-</svg>
-<div class="lantern" aria-hidden="true"></div>
-<figcaption>
-  <span${T('plan.caption').a}>${T('plan.caption').h}</span>
-  <ul class="wing-list" aria-label="Wings">${SPECTRUM.map((id) => { const b = beamLabel(id), n = count(id); return `<li><a href="#work" data-beam="${id}" style="${hue(id)}" aria-label="${esc(b.p)}: ${n} record${n === 1 ? '' : 's'}"><i></i><span${b.a}>${b.h}</span><small>${(() => { const lead = shown.find((p) => p.beam === id); return lead ? esc(plain(work(lead.slug, 'title'))) + (n > 1 ? ` <span class="wing-more">+ ${n - 1}</span>` : '') : ''; })()}</small></a></li>`; }).join('')}</ul>
-</figcaption>
-</figure>`;
+  return `<figure class="plan-strip" id="plan"><figcaption${caption.a}>${caption.h}</figcaption>
+    <ul class="wing-list" aria-label="Wings">${books}</ul>
+  </figure>`;
 }
 
 // ── signature modules: one per room, only where the data exists ─────────────────────────────

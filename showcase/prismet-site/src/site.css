@@ -1,7 +1,5 @@
-/* prismet.xyz — the workshop and the register it keeps.
-   One hall plan (six wings around a rotunda, the prism in its floor) is the navigation. Night pairs graphite with porcelain ink. Day pairs cool paper
-   with graphite ink. Lavender marks interactive details; the six wing hues identify the project categories. Original amethyst glass and violet filament artwork frame the homepage,
-   with input-driven depth confined to decorative layers. */
+/* Prismet's castle library uses the six original project wings as its catalogue.
+   Stone backs the reading surfaces; carved wood supports the books and project exhibits. */
 
 /* ── fonts (self-hosted, SIL OFL; subset to Latin plus arrows and math symbols) ─────────── */
 @font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/Marcellus.woff2) format('woff2'); }
@@ -16,7 +14,7 @@
   --raised: #2C2D32;
   --ink: #F2F0F5;           /* porcelain */
   --ink-2: #CAC9D0;
-  --ink-3: #ABABB5;
+  --ink-3: #C4C3CF;
   --line: #5A5A65;          /* survey line, decorative only */
   --hair: rgba(242, 240, 245, .12);
   --rule: rgba(242, 240, 245, .22);
@@ -57,7 +55,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --ground: #ECECEF; --surface: #F6F6F8; --raised: #FFFFFF;
-    --ink: #232329; --ink-2: #494952; --ink-3: #62626C;
+    --ink: #232329; --ink-2: #494952; --ink-3: #50505B;
     --line: #777780; --hair: rgba(35, 35, 41, .13); --rule: rgba(35, 35, 41, .28);
     --brass: #645884; --brass-ink: #574A76; --on-brass: #FCFBFF; --lantern: #80769B; --live: #625481;
     --shadow: 0 1px 0 rgba(35, 35, 41, .06), 0 16px 36px rgba(35, 35, 41, .14);
@@ -66,7 +64,7 @@
 }
 :root[data-theme="light"] {
   --ground: #ECECEF; --surface: #F6F6F8; --raised: #FFFFFF;
-  --ink: #232329; --ink-2: #494952; --ink-3: #62626C;
+  --ink: #232329; --ink-2: #494952; --ink-3: #50505B;
   --line: #777780; --hair: rgba(35, 35, 41, .13); --rule: rgba(35, 35, 41, .28);
   --brass: #645884; --brass-ink: #574A76; --on-brass: #FCFBFF; --lantern: #80769B; --live: #625481;
   --shadow: 0 1px 0 rgba(35, 35, 41, .06), 0 16px 36px rgba(35, 35, 41, .14);
@@ -160,7 +158,6 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
 .salute { font-family: var(--display); font-weight: 400; font-size: var(--t-md); color: var(--brass-ink); margin-top: 18px; letter-spacing: .02em; }
 .entrance h1 { margin-top: 8px; font-size: clamp(2rem, 4.2vw, 3.65rem); line-height: 1.08; }
 .entrance .lede { margin-top: 18px; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
-.entrance .plan { width: 100%; max-width: 440px; justify-self: center; }
 .lede { margin-top: 22px; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); max-width: 34rem; font-variation-settings: 'opsz' 20; }
 .directory { display: flex; flex-wrap: wrap; gap: 20px 28px; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
 .directory div { display: flex; gap: 10px; align-items: baseline; }
@@ -179,17 +176,11 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
   .hero-relic { transform: translate(var(--relic-x, 0px), var(--relic-y, 0px)); transition: transform 180ms ease-out; }
 }
 .wing-more { display: inline-block; white-space: nowrap; }
-/* The illustration owns the hero's visual column. The same six wing links become a clear navigation strip. */
-.entrance .plan-strip { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; padding-top: 16px; border-top: 1px solid var(--hair); }
-.entrance .plan-strip > svg, .entrance .plan-strip > .lantern { display: none; }
-.entrance .plan-strip figcaption { position: static; margin: 0; }
-.entrance .plan-strip .wing-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 24px; margin-top: 8px; }
 @media (max-width: 900px) {
   .entrance-visual { max-width: 380px; }
 }
 @media (max-width: 600px) {
   .entrance-visual { max-width: 320px; }
-  .entrance .plan-strip .wing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
 }
 
 /* The hall is painted once behind the document. Only the small pools of lamplight animate. */
@@ -208,25 +199,12 @@ body:has(> .castle-hall) { isolation: isolate; }
   opacity: .13; mix-blend-mode: screen;
 }
 .castle-lantern.east { left: 83.2%; --light-color: #d3a7ff; }
-.castle-lantern::after {
-  content: ""; position: absolute; left: 48%; top: 46%;
-  width: 3px; height: 3px; background: var(--light-color);
-  box-shadow: 7px -9px 0 var(--light-color), -5px -19px 0 var(--light-color);
-}
 @media (prefers-reduced-motion: no-preference) {
   .js .castle-lantern { animation: castle-light 5.6s ease-in-out infinite alternate; }
   .castle-lantern.east { animation-delay: -2.8s; animation-duration: 6.7s; }
-  .js .castle-lantern::after { animation: lamp-motes 6s steps(12) infinite; }
-  .castle-lantern.east::after { animation-delay: -3.4s; }
 }
 @keyframes castle-light { from { opacity: .09; } to { opacity: .35; } }
-@keyframes lamp-motes {
-  0%, 100% { opacity: 0; transform: translate(0, 0); }
-  25% { opacity: .8; }
-  80%, 99% { opacity: 0; transform: translate(3px, -20px); }
-}
-:root[data-castle-motion="paused"] .castle-lantern,
-:root[data-castle-motion="paused"] .castle-lantern::after { animation-play-state: paused; }
+:root[data-castle-motion="paused"] .castle-lantern { animation-play-state: paused; }
 .castle-motion { width: 44px; padding: 0; flex: none; justify-content: center; }
 .castle-motion[hidden] { display: none; }
 .castle-motion span { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
@@ -240,71 +218,8 @@ body:has(> .castle-hall) { isolation: isolate; }
   .castle-lantern.east { left: 82.4%; }
 }
 
-/* the hall plan: surveyed linework. Weights are screen pixels (non-scaling): court 1.5, rotunda 1.25, rooms, walls and
-   piers 1, the inner court and inner ring 1 at half strength, inlays 2. Axis-aligned lines snap to the pixel grid. */
-.plan { margin: 0; position: relative; --survey: var(--line); --beacon: var(--lantern); --glow: color-mix(in srgb, var(--lantern) 26%, transparent); --glow-blend: screen; --prism-fill: color-mix(in srgb, var(--brass) 14%, transparent); }
-:root[data-theme="light"] .plan, :root.day .plan { --survey: var(--line); --beacon: var(--brass); --glow: color-mix(in srgb, var(--lantern) 34%, transparent); --glow-blend: multiply; --glow-stop: 58%; --prism-fill: color-mix(in srgb, var(--brass) 8%, transparent); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .plan { --survey: var(--line); --beacon: var(--brass); --glow: color-mix(in srgb, var(--lantern) 34%, transparent); --glow-blend: multiply; --glow-stop: 58%; --prism-fill: color-mix(in srgb, var(--brass) 8%, transparent); } }
-.plan svg { width: 100%; height: auto; overflow: visible; font-family: var(--serif); }
-.plan .court, .plan .rotunda, .plan .room, .plan .wall, .plan .pier { fill: none; stroke: var(--survey); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.plan .court { stroke-width: 1.5; }
-.plan .rotunda { stroke-width: 1.25; }
-.plan .court.inner, .plan .rotunda.inner { stroke-width: 1; stroke-opacity: .5; }
-.plan .court, .plan .room, .plan .pier { shape-rendering: crispEdges; }
-.plan .pier { fill: color-mix(in srgb, var(--survey) 40%, transparent); }
-.plan .prism { fill: var(--prism-fill); stroke: var(--brass); stroke-width: 1.5; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.plan .beam-in { stroke: var(--ink); stroke-width: 1.5; opacity: .85; vector-effect: non-scaling-stroke; }
-/* Only light and glass move. The surveyed wings and every link remain stationary. */
-.plan .optics { pointer-events: none; transform-origin: 360px 270px; transform: translate(var(--prism-x, 0px), var(--prism-y, 0px)) rotate(var(--prism-turn, 0deg)); transition: transform 220ms var(--ease); }
-.plan .refraction { transform-origin: 388px 270px; transform: rotate(var(--fan-turn, 0deg)) scaleY(var(--fan-spread, 1)); transition: transform 280ms var(--ease); }
-.plan .prism-halo { opacity: var(--prism-light, .45); transition: opacity 220ms var(--ease); }
-.plan .prism-facet { fill: var(--ai-ink); opacity: .18; }
-.plan .prism { fill: color-mix(in srgb, var(--ai-ink) 10%, transparent); }
-.plan .refraction-edge { stroke: var(--brass); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-@media (prefers-reduced-motion: reduce) {
-  .plan .optics, .plan .refraction { transform: none; }
-  .plan .prism-halo { opacity: .45; }
-}
-
-.plan .beacon { stroke: var(--beacon); stroke-width: 1; opacity: .7; vector-effect: non-scaling-stroke; }
-.plan .inlay { stroke-width: 2; vector-effect: non-scaling-stroke; }
-.plan .room-fill { fill: var(--surface); opacity: 0; transition: opacity .25s; }
-.plan .room-name { font-family: var(--display); font-size: 18px; fill: var(--ink); font-weight: 400; letter-spacing: .01em; }
-.plan .room-lead { font-size: 16px; fill: var(--ink-2); font-weight: 400; }
-.plan .wing { cursor: pointer; outline: none; }
-.plan .wing:hover .room-fill, .plan .wing:focus-visible .room-fill { opacity: 1; }
-.plan .wing:hover .room, .plan .wing:focus-visible .room { stroke: var(--ink); stroke-width: 1.5; }
-.plan .wing:focus-visible .room { stroke: var(--brass); stroke-width: 3; }
-.plan .wing:hover .room-name { fill: var(--brass-ink); }
-/* One lantern. At rest it pools in the rotunda; on a wing it widens to light the room. */
-.lantern { position: absolute; left: var(--lx, 50%); top: var(--ly, 50%); width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: var(--lo, .55);
-  background: radial-gradient(closest-side, var(--glow), transparent var(--glow-stop, 72%)); mix-blend-mode: var(--glow-blend); transition: left .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .45s; }
-.plan:has(.wing:hover, .wing:focus-visible) .lantern { width: 42%; }
-.plan figcaption { margin-top: 10px; font-size: var(--t-sm); color: var(--ink-3); font-style: italic; }
-/* The caption hangs below the drawing, so the figure is the drawing and the lantern's 50% is the rotunda. */
-@media (min-width: 901px) { .plan { margin-bottom: 40px; } .plan figcaption { position: absolute; top: 100%; left: 0; right: 0; } }
-.wing-list { display: none; list-style: none; padding: 0; margin: 12px 0 0; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-style: normal; }
-.wing-list a { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--hair); }
-.wing-list i { width: 14px; height: 3px; background: var(--h); border-radius: var(--radius); flex: none; }
-.wing-list small { margin-left: auto; color: var(--ink-3); font-size: .82rem; font-style: italic; text-align: right; }
-/* drawing: the plan assembles once per session. The finished state is the default; .draw animates from undrawn. */
-.plan.draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 1s); }
-.plan.draw .g-court [pathLength] { --d: 0; }
-.plan.draw .g-rotunda [pathLength] { --d: .35; }
-.plan.draw .wing [pathLength] { --d: calc(.6 + var(--i, 0) * .09); }
-.plan.draw .prism, .plan.draw .pier { animation: draw .9s var(--ease) .35s forwards, fill-in .5s var(--ease) 1.1s both; }   /* the inlay fills once its edge is drawn */
-.plan.draw text { opacity: 0; animation: appear .4s .9s forwards; }
-.plan.draw .wing text { animation-delay: calc(1.3s + var(--i, 0) * .09s); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes appear { to { opacity: 1; } }
-@keyframes fill-in { from { fill-opacity: 0; } }
-
 @media (max-width: 900px) {
   .entrance .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .entrance .plan { max-width: none; }
-  .plan svg { display: none; }
-  .wing-list { display: grid; }
-  .lantern { display: none; }
 }
 @media (max-width: 600px) {
   .entrance .wrap { padding-block: 28px; }
@@ -329,7 +244,7 @@ body:has(> .castle-hall) { isolation: isolate; }
 
 /* ── sections ─────────────────────────────────────────────────────────────────────────────── */
 section { padding-block: clamp(40px, 6vw, 80px); }
-#work { background: var(--surface); border-block: 1px solid var(--hair); }
+#work { background-color: var(--surface); border-block: 1px solid var(--hair); }
 .count { font-family: var(--mono); font-stretch: 87.5%; text-transform: uppercase; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .72rem; letter-spacing: .1em; color: var(--ink-3); }
 
 /* principal works: four doors, one family. Each module sits on its room's material inside a 16:10 frame, inset by one
@@ -763,8 +678,6 @@ footer a:hover { color: var(--ink); }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
-  .plan.draw [pathLength] { stroke-dashoffset: 0; }
-  .plan.draw text { opacity: 1; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 
@@ -777,7 +690,7 @@ footer a:hover { color: var(--ink); }
 
 /* ── Sage's type preference: Marcellus for words, Martian Mono for technical data.
    Native regular weight throughout; hierarchy comes from size, space and colour. ── */
-.plan figcaption, .plan .room-lead, .wing-list small, .drafting, .seek-hint, .tiles .tile-note, .plate figcaption, .threads small,
+.wing-list small, .drafting, .seek-hint, .tiles .tile-note, .plate figcaption, .threads small,
 .plate-grid figcaption, .sig-head p, .elevation small, .notebook-plate figcaption, .row-record em, .skills small, .case .plan-note em,
 .lens h3, .era-caption, .step-title, .bench-door figcaption span, em { font-style: normal; }
 .brand span { font-family: var(--serif); font-size: .875rem; letter-spacing: .02em; color: var(--ink-3); }
@@ -858,13 +771,44 @@ footer a:hover { color: var(--ink); }
 #work .row-thumb.app-icon { width: auto; max-width: 100%; aspect-ratio: 1; border: 0; border-radius: 18%; }
 .work-app-icon { display: block; border-radius: 18%; margin-bottom: .65rem; }
 
-/* Leave the two side aisles visible on long pages. The reading surface is opaque in both themes. */
+/* Mortar stays visible at the edges; a wash in the color of the chosen theme quiets the stone behind type. */
+:root {
+  --castle-stone: url("/art/castle-masonry.webp");
+  --castle-timber: url("/art/castle-shelf.webp");
+  --stone-wash: color-mix(in srgb, var(--ground) 70%, transparent);
+  --stone-edge: color-mix(in srgb, var(--ground) 42%, transparent);
+  --stone-size: 320px 192px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --stone-wash: color-mix(in srgb, var(--ground) 87%, transparent); --stone-edge: color-mix(in srgb, var(--ground) 78%, transparent); }
+}
+:root[data-theme="light"] { --stone-wash: color-mix(in srgb, var(--ground) 87%, transparent); --stone-edge: color-mix(in srgb, var(--ground) 78%, transparent); }
+
 .castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) {
   width: min(1180px, calc(100% - clamp(24px, 15vw, 300px)));
-  margin-inline: auto; background-color: var(--ground);
-  border-inline: 1px solid var(--rule);
+  margin-inline: auto;
+  background-color: var(--ground);
+  background-image: linear-gradient(90deg, var(--stone-edge), var(--stone-wash) min(4vw, 48px), var(--stone-wash) calc(100% - min(4vw, 48px)), var(--stone-edge)), var(--castle-stone);
+  background-size: auto, var(--stone-size);
+  background-position: 0 0, center top;
+  border-inline: 0;
+  box-shadow: inset 4px 0 0 #0b0a1024, inset -4px 0 0 #0b0a1030, 0 8px 20px #08070d66;
 }
-.castle-hall ~ footer { position: relative; background: var(--ground); }
+.castle-hall ~ main:not(.portfolio-home), .portfolio-home > .entrance + section {
+  position: relative;
+}
+.castle-hall ~ main:not(.portfolio-home)::before, .portfolio-home > .entrance + section::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 14px; pointer-events: none;
+  background: #413641 var(--castle-timber) left center / 165px 14px repeat-x;
+  box-shadow: 0 3px 5px #0a091560;
+}
+.castle-hall ~ footer, body:has(> .castle-hall) .bar {
+  background-color: var(--ground);
+  background-image: linear-gradient(var(--stone-wash), var(--stone-wash)), var(--castle-stone);
+  background-size: auto, var(--stone-size);
+  box-shadow: 0 3px 0 #100f1880, 0 7px 12px #100e1650;
+}
+.castle-hall ~ footer { position: relative; }
 .portfolio-home .entrance {
   --ink: #f5f3fa; --ink-2: #d6d6e0; --ink-3: #b9b8c8;
   --surface: #28272f; --ground: #15141c; --rule: #54515f; --hair: #38363f;
@@ -879,25 +823,10 @@ footer a:hover { color: var(--ink); }
   padding: 0; border: 0; color: #d6cfed; gap: .75em;
   font: 500 .73rem/1.5 var(--mono); letter-spacing: .065em; text-transform: uppercase;
 }
-.entrance .plaque::before {
-  content: ""; width: 7px; height: 7px; flex: none; background: #bfb0e2;
-  box-shadow: 0 -2px #756b92, 0 2px #756b92; transform: rotate(45deg);
-}
 .entrance .salute { color: var(--ink-2); margin-top: 23px; font-size: 1.05rem; }
 .entrance h1 { font-size: clamp(2.6rem, 4.7vw, 4.85rem); line-height: 1; }
 .entrance .lede { font-size: clamp(1.05rem, 1.22vw, 1.19rem); line-height: 1.55; }
 .entrance .ctas { gap: 8px 12px; }
-.entrance .btn:not(.primary) { background: #1c1b23; }
-.entrance .btn:not(.primary):hover { background: #302c38; }
-.entrance .plan-strip {
-  background: #18171eee; padding: 15px 20px 10px; border: 1px solid #45404f;
-  box-shadow: inset 0 2px #282431; color: var(--ink);
-}
-.entrance .plan-strip .wing-list a {
-  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 3px 10px;
-  align-content: center; padding-block: 8px;
-}
-.entrance .plan-strip .wing-list small { grid-column: 2; text-align: left; margin: 0; color: var(--ink-3); }
 @media (min-width: 901px) {
   .entrance-text { isolation: isolate; position: relative; }
   .entrance-text::before {
@@ -911,14 +840,14 @@ footer a:hover { color: var(--ink); }
   .entrance .wrap { width: 85%; }
 }
 @media (max-width: 900px) {
-  .entrance .plan-strip .wing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entrance .wrap { width: min(80%, 640px); padding: 30px 16px 22px; gap: 16px; }
   .entrance-visual { grid-row: 1; }
   .entrance .entrance-text {
-    padding: 15px clamp(14px, 3vw, 25px) 20px; background: #15141cef; border: 1px solid #393640;
+    padding: 17px clamp(14px, 3vw, 25px) 21px;
+    background: linear-gradient(105deg, #15141bcd, #15141bb3 75%, #15141b86), var(--castle-stone) center / var(--stone-size) repeat #222128;
+    box-shadow: inset 0 2px #97909d4d, inset 0 -4px #0c0b116b, 0 4px 7px #08061188;
   }
   .entrance .salute { margin-top: 15px; }
-  .entrance .plan-strip { padding: 12px 14px; }
 }
 @media (max-width: 600px) {
   .castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) { width: calc(100% - 16px); }
@@ -927,7 +856,105 @@ footer a:hover { color: var(--ink); }
   .entrance .lede { margin-top: 13px; }
   .entrance .ctas { margin-top: 16px; }
 }
+/* The small controls are fittings in the hall rather than bright slabs over the artwork. */
+body:has(> .castle-hall) .bar :is(.theme, .castle-motion) {
+  border: 0; background: transparent; color: var(--ink);
+}
+body:has(> .castle-hall) .bar :is(.theme, .castle-motion):hover { color: var(--brass-ink); text-shadow: 0 0 4px currentColor; }
+.entrance .btn {
+  color: #f5f2f7; border: 1px solid #665563;
+  background: linear-gradient(#18111a78, #18111a88), var(--castle-timber) center / auto 100% repeat-x #352b30;
+  box-shadow: inset 0 1px #c2abb150, inset 0 -2px #120f17a0, 0 2px 3px #08070cb0;
+}
+.entrance .btn.primary { border-color: #ac98a8; }
+.entrance .btn:not(.primary) { background: transparent; box-shadow: none; border: 0; text-decoration: underline; text-underline-offset: .28em; }
+.entrance .btn.primary:hover { color: white; background: linear-gradient(#20162242, #20162270), var(--castle-timber) center / auto 100% repeat-x #4a3c45; }
+.entrance .btn:not(.primary):hover { background: transparent; color: #eee4ff; text-decoration-thickness: 2px; }
+
+/* The image frame and its supporting wood ledge travel with each exhibit as visitors browse the gallery. */
+.castle-hall ~ main .gallery-image {
+  border: 0; border-bottom: 10px solid transparent;
+  background: linear-gradient(#13121aa8, #13121aa8) padding-box, var(--castle-stone) center / var(--stone-size) padding-box, var(--castle-timber) left bottom / 140px 10px repeat-x border-box;
+  box-shadow: inset 0 1px 4px #090810b0, 0 3px 4px #0a081652;
+}
+.castle-hall ~ main .gallery-image .gallery-expand { border: 0; color: #fff; background: #1b1824d9; }
+.portfolio-home .sec-head, .portfolio-home .hire { border-top: 0; padding-top: 12px; }
+.portfolio-home .sec-head::after, .portfolio-home .hire::after { content: none; }
+.portfolio-home .project-chapter { border-bottom-color: var(--hair); }
+.portfolio-home .plaque.status { border: 0; padding-inline: 0; }
+.portfolio-home .plaque.status::before, .portfolio-home .hire-list i { display: none; }
+.portfolio-home .row-thumb.blank { background: transparent; border: 0; }
+.portfolio-home .chip i { width: 5px; height: 13px; align-self: flex-start; margin-top: -10px; background: linear-gradient(to right, var(--h), color-mix(in srgb, var(--h), white 28%) 45%, var(--h)); clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); }
+.portfolio-home .row-tick { width: 2px; background: color-mix(in srgb, var(--h) 65%, transparent); }
+
 @media print {
   .castle-hall, .castle-motion { display: none; }
   .castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) { width: 100%; border: 0; }
+}
+
+/* ── The archive bookshelf in the entrance. The book art is sliced to keep its tooled ends intact. ── */
+.entrance .plan-strip { grid-column: 1 / -1; width: 100%; min-width: 0; max-width: none; margin: 0; }
+.plan-strip figcaption {
+  margin: 0 0 .4rem; color: #e8e2ec; text-align: center;
+  font: 400 .9375rem/1.45 var(--display); text-shadow: 0 1px 3px #07060b;
+}
+.plan-strip .wing-list {
+  --columns: 3;
+  display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0; margin: 0; list-style: none; padding: 0;
+  background: linear-gradient(#120f14b3, #1b141995), url("art/castle-masonry.webp") center / 240px 144px repeat;
+  border-inline: 5px ridge #49372c;
+  box-shadow: inset 0 7px 8px #0b080c9c, 0 4px 8px #09070c85;
+}
+.plan-strip li {
+  position: relative; display: flex; align-items: end; justify-content: center;
+  min-width: 0; padding: .8rem .16rem 1.25rem;
+}
+.plan-strip li::after {
+  content: none; pointer-events: none; position: absolute; left: -5px; bottom: 0;
+  width: calc(100% * var(--columns) + 10px); height: 1.25rem;
+  background: #392c25 url("art/castle-shelf.webp") left center / auto 100% repeat-x;
+  image-rendering: pixelated; box-shadow: 0 3px 4px #090609bd;
+}
+.plan-strip li:nth-child(3n + 1)::after { content: ""; }
+.plan-strip .wing-list a {
+  --spine-tone: none;
+  position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center;
+  gap: 1px; min-width: 0; min-height: 4.2rem; width: 100%;
+  margin: 0; padding: .98rem clamp(25px, 2.7vw, 42px) .5rem clamp(20px, 2.25vw, 35px);
+  background: none; border: 0; text-align: center; text-decoration: none;
+  color: #fbf5f3; text-shadow: 0 1px 1px #181019, 1px 1px #24151c;
+}
+.plan-strip .wing-list a::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: solid transparent; border-width: 16px 43px 9px 31px;
+  border-image: url("art/folio-spine.webp") 16 63 9 43 fill / 16px 43px 9px 31px / 0 stretch;
+  filter: var(--spine-tone); image-rendering: pixelated;
+}
+.plan-strip .wing-list a[data-beam="desktop"] { --spine-tone: hue-rotate(318deg) saturate(.89); width: 97%; }
+.plan-strip .wing-list a[data-beam="apps"] { --spine-tone: saturate(.96); }
+.plan-strip .wing-list a[data-beam="worlds"] { --spine-tone: hue-rotate(23deg) saturate(.72); width: 98%; }
+.plan-strip .wing-list a[data-beam="minecraft"] { --spine-tone: hue-rotate(75deg) saturate(.67); width: 94%; }
+.plan-strip .wing-list a[data-beam="web"] { --spine-tone: hue-rotate(156deg) saturate(.67); width: 97%; }
+.plan-strip .wing-list a[data-beam="ai"] { --spine-tone: hue-rotate(248deg) saturate(.75); }
+.plan-strip .folio-title { font: 400 clamp(.98rem, 1.3vw, 1.2rem)/1.15 var(--display); text-wrap: balance; }
+.plan-strip .wing-list small { margin: 0; color: #ebe3e4; font: 400 .8125rem/1.18 var(--display); text-align: center; }
+.plan-strip .wing-list a:is(:hover, :focus-visible) .folio-title { text-decoration: underline; text-underline-offset: 3px; }
+.plan-strip .wing-list a:focus-visible { outline: 2px solid #ece1ff; outline-offset: 2px; z-index: 2; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .plan-strip .wing-list a { transition: transform 160ms ease-out; }
+  .plan-strip .wing-list a:hover { transform: translateY(-3px); }
+}
+@media (max-width: 63.5rem) {
+  .plan-strip .wing-list { --columns: 2; }
+  .plan-strip li:nth-child(3n + 1)::after { content: none; }
+  .plan-strip li:nth-child(2n + 1)::after { content: ""; }
+}
+@media (max-width: 32rem) {
+  .plan-strip .wing-list { --columns: 1; }
+  .plan-strip li:nth-child(n)::after { content: ""; }
+  .plan-strip li { padding-inline: 4%; padding-top: .45rem; padding-bottom: 1rem; }
+  .plan-strip li::after { height: 1rem; }
+  .plan-strip .wing-list a { min-height: 3.65rem; padding-top: .8rem; }
+  .plan-strip figcaption { padding-inline: .5rem; }
 }
