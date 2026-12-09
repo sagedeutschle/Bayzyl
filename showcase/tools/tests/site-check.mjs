@@ -5,6 +5,8 @@
 //   - no horizontal overflow, before and after scrolling through the page
 //   - home: the wing filter (chips and the plan), the #<wing> deep link, and clearing the filter
 //   - Bayzyl: the stepper moves with the arrow keys and its buttons, and its live region stays quiet on load
+//   - Wordgame daily: the board plays the word from the daily feed (stubbed here), keeps it across a reload,
+//     replaces a stored built-in word, and shows a retry state instead of a board while the feed is down
 //
 //   node showcase/prismet-site/build.mjs && node showcase/tools/tests/site-check.mjs [dist-folder]
 //
@@ -19,8 +21,12 @@ const CHROMIUM = process.env.CHROMIUM || '/opt/pw-browsers/chromium-1194/chrome-
 const DIST = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '../../prismet-site/dist');
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.steampowered.com https://store.steampowered.com https://api.fiscaldata.treasury.gov https://api.usaspending.gov; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const PAGES = ['index.html', 'shorepact.html', 'work/bayzyl.html', 'work/prismet-app.html', 'work/the-helm.html', 'work/command-helm.html', 'work/command-helm-remote.html', 'work/castra.html', 'work/music-helm.html', 'work/taberna.html', 'work/helix-research-desk.html', 'work/westeros-uebs2.html', 'work/uncle-scam.html', 'bayzyl.html', 'arcade', 'arcade/rubiks-cube', 'arcade/2048', 'arcade/chess', 'arcade/solitaire'];
+const PAGES = ['index.html', 'shorepact.html', 'work/bayzyl.html', 'work/prismet-app.html', 'work/the-helm.html', 'work/command-helm.html', 'work/command-helm-remote.html', 'work/castra.html', 'work/music-helm.html', 'work/taberna.html', 'work/helix-research-desk.html', 'work/westeros-uebs2.html', 'work/uncle-scam.html', 'bayzyl.html', 'arcade', 'arcade/rubiks-cube', 'arcade/2048', 'arcade/chess', 'arcade/solitaire', 'arcade/wordle?mode=daily'];
 const SIZES = [[1440, 900, 1], [390, 844, 3], [375, 812, 3]];
+
+// The daily word feed as the live server answers it. 'fjord' is in neither built-in word list, so solving the
+// board with it proves the word came from the feed.
+const FEED = { word: 'fjord', down: false, asked: [] };
 
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -29,6 +35,14 @@ const server = createServer(async (req, res) => {
   // configuration answers "not enabled" so a game page loads without a network error.
   if (p === '/arcade' || p === '/arcade/') p = '/arcade.html';
   else if (/^\/arcade\/[a-z0-9-]+\/?$/.test(p) && !extname(p)) p = '/arcade/game.html';
+  if (p === '/api/wordle') {
+    const date = new URL(req.url, 'http://x').searchParams.get('date');
+    FEED.asked.push(date);
+    const json = (status, body) => res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(JSON.stringify(body));
+    if (FEED.down) return json(502, { ok: false, error: 'The daily puzzle is unavailable.' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || date < '2021-01-01') return json(400, { ok: false, error: 'Choose a current date.' });
+    return json(200, { answer: FEED.word, date, sourceName: 'Daily' });
+  }
   if (p === '/api/arcade/config') return res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end('{"syncAvailable":false,"appStoreUrl":"https://apps.apple.com/us/app/kaleidescope/id6785993194"}');
   try {
     const body = await readFile(join(DIST, normalize(p).replace(/^(\.\.[/\\])+/, '')));
@@ -62,6 +76,7 @@ async function open(ctx, url, { scroll = true } = {}) {
 
 for (const [w, h, dpr] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: w < 500, hasTouch: w < 500 });
+  FEED.asked.length = 0; FEED.down = false;
   // Count writes to the stepper's live region from the moment the page is parsed.
   await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
     const out = document.querySelector('[data-stepper] output'); window.__liveWrites = 0;
@@ -200,6 +215,62 @@ for (const [w, h, dpr] of SIZES) {
     if (url === 'arcade/chess') {
       const squares = await page.evaluate(() => ({ cells: document.querySelectorAll('#board .engine-cell').length, keyed: document.querySelectorAll('#board [data-key]').length }));
       check(`chess @${w}: 64 squares, 32 keyed pieces`, squares.cells === 64 && squares.keyed === 32, JSON.stringify(squares));
+    }
+    if (url === 'arcade/wordle?mode=daily') {
+      const today = await page.evaluate(() => { const n = new Date(), two = (v) => String(v).padStart(2, '0'); return `${n.getFullYear()}-${two(n.getMonth() + 1)}-${two(n.getDate())}`; });
+      const daily = (tab) => tab.evaluate(() => ({ cells: document.querySelectorAll('#board .engine-cell').length, outcome: document.getElementById('outcome').textContent, guesses: document.getElementById('score').textContent, streak: document.getElementById('streak').textContent, kicker: document.getElementById('game-kicker').textContent, retry: !!document.getElementById('daily-retry'), free: document.getElementById('free-link').getAttribute('href'), today: document.getElementById('daily-link').getAttribute('href'), sidebar: !document.querySelector('.game-sidebar').hidden, note: document.getElementById('engine-note').textContent, current: [...document.querySelectorAll('.game-modes [aria-current]')].map((link) => link.id).join(), stored: Object.keys(localStorage).filter((key) => key.includes('.wordle.daily.')).length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+      const guess = async (tab, text) => { await tab.fill('#engine-input input', text); await tab.click('#engine-input button[type="submit"]'); };
+      let d = await daily(page);
+      check(`wordgame daily @${w}: one feed request for the player's own date opens the board`, d.cells === 30 && FEED.asked.join() === today && d.streak.startsWith(`${today}.`) && d.kicker === 'Daily · daily board' && d.stored === 1 && d.current === 'daily-link' && d.note.startsWith('The daily word is read from this site'), JSON.stringify({ ...d, asked: FEED.asked }));
+      await guess(page, FEED.word);
+      d = await daily(page);
+      check(`wordgame daily @${w}: the feed's word solves the board`, d.outcome === 'Found it.' && d.guesses === '1/6', JSON.stringify(d));
+      await page.reload({ waitUntil: 'networkidle' });
+      d = await daily(page);
+      check(`wordgame daily @${w}: a reload restores the solved board without a second feed request`, d.outcome === 'Found it.' && d.cells === 30 && FEED.asked.length === 1, JSON.stringify({ ...d, asked: FEED.asked }));
+      page.once('dialog', (dialog) => dialog.accept());
+      await page.click('#restart');
+      const cleared = (await daily(page)).guesses === '0/6';
+      await guess(page, FEED.word);
+      d = await daily(page);
+      check(`wordgame daily @${w}: Restart board clears the guesses and keeps the day's word`, cleared && d.outcome === 'Found it.' && FEED.asked.length === 1, JSON.stringify({ ...d, cleared, asked: FEED.asked }));
+
+      // A board the earlier version stored for today holds a built-in word. It is replaced, never shown as the daily word.
+      const earlier = await browser.newContext({ viewport: { width: w, height: h } });
+      const legacy = await earlier.newPage();
+      await legacy.goto(BASE + 'arcade', { waitUntil: 'networkidle' });
+      await legacy.evaluate(async (date) => {
+        const { browserDailySeed } = await import('/arcade/browser-saves.js');
+        const engine = (await import('/arcade/games/wordle.js')).default;
+        const seed = browserDailySeed('wordle', date);
+        localStorage.setItem(`prismet.arcade.browser.v1.wordle.daily.${date}`, JSON.stringify({ browserVersion: 1, gameID: 'wordle', seed, mode: 'daily', dailyDate: date, state: engine.initial(seed), steps: 0, elapsedMs: 0, savedAt: new Date().toISOString() }));
+      }, today);
+      FEED.asked.length = 0;
+      await legacy.goto(BASE + url, { waitUntil: 'networkidle' });
+      await guess(legacy, FEED.word);
+      d = await daily(legacy);
+      check(`wordgame daily @${w}: a stored board with a built-in word is replaced by the feed's word`, FEED.asked.join() === today && d.outcome === 'Found it.', JSON.stringify({ ...d, asked: FEED.asked }));
+      await earlier.close();
+
+      // Feed down: no board and nothing stored, a way to retry, and Free play still leads to this game.
+      FEED.down = true;
+      const offline = await browser.newContext({ viewport: { width: w, height: h } });
+      const down = await offline.newPage();
+      await down.goto(BASE + url, { waitUntil: 'networkidle' });
+      d = await daily(down);
+      check(`wordgame daily @${w}: with the feed down there is no board, only a way to retry`, d.cells === 0 && d.retry && !d.sidebar && d.stored === 0 && d.free === '/arcade/wordle' && d.current === 'daily-link' && d.outcome.startsWith('The daily word could not be loaded.') && d.overflow <= 0, JSON.stringify(d));
+      FEED.down = false;
+      if (d.retry) { await down.click('#daily-retry'); await down.waitForSelector('#board .engine-cell'); }
+      d = await daily(down);
+      check(`wordgame daily @${w}: Retry opens the board once the feed answers`, d.cells === 30 && !d.retry && d.sidebar, JSON.stringify(d));
+      await down.goto(BASE + 'arcade/wordle?mode=daily&date=2020-01-01', { waitUntil: 'networkidle' });
+      d = await daily(down);
+      check(`wordgame daily @${w}: a day the feed no longer serves says so and points to today's word`, d.cells === 0 && !d.retry && d.today === '/arcade/wordle?mode=daily' && d.current === '' && d.outcome.startsWith('The word for 2020-01-01 is no longer available.') && d.overflow <= 0, JSON.stringify(d));
+      FEED.asked.length = 0;
+      await down.goto(BASE + 'arcade/wordle', { waitUntil: 'networkidle' });
+      d = await daily(down);
+      check(`wordgame @${w}: free play asks the feed nothing`, d.cells === 30 && FEED.asked.length === 0 && d.kicker === 'Daily · free play', JSON.stringify({ ...d, asked: FEED.asked }));
+      await offline.close();
     }
     await page.close();
   }

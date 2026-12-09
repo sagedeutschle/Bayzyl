@@ -1,5 +1,35 @@
 # prismet.xyz — handoff (2026-10-03)
 
+## Wordgame daily board on the web — 2026-12-09
+
+`/arcade/wordle?mode=daily` took its word from the built-in list by date seed, so the web
+board never matched the apps' daily word. It now plays the word from this site's own feed:
+`pages/arcade/daily-word.js` asks `GET /api/wordle?date=<the player's local date>` once and
+`pages/arcade/extended.js` builds the board from the answer.
+
+Rules: the date, save slot and streak of this one board use the player's local calendar day
+(every other daily board stays on UTC). The engine state carries `daily: true` only for a
+word that came from the feed; a stored daily board without that mark is discarded, so a
+board saved by the earlier version is never shown as the day's word. The board is stored as
+soon as it opens, so a reload does not ask the feed again; a restart keeps the same word.
+When the feed fails there is no board: the page shows a Retry control, or, for a day the
+feed no longer serves (400), a pointer to today's board. Free play and shared seeds still
+use the built-in list. Guesses are still limited to the native collection of 475 words plus
+the day's word, as in the apps.
+
+Evidence before release (branch `claude/web-wordgame-daily-feed`, based on main `b6ba932`):
+`puzzle-games-check.mjs` covers the feed reader (date match, five letters, 400, 502, 429,
+no connection, bad JSON, time limit, release of an unread reply) and the daily mark, each
+after a red run. `site-check.mjs` has 24 new browser checks at 1440 and 390 with the feed
+stubbed by a test word that the built-in lists lack; 12 failed before the change, 6 failed
+again with single behaviours removed, and all 219 checks pass after it. The rule checks of
+the build job that cover the Arcade, the 29 server tests
+and `gate.sh` against a local server passed. A headless run against a local server with the
+real feed stored a board whose word has the same fingerprint as the live feed, with one
+feed request and no console error; no answer was printed. Not covered: a real phone or
+tablet, and browsers other than Chromium. Sage authorized the release on 2026-12-09. A
+normal revert restores the built-in daily word.
+
 ## Daily puzzle second source — 2026-12-09
 
 `/api/wordle` had one source. If the date-addressed fetch failed (blocked address, outage,
@@ -25,6 +55,7 @@ same fingerprint as the live feed, and refused a date the copy does not hold; no
 printed. The checks do not establish how the deployed server behaves when the first source
 really fails: watch for the `x-daily-origin: fallback` header and the server log line.
 Sage authorized the release on 2026-12-09. A normal revert restores the single source.
+Released as main `b6ba932` (#33); the deploy run's live gate passed on 2026-12-09.
 
 ## Exact daily puzzle — 2026-11-02 local candidate
 
