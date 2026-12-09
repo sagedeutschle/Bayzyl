@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Prismet</title>
-  <desc>An oversized folded indigo wizard hat sits low on a clear triangular prism. White light enters on the left and emerges as a spectrum on the right.</desc>
+  <desc>An oversized folded indigo wizard hat sits low on a clear triangular prism displayed on an antique-gold plinth. White light enters on the left and emerges as a spectrum on the right.</desc>
 
+  <!-- The low gilded plinth is behind the glass, with a three-arch face and projecting foot. -->
+  <path d="M5 57.4h47.8l1.7 1.6v1.3h-2.6v1.6h2.9l1.1 1.8H2.7l1.1-1.8h2.9v-1.6H3.9V59z" fill="#4a3526"/>
+  <path d="M5.3 58h47l1.1 1.2H4.5z" fill="#dfbd79"/>
+  <path d="M5 59.3h48.4v.9H5z" fill="#aa864b"/>
+  <path d="M8 60h42.5v2.3H8z" fill="#bc9658"/>
+  <path d="M12.5 62.2v-.4l2.8-1.5 2.8 1.5v.4zm13.8 0v-.4l2.8-1.5 2.8 1.5v.4zm13.8 0v-.4l2.8-1.5 2.8 1.5v.4z" fill="#59412c"/>
+  <path d="M4.3 62.2h49.8l.6.8H3.8z" fill="#e3c186"/>
   <!-- A narrow charcoal keyline keeps the clear glass and white ray visible on pale surfaces. -->
   <g stroke-linejoin="round" fill="none">
     <path d="m29 20 22 38.1H7z" stroke="#292536" stroke-width="3.8"/>
