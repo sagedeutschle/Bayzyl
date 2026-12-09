@@ -13,7 +13,7 @@ signalling over WebSocket), `/healthz`. Extracted from the deployed image on 202
 
 Run it locally: `npm ci --omit=dev`, copy `../prismet-site/dist` to `site/`, `PORT=18081 node server.js`, then
 `../tools/deploy/gate.sh http://127.0.0.1:18081 local`. Env: `PORT`, `GITHUB_USER`, `STEAM_API_KEY` (Steam search),
-`WORDLE_TIMEOUT_MS`, `WORDLE_CACHE_MS`, `PROJECTS_URL` (optional gist; the bundled `data/projects.json` is the fallback). No secrets live
+`WORDLE_TIMEOUT_MS`, `WORDLE_CACHE_MS`, `WORDLE_FALLBACK_URL`, `PROJECTS_URL` (optional gist; the bundled `data/projects.json` is the fallback). No secrets live
 here; `node_modules/` and `site/` are ignored.
 
 The daily-word candidate fetches the date-addressed public Wordle JSON response directly,
@@ -25,9 +25,19 @@ dates return 400. HEAD validates the date without fetching. Successful replies a
 by date for at most five minutes, with at most three entries and three in-flight requests;
 failures are not cached. The default request deadline is six seconds (maximum ten seconds),
 and upstream bodies are limited to 32 KiB while streaming. Unavailable or mismatched data
-returns 502, never an unrelated local puzzle. The old `WORDLE_DAILY_URL` broker override is
-not used. The existing broker service is unchanged. Run `npm test` after building/copying
-`site/`; the site workflow's existing product-route check runs these tests before deployment.
+returns 502, never an unrelated local puzzle.
+
+When that fetch fails, the service reads a second source: the copy of the day's word that the
+daily broker publishes (a public storage object, `DAILY_WORD_FALLBACK_URL` in `wordle-daily.js`).
+The copy is used only when it holds a five-letter answer for exactly the requested date. It holds
+the New York date only, so other active dates still return 502 while the first source is down.
+Both fetches share the one request deadline (60% for the first, 40% for the second: 3.6 s and
+2.4 s by default), because the apps stop waiting at 8 s. A second-source answer is cached for at
+most one minute, the reply carries the header `x-daily-origin: fallback` (the JSON body is
+unchanged) and the server logs one line. `WORDLE_FALLBACK_URL=off` disables the second source;
+an https URL replaces it. The old `WORDLE_DAILY_URL` broker override is not used. Run `npm test`
+after building/copying `site/`; the site workflow's existing product-route check runs these tests
+before deployment.
 
 The 2026-10-04 product hub adds `/arcade`, 20 playable destinations, `/tools`, and `/api/debt` (43 dated,
 source-attributed metrics with independent stale/missing states). `debt-data.js` fetches upstream observations

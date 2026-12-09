@@ -6,7 +6,7 @@ import { extname, normalize, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serializePublicCatalog, validateCatalog } from './project-catalog.js';
 import { createProjectFeed } from './project-feed.js';
-import { createDailyWordService } from './wordle-daily.js';
+import { createDailyWordService, dailyWordOptionsFromEnv } from './wordle-daily.js';
 import { createMetricsServer, createPageViews, isArcadeGamePath } from './page-views.js';
 import { serveShorepact, shorepactRooms } from './shorepact.js';
 import { createSignaling } from './signaling.js';
@@ -615,7 +615,9 @@ async function handleWordle(req, res, url, wordleService) {
       return sendJSON(req, res, 429, { ok: false, error: 'Too many daily puzzle requests. Try again in a minute.' }, { 'cache-control': 'no-store' });
     }
     const payload = await wordleService.getDailyWord(date);
-    sendJSON(req, res, 200, payload, { 'cache-control': 'no-store' });
+    // The body keeps its three fields. A header marks an answer from the second source.
+    const marker = wordleService.originOf?.(payload) === 'fallback' ? { 'x-daily-origin': 'fallback' } : {};
+    sendJSON(req, res, 200, payload, { 'cache-control': 'no-store', ...marker });
   } catch (e) {
     sendJSON(req, res, e?.code === 'wordleDate' ? 400 : 502, { ok: false, error: ERR[e?.code] || ERR.wordleFetch }, { 'cache-control': 'no-store' });
   }
@@ -767,8 +769,8 @@ export function createPrismetServer({ feed, signaling, debt, arcade, wordle, pag
   } };
   const arcadeApi = arcade ?? createArcadeApi({ sendJSON, rateLimited });
   const wordleService = wordle ?? createDailyWordService({
-    timeoutMs: process.env.WORDLE_TIMEOUT_MS,
-    cacheMs: process.env.WORDLE_CACHE_MS,
+    ...dailyWordOptionsFromEnv(process.env),
+    onFallback: ({ date, code }) => console.warn(`Daily word: first source failed (${code}); served ${date} from the second source.`),
   });
   const server = createServer((req, res) => routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews));
 
