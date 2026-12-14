@@ -201,8 +201,11 @@ for (const [w, h, dpr] of SIZES) {
           await match.textContent() === title && await page.locator('#facet-count').textContent() === '1 of 26 in the collection' &&
           !await page.locator('#facet-empty').isVisible());
       }
+      await page.fill('#facet-search','No matching game zzz');
+      check(`arcade @${w}: a miss shows the empty state`, await page.locator('#facet-empty').isVisible() &&
+        !await page.locator('.station-games').isVisible() && await page.locator('#facet-library .facet-card:visible').count() === 0);
       await page.click('#facet-clear');
-      check(`arcade @${w}: Clear restores the library`, (await cards()).all === 23 && await page.locator('.station-games a:visible').count() === 3 && await page.evaluate(() => document.getElementById('facet-search').value === '' && document.getElementById('facet-clear').hidden));
+      check(`arcade @${w}: Clear restores the library`, (await cards()).all === 23 && await page.locator('.station-games a:visible').count() === 3 && !await page.locator('#facet-empty').isVisible() && await page.evaluate(() => document.getElementById('facet-search').value === '' && document.getElementById('facet-clear').hidden));
     }
     if (url === 'arcade/rubiks-cube') {
       const scene = () => page.evaluate(() => ({ cubies: document.querySelectorAll('.cube .cubie, .cube-pivot .cubie').length, stickers: document.querySelectorAll('.cube-face.sticker').length, pivots: document.querySelectorAll('.cube-pivot').length, net: document.querySelectorAll('.cube-net .engine-cell').length, moves: document.getElementById('moves').textContent, art: document.getElementById('game-art')?.complete }));

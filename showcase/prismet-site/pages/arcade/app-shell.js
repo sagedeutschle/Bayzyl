@@ -127,7 +127,7 @@ export function mountAppShell() {
       const total = seen.size + extra;
       document.getElementById('facet-count').textContent =
         collectionCount(query, total, catalog.length + (stationGames?.childElementCount || 0));
-      document.getElementById('facet-empty').hidden = total === 0;
+      document.getElementById('facet-empty').hidden = total > 0;
       if (clear) clear.hidden = !query;
     }
     function syncFavorites() {
