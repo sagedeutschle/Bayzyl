@@ -49,7 +49,7 @@ h1{font:900 28px/1.1 system-ui,sans-serif;text-transform:uppercase;margin:0}
 input,button{display:block;width:100%;font:inherit;padding:12px;margin-top:8px;border-radius:0}input{color:inherit;background:#101010;border:1px solid #888;letter-spacing:.06em;font-size:16px}
 button{border:none;color:#fff;background:#af0023;cursor:pointer;text-transform:uppercase;font-weight:bold;margin-top:16px}
 button:hover{background:#d2002b}:focus-visible{outline:2px solid #00d7ef;outline-offset:3px}small{color:#ffc345;display:block;margin-top:12px;font-size:14px}
-.request{margin:24px 0}.request button{background:transparent;border:1px solid #00d7ef;color:#00d7ef}.request button:hover{background:#00252a}small[role=status]{color:#00e8b4}
+.request{margin:24px 0}.request button{min-height:48px;background:#00d7ef;color:#050505;font-size:16px;letter-spacing:.035em}.request button:hover{background:#8ff4ff}.request button:focus-visible{outline:3px solid #fff}small[role=status]{color:#00e8b4}
 </style></head><body><main><h1>Dashboard sign in</h1>
 <form class="request" method="post" action="/dashboard/request-code"><button>Send code via iMessage</button>
 ${message ? `<small role="${sent ? 'status' : 'alert'}">${message}</small>` : ''}</form>
