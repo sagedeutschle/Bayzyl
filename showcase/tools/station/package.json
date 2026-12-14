@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test go.test.mjs sound.test.mjs && node settlers.test.mjs && node orbit.test.mjs && node walk.test.mjs && node launch.test.mjs web casino mac"
+    "test": "node --test go.test.mjs sound.test.mjs && node settlers.test.mjs && node orbit.test.mjs && node hosts.test.mjs && node walk.test.mjs && node launch.test.mjs web casino mac"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

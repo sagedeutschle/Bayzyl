@@ -8,6 +8,12 @@ The six district names and 11 side bays come from `scene/street-map.js` and `dir
 
 The native page passes only an allowed game ID or a supported navigation action to the host. WebKit accepts a string via the arcade message handler. The Android host checks same-origin messages and their frame. All station seats including Settler Scramble stay in the local page. Library navigation still reaches the host. Keep play chips, mix settings and match state separate from existing game and account data. The renderer contains no dashboard client or service integration.
 
+### Animal hosts
+
+Reynard greets casino visitors. Mookie welcomes players on Arcade Row and accompanies the cabinet selector until play starts. Each of the 17 rooms, four lounge destinations and the skybridge has a separate host. The total is 24. The cast and placement rules live in `scene/hosts.js`. Add furniture and cabinets before choosing a host position. Keep the center aisle and lift landings clear.
+
+`scene/host-kit.js` builds fur, feathers and scales in the local coordinate system of each body part. The surface detail moves with that part. The street creates nearby hosts as they enter view, then hides them outside viewing distance. Host animations use the same clock as the station and respect reduced motion.
+
 ## Playing in the station
 
 Choose a district to face its first game. The thumbnail and rooftop sign take you to a specific seat. The casino has an Arcade entrance. Move along the rail with its arrows or select a game directly. Escape goes back one step. Progress is local to this player under `prismet.arcade.cabinet.v1.*`. The Library keeps its original routes, saves, daily modes and favorites. Nine-by-nine Go is exclusive to the station.
@@ -34,10 +40,13 @@ For the native candidates, copy the native HTML to the Apple shared NativeHome r
 
 Run the site server with its site folder pointing at the new dist build. Use an available loopback port and set ARC_BASE to the complete local /arcade URL. The default is http://127.0.0.1:49714/arcade. Run `npm test` with a Playwright Chromium installation, or set CHROMIUM to a headless Chromium executable. To exercise the native page in addition to the room geometry, run `node walk.test.mjs --standalone`. Test captures are written under the ignored qa directory.
 
+- `node hosts.test.mjs` checks the cast, finite geometry, idle animation, collisions, proximity labels and distance culling.
 - `walk.test.mjs` checks entrances, cabinet clearances, return paths, lift movement and the casino in a headless browser.
 - `launch.test.mjs web casino mac` checks the 21 in-world games, web Library routes, 22 tables, tours and the Mac Library handoff.
 - `node orbit.test.mjs` checks the packaged camera and touch controls.
 - `node --test go.test.mjs sound.test.mjs` checks Go rules, bots and cues across 21 games.
 - `settlers.test.mjs` checks 18 seeded matches, save round trips, all 11 dice sums and 36 ordered pairs.
+
+For the embedded Library navigation check, point ARC_BASE at the local wrapper fixture. The site server rejects all framing. Keep that protection enabled.
 
 The tests do not certify a device build, platform content ratings, signing or a store release.

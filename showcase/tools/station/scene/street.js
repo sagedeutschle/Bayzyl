@@ -1,3 +1,4 @@
+import {hosts} from './hosts.js';
 import {minimap} from './minimap.js';
 import {gamesAt,bays} from '../directory.js';
 import {cabinet} from '../cabinet.js';
@@ -30,12 +31,14 @@ export function street(parent,stores,tables,landmarks,deck){
     interior.updateMatrix();box.applyMatrix4(interior.matrix);
     return {b,box,interior,tick};
   });
+  const cast=hosts(parent,plots);
   const frustum=new T.Frustum(),vp=new T.Matrix4();
   function draw(t,camera){
     const {x,z}=camera.position;
     group.visible=z<29;
-    if(!group.visible)return;
     frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    cast.draw(t,camera,frustum);
+    if(!group.visible)return;
     plazaLight.intensity=.62*Math.min(1,Math.max(0,(gate+4-z)/9));
     outside(t,deck.lifts);
     for(const {b,box,interior,tick} of buildings){
@@ -85,5 +88,5 @@ export function street(parent,stores,tables,landmarks,deck){
     oldX=x;oldZ=z;oldYaw=yaw;oldZoom=zoom;oldPlace=id;oldFov=fov;
     paint(x,z,yaw,id,zoom,fov);
   }
-  return {draw,locate,canStep:(x,z)=>deck.canStep(ground,x,z),jump:deck.jump,ride:deck.ride};
+  return {draw,locate,canStep:(x,z)=>cast.clear(x,z,deck.above())&&deck.canStep(ground,x,z),jump:deck.jump,ride:deck.ride};
 }

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {greeter} from './scene/hosts.js';
 import {pieces} from './pieces.js';
 import {pavilion} from './pavilion.js';
 import {vault} from './vaults.js';
@@ -37,6 +38,8 @@ export function gallery(lease,place,games,enter,step){
   const warm=new T.DirectionalLight(0xffdfac,2.04),rim=new T.DirectionalLight(0x97baff,1.61);
   scene.add(warm,rim);
   scene.background=new T.Color(0x150d32);scene.fog=new T.FogExp2(0x281042,.026);
+  const cat=greeter('street','#73ffdf');
+  scene.add(cat.root);
   const sky=kit(scene);
   const gold=0xffbc60;
   for(let i=0;i<width;i++){
@@ -175,6 +178,18 @@ export function gallery(lease,place,games,enter,step){
     warm.position.set(-4*c-2*s,8,2*c-4*s);rim.position.set(2*c+6*s,4,-6*c+2*s);
     for(const room of rooms.values())if(room.group.visible){
       room.tick?.(moment);room.model?.tick(moment);
+    }
+    // Mookie rides the inner promenade with the visitor. Step away from
+    // the board for the whole game so even narrow boards stay unobstructed.
+    cat.root.visible=focus<.3;
+    if(cat.root.visible){
+      const left=clamp(2.25*a-.4,.48,2.01)+focus*4;
+      const radius=r-1.98;
+      cat.root.position.set(radius*s-left*c,.018,-radius*c-left*s);
+      cat.root.rotation.y=.48-angle;
+      cat.root.scale.setScalar(clamp(.7+a*.15,.72,1));
+      cat.badge.scale.set(1.52,.38,1);
+      cat.tick(moment,.13,.16,.91);
     }
     gpu.render(scene,camera);
     if(done)done();
