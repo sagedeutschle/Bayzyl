@@ -419,5 +419,134 @@
       }
     ],
     "sample": "Free watermarked preview PDF"
+  },
+  {
+    "id": "landscape-pairs",
+    "section": "prints",
+    "title": "Landscape Pairs",
+    "platform": "Digital download · JPG + PDF",
+    "description": "Ten landscapes continue across two frames, from misty forests and desert mesas to alpine meadows and a moonlit waterfall.",
+    "price": "$3.99",
+    "url": "https://gtrktscrb.itch.io/landscape-pairs",
+    "thumbnail": "landscape-pairs-1.jpg",
+    "frames": [
+      {
+        "image": "landscape-pairs-1.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Still Air · Mesa Road"
+      },
+      {
+        "image": "landscape-pairs-2.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Sakura Morning · Northern Lights"
+      },
+      {
+        "image": "landscape-pairs-3.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Lavender Rows · Savanna Dusk"
+      },
+      {
+        "image": "landscape-pairs-4.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "River Passage · Alpine Meadows"
+      },
+      {
+        "image": "landscape-pairs-5.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Golden Terraces · Moonfall"
+      }
+    ],
+    "sample": "Free watermarked preview PDF"
+  },
+  {
+    "id": "botanical-pairs",
+    "section": "prints",
+    "title": "Botanical Pairs",
+    "platform": "Digital download · JPG + PDF",
+    "description": "Ten botanical pairs include olive and fig branches, fern studies, sliced citrus and irises against copper suns.",
+    "price": "$3.99",
+    "url": "https://gtrktscrb.itch.io/botanical-pairs",
+    "thumbnail": "botanical-pairs-1.jpg",
+    "frames": [
+      {
+        "image": "botanical-pairs-1.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Olive and Fig · Fern Herbarium"
+      },
+      {
+        "image": "botanical-pairs-2.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Lemon and Blood Orange · Herbs in Blue"
+      },
+      {
+        "image": "botanical-pairs-3.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Forest Floor Mushrooms · Irises at Dusk"
+      },
+      {
+        "image": "botanical-pairs-4.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Wildflower Table · Magnolia and Cherry Blossom"
+      },
+      {
+        "image": "botanical-pairs-5.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Indigo Canopy · Protea and Banksia"
+      }
+    ],
+    "sample": "Free watermarked preview PDF"
+  },
+  {
+    "id": "coastal-pairs",
+    "section": "prints",
+    "title": "Coastal Pairs",
+    "platform": "Digital download · JPG + PDF",
+    "description": "Pair two lighthouse views or hang a heron beside an egret. Ten coastal pairs also include sailboats, shells and surf.",
+    "price": "$3.99",
+    "url": "https://gtrktscrb.itch.io/coastal-pairs",
+    "thumbnail": "coastal-pairs-1.jpg",
+    "frames": [
+      {
+        "image": "coastal-pairs-1.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Headland Lights · Windward Fleet"
+      },
+      {
+        "image": "coastal-pairs-2.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Terracotta Harbours · The Whale and the Moon"
+      },
+      {
+        "image": "coastal-pairs-3.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Sardine School · Shoreline Specimens"
+      },
+      {
+        "image": "coastal-pairs-4.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Above the Tide · Pacific Swells"
+      },
+      {
+        "image": "coastal-pairs-5.jpg",
+        "width": 1440,
+        "height": 860,
+        "caption": "Marsh Portraits · Citrus Terrace"
+      }
+    ],
+    "sample": "Free watermarked preview PDF"
   }
 ]
