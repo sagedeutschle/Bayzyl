@@ -55,5 +55,8 @@ support portable/native cloud saves; other games have a distinct browser-only fo
 handling also requires a native app release; serving the association file alone does not update installed apps.
 
 Deploys do not rebuild this image from scratch: `../tools/deploy/push-overlay.py` adds all top-level server
-JavaScript modules, `site/`, the Steam/Debt public assets and the privacy whiteout on top of the v13 base image.
+JavaScript modules, the locked `ws` runtime, `site/`, the Steam/Debt public assets and the privacy whiteout on top of the v13 base image.
+`assemble-overlay.sh` runs a clean production install with lifecycle scripts disabled inside the staging directory.
+The archive replaces only `node_modules/ws` and includes the two matching npm manifests. Run
+`npm ci --omit=dev --ignore-scripts` here before running `python3 ../tools/tests/deploy-catalog-check.py`.
 If dependencies or other server assets change, extend `assemble-overlay.sh` and the overlay archive together.
