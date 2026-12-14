@@ -68,5 +68,15 @@
     "Let the foliage change color or keep one palette. The 24-hour clock keeps time when animation is paused.",
     "Requires Qt Quick Controls, Kirigami and kpackagetool6.",
     "The ZIP includes the wallpaper, installation and removal steps, and the MIT license."
+  ],
+  "moonlit-gardens": [
+    "Six JPGs without watermarks, 3600\u00a0×\u00a04800 pixels each. Print at 6\u00a0×\u00a08, 9\u00a0×\u00a012 or 12\u00a0×\u00a016 inches.",
+    "Print the PDF at 100% and trim to 6\u00a0×\u00a08 inches at the marks. Use pages 1–6 for US Letter or 7–12 for A4.",
+    "AI-assisted artwork for personal use. You can give finished prints as gifts. No physical items ship."
+  ],
+  "wildflower-pair": [
+    "Two JPGs without watermarks, 3600\u00a0×\u00a04800 pixels each. Print at 6\u00a0×\u00a08, 9\u00a0×\u00a012 or 12\u00a0×\u00a016 inches.",
+    "Print the PDF at 100% and trim to 6\u00a0×\u00a08 inches at the marks. Use pages 1–2 for US Letter or 3–4 for A4.",
+    "AI-assisted artwork for personal use. You can give finished prints as gifts. No physical items ship."
   ]
 }

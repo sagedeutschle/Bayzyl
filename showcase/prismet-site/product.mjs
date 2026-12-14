@@ -1,7 +1,7 @@
 // Only shop data and reviewed buyer notes belong on these public pages.
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const media = file => '/shop/media/' + encodeURIComponent(file);
-const categories = { games: 'Games', assets: 'Game assets', tools: 'Tools & utilities', wallpapers: 'LiveDesk wallpapers' };
+const categories = { games: 'Games', assets: 'Game assets', tools: 'Tools & utilities', wallpapers: 'LiveDesk wallpapers', prints: 'Printable art' };
 
 function gallery({frames, title}) {
   const first = frames[0];

@@ -351,5 +351,73 @@
       }
     ],
     "sample": "Free visual preview"
+  },
+  {
+    "id": "moonlit-gardens",
+    "section": "prints",
+    "title": "Moonlit Gardens",
+    "platform": "Digital download · JPG + PDF",
+    "description": "Hang six moonlit garden scenes together or split them into three pairs. Print at home or use a photo lab for sizes up to 12\u00a0×\u00a016 inches.",
+    "price": "$3.99",
+    "url": "https://gtrktscrb.itch.io/moonlit-gardens",
+    "thumbnail": "moonlit-gardens-1.jpg",
+    "frames": [
+      {
+        "image": "moonlit-gardens-1.jpg",
+        "width": 1440,
+        "height": 1080,
+        "caption": "Six moonlit garden prints arranged in two rows of three"
+      },
+      {
+        "image": "moonlit-gardens-2.jpg",
+        "width": 1440,
+        "height": 1080,
+        "caption": "Starlit Conservatory and Owl in the Orangery"
+      },
+      {
+        "image": "moonlit-gardens-3.jpg",
+        "width": 1440,
+        "height": 1080,
+        "caption": "Heron among the Reeds and The Willow Bridge"
+      },
+      {
+        "image": "moonlit-gardens-4.jpg",
+        "width": 1440,
+        "height": 1080,
+        "caption": "The Moon Arch and The Lantern Path"
+      }
+    ],
+    "sample": "Free watermarked preview PDF"
+  },
+  {
+    "id": "wildflower-pair",
+    "section": "prints",
+    "title": "Wildflower Pair",
+    "platform": "Digital download · JPG + PDF",
+    "description": "Hang red poppies and blue cornflowers side by side, or print one as a gift. Each JPG fits frames up to 12\u00a0×\u00a016 inches.",
+    "price": "$2.99",
+    "url": "https://gtrktscrb.itch.io/wildflower-pair",
+    "thumbnail": "wildflower-pair-1.jpg",
+    "frames": [
+      {
+        "image": "wildflower-pair-1.jpg",
+        "width": 1440,
+        "height": 1080,
+        "caption": "Poppy Chorus and Cornflower Dance in matching portrait frames"
+      },
+      {
+        "image": "wildflower-pair-2.jpg",
+        "width": 960,
+        "height": 1200,
+        "caption": "Poppy Chorus · Red poppies above a stone wall at sunset"
+      },
+      {
+        "image": "wildflower-pair-3.jpg",
+        "width": 960,
+        "height": 1200,
+        "caption": "Cornflower Dance · A bumblebee on blue cornflowers beside a field path"
+      }
+    ],
+    "sample": "Free watermarked preview PDF"
   }
 ]
