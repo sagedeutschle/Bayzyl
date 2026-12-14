@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  background: #09232f;
+  color: #d8e6e4;
+  font: 106.25%/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0 auto;
+  width: min(45rem, 100% - 2.25rem);
+  padding-block: .6rem 2.5rem;
+  overflow-wrap: anywhere;
+}
+header, nav, .brand { display: flex; align-items: center }
+header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  padding-block: .3rem .8rem;
+  border-bottom: 1px solid #8e815b;
+}
+nav { gap: 1.1rem; font-size: .95rem }
+a { color: #90e2df; text-underline-offset: .2em; text-decoration-thickness: .08em }
+header a, footer a { display: inline-flex; align-items: center; min-height: 44px }
+.brand, [aria-current], h2 { color: #f3cd81 }
+.brand, [aria-current] { text-decoration: none }
+.brand { gap: .5rem; font: bold 1.3rem Georgia, serif }
+a:hover { text-decoration: underline; color: white }
+a:focus-visible { outline: 3px solid #ffd88b; outline-offset: 4px }
+h1, h2 { line-height: 1.15; font-family: Georgia, serif; font-weight: 500; text-wrap: balance }
+h1 { color: #fff4d7; margin: 1em 0 .4em; font-size: clamp(2.2rem, 5.7vw, 3.1rem) }
+h2 { margin: 0; font-size: clamp(1.45rem, 4.25vw, 1.72rem) }
+strong { color: #fff4d7; font-weight: 600 }
+p, ol { margin: .6em 0 0 }
+ol { padding-left: 1.6rem }
+li { margin-block: .35em; padding-left: .2rem }
+li::marker { color: #f3cd81; font-weight: 600 }
+kbd { font: inherit; border: 1px solid #8faeaf; border-radius: .2rem; padding: 0 .28em }
+.date { font-size: .92rem; color: #b5cdce }
+section { margin-top: 1.9rem }
+.summary, .contact {
+  background: #103847;
+  border-left: .24rem solid #e6b66d;
+  padding: 1.05rem 1.22rem;
+  margin-top: 1.4rem;
+}
+.address { user-select: all; -webkit-user-select: all }
+footer { margin-top: 2rem; border-top: 1px solid #8e815b; padding-top: .7rem }
+@media (max-width: 24rem) {
+  .brand { font-size: 1.12rem; gap: .3rem }
+  .brand svg { width: 30px }
+  nav { gap: .8rem; font-size: .9rem }
+  .summary, .contact { padding: .88rem .95rem }
+}
+@media print {
+  :root { color-scheme: light; font-size: 11pt }
+  * { color: black !important; background: transparent !important }
+  header, footer { display: none }
+  h1, h2 { break-after: avoid }
+}
