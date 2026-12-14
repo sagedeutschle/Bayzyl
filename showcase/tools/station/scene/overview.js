@@ -1,3 +1,8 @@
+import {buildMarketRing} from './market-ring.js';
+import {buildUnderdeck} from './underdeck.js';
+import {localService,railPose,unwrapAzimuth} from './journey.js';
+import {controls,bearings} from './orbit-controls.js';
+import {bays} from '../directory.js';
 import * as T from 'three';
 import {buildArchitecture} from './architecture.js';
 import {buildTransit} from './transit.js';
@@ -9,7 +14,7 @@ const anchor={
 const sectors=Object.fromEntries(Object.entries(anchor).map(([id,p])=>[id,new T.Vector3(...p)]));
 const clamp=T.MathUtils.clamp;
 
-export function mount(canvas,{project,placeReadings,onLoss,backdrop}){
+export function mount(canvas,{labels,sound,onLoss,backdrop}){
   const options={alpha:true,antialias:true,powerPreference:'low-power'};
   const context=canvas.getContext('webgl2',options);
   if(!context)return null;
@@ -30,7 +35,11 @@ export function mount(canvas,{project,placeReadings,onLoss,backdrop}){
   world.add(key,rim,under,sunset);
 
   const upper=new T.Group();
-  world.add(upper);
+  const lower=new T.Group();world.add(upper,lower);
+  const underdeck=buildUnderdeck(T,lower);
+  const ring=buildMarketRing(T,upper,bays);
+  const markers=bearings(canvas.closest('#station'),labels);
+  const pins=Object.fromEntries(Object.entries(anchor).map(([id,[x,,z]])=>[id,{a:Math.atan2(z,x)}]));
   const city=buildArchitecture(T,upper);
   const transit=buildTransit(upper);
 
@@ -77,39 +86,145 @@ export function mount(canvas,{project,placeReadings,onLoss,backdrop}){
     }
     dirty=true;schedule();
   }
-  // Fixed overview. The only camera controls in the player are on foot.
+  // All three overview presets keep a constrained focus. The cutaway lifts
+  // the entire upper hull and the rail preset follows a real passenger car.
+  let view='overview',car=0,swivel=0,slope=0,lens=1;
+  let yaw=0,pitch=0,zoom=1,targetYaw=0,targetTilt=0,targetZoom=1,dx=0,dy=0;
+  let pose,transition=null,idle=0;
+  const api={
+    view:()=>view,
+    repaint(){dirty=true;schedule()},
+    orbit(x,y){
+      if(view==='train'){
+        swivel=clamp(swivel+x,-1.55,.65);slope=clamp(slope+y,-.18,.5);
+      }else{
+        targetYaw+=x;targetTilt=clamp(targetTilt+y,-1.4,1.42);
+      }
+      idle=0;api.repaint();
+    },
+    zoom(delta){
+      if(view==='train')lens=clamp(lens*Math.exp(delta),.76,1.55);
+      else targetZoom=clamp(targetZoom*Math.exp(delta),.69,2.32);
+      api.repaint();
+    },
+    pointer(x,y){dx=x;dy=y},
+    reset(){
+      targetYaw=unwrapAzimuth(yaw,0);targetTilt=initialTilt(view);
+      dx=dy=idle=0;targetZoom=1;api.repaint();
+    },
+    flip(){
+      if(view!=='overview')api.change('overview');
+      targetTilt=targetTilt<0?initialTilt('overview'):-.54;
+      targetZoom=1;idle=0;api.repaint();
+    },
+    change(next){
+      if(view===next)return;
+      if(next==='train'){
+        car=Math.round((Math.PI/2-yaw-localService(elapsed).angle)/(Math.PI/3));
+        car=(car%6+6)%6;swivel=slope=0;lens=1;
+      }else if(view!=='train'){
+        targetTilt=pitch=initialTilt(next);targetZoom=zoom=1;
+      }
+      view=next;
+      transition=paused||!pose?null:{from:pose,start:performance.now()};
+      api.repaint();
+    }
+  };
+  const input=controls(canvas,api,labels,sound);
+  function initialTilt(mode){
+    return width/height<1.05?(mode==='lower'?.94:1.01):mode==='lower'?.65:.55;
+  }
+  function cameraPose(now,dt){
+    if(!pose)pitch=targetTilt=initialTilt(view);
+    const ratio=width/height,tall=ratio<1.05;
+    const ease=paused?1:1-Math.exp(-dt*11);
+    if(!paused&&!hot&&!transition)idle=Math.min(1,idle+dt*.32);
+    const lean=paused?0:idle;
+    yaw+=(targetYaw+lean*(dx*.12+.128*Math.sin(elapsed*.25))-yaw)*ease;
+    pitch+=(targetTilt+lean*(dy*.058+.032*Math.sin(elapsed*.44))-pitch)*ease;
+    zoom+=(targetZoom-zoom)*ease;
+    const cut=view==='lower',train=view==='train';
+    const el=clamp(pitch,-1.4,1.42);
+    // Fit the wheel between the navigation controls. The side-on view is
+    // tall enough for the keel and the high roofs at the same time.
+    const clear=canvas.parentElement.classList.contains('clear-view');
+    const edge=clear?0:tall?0:Math.min(420,Math.max(200,width*.30));
+    const fraction=Math.max(.5,(height-(clear?60:tall?Math.min(340,height*.51):Math.min(157,height*.26)))/height);
+    const vertical=cut?Math.max(12.6,21*Math.abs(Math.sin(el))+3.8):
+      Math.max(16,31.8*Math.abs(Math.sin(el))+4.5);
+    const span=Math.max((cut?23.7:32.8)*height/(width-edge),vertical/fraction)/zoom;
+    const p={x:0,y:cut?-4.42:-1.45,z:0,el,az:yaw,span,lift:cut?1:0};
+    if(train){
+      const seat=railPose(elapsed,car,ratio,swivel,slope,lens);
+      Object.assign(p,seat);input.stop(seat.stop,seat.at);
+    }
+    if(transition){
+      const {from,start}=transition;
+      const u=paused?1:clamp((now-start)/900,0,1),k=u*u*(3-2*u);
+      if(u<1){
+        transition.bearing=unwrapAzimuth(transition.bearing??from.az,p.az);
+        p.az=transition.bearing;
+        for(const id of ['x','y','z','el','az','lift'])p[id]=T.MathUtils.lerp(from[id],p[id],k);
+        p.el=clamp(p.el+.13*Math.sin(k*Math.PI),-1.45,1.45);
+        p.span=from.span*Math.pow(p.span/from.span,k);
+      }else transition=null;
+    }
+    pose=p;upper.visible=p.lift<1;upper.position.y=p.lift*17;
+    aim.set(p.x,p.y,p.z);
+    const d=p.span/(2*Math.tan(camera.fov*Math.PI/360));
+    camera.position.set(Math.sin(p.az)*Math.cos(p.el)*d,Math.sin(p.el)*d,Math.cos(p.az)*Math.cos(p.el)*d).add(aim);
+    camera.far=Math.max(140,d+85);camera.lookAt(aim);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    if(canvas.dataset.view!==view)canvas.dataset.view=view;
+    const underside=!train&&p.el<-.02;
+    if(canvas.dataset.side!==(underside?'below':'above')){
+      canvas.dataset.side=underside?'below':'above';input.side(underside);
+    }
+  }
   function draw(now){
     raf=0;
-    if(!width||!height||!active||!inView||document.hidden)return;
-    if(!dirty&&now-prev<32){schedule();return;}
-    if(!paused&&prev)elapsed+=clamp((now-prev)/1000,0,.1);
+    if(!width||!height||!active||!inView||document.hidden||disposed)return;
+    if(!dirty&&!transition&&now-prev<31){schedule();return;}
+    const dt=prev?clamp((now-prev)/1000,0,.1):1/60;
     prev=now;
-    const a=width/height,narrow=a<1.05;
-    const elevation=narrow?.84:.615;
-    const span=Math.max((narrow?25:30)/a,narrow?26:17);
-    const d=span/(2*Math.tan(camera.fov*Math.PI/360));
-    aim.set(0,-.6,0);
-    camera.position.set(0,Math.sin(elevation)*d,Math.cos(elevation)*d).add(aim);
-    camera.far=Math.max(140,d+60);camera.lookAt(aim);camera.updateMatrixWorld();
-    if(dirty){
+    if(!paused)elapsed+=dt;
+    cameraPose(now,dt);
+    const train=view==='train',cut=view==='lower';
+    const show=input.showLabels();
+    const shells=view==='overview'&&!transition;
+    ring(shells,elapsed,hot,camera,width,height,pose.az,markers.project,aim);
+    if(show){
+      const below=pose.el<0;
       for(const [id,loc] of Object.entries(sectors)){
-        point.copy(loc).project(camera);project(id,(point.x+1)*width/2,(1-point.y)*height/2);
+        point.copy(loc);
+        if(cut||below)point.y=id==='casino'?-4.3:-3.95;
+        point.project(camera);
+        const pin=pins[id];pin.x=(point.x+1)*width/2;pin.y=(1-point.y)*height/2;
       }
-      placeReadings();
+      markers.layout(pins,width,height,pose.az,pose.el,view,!!transition,show);
     }
-    city.update(elapsed,0,hot,null,0);
-    transit(elapsed,sectors[hot],null,0,false);
+    underdeck(elapsed);
+    if(upper.visible){
+      city.update(elapsed,0,hot,null,0);
+      transit(elapsed,transition?null:sectors[hot],null,0,train||!!transition);
+    }
     dust.rotation.y=elapsed*.0022;
     if(canvas.width!==pixelsX||canvas.height!==pixelsY)renderer.setSize(pixelsX,pixelsY,false);
-    renderer.render(world,camera);canvas.dataset.view='overview';dirty=false;
-    if(!paused)schedule();
+    renderer.render(world,camera);dirty=false;
+    if(!paused||transition)schedule();
   }
-  new ResizeObserver(fit).observe(canvas);
-  document.addEventListener('visibilitychange',()=>{prev=0;dirty=true;schedule()});
-  canvas.addEventListener('webglcontextlost',onLoss);
+  const resize=new ResizeObserver(fit);resize.observe(canvas);
+  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;prev=0;api.repaint()}).observe(canvas);
+  document.addEventListener('visibilitychange',()=>{prev=0;api.repaint()});
+  canvas.addEventListener('webglcontextlost',()=>{
+    disposed=true;input.release();resize.disconnect();onLoss();
+  });
   return {
-    live(value){active=value;prev=0;dirty=true;if(active)fit();else{cancelAnimationFrame(raf);raf=0}},
-    motion(value){paused=!value;prev=0;dirty=true;schedule()},
-    hover(id){hot=id;dirty=true;schedule()}
+    live(value){
+      active=value;prev=0;dirty=true;
+      if(active){input.update();fit()}
+      else{input.release();cancelAnimationFrame(raf);raf=0}
+    },
+    motion(value){paused=!value;prev=0;api.repaint()},
+    hover(id){hot=id;api.repaint()}
   };
 }

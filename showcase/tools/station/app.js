@@ -6,7 +6,7 @@ import {pictures} from './images.js';
 const el=id=>document.getElementById(id);
 const root=el('station'),lobby=el('casino'),map=el('model'),menu=el('menu');
 const link=window.webkit?.messageHandlers?.arcade,embedded=window.parent!==window;
-const store=new Map(),pins={},labels=new Map();
+const store=new Map(),labels=new Map();
 const getArt=key=>{
   if(!store.has(key)){
     const img=new Image();img.src=pictures[key];
@@ -172,28 +172,12 @@ function addWing(d,i){
 }
 sectors.forEach(addWing);
 addWing({name:'Casino',id:'casino',color:'#ffd38c'},6);
-function wire(){
-  const svg=el('lines'),m=map.getBoundingClientRect();svg.replaceChildren();
-  const ns='http://www.w3.org/2000/svg';
-  for(const [id,b] of labels){
-    const [x,y]=pins[id];if(!Number.isFinite(x))continue;
-    if(id==='casino'){
-      b.style.left=x+'px';b.style.top=y+'px';continue;
-    }
-    const r=b.getBoundingClientRect(),cx=r.left+r.width/2-m.left,cy=r.top+r.height/2-m.top;
-    const line=document.createElementNS(ns,'path'),ring=document.createElementNS(ns,'circle');
-    const tint=b.style.getPropertyValue('--t');
-    line.setAttribute('d','M'+cx+' '+cy+' L'+(x*.6+cx*.4)+' '+cy+' L'+x+' '+y);
-    line.setAttribute('stroke',tint);ring.setAttribute('cx',x);ring.setAttribute('cy',y);
-    ring.setAttribute('r','5');ring.setAttribute('stroke',tint);svg.append(line,ring);
-  }
-}
 function flat(){
   gl=false;map.hidden=true;el('compat').hidden=false;el('walk').hidden=true;
   el('pause').hidden=true;el('lines').hidden=true;root.style.backgroundImage='url('+pictures.station+')';
 }
 let overview;
-try{overview=mount(map,{project:(id,x,y)=>{pins[id]=[x,y]},placeReadings:wire,backdrop:()=>getArt('orbit'),onLoss:flat})}
+try{overview=mount(map,{labels,sound,backdrop:()=>getArt('orbit'),onLoss:flat})}
 catch(e){console.error('Overview unavailable',e)}
 if(!overview)flat();
 el('pause').onclick=()=>pause(!document.body.classList.contains('station-paused'));

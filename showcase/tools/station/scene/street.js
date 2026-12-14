@@ -1,7 +1,8 @@
+import {minimap} from './minimap.js';
 import {gamesAt,bays} from '../directory.js';
 import {cabinet} from '../cabinet.js';
 import * as T from 'three';
-import {addresses,blocker,pedestrian,local,inside,gate,lane} from './street-map.js';
+import {addresses,blocker,pedestrian,local,inside,gate} from './street-map.js';
 import {areaAt,accessible} from './roam.js';
 import {commerce} from './commerce.js';
 import {crew} from './crew.js';
@@ -12,7 +13,8 @@ import {boulevard} from './boulevard.js';
 
 const halls={projects:workshops,machines:workshops,money:commerce,products:commerce,agents:crew,marketing:crew};
 const rooms={skybridge:'Skybridge',atrium:'Casino',orrery:'Orrery',club:'Jazz club',reef:'Aquarium',gardens:'Gardens'};
-const color=t=>'#'+t.toString(16).padStart(6,'0');
+// Cabinet inks include dark browns. Tint those labels for the navy HUD.
+const color=t=>[16,8,0].reduce((hex,bits)=>hex+Math.round(114+((t>>bits)&255)*.55).toString(16),'#');
 export function street(parent,stores,tables,landmarks,deck){
   const group=new T.Group();group.name='street';parent.add(group);
   const plots=addresses(bays),bounds=[];
@@ -56,13 +58,14 @@ export function street(parent,stores,tables,landmarks,deck){
   });
   // The locator and the movement test use the same metre grid. There are
   // no trigger teleports, even between the casino and the shopfronts.
-  let hud,label,link,map,oldX,oldZ,oldYaw,oldZoom,place;
+  let hud,label,link,map,paint,oldX,oldZ,oldYaw,oldZoom,oldFov,oldPlace,place;
   function locate(room,p){
     if(room!==hud){
       hud=room;label=room.querySelector('.sv-place');link=room.querySelector('.sv-open');
       map=room.querySelector('.sv-plan canvas');place=oldZoom=null;
+      paint=minimap(map,plots,tables);
     }
-    const [x,,z,,yaw]=p,zoom=map.parentNode.getAttribute('aria-expanded')==='true';
+    const [x,,z,,yaw,fov]=p,zoom=map.parentNode.getAttribute('aria-expanded')==='true';
     deck.prompt(p,room.querySelector('.sv-ride'));
     const up=deck.above(),hall=!up&&inside(plots,x,z),casino=!hall&&z>gate;
     const id=up?'skybridge':hall?.id||(casino?areaAt(x,z):'street');
@@ -78,53 +81,9 @@ export function street(parent,stores,tables,landmarks,deck){
         link.dataset.bay=hall.id;
       }
     }
-    if(oldX===x&&oldZ===z&&oldYaw===yaw&&zoom===oldZoom)return;
-    oldX=x;oldZ=z;oldYaw=yaw;oldZoom=zoom;
-    const zone=casino&&z>gate+2,scale=zone?3.99:3.36;
-    const g=map.getContext('2d');g.resetTransform();g.clearRect(0,0,512,512);
-    g.translate(256,256);g.scale(scale,scale);g.translate(0,zone?-34:-lane);
-    function rect(x,z,w,h,tint,text,active){
-      g.fillStyle=active?tint:tint+'39';g.strokeStyle=tint;g.lineWidth=.59;
-      g.fillRect(x-w/2,z-h/2,w,h);g.strokeRect(x-w/2,z-h/2,w,h);
-      if(!zoom||!text)return;
-      g.fillStyle=active?'#071125':'#fffbec';g.font='800 4.1px Barlow, sans-serif';g.textAlign='center';g.textBaseline='middle';
-      g.fillText(text,x,z,w-1.2);
-    }
-    if(zone){
-      rect(0,-25,18,4,'#71efd8','Street');
-      rect(0,4,34,51,'#fbb977','Casino',id==='atrium');
-      for(const [u,v,k,t] of [[0,46,'orrery','#fcce82'],[-32,46,'club','#f46da3'],[32,46,'gardens','#99ffca'],[0,78,'reef','#6fb6ff']]){
-        rect(u,v,30.6,30.6,t,rooms[k],k===id);
-      }
-    }else{
-      rect(0,lane,84,80,'#354765');
-      for(const b of plots){
-        g.save();g.translate(b.x,b.z);g.rotate(-b.yaw);
-        rect(0,-b.depth*.5,b.width,b.depth,color(b.accent),'',b===hall);
-        if(zoom&&!b.shop){
-          g.save();g.translate(0,-b.depth*.5);g.rotate(b.yaw);
-          g.fillStyle=b===hall?'#051423':'#fff6df';g.font='800 4.8px Barlow,sans-serif';
-          g.textAlign='center';g.textBaseline='middle';g.fillText(b.name,0,0,(b.s?b.depth:b.width)-1);g.restore();
-        }
-        g.fillStyle='#fff';g.fillRect(-b.door,-.32,b.door*2,1.3);
-        g.restore();
-        if(zoom&&b.shop){
-          const s=Math.sign(b.x);
-          g.fillStyle='#fff3db';g.textAlign=s>0?'left':'right';g.font='800 3.72px Barlow,sans-serif';
-          g.fillText(b.name,s*18.4,b.z+.81,19);
-        }
-      }
-      rect(0,lane-16,76,1.26,'#81ffff','',up);
-      for(const end of [-39,39]){
-        rect(end,lane-16,4,4,'#ffd174','',true);
-        if(zoom){g.textAlign='center';g.fillStyle='#ffe9a7';g.fillText('Lift',end,lane-20);}
-      }
-      rect(0,gate+10,31,20,'#ffbb81','Casino',casino);
-    }
-    g.translate(x,z);g.rotate(-yaw);g.scale(zoom?.68:1.35,zoom?.68:1.35);
-    g.fillStyle='#fff8';g.beginPath();g.moveTo(0,0);g.arc(0,0,14,-2.22,-.92);g.fill();
-    g.lineWidth=1.4;g.strokeStyle='#041226';g.fillStyle='#fff';g.beginPath();
-    g.moveTo(0,-5.6);g.lineTo(3.9,4.4);g.lineTo(0,2.4);g.lineTo(-3.9,4.4);g.closePath();g.stroke();g.fill();
+    if(oldX===x&&oldZ===z&&oldYaw===yaw&&oldFov===fov&&oldPlace===id&&zoom===oldZoom)return;
+    oldX=x;oldZ=z;oldYaw=yaw;oldZoom=zoom;oldPlace=id;oldFov=fov;
+    paint(x,z,yaw,id,zoom,fov);
   }
   return {draw,locate,canStep:(x,z)=>deck.canStep(ground,x,z),jump:deck.jump,ride:deck.ride};
 }

@@ -9,14 +9,17 @@
 <body class="inSpace">
 <div id="reports">
 <main id="station" aria-label="Arcade overview">
-  <canvas id="model" aria-hidden="true"></canvas>
+  <canvas id="model" tabindex="0" aria-label="Station. Drag or use the arrow keys to rotate and tilt. Scroll or pinch to zoom."></canvas>
   <svg id="lines" aria-hidden="true"></svg>
   <header>
     <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#64efdc" d="M1 33 19 3l5 8-13 22z"/><path fill="#ffbe67" d="M15 33 26 14l13 19h-9l-4-6-3 6z"/></svg>Prismet <span>Arcade</span></h1>
     <div id="options"><i id="audioDock" hidden></i><button id="pause" aria-label="Pause motion">Ⅱ</button><button id="library">Library</button></div>
   </header>
+  <div id="berths"></div>
   <div id="wings"></div>
-  <div id="bottom"><span id="compat" hidden>3D needs WebGL 2. Pick a district to play.</span><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"/><path stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 11 8 8l5-1 3 5 3 1M13 8l-2 6 4 3 1 5m-6-7-1 4-4 3"/></svg>Street View</button></div>
+  <button id="arrival" hidden><span></span><strong></strong> →</button>
+  <div id="lens" role="group" aria-label="Station camera"><button type="button" data-camera="flip" aria-label="View underside" title="View underside"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.5 12h21M5 9l7-6 7 6M5 15l7 6 7-6"/></svg><span>Underside</span></button><button type="button" data-camera="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-camera="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-camera="home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6 M3.7 9a8.5 8.5 0 1 1 .6 7"/></svg></button><button type="button" data-camera="labels" aria-label="Hide labels" title="Hide labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+  <div id="bottom"><span id="compat" hidden>3D needs WebGL 2. Pick a district to play.</span><button type="button" data-camera="deck" aria-label="Lower deck" title="Lower deck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Lower deck</span></button><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"/><path stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 11 8 8l5-1 3 5 3 1M13 8l-2 6 4 3 1 5m-6-7-1 4-4 3"/></svg>Street View</button><button type="button" data-camera="ride" aria-label="Ride train" title="Ride train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 15V5q0-3 7-3t7 3v10q0 2-2 2H7q-2 0-2-2M5 11h14M8 14h1m6 0h1M9 17l-4 5m10-5 4 5M7 20h10"/></svg><span>Ride train</span></button></div>
 </main>
 <main id="casino" hidden></main>
 <main id="settlers" hidden></main>
