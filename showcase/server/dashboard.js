@@ -73,7 +73,8 @@ async function readBody(req) {
 export function createDashboard({publicKey = key, rateLimited, primary = process.env.DASHBOARD_MACHINE,
   machine = process.env.FLY_MACHINE_ID} = {}) {
   const replay = primary && machine && machine !== primary ? 'instance='+primary : '';
-  const wss = new WebSocketServer({noServer:true, maxPayload:6*1024*1024, perMessageDeflate:false});
+  const wss = new WebSocketServer({noServer:true, maxPayload:6*1024*1024, perMessageDeflate:false, autoPong:false});
+  const accepted = new Map();
   const pending = new Map();
   let link;
   const hostOK = req => req.headers.host === 'prismet.xyz' &&
@@ -102,8 +103,18 @@ export function createDashboard({publicKey = key, rateLimited, primary = process
     };
     if (!hostOK(req) || req.url !== prefix+'link' || req.headers.origin || req.headers.cookie)
       return reject('403 Forbidden');
-    if (replay) return reject('307 Temporary Redirect','Fly-Replay: '+replay+'\r\n');
     if (wss.clients.size >= 12 || rateLimited('dashboardLink',req)) return reject('429 Too Many Requests');
+    // Require a fresh, signed protocol offer before allocating a WebSocket.
+    // The subsequent challenge binds the connector to this specific connection.
+    const offer = /^(prismet-v1\.(\d{13})\.[A-Za-z0-9_-]{24})\.([A-Za-z0-9_-]{86})$/.exec(
+      req.headers['sec-websocket-protocol'] || '');
+    const now = Date.now();
+    for (const [name,expires] of accepted) if (expires < now) accepted.delete(name);
+    if (!offer || Math.abs(now-Number(offer[2])) > 90000 || accepted.has(offer[1]) ||
+        !verify(null,Buffer.from(offer[1]),publicKey,Buffer.from(offer[3],'base64url')))
+      return reject('403 Forbidden');
+    if (replay) return reject('307 Temporary Redirect','Fly-Replay: '+replay+'\r\n');
+    accepted.set(offer[1],now+180000);
     wss.handleUpgrade(req,socket,head,peer=>{
       const challenge = 'prismet-dashboard-v1.'+randomBytes(32).toString('base64url');
       let alive = true;

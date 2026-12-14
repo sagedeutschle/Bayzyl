@@ -42,8 +42,10 @@ async function fixture(t) {
     });
   }
 
-  async function connect(key = privateKey) {
-    const ws = new WebSocket('ws://127.0.0.1:' + port + '/dashboard/link', {
+  async function connect(key = privateKey, offset = 0) {
+    const offer = 'prismet-v1.'+(Date.now()+offset)+'.'+randomBytes(18).toString('base64url');
+    const protocol = offer+'.'+sign(null, Buffer.from(offer), privateKey).toString('base64url');
+    const ws = new WebSocket('ws://127.0.0.1:' + port + '/dashboard/link', protocol, {
       headers: { host: 'prismet.xyz' }, handshakeTimeout: 3000,
     });
     const { challenge } = JSON.parse((await waitFor(ws, 'message'))[0]);
@@ -71,6 +73,11 @@ test('only the sign-in form is available anonymously', async t => {
   const offline = await send('/login', 'POST', form, newCode());
   assert.equal(offline.status, 503);
   assert.ok(!offline.headers['set-cookie']);
+});
+
+test('expired offers are rejected before upgrade', async t => {
+  const { connect } = await fixture(t);
+  await assert.rejects(connect(undefined,-180000), /403/);
 });
 
 test('a link with a different signing key cannot receive a sign-in request', async t => {
