@@ -10,6 +10,7 @@ import { createDailyWordService, dailyWordOptionsFromEnv } from './wordle-daily.
 import { createMetricsServer, createPageViews, isArcadeGamePath } from './page-views.js';
 import { serveShorepact, shorepactRooms } from './shorepact.js';
 import { createSignaling } from './signaling.js';
+import { createDashboard } from './dashboard.js';
 import { createEditApi } from './edit-api.js';
 import { createArcadeApi } from './arcade-api.js';
 
@@ -134,6 +135,9 @@ const RATE_LIMITS = {
   arcadeAuth: { max: 8, windowMs: 60_000 },
   static: { max: 600, windowMs: 60_000 },   // one visit is ~70 requests (fonts, plates, tiles); 75 cut real visitors off
   rtc: { max: 20, windowMs: 60_000 },
+  dashboard: { max: 240, windowMs: 60_000 },
+  dashboardLogin: { max: 8, windowMs: 60_000 },
+  dashboardLink: { max: 24, windowMs: 60_000 },
 };
 
 function securityHeaders(overrides = {}) {
@@ -772,7 +776,12 @@ export function createPrismetServer({ feed, signaling, debt, arcade, wordle, pag
     ...dailyWordOptionsFromEnv(process.env),
     onFallback: ({ date, code }) => console.warn(`Daily word: first source failed (${code}); served ${date} from the second source.`),
   });
-  const server = createServer((req, res) => routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews));
+  const dashboard = createDashboard({rateLimited});
+  const server = createServer((req, res) => {
+    // Private responses must never pass through public CORS or static-file handling.
+    if (req.url === '/dashboard' || req.url?.startsWith('/dashboard/')) return dashboard.handle(req,res);
+    return routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews);
+  });
 
   // Stateless WebRTC signaling sibling route — /rtc — alongside the HTTP handling
   // above. No table, no row, no persisted game state (universal-room-system
@@ -786,6 +795,7 @@ export function createPrismetServer({ feed, signaling, debt, arcade, wordle, pag
       socket.destroy();
       return;
     }
+    if (pathname === '/dashboard/link') return dashboard.upgrade(req, socket, head);
     if (pathname === '/shorepact/play/socket') return rooms.upgrade(req, socket, head);
     if (pathname !== '/rtc') {
       socket.destroy();
@@ -793,7 +803,7 @@ export function createPrismetServer({ feed, signaling, debt, arcade, wordle, pag
     }
     rtcSignaling.handleUpgrade(req, socket, head);
   });
-  server.on('close', () => { rooms.close(); rtcSignaling.close(); });
+  server.on('close', () => { dashboard.close(); rooms.close(); rtcSignaling.close(); });
   server.rtcSignaling = rtcSignaling;
 
   return server;
