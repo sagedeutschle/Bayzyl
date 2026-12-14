@@ -1,5 +1,5 @@
 import {mount} from './scene/overview.js';
-import {games,sectors,gamesAt,bayFor,resumeKey} from './directory.js';
+import {games,sectors,gamesAt,resumeKey} from './directory.js';
 import {createStationSound,casinoPlay,createCasino,connect} from './casino.js';
 import {pictures} from './images.js';
 
@@ -79,7 +79,10 @@ function launch(id){
   else if(embedded)window.parent.postMessage({type:'prismet-arcade',id},location.origin);
   else location.assign(game?.href||'/arcade/library.html');
 }
-el('library').onclick=()=>launch('library');
+if(location.protocol==='file:'&&!link&&!embedded){
+  el('library').textContent='Arcade';
+  el('library').onclick=()=>{walk('atrium');casino.openArcade()};
+}else el('library').onclick=()=>launch('library');
 function hide(){
   menu.close();overview?.live(false);casino.close();root.hidden=lobby.hidden=true;
   sound.show('');
@@ -94,21 +97,6 @@ function walk(id,table){
   if(table)casino.table(table);
   scrollTo(0,0);
 }
-function district(d){
-  const list=open(d.name,d.color);
-  for(const g of d.games){
-    const row=node('div','game');
-    const play=button(g.title,()=>launch(g.id),'play');play.dataset.play=g.id;
-    play.prepend(art(g));play.append(node('span','go','Play'));
-    row.append(play);
-    if(gl){
-      const visit=button('Walk',()=>walk(bayFor(g.id)),'visit');
-      visit.dataset.walk=g.id;visit.setAttribute('aria-label','Walk to '+g.title);
-      row.append(visit);
-    }
-    list.append(row);
-  }
-}
 const names={atrium:'Casino floor',orrery:'Orrery',gardens:'Gardens',reef:'Aquarium',club:'Jazz club'};
 function explore(){
   const list=open('Casino');
@@ -116,6 +104,11 @@ function explore(){
   if(gl)for(const [k,title] of Object.entries(names)){
     direct.append(button(title,()=>walk(k)));
   }
+  direct.prepend(button('Prismet Arcade',()=>{
+    menu.close();
+    if(lobby.hidden)walk('atrium');
+    casino.openArcade();
+  }));
   if(link)direct.append(button('Practice tables',()=>launch('casino')));
   list.append(direct);
   if(gl&&!lobby.hidden){
@@ -145,26 +138,32 @@ lobby.addEventListener('click',e=>{
   e.preventDefault();
   if(a.matches('[data-bay]')){
     const {bay}=a.dataset,items=gamesAt(bay);
-    if(items.length===1)launch(items[0].id);
-    else district({name:sectors.find(d=>d.id===bay).name,games:items});
+    if(items.length===1)casino.openArcade(items[0].id,true);
+    else casino.openArcade(items[0].id);
   }else if(a.matches('.sv-fly'))explore();
   else if(a.getAttribute('href')==='#station')home();
 },true);
 window.addEventListener('hashchange',()=>{if(location.hash==='#station'){home();history.replaceState(null,'',location.pathname+location.search)}});
 window.addEventListener('keydown',e=>{
-  if(!menu.open&&e.code==='KeyE'&&!e.repeat&&!lobby.hidden&&!lobby.querySelector('.cs-at-table')){
+  if(!document.querySelector('dialog[open]')&&e.code==='KeyE'&&!e.repeat&&!lobby.hidden&&!lobby.querySelector('.cs-at-table,.pa-active')){
     const btn=lobby.querySelector('[data-bay]:not([hidden])');
     if(btn){e.preventDefault();btn.click()}
   }
 },true);
 function addWing(d,i){
   const central=d.id==='casino';
-  const b=button('',()=>central?explore():district(d),'wing');
+  const b=button('',event=>{
+    const seat=event.target.closest('[data-seat]');
+    walk('atrium');
+    if(!central)casino.openArcade(seat?.dataset.seat||d.games[0].id,!!seat);
+  },'wing');
   b.dataset.wing=d.id;b.style.setProperty('--t',d.color);
   b.style.setProperty('--i',i%3);b.classList.add(central?'central':i>2?'right':'left');
   const title=node('strong','',d.name);
   if(!central){
-    const group=node('span','thumbs');d.games.forEach(g=>group.append(art(g)));
+    const group=node('span','thumbs');d.games.forEach(g=>{
+      const tile=art(g);tile.dataset.seat=g.id;tile.title=g.title;group.append(tile);
+    });
     b.append(node('span','kind',d.kind),title,group);
   }else b.append(node('span','suit','♠'),title);
   b.onpointerenter=()=>overview?.hover(d.id);b.onpointerleave=()=>overview?.hover(null);

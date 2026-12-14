@@ -1,12 +1,18 @@
 # Arcade station
 
-The player starts at the fixed overview. Street View is the other camera mode. The casino and scenic excursions use first-person seats. There is no free-flight control. On touch devices, the left stick moves and swiping looks around. Sprint toggles and Jump acts once. On keyboards use WASD, the mouse or arrow keys, Shift, Space and E. R resets the current walk.
+Drag or use the arrow keys to orbit and tilt. Scroll or pinch to zoom. The underside, lower deck, train, label toggle and reset controls work from the overview. Street View switches to first person. The casino and scenic excursions use first-person seats. There is no free-flight control. On touch devices, the left stick moves and swiping looks around. Sprint toggles and Jump acts once. On keyboards use WASD, the mouse or arrow keys, Shift, Space and E. R resets the current walk.
 
 ## Destinations
 
 The six district names and 11 side bays come from `scene/street-map.js` and `directory.js`. The latter maps the existing catalog IDs to 17 rooms. Game cards and 3D screens share the original SVGs. The web front door remains `/arcade`. Game links keep `/arcade/<id>`, with search, favorites, daily shortcuts, saved sessions and lenses at `/arcade/library.html`.
 
-The native page passes only an allowed game ID or a supported navigation action to the host. WebKit accepts a string via the arcade message handler. The Android host checks same-origin messages and their frame. Mac uses the local Settler Scramble board adapter. Keep play chips, mix settings and match state separate from existing game and account data. The renderer contains no dashboard client or service integration.
+The native page passes only an allowed game ID or a supported navigation action to the host. WebKit accepts a string via the arcade message handler. The Android host checks same-origin messages and their frame. All station seats including Settler Scramble stay in the local page. Library navigation still reaches the host. Keep play chips, mix settings and match state separate from existing game and account data. The renderer contains no dashboard client or service integration.
+
+## Playing in the station
+
+Choose a district to face its first game. The thumbnail and rooftop sign take you to a specific seat. The casino has an Arcade entrance. Move along the rail with its arrows or select a game directly. Escape goes back one step. Progress is local to this player under `prismet.arcade.cabinet.v1.*`. The Library keeps its original routes, saves, daily modes and favorites. Nine-by-nine Go is exclusive to the station.
+
+`salon.js` owns the lineup. `gallery.js` borrows the floor renderer and camera canvas until the player leaves. Keep direct ray picking in sync with the keyboard grid. The other surfaces use the projected corners of their table or screen to place the interactive board. `salon.cjs` bundles the shared controllers with the game engines. `move-sound.js` maps accepted moves to cues. The score and effects use the station mixer. Test with reduced motion, WebGL disabled and sound muted as well as the default settings.
 
 ## Building
 
@@ -20,14 +26,18 @@ node ../../prismet-site/build.mjs
 
 The first build bundles the local, network-independent native page in `PrismetStation.html`. It also updates the four web files beneath `prismet-site/pages`. The site ships those generated files, so a normal site build does not require the rendering toolchain. The web server keeps its existing external-script policy.
 
+For a private dashboard candidate, run `node salon.cjs /absolute/path/to/company-site/network` here and rebuild its `network/scene/build.sh` with the same Three.js and esbuild versions. The generated module is local to the dashboard. It makes no network requests.
+
 For the native candidates, copy the native HTML to the Apple shared NativeHome resource, import it with the Android station importer, then rebuild both. Do not copy development probes or use a hosted dashboard page. For changes to the browser Settler Scramble board, check both its renderer and its native fallback.
 
 ## Checking the result
 
-Run the site server with its site folder pointing at the new dist build. Bind the test instance to 127.0.0.1 port 49714. Run `npm test` with a Playwright Chromium installation, or set CHROMIUM to a headless Chromium executable. To exercise the native page in addition to the room geometry, run `node walk.test.mjs --standalone`. Test captures are written under the ignored qa directory.
+Run the site server with its site folder pointing at the new dist build. Use an available loopback port and set ARC_BASE to the complete local /arcade URL. The default is http://127.0.0.1:49714/arcade. Run `npm test` with a Playwright Chromium installation, or set CHROMIUM to a headless Chromium executable. To exercise the native page in addition to the room geometry, run `node walk.test.mjs --standalone`. Test captures are written under the ignored qa directory.
 
 - `walk.test.mjs` checks entrances, cabinet clearances, return paths, lift movement and the casino in a headless browser.
-- `launch.test.mjs web casino mac` checks the live local routes, return from a walk-up game, 22 tables, tours and the Mac fallback.
+- `launch.test.mjs web casino mac` checks the 21 in-world games, web Library routes, 22 tables, tours and the Mac Library handoff.
+- `node orbit.test.mjs` checks the packaged camera and touch controls.
+- `node --test go.test.mjs sound.test.mjs` checks Go rules, bots and cues across 21 games.
 - `settlers.test.mjs` checks 18 seeded matches, save round trips, all 11 dice sums and 36 ordered pairs.
 
 The tests do not certify a device build, platform content ratings, signing or a store release.

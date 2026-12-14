@@ -3,6 +3,7 @@
 const {readFileSync:read,writeFileSync:write}=require('node:fs');
 const {join,resolve}=require('node:path');
 const esbuild=require('esbuild');
+const {cabinetPlugin,cabinetCSS}=require('./salon.cjs');
 process.chdir(__dirname);
 const out=resolve(process.argv[2]||'.'),pages='../../prismet-site/pages';
 const load=p=>read(p,'utf8');
@@ -12,7 +13,7 @@ const font='BarlowCondensed-ExtraBold.ttf';
 const pack=async native=>{
   const target=['safari16.4','chrome110','firefox117'];
   const stencil=load('station.html');
-  const rules=load('base.css')+load('station.css')+(native?load('settlers.css'):'');
+  const rules=load('base.css')+load('station.css')+cabinetCSS()+(native?load('settlers.css'):'');
   const {code:css}=esbuild.transformSync(rules,{loader:'css',minify:true,target});
   const art={};
   const catalog=await import(pages+'/arcade/catalog.js');
@@ -27,7 +28,10 @@ const pack=async native=>{
     entry+="\nimport engine from '../../prismet-site/pages/arcade/games/catan.js';\n"+render[0]+'\n'+load('player.js');
   }
   const result=await esbuild.build({nodePaths:(process.env.NODE_PATH||'').split(':').filter(Boolean),stdin:{contents:entry,resolveDir:process.cwd()},write:false,bundle:true,format:'iife',minify:true,target,
-    plugins:[{name:'art',setup(build){
+    // On the web, name the pavilion's per-instance transform explicitly.
+    // A minified expression like H.local looks like a LAN hostname.
+    ...(!native?{mangleProps:/^local$/,mangleCache:{local:'localMatrix'}}:{}),
+    plugins:[cabinetPlugin(catalog.catalog),{name:'art',setup(build){
       build.onResolve({filter:/^\.\/images\.js$/},()=>({path:'images',namespace:'assets'}));
       build.onLoad({filter:/.*/,namespace:'assets'},()=>({contents:'export const art='+JSON.stringify(art)+',pictures='+JSON.stringify(pictures)+';'}));
     }}]});

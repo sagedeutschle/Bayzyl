@@ -430,6 +430,15 @@ export function casino(root,getArt,stores){
     start();
   }
   return {
+    arcade(){
+      if(!active||flight||tour||seat||lost)return null;
+      drive.stop();active=false;resize.disconnect();previous=0;
+      cancelAnimationFrame(raf);raf=0;
+      return {gpu,canvas,release(){
+        if(lost||!room?.isConnected)return;
+        active=true;dirty=true;previous=0;resize.observe(room);fit();start();
+      }};
+    },
     rideLift(){if(walking&&!seat){path.ride(current);start();}},
     refresh(){dirty=true;start();},
     sync(id,mode=''){

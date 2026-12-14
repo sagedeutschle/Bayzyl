@@ -447,3 +447,18 @@ button.playing-card { cursor:pointer; }
 
 /* Arcade performs a full handoff between WebGL and the game document. */
 @view-transition { navigation: none; }
+.pa-audio{position:relative;display:flex;align-items:center;gap:5px}
+.pa-audio .st-audio{display:flex;border-radius:8px;background:#0d162c;border:1px solid #959eb5;overflow:hidden}
+.pa-audio .st-audio button{background:#0d162c;color:#ecf9ff;display:flex;align-items:center;gap:6px;justify-content:center;cursor:pointer;min-height:38px;min-width:38px;border:0;font:600 13px system-ui;padding:0 10px}
+.pa-audio .st-audio button+button{border-left:1px solid #395375}
+.pa-audio .st-audio svg{width:18px;height:18px;stroke:currentColor;stroke-linecap:round;stroke-width:1.8;fill:none}
+.pa-audio .st-audio button:hover,.pa-audio .st-audio button[aria-pressed=true]{background:#19364d;color:#aefff3}
+.pa-audio .st-audio button:focus-visible{outline:2px solid white;outline-offset:-3px}
+.pa-audio #station-levels[hidden]{display:none!important}
+.pa-audio #station-levels{z-index:20;position:absolute;inset:auto auto auto 0;top:calc(100% + 6px);display:grid;grid-template-columns:auto;gap:10px;width:min(302px,84vw);background:#0a1026f7;color:#eff8ff;border:1px solid #7a87af;padding:12px;border-radius:10px;margin:0;box-shadow:0 9px 44px #03051788}
+.pa-audio #station-levels label{display:grid;grid-template-columns:74px 1fr 36px;gap:7px;align-items:center;font:600 13px system-ui}
+.pa-audio #station-levels input{width:100%;min-width:0;accent-color:#64e3d9}
+.pa-audio #station-levels output{text-align:right;font:500 12px monospace}
+.pa-place .pa-audio #station-levels{left:auto;right:0}
+.pa-place .pa-audio .st-audio span{display:none}
+.game-actions+.pa-audio{margin:10px 0}
