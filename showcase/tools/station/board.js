@@ -36,11 +36,15 @@ export function playBoard(host,gameID,fx,world){
     clearTimeout(timer);fx.cancel();save.state=history.pop();commit();render();fx.play('back');
   });
   const reset=button('New game',()=>{
-    if(replace.hidden){replace.hidden=false;keep.focus();}
+    if(!replace.hidden)return;
+    // Freeze the clock and pending bot turn without changing the saved board.
+    clearTimeout(timer);wrap.inert=true;replace.hidden=false;keep.focus();
   });
-  const replace=element('div','pa-confirm'),keep=button('Keep playing',()=>{replace.hidden=true;reset.focus();});
+  const replace=element('div','pa-confirm'),keep=button('Keep playing',()=>{
+    replace.hidden=true;wrap.inert=false;reset.focus();schedule();
+  });
   replace.hidden=true;replace.append('Replace this board?',keep,button('Replace',()=>{
-    clearTimeout(timer);fx.cancel();replace.hidden=true;save.state=fresh();
+    clearTimeout(timer);fx.cancel();replace.hidden=true;wrap.inert=false;save.state=fresh();
     flag=false;history.length=0;previousView=null;commit();render();fx.play('coin');board.focus({preventScroll:true});
   }));
   undo.hidden=['snake','minesweeper'].includes(gameID);
@@ -62,7 +66,7 @@ export function playBoard(host,gameID,fx,world){
   }
   function schedule(){
     clearTimeout(timer);
-    if(document.hidden||closed)return;
+    if(document.hidden||closed||!replace.hidden)return;
     if(botPending())timer=setTimeout(()=>act({type:'bot'},true),360);
     else if(engine.tickMs&&engine.status(save.state)==='playing'){
       const interval=engine.tickMs(save.state);
@@ -70,7 +74,7 @@ export function playBoard(host,gameID,fx,world){
     }
   }
   function act(action,automatic=false){
-    if(closed||(!automatic&&botPending()&&!['mode','difficulty'].includes(action.type)))return;
+    if(closed||!replace.hidden||(!automatic&&botPending()&&!['mode','difficulty'].includes(action.type)))return;
     const before=save.state;
     if(gameID!=='2048'&&engine.status(before)!=='playing'&&!['mode','difficulty'].includes(action.type))return;
     const after=engine.apply(before,action);
@@ -187,6 +191,7 @@ export function playBoard(host,gameID,fx,world){
   function keydown(e){
     if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea,select')||e.defaultPrevented)return;
     if(e.key==='Escape'&&!replace.hidden){e.preventDefault();keep.click();return;}
+    if(!replace.hidden)return;
     if(e.key==='Enter'&&e.target.closest('button,summary,[role=button]'))return;
     if(world&&e.target===board&&world.key?.(e))return;
     const direction=Object.hasOwn(directions,e.key)?directions[e.key]:null;
@@ -213,6 +218,7 @@ export function playBoard(host,gameID,fx,world){
   }
   document.addEventListener('visibilitychange',visibility);
   world?.surface(wrap, (index,right)=>{
+    if(!replace.hidden)return;
     const el=board.querySelector('[data-grid-index="'+index+'"],[data-cell="'+index+'"]');
     if(!el||el.disabled)return;
     if(right&&gameID==='minesweeper')act({type:'flag',index});

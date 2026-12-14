@@ -39,6 +39,31 @@ async function playing(id){
   assert.equal(await q('.pa-place.pa-flat').count(),0);
   assert.equal(await q('canvas[data-view="arcade-'+id+'"]').count(),1);
 }
+async function snakePrompt(){
+  const key='prismet.arcade.cabinet.v1.snake';
+  const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  const press=name=>q('.pa-console').getByRole('button',{name,exact:true}).click();
+  await press('Start');await press('New game');
+  const running=await read();
+  assert.equal(running.running,true);
+  await p.keyboard.press('ArrowUp');
+  await p.waitForTimeout(2800);
+  assert.deepEqual(await read(),running,'time and turns must stop while choosing');
+  await press('Keep playing');
+  await p.waitForFunction(([k,head])=>JSON.parse(localStorage.getItem(k)).body[0]!==head,[key,running.body[0]]);
+  await press('Pause');await press('New game');
+  const paused=await read();
+  assert.equal(paused.running,false);
+  await p.keyboard.press('Escape');
+  await q('.pa-confirm').waitFor({state:'hidden'});
+  await p.waitForTimeout(470);
+  assert.deepEqual(await read(),paused,'cancel must not start a paused game');
+  await press('New game');await press('Replace');
+  const fresh=await read();
+  assert.equal(fresh.running,false);assert.equal(fresh.phase,'playing');
+  assert.deepEqual(fresh.body,[104,103,102]);
+  console.log('PASS Snake confirmation, resume, paused Escape and replacement');
+}
 async function arcade(){
   await station();
   const wings=await q('.wing:not(.central)').evaluateAll(list=>list.map(w=>({
@@ -65,6 +90,7 @@ async function arcade(){
   assert.deepEqual(rail.slice().sort(),[...titles.keys()].sort());
   for(const id of rail){
     await click('.pa-choice[data-play="'+id+'"]');await playing(id);
+    if(id==='snake')await snakePrompt();
     assert.equal(p.url(),base);
     console.log('in-world',id);
     await click('.pa-back');await browse(id);
@@ -144,6 +170,9 @@ async function mac(){
   console.log('PASS packaged station keeps Settlers in-world and posts Library to host');
 }
 try{
+  if(process.argv.includes('prompt')){
+    await station();await click('[data-seat=snake]');await playing('snake');await snakePrompt();
+  }
   if(process.argv.includes('web')){await arcade();await library();}
   if(process.argv.includes('casino'))await casino();
   if(process.argv.includes('mac'))await mac();
