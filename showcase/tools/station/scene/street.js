@@ -1,4 +1,3 @@
-import {stadium} from '../stadium.js';
 import {hosts} from './hosts.js';
 import {minimap} from './minimap.js';
 import {gamesAt,bays} from '../directory.js';
@@ -81,7 +80,7 @@ export function street(parent,stores,tables,landmarks,deck){
       link.hidden=!hall;
       if(hall){
         const games=gamesAt(hall.id);
-        link.textContent=games.length===1&&!(stadium&&hall.id==='projects')?'Play '+games[0].title:'Choose game';
+        link.textContent=games.length===1?'Play '+games[0].title:'Choose game';
         link.dataset.bay=hall.id;
       }
     }

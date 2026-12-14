@@ -74,10 +74,11 @@ async function arcade(){
   assert.deepEqual(seats.filter(id=>id!=='go').sort(),games.map(g=>g.id).sort());
   for(const {id,seats:[first]} of wings){
     await choose(id);
-    if(id==='projects'){
+    const game={projects:'Gravball',products:'Slipstream',money:'Prism Shift'}[id];
+    if(game){
       const chooser=q('#menu[open] #choices');
-      await chooser.getByRole('button',{name:'Gravball',exact:true}).waitFor();
-      assert.equal(await chooser.getByRole('button').count(),4);
+      await chooser.getByRole('button',{name:game,exact:true}).waitFor();
+      assert.equal(await chooser.getByRole('button').count(),wings.find(w=>w.id===id).seats.length+1);
       await chooser.getByRole('button',{name:titles.get(first),exact:true}).click();
       await playing(first);await click('.pa-back');
     }
@@ -87,6 +88,7 @@ async function arcade(){
   await click('[data-seat=chess]');await playing('chess');await shot('chess');
   await click('.pa-back');await browse('chess');
   const rail=await q('.pa-choice').evaluateAll(list=>list.map(b=>b.dataset.play));
+  assert.deepEqual((await q('.pa-rail [data-launch]').allTextContents()).sort(),['Gravball','Prism Shift','Slipstream']);
   assert.deepEqual(rail.slice().sort(),[...titles.keys()].sort());
   for(const id of rail){
     await click('.pa-choice[data-play="'+id+'"]');await playing(id);
@@ -127,7 +129,7 @@ async function library(){
   },base);
   const embedded=p.frameLocator('iframe');
   await embedded.locator('#model[data-view=overview]').waitFor();
-  assert.equal(await embedded.locator('[data-launch=gravball]').count(),0);
+  assert.equal(await embedded.locator('[data-launch]').count(),0);
   await embedded.locator('#library').click();
   await p.waitForFunction(()=>window.messages.length>0);
   assert.deepEqual(await p.evaluate(()=>window.messages),[{type:'prismet-arcade',id:'library'}]);

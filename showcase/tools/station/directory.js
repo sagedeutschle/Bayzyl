@@ -1,8 +1,9 @@
 import {catalog} from '../../prismet-site/pages/arcade/catalog.js';
 import {addresses,globalXZ} from './scene/street-map.js';
 import {art} from './images.js';
+import {webCabinets} from './stadium.js';
 
-export const games=catalog.filter(g=>g.category!=='Lenses').map(g=>({...g,image:art[g.id]}));
+export const games=catalog.filter(g=>g.category!=='Lenses').map(g=>({...g,image:art[g.id]})).concat(webCabinets);
 const gameByID=new Map(games.map(g=>[g.id,g]));
 // The eleven smaller bays run south to north on the port and starboard sides.
 const tenants=[
@@ -19,6 +20,8 @@ const rooms={
   money:['minesweeper'],agents:['chess','checkers'],machines:['sea-battle','crazy-8'],
   ...Object.fromEntries(tenants.map(([id,g])=>[id,[g]]))
 };
+export const bayFor=game=>Object.keys(rooms).find(id=>rooms[id].includes(game));
+for(const game of webCabinets)rooms[bayFor(game.beside)].push(game.id);
 export const gamesAt=id=>rooms[id].map(g=>gameByID.get(g));
 const wings=[
   ['projects','Creation','shift','cube'],['marketing','Words & lines','weave','glyph'],
@@ -30,7 +33,6 @@ export const sectors=wings.map(([id,kind,...shops])=>{
   const {name,accent}=places.find(b=>b.id===id);
   return {id,name,kind,color:'#'+accent.toString(16).padStart(6,'0'),games:[id,...shops].flatMap(gamesAt)};
 });
-export const bayFor=game=>Object.keys(rooms).find(id=>rooms[id].includes(game));
 export const resumeKey='prismet.arcade.station.resume.v1';
 export function arrival(key,starts,entry){
   if(key==='resume'){

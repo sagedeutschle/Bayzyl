@@ -1,4 +1,4 @@
-import {stadium,playGravball} from './stadium.js';
+import {webCabinets} from './stadium.js';
 import {catalog} from '../../prismet-site/pages/arcade/catalog.js';
 import {arcadeEffects} from '../../prismet-site/pages/arcade/effects.js';
 import {playBoard} from 'play-board';
@@ -33,9 +33,10 @@ export function open(room,lease,sound,exit,which,seat=false){
     const b=control('pa-key pa-choice',title,()=>enter(i));b.dataset.play=id;
     b.style.setProperty('--light',accent);rail.append(b);
     // Keep the cabinet indexes aligned with the 3D gallery meshes.
-    if(stadium&&id==='brick-bench'){
-      const arena=control('pa-key','Gravball',playGravball);
-      arena.dataset.launch='gravball';rail.append(arena);
+    const extra=webCabinets.find(g=>g.beside===id);
+    if(extra){
+      const arena=control('pa-key',extra.title,()=>location.assign(extra.href));
+      arena.dataset.launch=extra.id;rail.append(arena);
     }
     return b;
   });

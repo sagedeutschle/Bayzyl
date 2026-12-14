@@ -1,5 +1,5 @@
 // Offline scene contract. Reads the selected checkout, writes only ./walk-arcade/.
-// Run with node walk.test.mjs [--standalone].
+// Run with node walk.test.mjs [--standalone] or node walk.test.mjs --web.
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -7,7 +7,8 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const esbuild=require('esbuild');
 const {chromium}=require('playwright');
-const station=import.meta.dirname,output=join(station,'qa','walk-arcade');
+const web=process.argv.includes('--web');
+const station=import.meta.dirname,output=join(station,'qa',web?'walk-web':'walk-arcade');
 const standalone=process.argv.includes('--standalone');
 await mkdir(output,{recursive:true});
 const source=file=>readFile(join(station,file),'utf8');
@@ -66,9 +67,10 @@ try{
   page.on('pageerror',e=>errors.push(String(e.stack||e)));
   await page.route('**/*',r=>r.abort());
   await page.setContent('<div id="hud"><strong class="sv-place"></strong><button class="sv-open"></button><button class="sv-ride"></button><button class="sv-plan"><canvas width="512" height="512"></canvas></button></div>');
+  if(web)await page.evaluate(()=>{document.body.id='station';document.body.dataset.stadium='';});
   await page.addScriptTag({path:bundle});
   if(!await page.evaluate(()=>!!window.api))throw Error(errors.join('\n')||'Failed to construct street');
-  const report=await page.evaluate(checkStation);
+  const report=await page.evaluate(checkStation,web);
   if(standalone&&report.errors.length===0){
     await page.close();
     const html=await readFile(join(output,'../../PrismetStation.html'));
@@ -112,7 +114,7 @@ try{
   throw e;
 }finally{await browser.close();}
 
-function checkStation(){
+function checkStation(web){
   const {T,resumeKey,city,parent,room,camera,see,games,gamesAt,bays,bayFor,sectors,arrival,starts,deck,areaAt,travel,globalXZ,inside,local,entry,gate,lane,tables,landmarks}=window.api;
   const {plots,canStep}=city,rooms=[],errors=[],summary={},casino={};
   const test=(ok,message)=>{if(!ok)errors.push(message);return !!ok;};
@@ -135,7 +137,12 @@ function checkStation(){
     return null;
   }
   test(plots.length===17&&uniq(plots.map(b=>b.id))===17,'Need 17 distinct hall IDs');
-  test(uniq(allIds)===20&&games.length===20,'Need 20 distinct games');
+  const expected=web?23:20;
+  test(uniq(allIds)===expected&&games.length===expected,'Need '+expected+' distinct games');
+  for(const [id,wing] of [['gravball','projects'],['slipstream','products'],['prism-shift','money']]){
+    test(bayFor(id)===(web?wing:undefined),id+' platform or location mismatch');
+  }
+  test(bayFor('sliding-15')==='shift','Sliding-15 bay must keep its own ID');
   test(same(sectors.flatMap(s=>s.games.map(g=>g.id)),allIds),'Directory sectors disagree with catalog');
   test(tables.length===22,'Expected 22 casino tables');
   test(canStep(entry[0],entry[2]),'Street entry blocked');
@@ -253,7 +260,7 @@ function checkStation(){
   test(same(cabinetIds,allIds),'Catalog and cabinet IDs differ');
   let present=[];
   parent.traverse(node=>{if(node.name.startsWith('cabinet:'))present.push(node.name.slice(8));});
-  test(same(present,allIds),'Rendered cabinets differ from the 20 games');
+  test(same(present,allIds),'Rendered cabinets do not match the game list');
   const route=[...entry],stops=[
     [0,gate-1,'street'],[0,gate+1,'atrium'],[0,18,'atrium'],[0,33,'orrery'],[0,46,'orrery'],
     [-18.1,46,'club'],[-31,46,'club'],[0,46,'orrery'],[18.1,46,'gardens'],[33,46,'gardens'],

@@ -1,4 +1,4 @@
-import {stadium,playGravball} from './stadium.js';
+import {webCabinets} from './stadium.js';
 import {mount} from './scene/overview.js';
 import {games,sectors,gamesAt,resumeKey} from './directory.js';
 import {createStationSound,casinoPlay,createCasino,connect} from './casino.js';
@@ -133,15 +133,17 @@ function explore(){
   }
   list.append(tables);
 }
-function foundry(items){
-  const list=open('Foundry','#58caff');
+function chooseCabinet(wing,items){
+  const list=open(wing.name,wing.color);
   const choices=node('div','direct');
-  choices.append(button('Gravball',()=>{saveLocation();playGravball()}));
-  for(const game of items)choices.append(button(game.title,()=>{
-    menu.close();
-    if(lobby.hidden)walk('atrium');
-    casino.openArcade(game.id,true);
-  }));
+  for(const game of items){
+    if(webCabinets.includes(game))choices.prepend(button(game.title,()=>launch(game.id)));
+    else choices.append(button(game.title,()=>{
+      menu.close();
+      if(lobby.hidden)walk('atrium');
+      casino.openArcade(game.id,true);
+    }));
+  }
   list.append(choices);
 }
 lobby.addEventListener('click',e=>{
@@ -150,8 +152,8 @@ lobby.addEventListener('click',e=>{
   e.preventDefault();
   if(a.matches('[data-bay]')){
     const {bay}=a.dataset,items=gamesAt(bay);
-    if(stadium&&bay==='projects'){
-      foundry(items);
+    if(items.some(g=>webCabinets.includes(g))){
+      chooseCabinet(sectors.find(d=>d.id===bay),items);
     }else if(items.length===1)casino.openArcade(items[0].id,true);
     else casino.openArcade(items[0].id);
   }else if(a.matches('.sv-fly'))explore();
@@ -166,10 +168,11 @@ window.addEventListener('keydown',e=>{
 },true);
 function addWing(d,i){
   const central=d.id==='casino';
+  const extra=d.games?.find(g=>webCabinets.includes(g));
   const b=button('',event=>{
-    if(stadium&&event.target.closest('[data-launch="gravball"]'))return playGravball();
+    if(extra&&event.target.closest('[data-launch]'))return launch(extra.id);
     const seat=event.target.closest('[data-seat]');
-    if(stadium&&d.id==='projects'&&!seat)return foundry(d.games);
+    if(extra&&!seat)return chooseCabinet(d,d.games);
     walk('atrium');
     if(!central)casino.openArcade(seat?.dataset.seat||d.games[0].id,!!seat);
   },'wing');
@@ -178,15 +181,16 @@ function addWing(d,i){
   const title=node('strong','',d.name);
   if(!central){
     const group=node('span','thumbs');d.games.forEach(g=>{
+      if(g===extra)return;
       const tile=art(g);tile.dataset.seat=g.id;tile.title=g.title;group.append(tile);
     });
     const kind=node('span','kind',d.kind);
-    if(stadium&&d.id==='projects'){
-      b.setAttribute('aria-label','Foundry · Choose Gravball or another game');
+    if(extra){
+      b.setAttribute('aria-label',d.name+' · Choose '+extra.title+' or another game');
       b.setAttribute('aria-haspopup','dialog');
-      const tile=art({image:'/arcade/art/gravball.svg'});
-      tile.alt=tile.title='Gravball';tile.dataset.launch='gravball';group.prepend(tile);
-      kind.textContent='Play Gravball';kind.dataset.launch='gravball';
+      const tile=art(extra);
+      tile.alt=tile.title=extra.title;tile.dataset.launch=extra.id;group.prepend(tile);
+      kind.textContent='Play '+extra.title;kind.dataset.launch=extra.id;
     }
     b.append(kind,title,group);
   }else b.append(node('span','suit','♠'),title);

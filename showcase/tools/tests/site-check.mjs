@@ -193,9 +193,16 @@ for (const [w, h, dpr] of SIZES) {
       check(`arcade @${w}: the star removes it again`, c.shown === 0 && c.favorites === 0);
       await page.fill('#facet-search', 'cube');
       const filtered = await page.evaluate(() => ({ visible: [...document.querySelectorAll('#facet-library .facet-card')].filter((n) => !n.hidden).map((n) => n.dataset.card), count: document.getElementById('facet-count').textContent }));
-      check(`arcade @${w}: search narrows the library`, filtered.visible.join() === 'rubiks-cube' && filtered.count === '1 of 23 in the collection', `${filtered.visible.join()} "${filtered.count}"`);
+      check(`arcade @${w}: search narrows the library`, filtered.visible.join() === 'rubiks-cube' && filtered.count === '1 of 26 in the collection' && !await page.locator('.station-games').isVisible(), `${filtered.visible.join()} "${filtered.count}"`);
+      for (const [title,href] of [['Gravball','/arcade/gravball.html'],['Slipstream','/arcade/gravball.html#race'],['Prism Shift','/arcade/prism-shift.html']]) {
+        await page.fill('#facet-search',title);
+        const match = page.locator('.station-games a:visible');
+        check(`arcade @${w}: search finds ${title}`, await match.count() === 1 && await match.getAttribute('href') === href &&
+          await match.textContent() === title && await page.locator('#facet-count').textContent() === '1 of 26 in the collection' &&
+          !await page.locator('#facet-empty').isVisible());
+      }
       await page.click('#facet-clear');
-      check(`arcade @${w}: Clear restores the library`, (await cards()).all === 23 && await page.evaluate(() => document.getElementById('facet-search').value === '' && document.getElementById('facet-clear').hidden));
+      check(`arcade @${w}: Clear restores the library`, (await cards()).all === 23 && await page.locator('.station-games a:visible').count() === 3 && await page.evaluate(() => document.getElementById('facet-search').value === '' && document.getElementById('facet-clear').hidden));
     }
     if (url === 'arcade/rubiks-cube') {
       const scene = () => page.evaluate(() => ({ cubies: document.querySelectorAll('.cube .cubie, .cube-pivot .cubie').length, stickers: document.querySelectorAll('.cube-face.sticker').length, pivots: document.querySelectorAll('.cube-pivot').length, net: document.querySelectorAll('.cube-net .engine-cell').length, moves: document.getElementById('moves').textContent, art: document.getElementById('game-art')?.complete }));

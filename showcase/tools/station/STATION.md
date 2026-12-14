@@ -16,7 +16,9 @@ Reynard greets casino visitors. Mookie welcomes players on Arcade Row and accomp
 
 ## Playing in the station
 
-Choose a district to face its first game. The thumbnail and rooftop sign take you to a specific seat. The casino has an Arcade entrance. Move along the rail with its arrows or select a game directly. Escape goes back one step. Progress is local to this player under `prismet.arcade.cabinet.v1.*`. The Library keeps its original routes, saves, daily modes and favorites. Nine-by-nine Go is exclusive to the station.
+On the web, Foundry offers Gravball, Archive offers Slipstream, and Reactor offers Prism Shift. Open the district or walk inside and choose a game. All three also have shortcuts on the casino rail and in Library search. The map and the physical cabinets share their artwork. Their pages run on the same origin and use local play. Two players need a shared keyboard. Native and embedded pages retain the original destinations.
+
+The thumbnail and rooftop sign take you to a specific seat. The casino has an Arcade entrance. Move along the rail with its arrows or select a game directly. Escape goes back one step. Pending bot turns and timed moves stop while you confirm a new game. Progress is local to this player under `prismet.arcade.cabinet.v1.*`. The Library keeps its original routes, saves, daily modes and favorites. Nine-by-nine Go is exclusive to the station.
 
 `salon.js` owns the lineup. `gallery.js` borrows the floor renderer and camera canvas until the player leaves. Keep direct ray picking in sync with the keyboard grid. The other surfaces use the projected corners of their table or screen to place the interactive board. `salon.cjs` bundles the shared controllers with the game engines. `move-sound.js` maps accepted moves to cues. The score and effects use the station mixer. Test with reduced motion, WebGL disabled and sound muted as well as the default settings.
 
@@ -27,6 +29,9 @@ Use Node 26 and run these commands from this directory.
 ```sh
 npm install
 node build.cjs
+node ../gravball/build.cjs
+node ../prism-shift/build.cjs
+node walk.test.mjs --web
 node ../../prismet-site/build.mjs
 ```
 

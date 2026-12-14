@@ -58,9 +58,13 @@
 .iris i { position:absolute;inset:0;border-radius:50%;background:var(--wheel);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%);mask:radial-gradient(circle,transparent 36%,#000 38%);animation:iris-turn 54s linear infinite; }
 .iris::after { content:"";position:absolute;inset:36%;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 45%,transparent); }
 @keyframes iris-turn { to { transform:rotate(1turn); } }
-.library-intro { display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 14px; }
+.library-intro { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 14px; }
 .library-intro p { color:var(--ink-2);max-width:580px;font-size:1rem;line-height:1.5; }
 .library-intro a { flex:none;font-size:.84rem; }
+.station-games { display:flex;gap:6px;flex-wrap:wrap; }
+.station-games a { display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 11px 6px 6px;border:1px solid var(--hair);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none; }
+.station-games a:hover,.station-games a:focus-visible { border-color:var(--brass);background:var(--raised); }
+.station-games img { border-radius:7px; }
 .library-toolbar { display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--brass) 30%,var(--hair));background:var(--surface); }
 .library-toolbar label { font-size:.82rem;color:var(--ink-2); }
 .library-toolbar input { flex:1;min-width:180px;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:var(--ground);color:var(--ink);font:inherit; }
@@ -381,6 +385,8 @@ button.playing-card { cursor:pointer; }
  .library-brand h1 { font-size:2.1rem; }
  .iris { width:54px;height:54px; }
  .library-intro { flex-direction:column;align-items:flex-start;gap:4px; }
+ .station-games { width:100%; }
+ .station-games a { flex:1;flex-direction:column;gap:4px;padding:7px 1px;font-size:.78rem; }
  .library-intro p { font-size:.9rem; }
  .library-toolbar { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 12px; }
  .library-toolbar label { font-size:.78rem; }
