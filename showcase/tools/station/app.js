@@ -1,0 +1,206 @@
+import {mount} from './scene/overview.js';
+import {games,sectors,gamesAt,bayFor,resumeKey} from './directory.js';
+import {createStationSound,casinoPlay,createCasino,connect} from './casino.js';
+import {pictures} from './images.js';
+
+const el=id=>document.getElementById(id);
+const root=el('station'),lobby=el('casino'),map=el('model'),menu=el('menu');
+const link=window.webkit?.messageHandlers?.arcade,embedded=window.parent!==window;
+const store=new Map(),pins={},labels=new Map();
+const getArt=key=>{
+  if(!store.has(key)){
+    const img=new Image();img.src=pictures[key];
+    store.set(key,img.decode().then(()=>createImageBitmap(img)));
+  }
+  return store.get(key);
+};
+const sound=createStationSound(root,lobby);
+let route='',gl=true;
+const motion=matchMedia('(prefers-reduced-motion:reduce)');
+function pause(value){
+  document.body.classList.toggle('station-paused',value);
+  el('pause').textContent=value?'▶':'Ⅱ';
+  el('pause').setAttribute('aria-label',value?'Resume motion':'Pause motion');
+  overview?.motion(!value);
+  document.dispatchEvent(new Event('stationmotion'));
+}
+connect(sound,()=>route,pause);
+const casino=createCasino(lobby,getArt);
+const node=(tag,cls,text)=>{
+  const n=document.createElement(tag);n.className=cls;
+  if(text)n.textContent=text;
+  return n;
+};
+function button(text,click,cls=''){
+  const b=node('button',cls,text);b.type='button';
+  b.addEventListener('click',click);return b;
+}
+function art(g){
+  const img=node('img','tile');img.src=g.image;img.alt='';return img;
+}
+function open(title,color){
+  if(document.pointerLockElement)document.exitPointerLock();
+  window.dispatchEvent(new Event('blur'));
+  el('where').textContent=title;
+  menu.style.setProperty('--t',color||'#ffd685');
+  const contents=el('choices');contents.replaceChildren();
+  if(!menu.open)menu.showModal();
+  menu.scrollTop=0;el('close').focus();return contents;
+}
+el('close').onclick=()=>menu.close();
+menu.addEventListener('click',e=>{
+  if(e.target!==menu)return;
+  const b=menu.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)menu.close();
+});
+function saveLocation(){
+  try{
+    sessionStorage.removeItem(resumeKey);
+    if(!lobby.hidden){
+      const pose=casino.position();
+      if(pose&&Math.abs(pose[1]-1.67)<.001)sessionStorage.setItem(resumeKey,JSON.stringify(pose));
+    }
+  }catch{}
+}
+function launch(id){
+  const game=games.find(g=>g.id===id);
+  if(!game&&id!=='library'&&id!=='casino')return;
+  menu.close();
+  if(window.__arcadeMac&&id==='catan'&&window.playSettlers){
+    const old=route;
+    saveLocation();hide();el('settlers').hidden=false;
+    window.playSettlers(el('settlers'),()=>{
+      el('settlers').hidden=true;
+      if(old)walk('resume');else home();
+    });return;
+  }
+  saveLocation();
+  if(link)link.postMessage(id);
+  else if(embedded)window.parent.postMessage({type:'prismet-arcade',id},location.origin);
+  else location.assign(game?.href||'/arcade/library.html');
+}
+el('library').onclick=()=>launch('library');
+function hide(){
+  menu.close();overview?.live(false);casino.close();root.hidden=lobby.hidden=true;
+  sound.show('');
+}
+function home(){
+  hide();route='';root.hidden=false;
+  sound.show('station');overview?.live(true);
+}
+function walk(id,table){
+  hide();route=id;lobby.hidden=false;
+  sound.show('casino');casino.open();
+  if(table)casino.table(table);
+  scrollTo(0,0);
+}
+function district(d){
+  const list=open(d.name,d.color);
+  for(const g of d.games){
+    const row=node('div','game');
+    const play=button(g.title,()=>launch(g.id),'play');play.dataset.play=g.id;
+    play.prepend(art(g));play.append(node('span','go','Play'));
+    row.append(play);
+    if(gl){
+      const visit=button('Walk',()=>walk(bayFor(g.id)),'visit');
+      visit.dataset.walk=g.id;visit.setAttribute('aria-label','Walk to '+g.title);
+      row.append(visit);
+    }
+    list.append(row);
+  }
+}
+const names={atrium:'Casino floor',orrery:'Orrery',gardens:'Gardens',reef:'Aquarium',club:'Jazz club'};
+function explore(){
+  const list=open('Casino');
+  const direct=node('div','direct');
+  if(gl)for(const [k,title] of Object.entries(names)){
+    direct.append(button(title,()=>walk(k)));
+  }
+  if(link)direct.append(button('Practice tables',()=>launch('casino')));
+  list.append(direct);
+  if(gl&&!lobby.hidden){
+    const loc=lobby.querySelector('.cs-room')?.dataset.location;
+    if(Object.hasOwn(names,loc)){
+      const tour=node('div','direct');
+      for(const [key,name] of [['ride','Ride train'],['walk','Skywalk'],['shops','Shops']]){
+        tour.append(button(name,()=>{menu.close();casino.tour(key)}));
+      }
+      list.append(tour);
+    }
+  }
+  list.append(node('h3','','Tables · Play chips only'));
+  const tables=node('div','tables');
+  for(const g of casinoPlay.games){
+    const btn=button(g.title,()=>{
+      if(lobby.hidden||lobby.querySelector('.cs-room')?.dataset.location!=='atrium')walk('atrium',g.id);
+      else {menu.close();casino.table(g.id)}
+    });
+    btn.dataset.table=g.id;tables.append(btn);
+  }
+  list.append(tables);
+}
+lobby.addEventListener('click',e=>{
+  const a=e.target.closest('a,[data-bay]');
+  if(!a)return;
+  e.preventDefault();
+  if(a.matches('[data-bay]')){
+    const {bay}=a.dataset,items=gamesAt(bay);
+    if(items.length===1)launch(items[0].id);
+    else district({name:sectors.find(d=>d.id===bay).name,games:items});
+  }else if(a.matches('.sv-fly'))explore();
+  else if(a.getAttribute('href')==='#station')home();
+},true);
+window.addEventListener('hashchange',()=>{if(location.hash==='#station'){home();history.replaceState(null,'',location.pathname+location.search)}});
+window.addEventListener('keydown',e=>{
+  if(!menu.open&&e.code==='KeyE'&&!e.repeat&&!lobby.hidden&&!lobby.querySelector('.cs-at-table')){
+    const btn=lobby.querySelector('[data-bay]:not([hidden])');
+    if(btn){e.preventDefault();btn.click()}
+  }
+},true);
+function addWing(d,i){
+  const central=d.id==='casino';
+  const b=button('',()=>central?explore():district(d),'wing');
+  b.dataset.wing=d.id;b.style.setProperty('--t',d.color);
+  b.style.setProperty('--i',i%3);b.classList.add(central?'central':i>2?'right':'left');
+  const title=node('strong','',d.name);
+  if(!central){
+    const group=node('span','thumbs');d.games.forEach(g=>group.append(art(g)));
+    b.append(node('span','kind',d.kind),title,group);
+  }else b.append(node('span','suit','♠'),title);
+  b.onpointerenter=()=>overview?.hover(d.id);b.onpointerleave=()=>overview?.hover(null);
+  labels.set(d.id,b);el('wings').append(b);
+}
+sectors.forEach(addWing);
+addWing({name:'Casino',id:'casino',color:'#ffd38c'},6);
+function wire(){
+  const svg=el('lines'),m=map.getBoundingClientRect();svg.replaceChildren();
+  const ns='http://www.w3.org/2000/svg';
+  for(const [id,b] of labels){
+    const [x,y]=pins[id];if(!Number.isFinite(x))continue;
+    if(id==='casino'){
+      b.style.left=x+'px';b.style.top=y+'px';continue;
+    }
+    const r=b.getBoundingClientRect(),cx=r.left+r.width/2-m.left,cy=r.top+r.height/2-m.top;
+    const line=document.createElementNS(ns,'path'),ring=document.createElementNS(ns,'circle');
+    const tint=b.style.getPropertyValue('--t');
+    line.setAttribute('d','M'+cx+' '+cy+' L'+(x*.6+cx*.4)+' '+cy+' L'+x+' '+y);
+    line.setAttribute('stroke',tint);ring.setAttribute('cx',x);ring.setAttribute('cy',y);
+    ring.setAttribute('r','5');ring.setAttribute('stroke',tint);svg.append(line,ring);
+  }
+}
+function flat(){
+  gl=false;map.hidden=true;el('compat').hidden=false;el('walk').hidden=true;
+  el('pause').hidden=true;el('lines').hidden=true;root.style.backgroundImage='url('+pictures.station+')';
+}
+let overview;
+try{overview=mount(map,{project:(id,x,y)=>{pins[id]=[x,y]},placeReadings:wire,backdrop:()=>getArt('orbit'),onLoss:flat})}
+catch(e){console.error('Overview unavailable',e)}
+if(!overview)flat();
+el('pause').onclick=()=>pause(!document.body.classList.contains('station-paused'));
+motion.addEventListener('change',()=>pause(motion.matches));pause(motion.matches);
+el('walk').onclick=()=>walk('street');
+let resume=false;
+try{resume=!!sessionStorage.getItem(resumeKey)}catch{}
+if(resume&&gl)walk('resume');else home();
+try{sessionStorage.removeItem(resumeKey)}catch{}
+window.addEventListener('pageshow',()=>{try{sessionStorage.removeItem(resumeKey)}catch{}});

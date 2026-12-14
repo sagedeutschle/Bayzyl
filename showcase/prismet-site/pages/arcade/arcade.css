@@ -444,3 +444,6 @@ button.playing-card { cursor:pointer; }
  .iris i,#facet-library:not(.settled) .facet-card,.tile.spawn,.tile.merged,.light-cell.flip,.mine-cell.revealing,.game-board.boom,.game-board.celebrate,.game-board.celebrate::after,.engine-cell.changed,.engine-cell.placed,.engine-cell.flipped,.engine-cell.hit,.engine-cell.miss,.kind-word .engine-cell.changed,.playing-card.changed,.hex-arrive,.hex-road-arrive,.cube-stage.solved,[data-game="snake"] .tone-red,[data-game="connect-four"] .engine-cell.changed { animation:none; }
  .hex-road-arrive { stroke-dashoffset:0; }
 }
+
+/* Arcade performs a full handoff between WebGL and the game document. */
+@view-transition { navigation: none; }

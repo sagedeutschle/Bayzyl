@@ -1,0 +1,14 @@
+{
+  "name": "prismet-arcade-station",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node settlers.test.mjs && node walk.test.mjs && node launch.test.mjs web casino mac"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "three": "0.187.0"
+  }
+}

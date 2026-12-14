@@ -1,1 +1,145 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#19191C" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme:light)"><meta name="description" content="Explore 19 games, Brick Bench and three lenses from the co-developed Prismet collection, with browser play and local progress."><title>Prismet · the browser collection</title><link rel="icon" href="/prismet-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/arcade/arcade.css"><script src="/site.js"></script><script type="module" src="/arcade/app-shell.js"></script><link rel="stylesheet" href="/art/castle-landing.css"></head><body class="castle-landing"><a class="skip" href="#main">Skip to content</a><header class="bar product-bar"><div class="wrap"><a class="brand" href="/index.html"><img src="/prismet-mark.svg" width="36" height="36" alt=""><strong>Prismet</strong></a><nav class="nav product-nav" aria-label="Main"><a href="/index.html#work">Work</a><a href="/arcade">Arcade</a><a href="/tools">Tools</a><a href="/bayzyl">Build Big</a><a href="/index.html#about">About</a><a href="/index.html#hire">Contact</a></nav><button class="btn theme" id="theme-toggle" type="button" aria-label="Change color theme" data-to-day="Use light theme" data-to-night="Use dark theme"><span class="sun" aria-hidden="true"></span></button></div></header><div class="prismet-app"><aside id="app-index" class="app-index"></aside><main id="main" class="library-main app-main"><header class="library-heading"><div class="library-brand"><span class="iris" aria-hidden="true"><i></i></span><div><p class="eyebrow">Games · puzzles · lenses</p><h1>Prismet</h1><p>turn the lens.</p></div></div><a class="btn primary" href="https://apps.apple.com/app/id6785993194">Download on the App Store ↗</a></header><div class="library-intro"><p>Pick a game. Settle into a puzzle. Open a lens on the world.</p><a class="link" href="/work/prismet-app.html">The app’s story →</a></div><div class="library-toolbar"><label for="facet-search">Find a game or lens</label><input type="search" id="facet-search" placeholder="Search games and lenses…" autocomplete="off"><button class="btn" id="facet-clear" type="button" hidden>Clear</button><output id="facet-count" aria-live="polite">Browse the collection</output></div><div class="daily-shortcuts"><span class="eyebrow">A little every day</span><a href="/arcade/wordle?mode=daily">Today’s Wordgame →</a><a href="/arcade/sudoku?mode=daily">Daily Sudoku →</a><a href="/arcade/lights-out?mode=daily">Daily Lights Out →</a></div><section class="cabinet" id="cabinet" aria-labelledby="cabinet-title" hidden><h2 id="cabinet-title">On the cabinet</h2></section><p id="facet-empty" hidden>No matches. Try a game name or category.</p><div id="facet-library"></div><noscript><p>The game library needs JavaScript. <a href="/arcade/2048">2048</a> · <a href="/arcade/minesweeper">Minesweeper</a> · <a href="/arcade/lights-out">Lights Out</a> · <a href="/debt">Debt Clock</a> · <a href="/steam">Steam Rewind</a> · <a href="/scam">Uncle Scam</a></p></noscript><p class="library-credit">Co-developed. Browser progress stays on this device unless you choose a supported transfer or cloud save.</p></main></div><footer class="arcade-footer wrap"><a href="/work/prismet-app.html">Co-developed · explore the app’s story ↗</a><a href="/index.html#hire">Work with Sage →</a></footer></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1d">
+<title>Prismet Arcade</title>
+<link rel="stylesheet" href="/arcade/station.css">
+</head>
+<body class="inSpace">
+<div id="reports">
+<main id="station" aria-label="Arcade overview">
+  <canvas id="model" aria-hidden="true"></canvas>
+  <svg id="lines" aria-hidden="true"></svg>
+  <header>
+    <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#64efdc" d="M1 33 19 3l5 8-13 22z"/><path fill="#ffbe67" d="M15 33 26 14l13 19h-9l-4-6-3 6z"/></svg>Prismet <span>Arcade</span></h1>
+    <div id="options"><i id="audioDock" hidden></i><button id="pause" aria-label="Pause motion">Ⅱ</button><button id="library">Library</button></div>
+  </header>
+  <div id="wings"></div>
+  <div id="bottom"><span id="compat" hidden>3D needs WebGL 2. Pick a district to play.</span><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"/><path stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M6 11 8 8l5-1 3 5 3 1M13 8l-2 6 4 3 1 5m-6-7-1 4-4 3"/></svg>Street View</button></div>
+</main>
+<main id="casino" hidden></main>
+<main id="settlers" hidden></main>
+<dialog id="menu" aria-labelledby="where"><div class="menu-top"><h2 id="where"></h2><button id="close" aria-label="Close">×</button></div><div id="choices"></div></dialog>
+</div>
+<script src="/arcade/station.js"></script>
+</body></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->

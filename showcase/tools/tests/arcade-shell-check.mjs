@@ -14,7 +14,7 @@ function mocks(wide){const summary=new EventTarget(),details=new EventTarget(),m
 let m=mocks(true);responsiveDisclosure(m.details,m.media);check(m.details.open,'wide initial open');m.details.dispatchEvent(new Event('toggle'));m.resize(false);check(!m.details.open,'untouched breakpoint follows layout');m.toggle(true);m.resize(true);m.resize(false);check(m.details.open,'opened reader choice survives resize');
 m=mocks(true);responsiveDisclosure(m.details,m.media);m.toggle(false);m.resize(false);m.resize(true);check(!m.details.open,'closed reader choice survives resize');
 m=mocks(false);responsiveDisclosure(m.details,m.media);m.toggle(true,false);m.resize(true);m.resize(false);check(m.details.open,'assistive toggle without click preserved');
-const root=new URL('../../prismet-site/pages/',import.meta.url),game=readFileSync(new URL('arcade/game.html',root),'utf8'),home=readFileSync(new URL('arcade.html',root),'utf8'),css=readFileSync(new URL('arcade/arcade.css',root),'utf8');
+const root=new URL('../../prismet-site/pages/',import.meta.url),game=readFileSync(new URL('arcade/game.html',root),'utf8'),station=readFileSync(new URL('arcade.html',root),'utf8'),home=readFileSync(new URL('arcade/library.html',root),'utf8'),css=readFileSync(new URL('arcade/arcade.css',root),'utf8');
 check(/id="board"[^>]+role="group"/.test(game),'board is labelled group');
 check(/<form method="post" hidden>/.test(game),'auth form cannot default to GET');
 for(const html of [home,game]){check(!html.includes('/kaleidescope/'),'old App Store slug absent');check(html.includes('https://apps.apple.com/app/id6785993194'),'canonical App Store ID link');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(ids.length===new Set(ids).size,'unique shell IDs');}
@@ -22,4 +22,8 @@ check(!/>22 in the collection</.test(home),'no stale static count');
 check(/\.game-metrics span\s*\{[^}]*font:400 \.75rem/.test(css),'metric labels readable at twelve CSS pixels');
 check(/\.game-metrics span\s*\{[^}]*font-size:\.75rem/.test(css),'phone metric labels retain size');
 check(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'intended phone two-column tiles retained');
+
+check(station.includes('id="model"')&&station.includes('id="walk"')&&station.includes('id="library"'),'station is the Arcade entry');
+check(home.includes('id="facet-library"')&&home.includes('href="/arcade"'),'library links back to station');
+check(game.includes('href="/arcade/library.html"')&&game.includes('href="/arcade"'),'game preserves both exits');
 console.log(`✓ arcade-shell-check: ${checks} search, disclosure, catalog and markup checks passed`);

@@ -90,7 +90,7 @@ export function mountAppShell() {
   if (index) {
     const details = el('details', 'app-index-disclosure'), summary = el('summary', '', 'Browse the collection'); details.append(summary);
     const inner = el('nav'); inner.setAttribute('aria-label', 'Prismet collection');
-    const home = el('a', 'app-home-link', 'Prismet · turn the lens.'); home.href = '/arcade'; inner.append(home);
+    const home = el('a', 'app-home-link', 'Station overview'); home.href = '/arcade'; inner.append(home);
     for (const category of categories) { const group = el('div', 'index-category'); group.append(el('h2', '', category)); for (const entry of catalog.filter((e) => e.category === category)) group.append(row(entry)); inner.append(group); }
     details.append(inner); index.append(details); responsiveDisclosure(details, matchMedia('(min-width:981px)'));
   }
