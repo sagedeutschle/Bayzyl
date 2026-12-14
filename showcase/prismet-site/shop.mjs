@@ -15,7 +15,7 @@ function card(product, featured = false) {
     </a>
     <div class="product-copy">
       <p class="format">${escape(platform)}</p>
-      <div class="name-price"><h3 id="${id}-title">${escape(title)}</h3><span>${price}</span></div>
+      <div class="name-price"><h3 id="${id}-title"><a href="/products/${id}">${escape(title)}</a></h3><span>${price}</span></div>
       <p class="description">${escape(description)}</p>
       <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? freeAction+' '+title+' free on itch.io' : 'View '+title+' on itch.io')}">${isFree ? freeAction+' free' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>${sample}</div>
     </div>

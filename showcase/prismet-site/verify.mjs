@@ -121,7 +121,10 @@ export function verify(dist = join(dirname(fileURLToPath(import.meta.url)), 'dis
     const url = new URL(u, `https://site.invalid/${from}`);
     const path = decodeURIComponent(url.pathname);
     if (ROUTES.has(path)) return;
-    const target = STATIC_ALIASES.get(path) || path.slice(1) || 'index.html';
+    const product = /^\/products\/([a-z0-9-]+)\/?$/.exec(path);
+    const target = product ? 'products/' + product[1] + '.html'
+      : /^\/products\/?$/.test(path) ? 'shop.html'
+      : STATIC_ALIASES.get(path) || path.slice(1) || 'index.html';
     if (!fileSet.has(target)) return fail(from, `${what} ${u} does not resolve to a file in dist`);
     const frag = url.hash.slice(1);
     if (frag && target.endsWith('.html') && !anchors(target).has(decodeURIComponent(frag))) fail(from, `${what} ${u}: no #${frag} on ${target}`);

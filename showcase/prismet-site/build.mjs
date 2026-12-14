@@ -19,6 +19,7 @@ import { createHash } from 'node:crypto';
 import { loadSite, loadWork } from './content.mjs';
 import { renderSite } from './pages/lib/render.js';
 import { renderShop } from './shop.mjs';
+import { renderProduct } from './product.mjs';
 import { themeCss } from './pages/lib/theme.js';
 import { stylesCss } from './pages/lib/styles.js';
 
@@ -87,7 +88,23 @@ copyFileSync(join(SHOWCASE, 'assets/icons/favicon.ico'), join(DIST, 'favicon.ico
 // pages/: standalone pages shipped as they are (the editor at /edit with the renderer it shares with this build in
 // lib/; later /privacy and /support). The server maps the extension-less routes to these files.
 if (existsSync(join(HERE, 'pages'))) cpSync(join(HERE, 'pages'), DIST, { recursive: true });
-writeFileSync(join(DIST, 'shop.html'), renderShop(readData('shop.json')));
+// Use the public shop as the sole publication list. The private company catalog
+// contains unreleased products and must never be part of the site build.
+const shop = readData('shop.json');
+const details = readData('product-details.json');
+const ids = new Set();
+mkdirSync(join(DIST, 'products'), { recursive: true });
+for (const item of shop) {
+  const { id } = item;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) throw Error('Invalid or duplicate product id');
+  if (item.url !== 'https://gtrktscrb.itch.io/' + id) throw Error('Check the itch.io destination for ' + id);
+  if (!Array.isArray(details[id]) || !details[id].length || details[id].some(line => typeof line !== 'string' || !line.trim())) {
+    throw Error('Add verified buyer information to data/product-details.json for ' + id);
+  }
+  ids.add(id);
+  writeFileSync(join(DIST, 'products', id + '.html'), renderProduct(item, details[id]));
+}
+writeFileSync(join(DIST, 'shop.html'), renderShop(shop));
 const OG_URL = `https://prismet.xyz/${versioned('assets/og.jpg', join(DIST, 'assets/og.jpg'))}`;
 const prismPath = 'art/wizard-prism.webp';
 const sharedUrls = { js: JS_URL, og: OG_URL, prism: versioned(prismPath, join(DIST, prismPath)) };

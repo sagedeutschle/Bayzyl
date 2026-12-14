@@ -1,0 +1,72 @@
+{
+  "littlebigville": [
+    "Extract the ZIP and open index.html in a desktop browser with WebGL 2.",
+    "Reopen the same file in the same browser to continue your village.",
+    "To move your save, open Notebook → Journal and choose Save a copy."
+  ],
+  "settlers-creed": [
+    "Play on itch.io or extract the browser download and open index.html to play offline.",
+    "For an offline save, keep the game folder in place and return with the same browser profile.",
+    "Each of the 11 board themes has its own score. Adjust music and effects separately in Settings."
+  ],
+  "third-shift-saints": [
+    "The Night Garage opens nine stages and three linked night shifts for one player.",
+    "Remap the keyboard or a standard gamepad. You can also adjust game speed, starting health and parry timing.",
+    "Export your save to continue in another browser."
+  ],
+  "artorias-godot-companion": [
+    "The full kit includes 24 frames across two PNG atlases, a portrait and a playable Godot demo.",
+    "Players can ask for hints, turn on occasional tips or silence them. Reduced motion keeps the cat seated.",
+    "The free sample loops two idle frames. Both downloads allow use in commercial games."
+  ],
+  "civilian-traffic-sprites": [
+    "The full pack includes 64 transparent PNGs at 192 × 112 px and four sheets at 1536 × 224 px.",
+    "Each sheet has a row for 12° and a row for 30°. The JSON includes wheel contacts and scale.",
+    "The free sample includes all 16 taxi views. Both ZIPs include an offline viewer for checking pivots."
+  ],
+  "settlers-creed-tabletop-audio": [
+    "A CSV cue sheet maps the files. Each palette covers 17 actions, with alternate takes for frequent cues.",
+    "The effects are mono and the music is stereo. The WAVs use 16-bit PCM at 32 kHz.",
+    "The free Painted Wood pack includes effects only. The full pack adds ten palettes and 9 min 47 sec of music."
+  ],
+  "team-awards": [
+    "The free PDF shows both sports with sample names. The ZIP includes the editor and 32 award ideas per sport.",
+    "Paste names, awards and moments from three spreadsheet columns. Save the roster as JSON to edit it later.",
+    "At 100% scale, a landscape sheet fits one certificate, six cards or three coach notes."
+  ],
+  "virtual-desktop-for-mac": [
+    "The viewer needs Screen Recording permission. Optional window controls also need Accessibility access.",
+    "Both displays share one keyboard and pointer. After choosing Enter desktop, click the app you want to use.",
+    "Each virtual desktop remembers its own zoom and pan settings."
+  ],
+  "livedesk-night-city": [
+    "Animation needs hardware acceleration in Qt Quick. Software rendering shows a still image.",
+    "The ZIP includes the 4480 × 1440 source artwork. Install directly or import it with the LiveDesk manager.",
+    "Set the frame limit, rain intensity, camera drift and pause behavior separately for each monitor."
+  ],
+  "livedesk-bramblewick": [
+    "Choose the west, center or east view per screen. Set clear skies, fog or snow, or let the weather change.",
+    "Requires Qt Quick Controls, Qt Quick Shapes, Kirigami and kpackagetool6.",
+    "Qt Quick must support shaders and textures at least 4480 pixels wide, even on smaller screens."
+  ],
+  "livedesk-asterport": [
+    "On two monitors, show one station on each. Both views use the same offline clock to track the ships.",
+    "Requires Qt Quick Controls, Kirigami and kpackagetool6.",
+    "Qt Quick must support shaders and textures at least 4480 pixels wide, even on smaller screens."
+  ],
+  "livedesk-canopy": [
+    "The panorama runs offline. You can pause animation or lower the frame rate in the wallpaper settings.",
+    "Requires Qt Quick Controls, Qt Quick Shapes, Kirigami and kpackagetool6.",
+    "Qt Quick must support shaders and textures at least 4480 pixels wide, even on smaller screens."
+  ],
+  "livedesk-pelagia": [
+    "Frame the cathedral or a reef on each display. Keep the water still or let the current change over time.",
+    "Requires Qt Quick Controls, Qt Quick Shapes, Kirigami and kpackagetool6.",
+    "Qt Quick must support shaders and textures at least 4480 pixels wide, even on smaller screens."
+  ],
+  "livedesk-signal-garden": [
+    "Let the foliage change color or keep one palette. The 24-hour clock keeps time when animation is paused.",
+    "Requires Qt Quick Controls, Kirigami and kpackagetool6.",
+    "The ZIP includes the wallpaper, installation and removal steps, and the MIT license."
+  ]
+}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createPrismetServer } from '../../server/server.js';
 
@@ -22,6 +23,22 @@ try {
   assert.equal(calls, 1, 'HEAD must not trigger an upstream data refresh');
   assert.equal((await fetch(`${base}/api/debt`, { method: 'POST' })).status, 405);
   assert.equal((await fetch(`${base}/api/unrecognized`)).status, 404);
+  const shop = await (await fetch(base + '/shop')).text();
+  const items = JSON.parse(readFileSync(new URL('../../prismet-site/data/shop.json', import.meta.url)));
+  assert.ok(items.length);
+  for (const alias of ['/products', '/products/']) assert.equal(await (await fetch(base + alias)).text(), shop);
+  for (const {id, url, price} of items) {
+    const path = '/products/' + id;
+    assert.ok(shop.includes('href="' + path + '"'), id + ' needs a link from the shop');
+    const page = await fetch(base + path);
+    assert.equal(page.status, 200, path);
+    const html = await page.text();
+    assert.ok(html.includes('href="https://prismet.xyz' + path + '"'), id + ' needs a canonical URL');
+    assert.ok(html.includes('href="' + url + '"') && html.includes(price), id + ' needs the store destination and price');
+    assert.equal(await (await fetch(base + path + '/')).text(), html);
+    assert.doesNotMatch(html, /\/dashboard\/|(?:localhost|127\.0\.0\.1):8786|data-edit=/);
+  }
+  assert.equal((await fetch(base + '/products/not-a-published-item')).status, 404);
   for (const route of ['/arcade', '/arcade/', '/arcade/2048', '/arcade/minesweeper', '/arcade/lights-out', ...['wordle','rubiks-cube','snake','sudoku','sliding-15','nonogram','chess','reversi','checkers','connect-four','gomoku','sea-battle','solitaire','spider','crazy-8','catan','brick-bench'].map(id=>`/arcade/${id}`), '/tools', '/tools/', '/bayzyl', '/bayzyl/']) {
     const page = await fetch(base + route);
     assert.equal(page.status, 200, `${route} has a static destination`);
