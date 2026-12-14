@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191614">
+  <meta name="referrer" content="no-referrer">
+  <title>Bonfire support · Prismet</title>
+  <meta name="description" content="Contact Prismet, move a project, recover a scene and manage fonts in Bonfire on iPhone, iPad and Mac.">
+  <style>
+    :root { color-scheme: dark; --paper: #f8eee3; --body: #e3d6ca; --muted: #c1b2a4; --line: #493c32; --ember: #ffb173; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #191614; color: var(--body); font: 1.05rem/1.62 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; overflow-wrap: anywhere; }
+    header, main, footer { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+    header, nav, footer, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.25rem; }
+    header, footer { justify-content: space-between; padding-block: 1rem; font-size: .96rem; }
+    header { border-bottom: 1px solid var(--line); }
+    .brand { gap: .55rem; color: var(--paper); font: bold 1.5rem/1.2 Georgia, serif; }
+    a { color: var(--ember); text-underline-offset: .26em; }
+    header a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+    a:hover, a:focus-visible { color: white; }
+    a:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; border-radius: 3px; }
+    [aria-current] { color: var(--paper); text-decoration-color: var(--ember); text-decoration-thickness: .16em; }
+    h1, h2 { color: var(--paper); line-height: 1.15; font-family: Georgia, serif; font-weight: 500; text-wrap: balance; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.15rem, 7vw, 3.45rem); letter-spacing: -.03em; }
+    h2 { margin: 0 0 .7rem; font-size: clamp(1.4rem, 4vw, 1.8rem); }
+    main { padding-top: clamp(2rem, 6vw, 3.25rem); }
+    .details, footer { color: var(--muted); font-size: .95rem; }
+    section { padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+    .lead { padding: 1.2rem clamp(1rem, 4vw, 1.55rem); border: 1px solid #654633; border-radius: 1rem; background: #2c221c; margin-top: 1.5rem; }
+    p, ol { margin: 0; }
+    ol { padding-left: 1.45rem; }
+    li::marker { font-weight: 600; color: var(--ember); }
+    p + p, ol + p, li + li { margin-top: .7rem; }
+    strong { color: var(--paper); font-weight: 600; }
+    .email { color: var(--ember); user-select: all; -webkit-user-select: all; }
+    footer { padding-bottom: 2.4rem; }
+    @media (max-width: 25rem) { nav { width: 100%; } header { padding-bottom: .55rem; } }
+    @media print {
+      :root { color-scheme: light; --paper: #111; --body: #211; --muted: #443; --line: #999; --ember: #73391c; }
+      body, .lead { background: white; } nav, footer { display: none; }
+      section { break-inside: avoid; } h1, h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="29" height="35" viewBox="0 0 30 36" aria-hidden="true" focusable="false">
+        <path fill="#ed7430" d="M13 1C18 4 23 10 21 16c2-1 3-4 3-5 7 10 1 18-9 18S-1 19 8 10c0 4 1 5 2 6C14 12 15 8 13 1Z"/>
+        <path fill="#ffcc82" d="M14 13c1 5-5 7-4 11 1 6 10 6 10-1 0-4-3-7-6-10Z"/>
+        <path stroke="#ffc995" stroke-width="2.8" stroke-linecap="round" d="m5 34 19-5M6 29l19 5"/>
+      </svg>
+      Bonfire
+    </div>
+    <nav aria-label="Bonfire">
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Bonfire support</h1>
+    <p class="details">Bonfire: Creative Studio · Version 1.0</p>
+    <section class="lead" id="contact">
+      <h2>Contact Prismet</h2>
+      <p>Email <strong class="email">sagedeutschle@pm.me</strong> for help with Bonfire.</p>
+      <p>Include your device, system version, app version and the last step before the problem. Leave out passwords, payment details and private project files.</p>
+    </section>
+    <section>
+      <h2>Get started</h2>
+      <p>Bonfire is a one-time paid download for iPhone and iPad running iOS or iPadOS 17 or later, and Mac running macOS 14 or later. You don’t need a Bonfire account.</p>
+      <p>Choose <strong>Projects → Take tour</strong> to replay the introduction. Choose <strong>Open sample project</strong> to explore The Lantern Atlas. You can edit the sample or start with <strong>New project</strong>.</p>
+    </section>
+    <section>
+      <h2>Move a project to another device</h2>
+      <ol>
+        <li>Open the project. In <strong>Project actions</strong> (…), choose <strong>Export project</strong>. Keep the original until you’ve checked the copy.</li>
+        <li>Transfer the entire <strong>.savepoint</strong> package to the other device. In Bonfire, choose <strong>Projects → Import project</strong> and select it.</li>
+        <li>Check the pages and lettering. Some text styles, pictures inserted into writing and imported fonts stay on the original device. To include pictures in a manuscript, use <strong>Word copy</strong> or enable Markdown and choose <strong>Layout → Page setup → Export PDF</strong>. Keep your original images.</li>
+      </ol>
+      <p>Bonfire 1.0 saves locally. Editing one copy won’t update another. For readers, share a finished PDF or image instead of an editable archive, which can include private drafts, earlier versions and original attachments.</p>
+    </section>
+    <section>
+      <h2>Find a scene or a drawing</h2>
+      <p>Open the right project first. Choose <strong>Art → Animate</strong> on a drawing to edit its frames. For 3D, choose <strong>Home → 3D → Scene files → Saved scenes</strong>. The separate <strong>Samples → Animated hearth</strong> scene is in the same folder menu.</p>
+      <p>If a 3D save fails, check <strong>Scenes → Recovery</strong> for a draft. Use <strong>Recover as copy</strong> if one is available. Prismet has no server copy of your library.</p>
+    </section>
+    <section>
+      <h2>Restore a missing font</h2>
+      <p>Open <strong>Settings → Tools → Browse and import fonts</strong> on the new device. Import a font file you have permission to use or add a font from the catalog. Downloads need an internet connection.</p>
+    </section>
+    <section>
+      <h2>Check permissions or printing</h2>
+      <p>If voice recording or taking a reference photo is unavailable, check Bonfire’s microphone or camera permission under <strong>Privacy &amp; Security</strong> in system settings. Camera capture is for iPhone and iPad.</p>
+      <p>If a printer is missing, check that your device can reach it. You can also export a PDF and print that file later.</p>
+    </section>
+  </main>
+  <footer><span>Prismet</span><a href="privacy.html">Bonfire privacy policy</a></footer>
+</body>
+</html>
