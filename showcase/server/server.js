@@ -336,11 +336,17 @@ function safeStaticPath(urlPath, staticRoot) {
   return file;
 }
 
+const notFoundPage = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Prismet</title>
+<link rel="icon" href="/prismet-mark.svg"><link rel="stylesheet" href="/art/public-pages.css"></head>
+<body class="prism-entry"><main><a class="prism-brand" href="/"><img src="/prismet-mark.svg" width="39" height="39" alt="">Prismet</a>
+<h1>Page not found</h1><a class="back-home" href="/">View portfolio</a></main></body></html>`;
+
 async function serveStatic(req, res, urlPath, versioned, pageViews) {
   // The old site's capture folder (public/shots/) is retired: nothing links it and some
   // captures showed host names. The folder is removed from the image; refuse the path too.
   if (urlPath === '/shots' || urlPath.startsWith('/shots/')) {
-    return sendResponse(req, res, 404, '<h1>404 — not found</h1><p><a href="/">prismet</a></p>', {
+    return sendResponse(req, res, 404, notFoundPage, {
       'content-type': 'text/html; charset=utf-8',
     });
   }
@@ -361,7 +367,7 @@ async function serveStatic(req, res, urlPath, versioned, pageViews) {
       'cache-control': versioned && file.startsWith(SITE_ROOT) ? VERSIONED_CACHE_CONTROL : file.startsWith(SHOTS_ROOT) ? SHOTS_CACHE_CONTROL : DEFAULT_CACHE_CONTROL,
     });
   }
-  sendResponse(req, res, 404, '<h1>404 — not found</h1><p><a href="/">prismet</a></p>', {
+  sendResponse(req, res, 404, notFoundPage, {
     'content-type': 'text/html; charset=utf-8',
   });
 }

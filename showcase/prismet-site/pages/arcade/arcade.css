@@ -182,7 +182,8 @@
 .game-board[data-game="lights-out"] { grid-template-columns:repeat(5,1fr);max-width:360px;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--ground)); }
 .game-board[data-game="minesweeper"] { gap:3px;min-width:var(--mine-width,396px);aspect-ratio:auto;max-width:440px;padding:6px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,var(--ground)); }
 .tile { display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px;background:var(--raised);color:var(--ink);font:400 clamp(1.5rem,4vw,3rem)/1 var(--display);aspect-ratio:1;position:relative; }
-.game-board[data-game="2048"] .tile { border:0;background:color-mix(in srgb,var(--ground) 70%,transparent); }
+.game-board[data-game="2048"] .tile { border:0; }
+.game-board[data-game="2048"] .tile[data-value="0"] { background:color-mix(in srgb,var(--ground) 70%,transparent); }
 .tile[data-value="2"] { background:#5D506D;color:#FAF3E7; }
 .tile[data-value="4"] { background:#79638E;color:#FFF8E9; }
 .tile[data-value="8"] { background:#AA83B5;color:#1B1224; }

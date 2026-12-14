@@ -47,14 +47,16 @@ export function renderProduct(product, details) {
 <link rel="icon" href="/prismet-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shop/catalog.css"><link rel="stylesheet" href="/shop/product.css">
 <script src="/site.js"></script><script defer src="/shop/product.js"></script>
-</head><body>
+<link rel="stylesheet" href="/art/public-pages.css"></head><body>
 <a class="skip" href="#main">Skip to product</a>
 <header class="site-bar"><div class="shell bar-inner">
   <a class="brand" href="/"><img width="36" height="36" src="/prismet-mark.svg" alt="">Prismet</a>
   <nav aria-label="Prismet"><a href="/">Portfolio</a><a href="/shop" aria-current="true">Shop</a></nav>
 </div></header>
-<main id="main" class="shell">
+<div class="prism-band"><div class="shell">
   <a class="collection" href="/shop#${escape(id)}"><span aria-hidden="true">←</span> ${escape(categories[section] || 'Shop')}</a>
+</div></div>
+<main id="main" class="shell">
   <article class="listing">
     <header class="identity">
       <p>${escape(platform)}</p>

@@ -42,20 +42,47 @@ function signIn(req, res, status = 200, message = '') {
   return send(req, res, status, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard sign in · Prismet</title>
+<link rel="icon" href="/prismet-mark.svg" type="image/svg+xml">
 <style nonce="${nonce}">
-*{box-sizing:border-box}body{margin:0;color:#fff;background:#000;font:15px/1.5 Menlo,Consolas,monospace;display:grid;min-height:100svh;place-items:center;padding:20px}
-main{width:min(100%,26rem);min-width:0;border-top:4px solid #ff0033;padding:26px 0}
-h1{font:900 28px/1.1 system-ui,sans-serif;text-transform:uppercase;margin:0}
-input,button{display:block;width:100%;font:inherit;padding:12px;margin-top:8px;border-radius:0}input{color:inherit;background:#101010;border:1px solid #888;letter-spacing:.06em;font-size:16px}
-button{border:none;color:#fff;background:#af0023;cursor:pointer;text-transform:uppercase;font-weight:bold;margin-top:16px}
-button:hover{background:#d2002b}:focus-visible{outline:2px solid #00d7ef;outline-offset:3px}small{color:#ffc345;display:block;margin-top:12px;font-size:14px}
-.request{margin:24px 0}.request button{min-height:48px;background:#00d7ef;color:#050505;font-size:16px;letter-spacing:.035em}.request button:hover{background:#8ff4ff}.request button:focus-visible{outline:3px solid #fff}small[role=status]{color:#00e8b4}
-</style></head><body><main><h1>Dashboard sign in</h1>
+@font-face{font-family:Marcellus;src:url('/assets/fonts/Marcellus.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Hanken;src:url('/assets/fonts/HankenGrotesk.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--accent:#cbc4e5;--ink:#f2f0f5;--rule:#55555f;--hall:url('/art/castle-hall.webp')}
+*{box-sizing:border-box}
+body{margin:0;background:#19191c;color:var(--ink);font:400 16px/1.5 Hanken,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+header{border-bottom:1px solid var(--rule)}
+.bar{width:min(1230px,calc(100% - clamp(38px,8vw,126px)));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand,.privacy{display:inline-flex;gap:10px;align-items:center}
+.brand{font:400 1.6rem Marcellus,Georgia,serif;color:inherit;text-decoration:none}
+.brand img{width:39px;height:auto}
+.privacy{font-weight:600;font-size:.9375rem;gap:7px;color:var(--accent)}
+main{flex:1;display:grid;place-items:center;padding:clamp(28px,7vh,80px) 16px;background:linear-gradient(180deg,#14112030,#110e1e66),var(--hall) center/cover no-repeat}
+.panel{width:min(100%,29rem);min-width:0;padding:clamp(22px,4vw,44px);background:#19191cf7;border:1px solid #797389;box-shadow:0 16px 56px #09091570}
+h1{font:400 clamp(1.85rem,6.6vw,2.7rem)/1.1 Marcellus,Georgia,serif;letter-spacing:-.05em;margin:0 0 28px}
+.request{padding-bottom:24px;margin-bottom:22px;border-bottom:1px solid var(--rule)}
+label{font-weight:600}
+input,button{display:block;width:100%;min-height:50px;font:inherit;border:1px solid #928ca4;border-radius:0;padding:11px 14px;color:inherit}
+input{background:#101014;margin:8px 0 18px;letter-spacing:.14em;font-size:1.125rem;font-weight:500;font-variant-numeric:tabular-nums}
+button{cursor:pointer;background:#232327;color:var(--accent);font-weight:720}
+button:hover{background:#363442;border-color:var(--ink)}
+.request button,.panel:has([role=status]) button[type=submit]{background:var(--accent);border-color:var(--accent);color:#19191c}
+.request button:hover,.panel:has([role=status]) button[type=submit]:hover{background:#e2dbf9;border-color:#e2dbf9}
+.request:has([role=status]) button{background:transparent;color:var(--accent)}
+.request:has([role=status]) button:hover{background:#363442}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+small{display:block;color:#ffc9ae;margin-top:14px;font-size:.9375rem}
+small[role=status]{color:#c2ebd9}
+@media(max-width:650px){:root{--hall:url('/art/castle-hall-mobile.webp')}.bar{min-height:60px}.brand img{width:34px}.brand{font-size:1.4rem}}
+</style></head><body>
+<header><div class="bar">
+<a class="brand" href="/"><img src="/prismet-mark.svg" width="39" height="39" alt="">Prismet</a>
+<span class="privacy"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Not public</span>
+</div></header>
+<main><div class="panel"><h1>Dashboard sign in</h1>
 <form class="request" method="post" action="/dashboard/request-code"><button>Send code via iMessage</button>
 ${message ? `<small role="${sent ? 'status' : 'alert'}">${message}</small>` : ''}</form>
 <form method="post" action="/dashboard/login" autocomplete="off">
 <label>One-time code<input name="code" type="text" maxlength="32" autocomplete="one-time-code" autocapitalize="none" autocorrect="off" spellcheck="false"${sent ? ' inputmode="numeric"' : ''} required></label>
-<button type="submit">Sign in</button></form></main></body></html>`, {
+<button type="submit">Sign in</button></form></div></main></body></html>`, {
     'Content-Type':types.get('/'),
     'Content-Security-Policy': headers['Content-Security-Policy'].replace("style-src 'self'", `style-src 'nonce-${nonce}'`),
     ...(status === 200 && req.url === prefix && req.headers.cookie?.includes(cookieName+'=') ? {'Set-Cookie':cookie()} : {}),

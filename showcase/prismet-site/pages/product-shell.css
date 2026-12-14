@@ -9,4 +9,8 @@
 .product-shell a:focus-visible{outline:2px solid #CBC4E5;outline-offset:2px}
 .product-subnav{display:flex;gap:8px 20px;flex-wrap:wrap;padding:8px max(18px,calc((100vw - 1160px)/2));font:400 14px Marcellus,serif;background:#232327;color:#CBC4E5}
 .product-subnav a{color:inherit;display:inline-flex;align-items:center;min-height:36px}
-@media(max-width:600px){.product-shell{gap:0;padding:6px 16px}.product-shell nav{flex-basis:100%;justify-content:space-between}.product-shell nav a{padding:8px 7px;font-size:15px}}
+@media(max-width:600px){
+  .product-shell{gap:0;padding:6px 16px}
+  .product-shell nav{flex-basis:100%;justify-content:space-between;gap:0}
+  .product-shell nav a{padding:8px 2px;font-size:clamp(13px,3.8vw,15px)}
+}

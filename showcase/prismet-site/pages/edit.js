@@ -83,9 +83,14 @@ async function init() {
   try {
     const st = await client.status();
     $('#branch').textContent = st.branch; remote.on = Boolean(st.drafts);
-    if (!st.configured) return say(`The editor is not set up on the server yet: ${st.reason}. See showcase/EDITING.md.`, 'warn');
-    if (st.authed) await load(); else askPin();
-  } catch (err) { say(`The server did not answer: ${err.message}`, 'warn'); }
+    if (!st.configured) return pinSay('The editor is unavailable. Check the server configuration.');
+    $('#pin').disabled = false;
+    $('#pin-form button').disabled = false;
+    if (st.authed) {
+      $('#connect').hidden = true;
+      await load();
+    } else askPin();
+  } catch { pinSay('Unable to check your session. Reload to try again.'); }
 
   // ── loading ───────────────────────────────────────────────────────────────────────────────
   async function load() {

@@ -6,13 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <title>Edit · Prismet</title>
-<link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="edit.css">
-<script type="module" src="edit.js"></script>
+<link rel="icon" type="image/svg+xml" href="/prismet-mark.svg">
+<link rel="stylesheet" href="edit.css?theme=helm">
+<script type="module" src="edit.js?theme=helm"></script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html" title="Back to the site"><strong>Prismet</strong><span>Editor</span></a>
+  <div class="identity">
+    <a class="brand" href="index.html" title="Back to the site"><strong>Prismet</strong> Editor</a>
+    <span class="privacy">Not public</span>
+  </div>
   <label class="sr-only" for="page">Page</label>
   <select id="page" class="page" disabled></select>
   <div class="seg" role="group" aria-label="History">
@@ -59,13 +62,18 @@
   <p id="status" class="status" role="status" aria-live="polite"></p>
 </footer>
 
-<section id="connect" class="connect" hidden>
-  <form id="pin-form">
-    <h1>Prismet Editor</h1>
-    <p>Enter the PIN to open an eight-hour session in this browser. The token that writes to the site stays on the server. Branch: <code id="branch">main</code>.</p>
+<section id="connect" class="connect">
+  <form id="pin-form" aria-labelledby="editor-title" aria-describedby="editor-access">
+    <div class="gateway">
+      <span><img src="/prismet-mark.svg" width="40" height="40" alt="">Prismet</span>
+      <span class="privacy" id="editor-access">Not public</span>
+    </div>
+    <h1 id="editor-title">Site editor</h1>
+    <p>This browser stays signed in for eight hours. Changes publish to <code id="branch">main</code>.</p>
     <label for="pin">PIN</label>
-    <input id="pin" type="password" autocomplete="off" spellcheck="false" placeholder="••••••">
-    <button class="btn primary" type="submit">Unlock</button>
+    <input id="pin" type="password" autocomplete="off" spellcheck="false" placeholder="••••••" disabled>
+    <button class="btn primary" type="submit" disabled>Unlock</button>
+    <noscript>Enable JavaScript to unlock the editor.</noscript>
     <p id="pin-status" class="status" role="status" aria-live="polite"></p>
   </form>
 </section>

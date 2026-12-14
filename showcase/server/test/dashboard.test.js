@@ -57,6 +57,21 @@ async function fixture(t, rateLimited = () => false) {
   return { send, connect };
 }
 
+test('Prismet sign-in uses only local art and a fresh style nonce', async t => {
+  const { send } = await fixture(t);
+  const page = await send('/');
+  const nonce = page.body.match(/<style nonce="([^"]+)">/)?.[1];
+  assert.ok(nonce);
+  assert.ok(page.headers['content-security-policy'].includes("style-src 'nonce-" + nonce + "'"));
+  assert.ok(!(await send('/')).body.includes(nonce));
+  assert.match(page.body, /Not public/);
+  for (const asset of ['/prismet-mark.svg', '/art/castle-hall.webp', '/art/castle-hall-mobile.webp',
+    '/assets/fonts/Marcellus.woff2', '/assets/fonts/HankenGrotesk.woff2']) {
+    assert.ok(page.body.includes(asset), asset);
+  }
+  assert.doesNotMatch(page.body, /<script|https?:|unsafe-inline/i);
+});
+
 test('only the sign-in form is available anonymously', async t => {
   const { send } = await fixture(t);
   const page = await send('/');

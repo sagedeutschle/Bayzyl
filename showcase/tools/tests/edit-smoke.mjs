@@ -54,11 +54,15 @@ try {
   await page.goto(`${base}/edit`, { waitUntil: 'networkidle' });
   check('the page loads under the live CSP without errors', errors.length === 0, errors.join('; '));
   await page.waitForSelector('#pin-form:visible', { timeout: 10000 });
+  check('the locked editor shows the Prismet gateway without private controls', await page.isHidden('.top') &&
+    await page.isVisible('#editor-access') && await page.isVisible('.gateway img'));
   await page.fill('#pin', '000000'); await page.click('#pin-form button');
   check('a wrong PIN is refused with the tries left', await until(() => /Wrong PIN\. 4 tries left/.test(document.querySelector('#pin-status').textContent)), await page.textContent('#pin-status'));
   await page.fill('#pin', '123456'); await page.click('#pin-form button');
   await page.waitForSelector('#tree .row', { timeout: 15000 });
   check('the right PIN unlocks and lists the site', (await page.$$('#tree .row')).length > 20 && await page.isHidden('#connect'));
+  check('the workspace keeps its private marker after unlocking', await page.isVisible('.top .privacy') &&
+    (await page.textContent('.top .privacy')).trim() === 'Not public');
   check('the preview is the site, rendered in the page under the live CSP', await until(() => document.getElementById('frame').contentDocument?.querySelector('[data-edit="hero.lede"]') && document.getElementById('frame').contentDocument.fonts !== undefined));
   check('the inspector lists the selection\'s words', (await page.$$('#inspector .field')).length > 5);
 

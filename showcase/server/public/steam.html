@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Steam Rewind — prismet</title>
+  <title>Steam Rewind — Prismet</title>
+  <link rel="icon" href="/prismet-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/style.css" />
   <style>
     .wrap { max-width: var(--max); margin: 0 auto; padding: 16px 20px 24px; }
@@ -112,20 +114,21 @@
     }
   </style>
 <link rel="stylesheet" href="/product-shell.css">
+  <link rel="stylesheet" href="/art/public-legacy.css">
 </head>
-<body>
-  <header class="product-shell"><a class="product-brand" href="/index.html"><img src="/prismet-mark.svg" width="36" height="24" alt="">Prismet</a><nav aria-label="Main"><a href="/index.html#work">Work</a><a href="/arcade">Arcade</a><a href="/tools">Tools</a><a href="/bayzyl">Build Big</a><a href="/index.html#about">About</a><a href="/index.html#hire">Contact</a></nav></header><nav class="product-subnav" aria-label="Connected tools"><a href="/debt">Debt Clock</a><a href="/steam">Steam Rewind</a><a href="/scam">Uncle Scam</a></nav>
+<body class="rewind">
+  <header class="product-shell"><a class="product-brand" href="/index.html"><img src="/prismet-mark.svg" width="36" height="24" alt="">Prismet</a><nav aria-label="Main"><a href="/index.html#work">Work</a><a href="/arcade">Arcade</a><a href="/tools">Tools</a><a href="/bayzyl">Build Big</a><a href="/index.html#about">About</a><a href="/index.html#hire">Contact</a></nav></header><nav class="product-subnav" aria-label="Connected tools"><a href="/debt">Debt Clock</a><a href="/steam" aria-current="page">Steam Rewind</a><a href="/scam">Uncle Scam</a></nav>
 
   <main class="wrap">
     <section class="head">
       <h1>Steam Rewind Explorer</h1>
-      <p class="muted">Search a Steam ID, vanity name, or profile URL. Data is pulled server-side so no key is needed in your browser.</p>
+      <p class="muted">Enter a Steam ID, custom profile name or profile URL.</p>
     </section>
 
     <section class="card panel" aria-live="polite">
       <form id="form" class="row" autocomplete="off">
         <label class="controls" for="q">
-          <input id="q" name="q" placeholder="Steam profile id, vanity, or profile URL" aria-label="Steam profile search" />
+          <input id="q" name="q" placeholder="Steam ID, name or profile URL" aria-label="Steam profile search" />
         </label>
         <div class="controls">
           <select id="lens" aria-label="Ranking lens">
@@ -144,17 +147,17 @@
             <option value="newest">Latest release</option>
           </select>
         </div>
-        <button class="btn" type="submit">Search / Load</button>
-        <button class="btn ghost" id="reset" type="button">Load demo fixture</button>
+        <button class="btn" type="submit">Search</button>
+        <button class="btn ghost" id="reset" type="button">Load demo</button>
       </form>
       <div class="toolbar">
         <span id="status" class="status">Demo data loaded.</span>
-        <span id="meta" class="meta">fixture: 32 games</span>
+        <span id="meta" class="meta">32 games</span>
       </div>
     </section>
 
     <section id="out" class="result"></section>
-    <p class="legend">This page uses the server proxy game shape: <code>n,h,w,p,rev,ap,rare,g,y,dk,last</code>. Acquisition date is unavailable in that response, so backlog-of-shame notes are tolerance-safe when purchase info is missing.</p>
+    <p class="legend">Steam does not provide purchase dates for the backlog ranking.</p>
   </main>
 
   <script src="/steam.js"></script>
