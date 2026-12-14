@@ -5,6 +5,7 @@ function card(product, featured = false) {
   const { id, title, price, platform, description, frames } = product;
   const first = frames[0];
   const isFree = price === 'Free';
+  const freeAction = product.downloadOnly ? 'Download' : 'Play';
   const sample = product.sample ? `<a class="sample" href="${escape(product.url)}#demo">${escape(product.sample)}</a>`
     : id === 'virtual-desktop-for-mac' ? '<a class="sample" href="/virtual-desktop/index.html">Watch the Mac demo</a>' : '';
   return `<article class="product${featured ? ' feature' : ''}" id="${id}" aria-labelledby="${id}-title">
@@ -16,7 +17,7 @@ function card(product, featured = false) {
       <p class="format">${escape(platform)}</p>
       <div class="name-price"><h3 id="${id}-title">${escape(title)}</h3><span>${price}</span></div>
       <p class="description">${escape(description)}</p>
-      <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? 'Play '+title+' free on itch.io' : 'View '+title+' on itch.io')}">${isFree ? 'Play free' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>${sample}</div>
+      <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? freeAction+' '+title+' free on itch.io' : 'View '+title+' on itch.io')}">${isFree ? freeAction+' free' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>${sample}</div>
     </div>
     <template class="product-images">${frames.map(f => `<a href="${media(f.image)}">${escape(f.caption)}</a>`).join('')}</template>
   </article>`;
@@ -25,7 +26,7 @@ function card(product, featured = false) {
 const groups = [
   ['games', 'Games', ''],
   ['assets', 'Game assets', ''],
-  ['tools', 'Mac utility', ''],
+  ['tools', 'Tools & utilities', ''],
   ['wallpapers', 'LiveDesk wallpapers', 'Animated desktops for KDE Plasma 6 on Linux. Each includes a free visual preview.'],
 ];
 
@@ -33,10 +34,10 @@ export function renderShop(products) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#19191C"><meta name="description" content="Play Settlers Creed for free. Browse Prismet’s downloadable games, game assets, Mac utility and animated KDE wallpapers, with prices and free samples on itch.io.">
+<meta name="theme-color" content="#19191C"><meta name="description" content="Play Settlers Creed for free. Browse Prismet’s downloadable games, game assets, a team awards editor, a Mac utility and animated KDE wallpapers, with prices and free samples on itch.io.">
 <title>Games, tools &amp; wallpapers · Prismet Shop</title>
 <link rel="canonical" href="https://prismet.xyz/shop"><meta property="og:title" content="Prismet Shop · Games, tools &amp; wallpapers">
-<meta property="og:description" content="Browse Prismet’s games, asset packs, Mac utility and animated KDE wallpapers.">
+<meta property="og:description" content="Browse Prismet’s games, asset packs, a team awards editor, a Mac utility and animated KDE wallpapers.">
 <meta property="og:image" content="https://prismet.xyz/shop/media/littlebigville-1.webp">
 <link rel="icon" href="/prismet-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/shop/catalog.css"><script src="/site.js"></script><script defer src="/shop/gallery.js"></script>
 <link rel="stylesheet" href="/art/castle-landing.css"></head><body class="castle-landing">

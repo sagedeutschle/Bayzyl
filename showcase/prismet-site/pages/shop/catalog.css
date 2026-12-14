@@ -28,6 +28,7 @@ a{color:inherit;text-underline-offset:.21em}button{font:inherit;cursor:pointer}a
 .feature .art{aspect-ratio:auto;min-height:0}.feature .art img{position:absolute;inset:0}.feature .product-copy{justify-content:center;padding:clamp(1.6rem,3.7vw,3.8rem);min-height:clamp(280px,25.5vw,390px)}
 .feature .name-price{display:block}.feature h3{font-size:clamp(2.45rem,4.5vw,4.6rem);letter-spacing:-.075em}.feature .name-price>span{display:inline-block;margin-top:.5rem;color:var(--frame-accent)}.feature .format{color:#CAC9D0}.feature .description{margin:.58rem 0 .85rem}.feature .actions{margin-top:0}.feature .shop-action{background:var(--frame-accent);color:#201E29;padding:.35rem .92rem;text-decoration:none}.feature .shop-action:hover{background:var(--frame-ink)}.feature .sample{color:var(--frame-ink)}
 #artorias-godot-companion .art{background:#291b28}#artorias-godot-companion .art img{object-fit:contain}
+#team-awards .art{aspect-ratio:4/3}
 #settlers-creed-tabletop-audio .art img{object-fit:contain;background:#172e2a}
 .tools>.product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,65px);align-items:center}.tools .product-copy{padding:0}.tools .actions{margin-top:0}
 .site-footer{background:#19191C;color:var(--frame-ink)}.site-footer>.shell{min-height:90px}.site-footer .brand{font-size:1.35rem}
