@@ -1317,7 +1317,12 @@
       "stack": [
         "Games"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "Explore all 20 routes",
+          "href": "/yggdrasil/routes.html"
+        }
+      ],
       "cover": "assets/worlds/yggdrasil-high-wall.webp",
       "gallery": [
         "assets/worlds/yggdrasil-high-wall.webp"

@@ -1,0 +1,125 @@
+:root {
+  color-scheme: dark;
+  --ink: #f2ede1;
+  --gold: #e3c58c;
+  --dim: #b0b8bc;
+  --rule: #353d40;
+  --title: Marcellus, Georgia, serif;
+  --mono: 'Martian Mono', monospace;
+  background: #101417;
+  color: var(--ink);
+  font: 17px/1.52 'Hanken Grotesk', system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: auto; width: min(1180px, 91%); padding-bottom: 28px}
+a {color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1px}
+a:hover {color: white}
+a:focus-visible, button:focus-visible, select:focus-visible {outline: 2px solid #ffde86; outline-offset: 3px}
+button, select {font: inherit; cursor: pointer; border: 0; color: inherit; background: transparent}
+button:hover {background: #262d31}
+.skip {position: absolute; top: -90px; padding: 10px; background: #101417}
+.skip:focus {top: 2px}
+p, figure, h1, h2, h3, dl, dd {margin: 0}
+header, footer, .links, .intro, .location, .list-head, .arrows, nav, .counts p, .downloads, .downloads a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+header, footer {padding: 20px 0; font-size: 15px}
+header {border-bottom: 1px solid var(--rule)}
+header a, footer a {color: var(--ink); text-decoration: none}
+nav {gap: clamp(16px, 3vw, 38px)}
+.brand {font: 21px var(--title); color: var(--gold)}
+.brand span {margin-right: 7px}
+.eyebrow, #index, .list-head, .counts p, time {
+  font: 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+}
+.intro {padding: 36px 0 32px; align-items: end}
+.eyebrow {color: var(--gold)}
+h1, h2 {font-family: var(--title); font-weight: 400; line-height: 1.12}
+h1 {font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; margin-top: 6px}
+.intro > p {color: #c5ccce; width: 40%; max-width: 48ch; padding-bottom: 3px}
+#journeys {display: grid; grid-template-columns: minmax(270px, 25%) 1fr; gap: 3%; padding: 0 0 42px; scroll-margin-top: 14px}
+#picker {position: relative; border-top: 1px solid #8e7b58; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column}
+.list-head {color: var(--gold); padding: 18px 12px; border-bottom: 1px solid var(--rule)}
+#list {flex: 1 1 0; position: relative; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #65635b transparent}
+#list button {text-align: left; display: flex; align-items: center; width: 100%; min-height: 46px; padding: 9px 12px; gap: 14px; font-size: 16px; border-bottom: 1px solid #272f32}
+#list button span {font: 11px var(--mono); color: #94a0a5}
+#list button:focus-visible {outline-offset: -2px}
+#list [aria-pressed="true"] {box-shadow: inset 2px 0 var(--gold); background: linear-gradient(100deg,#433a2b,#282723); color: #ffe5ae}
+#list [aria-pressed="true"] span {color: var(--gold)}
+#destination {display: none}
+#current {min-width: 0}
+.location {margin-bottom: 12px}
+h2 {font-size: clamp(26px, 2.7vw, 38px); letter-spacing: -.02em}
+.arrows {flex-shrink: 0; gap: 10px}
+.arrows button {color: var(--gold); font-size: 20px; width: 42px; height: 42px; border: 1px solid #555547}
+#index, #map, time {color: var(--dim)}
+#full, #scene {display: block; width: 100%; height: auto}
+#scene {background: #1a2328}
+#phases {display: flex; border-bottom: 1px solid var(--rule)}
+#phases button {padding: 14px 12px; font-size: 16px; color: var(--dim); flex: 1}
+#phases button[aria-pressed="true"] {color: var(--gold); box-shadow: inset 0 -2px var(--gold)}
+figcaption {padding: 17px 0 20px; color: #d9dddb; display: flex; gap: 14px; align-items: baseline; min-height: 86px}
+#reading {white-space: nowrap; font: 12px/1.75 var(--mono); color: var(--gold)}
+.counts {border-top: 1px solid var(--rule); padding-top: 17px}
+.counts p {color: var(--gold)}
+dl {display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 12px}
+dl div {display: flex; flex-direction: column-reverse; gap: 3px}
+dt {font-size: 14px; color: var(--dim)}
+dd {font: 26px var(--title)}
+section {padding: 46px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 34% 1fr; gap: 5%}
+section p {max-width: 67ch; color: #cbd0d1}
+h3 {font-size: 19px; font-weight: 600; color: var(--gold); margin-bottom: 5px}
+p + h3 {margin-top: 24px}
+section p + p {margin-top: 12px}
+.links, .downloads {justify-content: start; flex-wrap: wrap; gap: 15px 23px; margin-top: 20px}
+.downloads {margin-bottom: 20px}
+.downloads a {border: 1px solid #756747; text-decoration: none; padding: 12px 18px; gap: 22px}
+.downloads a:hover, .arrows button:hover {background: #342e24}
+.downloads span, code {font: 12px/1.5 var(--mono)}
+code {white-space: nowrap; color: white}
+footer {border-top: 1px solid var(--rule)}
+@media(max-width: 940px) {
+  .intro {display: block; padding: 28px 0}
+  .intro > p {width: auto; max-width: 65ch; margin-top: 12px}
+  #journeys {grid-template-columns: 230px 1fr}
+  #list button {font-size: 15px; gap: 9px}
+  #phases button {font-size: 15px; padding: 10px 5px}
+  #index {display: none}
+}
+@media(max-width: 740px) {
+  body {width: min(92%, 600px); font-size: 16px}
+  header {font-size: 14px; padding: 14px 0}
+  .brand {font-size: 18px}
+  .intro {padding: 22px 0}
+  #journeys, section {display: block; padding-bottom: 26px}
+  #picker, #name {display: none}
+  #destination {display: block; min-width: 0; width: 100%; background: #1c2428; padding: 11px; border: 1px solid #495054; border-radius: 2px}
+  .location {margin-bottom: 9px; gap: 5px}
+  .arrows {gap: 6px}
+  h1 {font-size: clamp(32px,9vw,48px)}
+  h2 {font-size: 24px}
+  #phases button {padding: 10px 4px; min-height: 48px; font-size: 14px; line-height: 1.3}
+  figcaption {display: block; min-height: 0; padding: 14px 0}
+  #reading {display: block; margin-bottom: 3px}
+  dl {gap: 10px}
+  dt {font-size: 13px; line-height: 1.3}
+  dl div {justify-content: end}
+  dt {min-height: 2.6em}
+  .counts p {font-size: 10px}
+  section {padding-top: 26px}
+  section h2 {margin-bottom: 18px}
+  .downloads a {width: 100%}
+  .downloads {gap: 9px}
+  time {font-size: 9px; letter-spacing: 0}
+}
+
+[data-jump] {padding: 0; text-decoration: underline; color: var(--gold); text-underline-offset: 4px}
+
+@view-transition {navigation: auto}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) {animation: none}
+}
+@media (max-width: 360px) {
+  .arrows {display: none}
+}

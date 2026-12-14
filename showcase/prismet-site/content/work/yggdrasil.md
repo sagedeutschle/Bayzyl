@@ -6,11 +6,11 @@ Yggdrasil
 
 ## subtitle
 
-Rebuilding Dark Souls III spaces inside Elden Ring
+From Roundtable Hold to Dark Souls III and back
 
 ## status
 
-Experimental mod · in development
+Test results · No playable download
 
 ## year
 2026
@@ -20,19 +20,19 @@ Design + engineering
 
 ## summary
 
-Yggdrasil explores bringing FromSoftware worlds into one Elden Ring installation, starting with Dark Souls III. Map conversion, collision, materials, lighting and progression all need to work together.
+Yggdrasil lets one Elden Ring character leave Roundtable Hold, visit Dark Souls III and return. Across two runs on December 14, fresh copies of one test character made 20 round trips, including four arena visits.
 
-The current runthrough scope groups Cemetery of Ash, Firelink Shrine, the High Wall of Lothric and Undead Settlement into one chunk for refinement. The High Wall capture records an earlier in-game build; route, rendering and boss-detail work remain in progress.
+The test placed a return gate near each arrival point. The next challenge is keeping progress across a full playthrough. The title screen restored the character’s position, health and runes during a session, but all six sessions crashed on exit under Wine.
 
 ## facts
 
 - Host game: Elden Ring
 - First world: Dark Souls III
-- Stage: Experimental conversion and integration
-- Gallery: Historical in-game High Wall capture
+- Tested: 14 December 2026
+- Gallery: Earlier High Wall build
 
 ## highlights
 
-- Dark Souls III environment geometry rendered inside a running Elden Ring
-- Conversion work across maps, collision, materials and supporting game data
-- A four-area runthrough scope with ongoing visual and route checks
+- Browse arrival, gate and return screenshots for all 20 destinations.
+- Compare the earlier and corrected views at High Wall and Grand Archives.
+- Download the test data and run the route checker offline with Python 3.
