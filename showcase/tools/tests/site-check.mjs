@@ -21,7 +21,7 @@ const CHROMIUM = process.env.CHROMIUM || '/opt/pw-browsers/chromium-1194/chrome-
 const DIST = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '../../prismet-site/dist');
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.steampowered.com https://store.steampowered.com https://api.fiscaldata.treasury.gov https://api.usaspending.gov; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const PAGES = ['index.html', 'shorepact.html', 'work/bayzyl.html', 'work/prismet-app.html', 'work/the-helm.html', 'work/command-helm.html', 'work/command-helm-remote.html', 'work/castra.html', 'work/music-helm.html', 'work/taberna.html', 'work/helix-research-desk.html', 'work/westeros-uebs2.html', 'work/uncle-scam.html', 'bayzyl.html', 'arcade', 'arcade/rubiks-cube', 'arcade/2048', 'arcade/chess', 'arcade/solitaire', 'arcade/wordle?mode=daily'];
+const PAGES = ['index.html', 'shorepact.html', 'work/bayzyl.html', 'work/prismet-app.html', 'work/the-helm.html', 'work/command-helm.html', 'work/command-helm-remote.html', 'work/castra.html', 'work/music-helm.html', 'work/taberna.html', 'work/helix-research-desk.html', 'work/westeros-uebs2.html', 'work/uncle-scam.html', 'bayzyl.html', 'arcade', 'arcade/library.html', 'arcade/rubiks-cube', 'arcade/2048', 'arcade/chess', 'arcade/solitaire', 'arcade/wordle?mode=daily'];
 const SIZES = [[1440, 900, 1], [390, 844, 3], [375, 812, 3]];
 
 // The daily word feed as the live server answers it. 'fjord' is in neither built-in word list, so solving the
@@ -31,7 +31,7 @@ const FEED = { word: 'fjord', down: false, asked: [] };
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/') p = '/index.html';
-  // The live server's Arcade routes: /arcade is the library, /arcade/<game> the shared game shell, and the cloud
+  // The live server's Arcade routes: /arcade is the station, /arcade/<game> the shared game shell, and the cloud
   // configuration answers "not enabled" so a game page loads without a network error.
   if (p === '/arcade' || p === '/arcade/') p = '/arcade.html';
   else if (/^\/arcade\/[a-z0-9-]+\/?$/.test(p) && !extname(p)) p = '/arcade/game.html';
@@ -171,6 +171,16 @@ for (const [w, h, dpr] of SIZES) {
       await fallback.close();
     }
     if (url === 'arcade') {
+      // Software-only browsers can still select every district and open the Library.
+      await page.locator('#model[data-view="overview"], #compat:not([hidden])').first().waitFor({ state: 'attached' });
+      check(`arcade @${w}: the station opens with six districts and the casino`,
+        await page.locator('#station').isVisible() && await page.locator('#wings [data-wing]').count() === 7 &&
+        await page.locator('#wings [data-wing="casino"]').isVisible() && await page.locator('#library').isVisible());
+      await page.click('#library');
+      await page.waitForURL(BASE + 'arcade/library.html', { waitUntil: 'networkidle' });
+      check(`arcade @${w}: Library opens from the station`, await page.locator('#facet-library').isVisible() && errors.length === 0, errors.slice(0, 3).join('; '));
+    }
+    if (url === 'arcade/library.html') {
       // Tiles are lazy images; "no broken image" above covers the ones that loaded, this covers presence.
       const cards = () => page.evaluate(() => ({ all: document.querySelectorAll('#facet-library .facet-card').length, favorites: document.querySelectorAll('#category-favorites .facet-card').length, shown: document.querySelectorAll('#category-favorites:not([hidden]) .facet-card').length, art: [...document.querySelectorAll('#facet-library .facet-art img')].filter((i) => /\/arcade\/art\/[a-z0-9]+\.svg$/.test(i.getAttribute('src'))).length }));
       let c = await cards();
