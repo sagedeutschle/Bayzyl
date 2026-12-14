@@ -1,3 +1,4 @@
+import {stadium,playGravball} from './stadium.js';
 import {mount} from './scene/overview.js';
 import {games,sectors,gamesAt,resumeKey} from './directory.js';
 import {createStationSound,casinoPlay,createCasino,connect} from './casino.js';
@@ -132,13 +133,26 @@ function explore(){
   }
   list.append(tables);
 }
+function foundry(items){
+  const list=open('Foundry','#58caff');
+  const choices=node('div','direct');
+  choices.append(button('Gravball',()=>{saveLocation();playGravball()}));
+  for(const game of items)choices.append(button(game.title,()=>{
+    menu.close();
+    if(lobby.hidden)walk('atrium');
+    casino.openArcade(game.id,true);
+  }));
+  list.append(choices);
+}
 lobby.addEventListener('click',e=>{
   const a=e.target.closest('a,[data-bay]');
   if(!a)return;
   e.preventDefault();
   if(a.matches('[data-bay]')){
     const {bay}=a.dataset,items=gamesAt(bay);
-    if(items.length===1)casino.openArcade(items[0].id,true);
+    if(stadium&&bay==='projects'){
+      foundry(items);
+    }else if(items.length===1)casino.openArcade(items[0].id,true);
     else casino.openArcade(items[0].id);
   }else if(a.matches('.sv-fly'))explore();
   else if(a.getAttribute('href')==='#station')home();
@@ -153,7 +167,9 @@ window.addEventListener('keydown',e=>{
 function addWing(d,i){
   const central=d.id==='casino';
   const b=button('',event=>{
+    if(stadium&&event.target.closest('[data-launch="gravball"]'))return playGravball();
     const seat=event.target.closest('[data-seat]');
+    if(stadium&&d.id==='projects'&&!seat)return foundry(d.games);
     walk('atrium');
     if(!central)casino.openArcade(seat?.dataset.seat||d.games[0].id,!!seat);
   },'wing');
@@ -164,7 +180,15 @@ function addWing(d,i){
     const group=node('span','thumbs');d.games.forEach(g=>{
       const tile=art(g);tile.dataset.seat=g.id;tile.title=g.title;group.append(tile);
     });
-    b.append(node('span','kind',d.kind),title,group);
+    const kind=node('span','kind',d.kind);
+    if(stadium&&d.id==='projects'){
+      b.setAttribute('aria-label','Foundry · Choose Gravball or another game');
+      b.setAttribute('aria-haspopup','dialog');
+      const tile=art({image:'/arcade/art/gravball.svg'});
+      tile.alt=tile.title='Gravball';tile.dataset.launch='gravball';group.prepend(tile);
+      kind.textContent='Play Gravball';kind.dataset.launch='gravball';
+    }
+    b.append(kind,title,group);
   }else b.append(node('span','suit','♠'),title);
   b.onpointerenter=()=>overview?.hover(d.id);b.onpointerleave=()=>overview?.hover(null);
   labels.set(d.id,b);el('wings').append(b);

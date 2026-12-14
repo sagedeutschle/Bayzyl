@@ -25,5 +25,10 @@ check(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'intended ph
 
 check(station.includes('id="model"')&&station.includes('id="walk"')&&station.includes('id="library"'),'station is the Arcade entry');
 check(home.includes('id="facet-library"')&&home.includes('href="/arcade"'),'library links back to station');
+const arena=readFileSync(new URL('arcade/gravball.html',root),'utf8');
+const arenaJS=readFileSync(new URL('arcade/gravball.js',root),'utf8');
+check(station.includes('data-stadium')&&home.includes('href="/arcade/gravball.html"'),'both web entry points offer Gravball');
+check(arena.includes('src="/arcade/gravball.js"')&&arena.includes('href="/arcade/gravball.css"')&&arena.includes('id="matchNow"'),'arena loads its controls and same-origin bundle');
+check(!/localhost|127\.0\.0\.1|new WebSocket\(/.test(arenaJS),'web arena works independently of the private room server');
 check(game.includes('href="/arcade/library.html"')&&game.includes('href="/arcade"'),'game preserves both exits');
 console.log(`✓ arcade-shell-check: ${checks} search, disclosure, catalog and markup checks passed`);

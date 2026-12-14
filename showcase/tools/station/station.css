@@ -193,5 +193,6 @@ h3{font:700 13px/1.5 system-ui;color:#fff2ca;margin:12px 0}
 @media(max-height:510px){
   #casino .sv-hud button.sv-plan[aria-expanded=true]{width:min(96%,100svh - 16px)}
 }
-#station .thumbs img[data-seat]{pointer-events:auto}
+#station .thumbs img[data-seat],#station .wing [data-launch]{pointer-events:auto}
+#station .wing [data-launch]:hover{outline:2px solid var(--t);outline-offset:1px}
 #station .thumbs img[data-seat]:hover{outline:2px solid var(--t);outline-offset:1px}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d20">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/prismet-mark.svg">
+<title>Gravball · Prismet Arcade</title>
+<link rel="stylesheet" href="/arcade/gravball.css"></head>
+<body data-mode="menu" data-game="gravball">
+<main id="app">
+<div id="stage" aria-hidden="true"></div>
+<header>
+<div id="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#64efdc" d="M1 33 19 3l5 8-13 22z"/><path fill="#ffbe67" d="M15 33 26 14l13 19h-9l-4-6-3 6z"/></svg>Prismet <em id="logoName">Overdrive</em></div>
+<div id="practiceBar"><button class="glass" id="garageBack" hidden>‹ Garage</button>
+<button class="cta" id="matchNow" hidden>Play match</button></div>
+<div id="meters" hidden>
+  <div class="side"><small id="who0"></small><strong id="score0"></strong><i><b id="fuel0"></b></i></div>
+  <div id="clock"></div>
+  <div class="side"><small id="who1"></small><strong id="score1"></strong><i><b id="fuel1"></b></i></div>
+</div>
+<div id="options">
+<button id="station" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="12" ry="3.2" transform="rotate(-29 12 12)"/></svg>Station</button>
+<button class="glass" id="camToggle" hidden aria-pressed="false" title="Track the ball (C)">Ball cam</button>
+<button id="audio" class="glass square" aria-label="Unmute"></button>
+<button id="pause" hidden class="glass square" aria-label="Pause">Ⅱ</button>
+</div></header>
+<section id="garage" aria-label="Garage">
+<div id="turn" tabindex="0" role="group" aria-label="Rotate the car by dragging or using the arrow keys"></div>
+<div id="custom">
+<div id="paints" role="group" aria-label="Body paint"></div>
+<button id="transform" aria-pressed="false" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l10 6L22 5M2 12l10 6 10-6"/></svg><span id="transformLabel">Transform</span></button>
+</div>
+<div id="spinHint"><svg viewBox="0 0 38 18" aria-hidden="true"><path d="M10 12c-5-.7-8-2-8-4 0-3.3 8-5 17-5s17 1.7 17 5-7 5-15 5m4-4-4 4 4 3"/></svg>Drag to rotate</div>
+</section>
+<section id="select">
+<div id="pitch">
+<button id="wing" title="Return to Prismet Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0"/><circle cx="12" cy="10" r="2"/></svg><span id="place"></span> <span aria-hidden="true">↗</span></button>
+<h1 id="title"></h1>
+<p id="rule"></p><div id="controls"></div>
+<div id="actions"><button class="cta" id="solo">Play solo <span aria-hidden="true">▶</span></button>
+<button class="glass" id="duo">Two players</button>
+<button class="glass" id="free">Free play</button></div>
+</div>
+<nav id="cards" aria-label="Choose a game"></nav>
+</section>
+<section id="football" hidden>
+<div id="divider" hidden></div>
+<i id="edge0" class="edge" hidden></i><i id="edge1" class="edge" hidden></i>
+<canvas id="radar" width="272" height="344" hidden aria-label="Pitch radar"></canvas>
+<div id="gameType" hidden></div>
+<div id="dial"><span id="topup" hidden></span><div id="charge"><b id="amount"></b><small>Boost</small></div><span id="speed"></span></div>
+<div id="practiceLabel">Free play <span id="trainingScore"></span></div>
+</section>
+<div id="playbar" hidden><div id="hints"></div><div id="stat"></div></div>
+<div id="touch" hidden><div id="pad"><b></b></div><button id="brake">Brake</button><button id="drift" hidden>Drift</button><button id="act"></button></div>
+<div id="call" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="heading"><h2 id="heading"></h2><div id="inside"></div></dialog>
+<div id="error" role="alert" hidden>3D rendering needs WebGL 2. Enable hardware acceleration and reload. <a href="/arcade">Return to Arcade</a></div>
+</main>
+<script src="/arcade/gravball.js"></script></body></html>

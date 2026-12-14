@@ -54,7 +54,7 @@ const pack=async native=>{
     const page=stencil.replace('<!--STYLE-->',()=>policy+'<style>'+css.replace(font,data('media/'+font,'font/ttf'))+'</style>').replace('<!--SCRIPT-->',()=>'<script>'+js+'</script>');
     write(join(out,'PrismetStation.html'),page+credits);
   }else{
-    const page=stencil.replace('<!--STYLE-->','<link rel="stylesheet" href="/arcade/station.css">').replace('<!--SCRIPT-->','<script src="/arcade/station.js"></script>');
+    const page=stencil.replace('<main id="station"','<main id="station" data-stadium').replace('<!--STYLE-->','<link rel="stylesheet" href="/arcade/station.css">').replace('<!--SCRIPT-->','<script src="/arcade/station.js"></script>');
     write(pages+'/arcade.html',page+credits.replace(/[ \t]+$/gm,''));
     write(pages+'/arcade/station.css',css);
     write(pages+'/arcade/station.js',js.replace(/[ \t]+$/gm,'').replace(/^ +\t/gm,'\t'));
