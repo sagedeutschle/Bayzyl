@@ -136,6 +136,7 @@ const RATE_LIMITS = {
   static: { max: 600, windowMs: 60_000 },   // one visit is ~70 requests (fonts, plates, tiles); 75 cut real visitors off
   rtc: { max: 20, windowMs: 60_000 },
   dashboard: { max: 240, windowMs: 60_000 },
+  dashboardCode: { max: 3, windowMs: 60_000 },
   dashboardLogin: { max: 8, windowMs: 60_000 },
   dashboardLink: { max: 24, windowMs: 60_000 },
 };

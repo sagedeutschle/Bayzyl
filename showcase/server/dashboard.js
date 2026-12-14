@@ -19,7 +19,7 @@ const types = new Map([
   ['/BarlowCondensed-ExtraBold.ttf', 'font/ttf'], ['/LICENSE.txt', 'text/plain'], ['/OFL.txt', 'text/plain'],
   ['/api/state', 'application/json'], ['/api/reports', 'application/json'], ['/api/change', 'application/json'],
 ]);
-const postPaths = new Set(['/login','/logout','/api/change']);
+const postPaths = new Set(['/request-code','/login','/logout','/api/change']);
 const headers = {
   'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
@@ -38,24 +38,27 @@ function send(req, res, status, body = '', extra = {}) {
 
 function signIn(req, res, status = 200, message = '') {
   const nonce = randomBytes(18).toString('base64');
+  const sent = status === 200 && req.url === prefix+'request-code';
   return send(req, res, status, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard sign in · Prismet</title>
 <style nonce="${nonce}">
 *{box-sizing:border-box}body{margin:0;color:#fff;background:#000;font:15px/1.5 Menlo,Consolas,monospace;display:grid;min-height:100svh;place-items:center;padding:20px}
 main{width:min(100%,26rem);min-width:0;border-top:4px solid #ff0033;padding:26px 0}
-h1{font:900 28px/1.1 system-ui,sans-serif;text-transform:uppercase;margin:0}p{color:#ccc;margin:16px 0 26px}strong{color:#fff}
+h1{font:900 28px/1.1 system-ui,sans-serif;text-transform:uppercase;margin:0}
 input,button{display:block;width:100%;font:inherit;padding:12px;margin-top:8px;border-radius:0}input{color:inherit;background:#101010;border:1px solid #888;letter-spacing:.06em;font-size:16px}
 button{border:none;color:#fff;background:#af0023;cursor:pointer;text-transform:uppercase;font-weight:bold;margin-top:16px}
 button:hover{background:#d2002b}:focus-visible{outline:2px solid #00d7ef;outline-offset:3px}small{color:#ffc345;display:block;margin-top:12px;font-size:14px}
+.request{margin:24px 0}.request button{background:transparent;border:1px solid #00d7ef;color:#00d7ef}.request button:hover{background:#00252a}small[role=status]{color:#00e8b4}
 </style></head><body><main><h1>Dashboard sign in</h1>
-<p>Choose <strong>Get code</strong> on your local dashboard. The code expires in 5 minutes.</p>
-<form method="post" action="/dashboard/login">
-<label>One-time code<input name="code" type="text" maxlength="32" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" required></label>
-${message ? `<small role="alert">${message}</small>` : ''}<button type="submit">Sign in</button></form></main></body></html>`, {
+<form class="request" method="post" action="/dashboard/request-code"><button>Send code via iMessage</button>
+${message ? `<small role="${sent ? 'status' : 'alert'}">${message}</small>` : ''}</form>
+<form method="post" action="/dashboard/login" autocomplete="off">
+<label>One-time code<input name="code" type="text" maxlength="32" autocomplete="one-time-code" autocapitalize="none" autocorrect="off" spellcheck="false"${sent ? ' inputmode="numeric"' : ''} required></label>
+<button type="submit">Sign in</button></form></main></body></html>`, {
     'Content-Type':types.get('/'),
     'Content-Security-Policy': headers['Content-Security-Policy'].replace("style-src 'self'", `style-src 'nonce-${nonce}'`),
-    ...(status === 200 && req.headers.cookie?.includes(cookieName+'=') ? {'Set-Cookie':cookie()} : {}),
+    ...(status === 200 && req.url === prefix && req.headers.cookie?.includes(cookieName+'=') ? {'Set-Cookie':cookie()} : {}),
   });
 }
 
@@ -162,7 +165,7 @@ export function createDashboard({publicKey = key, rateLimited, primary = process
     const reply = (...args)=>send(req,res,...args);
     const root = req.url === prefix;
     const unavailable = ()=> {
-      if (root || req.url === prefix+'login')
+      if (root || req.url === prefix+'login' || req.url === prefix+'request-code')
         return signIn(req,res,503,'Dashboard offline. Please try again shortly.');
       return reply(503,'{"error":"Dashboard offline. Try again shortly."}',{'Content-Type':'application/json'});
     };
@@ -182,27 +185,42 @@ export function createDashboard({publicKey = key, rateLimited, primary = process
       const token = raw?.slice(cookieName.length+1) || '';
       const denied = ()=> root ? signIn(req,res) :
         reply(401,'{"error":"Sign in required."}',{'Content-Type':'application/json'});
-      if (path !== '/login' && !tokenFormat.test(token)) return denied();
+      const signingIn = path === '/login' || path === '/request-code';
+      if (!signingIn && !tokenFormat.test(token)) return denied();
       if (replay) return reply(307,'',{'Fly-Replay':replay});
       if (path === '/login' && rateLimited('dashboardLogin',req,res))
         return signIn(req,res,429,'Too many attempts. Try again in a minute.');
+      if (path === '/request-code' && rateLimited('dashboardCode',req,res))
+        return signIn(req,res,429,'Too many requests. Try again in a minute.');
       let body = '';
       if (post) {
         const type = req.headers['content-type']?.split(';')[0];
-        if (path === '/login' && type !== 'application/x-www-form-urlencoded') return reply(415);
+        if (signingIn && type !== 'application/x-www-form-urlencoded') return reply(415);
         if (path === '/api/change' && type !== 'application/json') return reply(415);
         if (Number(req.headers['content-length']) > 4096) return reply(413);
         body = await readBody(req);
         if (body === null) return reply(413);
+        // The Mac alone selects the recipient. No form fields, cookies or headers cross the link.
+        if (path === '/request-code' && body !== '') return reply(400);
         if (path === '/login') {
-          body = (new URLSearchParams(body).get('code') || '').toLowerCase().replace(/[\s-]/g,'');
-          if (!/^[a-f0-9]{16}$/.test(body)) return signIn(req,res,400,'Enter all 16 characters of the code.');
+          const fields = new URLSearchParams(body);
+          if (fields.size !== 1 || !fields.has('code')) return reply(400);
+          body = fields.get('code').toLowerCase().replace(/[\s-]/g,'');
+          // Only the origin can decide when local enrollment has ended.
+          if (!/^(?:[0-9]{8}|[a-f0-9]{16})$/.test(body)) return signIn(req,res,400,'Enter the complete code.');
         }
       }
-      const result = await request(path,path === '/login' ? '' : token,body);
+      const result = await request(path,signingIn ? '' : token,body);
       if (!result) return unavailable();
+      if (path === '/request-code') {
+        if (result.status === 204) return signIn(req,res,200,'Check Messages for your 8-digit code. It expires in 5 minutes.');
+        if (result.status === 409) return signIn(req,res,409,'Until iMessage setup is complete, choose Get code on your local dashboard.');
+        if (result.status === 429) return signIn(req,res,429,'Please wait before requesting another code.');
+        return signIn(req,res,503,'iMessage unavailable. Check that your Mac is awake and signed in to Messages.');
+      }
       if (path === '/login') {
         if (result.status === 401) return signIn(req,res,401,'Invalid or expired code. Get a new code and try again.');
+        if (result.status === 429) return signIn(req,res,429,'Too many attempts. Try again later.');
         if (result.status !== 200 || !tokenFormat.test(result.token)) return unavailable();
         return reply(303,'',{Location:prefix,'Set-Cookie':cookie(result.token)});
       }

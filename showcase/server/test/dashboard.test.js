@@ -12,9 +12,9 @@ const newCode = () => 'code=' + randomBytes(8).toString('hex');
 const waitFor = (socket, event) => once(socket, event, { signal: AbortSignal.timeout(3000) });
 
 // All connections stay on loopback. Each test owns its listener and signing identity.
-async function fixture(t) {
+async function fixture(t, rateLimited = () => false) {
   const { publicKey, privateKey } = generateKeyPairSync('ed25519');
-  const dashboard = createDashboard({ publicKey, rateLimited: () => false, primary: '', machine: '' });
+  const dashboard = createDashboard({ publicKey, rateLimited, primary: '', machine: '' });
   const server = createServer((req, res) => dashboard.handle(req, res));
   server.on('upgrade', dashboard.upgrade);
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -61,7 +61,9 @@ test('only the sign-in form is available anonymously', async t => {
   const { send } = await fixture(t);
   const page = await send('/');
   assert.equal(page.status, 200);
-  assert.match(page.body, /<form\b/i);
+  assert.match(page.body, /<form [^>]*method="post" action="\/dashboard\/request-code"><button>Send code via iMessage<\/button>\s*<\/form>/i);
+  assert.equal(page.body.match(/<input\b/gi).length, 1);
+  assert.match(page.body, /name="code"[^>]*autocomplete="one-time-code"/i);
   assert.match(page.headers['cache-control'], /no-store/);
   assert.equal(page.headers['x-frame-options'], 'DENY');
   assert.ok(!page.headers['set-cookie']);
@@ -73,6 +75,87 @@ test('only the sign-in form is available anonymously', async t => {
   const offline = await send('/login', 'POST', form, newCode());
   assert.equal(offline.status, 503);
   assert.ok(!offline.headers['set-cookie']);
+  assert.equal((await send('/request-code', 'POST', form)).status, 503);
+});
+
+test('a code request passes only an empty command, never a recipient, session or response details', async t => {
+  const { send, connect } = await fixture(t);
+  const ws = await connect();
+  await waitFor(ws, 'message');
+  const calls = [];
+  const hidden = randomBytes(32).toString('base64url');
+  let status;
+  ws.on('message', raw => {
+    const { id, ...command } = JSON.parse(raw);
+    calls.push(command);
+    ws.send(JSON.stringify({ id, status, token:hidden, body:Buffer.from(hidden).toString('base64') }));
+  });
+  for (const [path,method,headers,body] of [
+    ['/request-code','GET',{}],
+    ['/request-code','POST',{}],
+    ['/request-code','POST',{ ...form, origin:'https://example.invalid' }],
+    ['/request-code','POST',{ ...form, 'content-type':'application/json' },'{}'],
+    ['/request-code','POST',form,'to=unexpected'],
+    ['/request-code','POST',form,' '],
+    ['/request-code?phone=unexpected','POST',form],
+    ['/login','POST',form,newCode()+'&phone=unexpected'],
+  ]) {
+    const rejected = await send(path, method, headers, body);
+    assert.ok(rejected.status >= 400 && rejected.status < 500);
+    assert.ok(!rejected.headers['set-cookie']);
+  }
+  assert.equal(calls.length,0);
+  for (const [upstream, expected, text] of [
+    [204,200,/Check Messages/], [409,409,/Get code/],
+    [429,429,/Please wait/], [503,503,/iMessage unavailable/], [200,503,/iMessage unavailable/],
+  ]) {
+    status = upstream;
+    const result = await send('/request-code','POST',{...form, cookie:'__Secure-prismet-dashboard='+hidden});
+    assert.equal(result.status,expected);
+    assert.match(result.body,text);
+    assert.match(result.headers['cache-control'],/no-store/);
+    assert.ok(!result.headers['set-cookie']);
+    assert.ok(!result.body.includes(hidden));
+    assert.deepEqual(calls.pop(), {path:'/request-code',token:'',body:''});
+  }
+});
+
+test('the delivery rate limit runs before sending a request to the connector', async t => {
+  const { send } = await fixture(t, action => action === 'dashboardCode');
+  const blocked = await send('/request-code','POST',form);
+  assert.equal(blocked.status,429);
+  assert.match(blocked.body,/Too many requests/);
+  assert.equal((await send('/login','POST',form,newCode())).status,503);
+});
+
+test('the origin decides whether to accept numeric codes or earlier local codes', async t => {
+  const { send, connect } = await fixture(t);
+  const ws = await connect();
+  await waitFor(ws, 'message');
+  const numeric = '0'+String(randomBytes(4).readUInt32BE()%10000000).padStart(7,'0');
+  const local = randomBytes(8).toString('hex');
+  let calls = 0;
+  ws.on('message', raw => {
+    const {id,path,token,body} = JSON.parse(raw);
+    calls++;
+    assert.equal(path,'/login');
+    assert.ok(!token);
+    assert.ok(body === numeric || body === local);
+    const accepted = body === numeric;
+    ws.send(JSON.stringify({id,status:accepted ? 200 : 401,
+      ...(accepted ? {token:randomBytes(32).toString('base64url')} : {})}));
+  });
+  for (const bad of [numeric.slice(1),numeric+'0','abcdefab']) {
+    assert.equal((await send('/login','POST',form,'code='+bad)).status,400);
+  }
+  const rejected = await send('/login','POST',form,'code='+local.toUpperCase().match(/.{4}/g).join('-'));
+  assert.equal(rejected.status,401);
+  assert.ok(!rejected.body.includes(local));
+  const login = await send('/login','POST',form,'code='+numeric);
+  assert.equal(login.status,303);
+  assert.equal(login.headers.location,'/dashboard/');
+  assert.ok(login.headers['set-cookie']?.some(s=>s.includes('HttpOnly') && s.includes('Secure')));
+  assert.equal(calls,2);
 });
 
 test('expired offers are rejected before upgrade', async t => {
