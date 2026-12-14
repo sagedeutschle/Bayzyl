@@ -163,7 +163,12 @@ export function bearings(root,labels){
     b.append(image,document.createTextNode(game.title));
     b.style.setProperty('--bay',game.accent);
     b.onclick=()=>{
-      labels.get(wing.id)?.click();
+      const district=labels.get(wing.id);
+      // The cabinet host routes through the individual game thumbnail.
+      // Older clients open a district menu and focus the matching game.
+      const seat=district?.querySelector('[data-seat="'+game.id+'"]');
+      if(seat){seat.click();return}
+      district?.click();
       document.querySelector('#choices [data-play="'+game.id+'"]')?.focus({preventScroll:true});
     };
     b.title=game.title+' · '+wing.name;
