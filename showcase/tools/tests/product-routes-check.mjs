@@ -39,6 +39,42 @@ try {
     assert.doesNotMatch(html, /\/dashboard\/|(?:localhost|127\.0\.0\.1):8786|data-edit=/);
   }
   assert.equal((await fetch(base + '/products/not-a-published-item')).status, 404);
+  const bonfire = await (await fetch(base + '/products/bonfire')).text();
+  const apple = 'https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855';
+  assert.ok(shop.includes('href="/products/bonfire"') && shop.includes('href="' + apple + '"'));
+  assert.ok(bonfire.includes('href="' + apple + '"') && bonfire.includes('$25.99'));
+  assert.match(bonfire, /Buy on the App Store/);
+  assert.doesNotMatch(bonfire, /itch\.io|\bMac\b/);
+  for (const file of ['bonfire-home.webp', 'bonfire-animate.webp']) {
+    const path = '/shop/media/' + file;
+    assert.ok(bonfire.includes('src="' + path + '"'));
+    const image = await fetch(base + path, { method: 'HEAD' });
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get('content-type'), 'image/webp');
+  }
+  for (const path of ['/bonfire', '/bonfire/', '/bonfire/index.html']) {
+    const redirect = await fetch(base + path);
+    assert.equal(redirect.status, 200, path);
+    assert.match(await redirect.text(), /http-equiv="refresh" content="0; url=\/products\/bonfire"/);
+  }
+  for (const path of ['/bonfire/support', '/bonfire/privacy']) {
+    assert.ok(bonfire.includes('href="' + path + '"'));
+    const original = await fetch(base + path + '.html');
+    assert.equal(original.status, 200, path + '.html');
+    const html = await original.text();
+    assert.match(html, /support@prismet\.xyz/);
+    assert.doesNotMatch(html, /@pm\.me/);
+    assert.ok(html.includes('href="/products/bonfire"'));
+    for (const route of [path, path + '/']) {
+      const page = await fetch(base + route);
+      assert.equal(page.status, 200, route);
+      assert.equal(await page.text(), html, route);
+      const head = await fetch(base + route, { method: 'HEAD' });
+      assert.equal(head.status, 200, route);
+      assert.match(head.headers.get('content-type'), /text\/html/);
+      assert.equal(await head.text(), '');
+    }
+  }
   for (const route of ['/arcade', '/arcade/', '/arcade/2048', '/arcade/minesweeper', '/arcade/lights-out', ...['wordle','rubiks-cube','snake','sudoku','sliding-15','nonogram','chess','reversi','checkers','connect-four','gomoku','sea-battle','solitaire','spider','crazy-8','catan','brick-bench'].map(id=>`/arcade/${id}`), '/tools', '/tools/', '/bayzyl', '/bayzyl/']) {
     const page = await fetch(base + route);
     assert.equal(page.status, 200, `${route} has a static destination`);

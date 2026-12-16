@@ -1,7 +1,7 @@
 // Only shop data and reviewed buyer notes belong on these public pages.
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const media = file => '/shop/media/' + encodeURIComponent(file);
-const categories = { games: 'Games', assets: 'Game assets', tools: 'Tools & utilities', wallpapers: 'LiveDesk wallpapers', prints: 'Printable art' };
+const categories = { games: 'Games', assets: 'Game assets', apps: 'Apps', tools: 'Tools & utilities', wallpapers: 'LiveDesk wallpapers', prints: 'Printable art' };
 
 function gallery({frames, title}) {
   const first = frames[0];
@@ -32,6 +32,11 @@ export function renderProduct(product, details) {
   const first = frames[0];
   const canonical = 'https://prismet.xyz/products/' + encodeURIComponent(id);
   const action = price === 'Free' ? (product.downloadOnly ? 'Download' : 'Play') : 'Buy';
+  const store = id === 'bonfire' ? 'the App Store' : 'itch.io';
+  const help = id === 'bonfire' ? `<nav class="actions" aria-label="Bonfire">
+          <a class="sample" href="/bonfire/support">Support</a>
+          <a class="sample" href="/bonfire/privacy">Privacy policy</a>
+        </nav>` : '';
   const sample = product.sample ? `<a class="sample" href="${url}#demo">${escape(product.sample)}</a>`
     : id === 'virtual-desktop-for-mac' ? '<a class="sample" href="/virtual-desktop/index.html">Watch the Mac demo</a>' : '';
   return `<!doctype html>
@@ -66,8 +71,8 @@ export function renderProduct(product, details) {
     <div class="order">
       <p>${description}</p>
       <div class="purchase">
-        <a class="shop-action" href="${url}"><span>${action} on itch.io <span aria-hidden="true">↗</span></span><strong>${escape(price)}</strong></a>
-        ${sample}
+        <a class="shop-action" href="${url}"><span>${action} on ${store} <span aria-hidden="true">↗</span></span><strong>${escape(price)}</strong></a>
+        ${sample}${help}
       </div>
       <ul aria-label="Product details">${details.map(line => `<li>${escape(line)}</li>`).join('')}</ul>
     </div>

@@ -370,7 +370,16 @@
         "SwiftUI",
         "Swift"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "App Store",
+          "href": "https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/bonfire"
+        }
+      ],
       "cover": "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
       "gallery": [
         "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
@@ -378,27 +387,27 @@
         "assets/portfolio/refresh-20261111/savepoint/savepoint-ideas-phone-dark.webp"
       ],
       "shotAlts": [
-        "Savepoint native studio component preview showing six connected pieces of the sample project The Lantern Atlas.",
-        "Savepoint native home component preview in dark colors with sample studios connected around a central Savepoint emblem.",
-        "Savepoint compact ideas component preview showing sample drawing, writing, research and craft ideas around The Lantern Atlas."
+        "Early Studio view showing six linked pieces of the sample project The Lantern Atlas.",
+        "Early Home view with sample studios around the original Savepoint emblem.",
+        "Small-screen preview of the ideas linked to The Lantern Atlas."
       ],
       "portfolio": [
         {
           "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
-          "alt": "Savepoint native studio component preview showing six connected pieces of the sample project The Lantern Atlas.",
-          "caption": "A constellation inside a studio",
+          "alt": "Early Studio view showing six linked pieces of the sample project The Lantern Atlas.",
+          "caption": "Six linked pieces of The Lantern Atlas",
           "evidence": "Native component preview · sample project · November 2026"
         },
         {
           "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-home-wide-dark.webp",
-          "alt": "Savepoint native home component preview in dark colors with sample studios connected around a central Savepoint emblem.",
-          "caption": "A home for unfinished ideas",
+          "alt": "Early Home view with sample studios around the original Savepoint emblem.",
+          "caption": "Choosing a studio in the early Home view",
           "evidence": "Native component preview · sample project · November 2026"
         },
         {
           "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-ideas-phone-dark.webp",
-          "alt": "Savepoint compact ideas component preview showing sample drawing, writing, research and craft ideas around The Lantern Atlas.",
-          "caption": "See what comes next",
+          "alt": "Small-screen preview of the ideas linked to The Lantern Atlas.",
+          "caption": "Drawing, writing and research ideas on a phone",
           "evidence": "Native component preview · sample project · November 2026"
         }
       ],
@@ -413,7 +422,12 @@
         "ideas",
         "writing",
         "worldbuilding",
-        "drawing"
+        "drawing",
+        "savepoint",
+        "storyboard",
+        "comics",
+        "animation",
+        "3D"
       ],
       "story": {
         "decisions": [

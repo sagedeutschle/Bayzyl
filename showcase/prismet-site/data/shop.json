@@ -148,6 +148,30 @@
     "sample": "Hear the preview & get 29 effects"
   },
   {
+    "id": "bonfire",
+    "section": "apps",
+    "title": "Bonfire: Creative Studio",
+    "platform": "iPhone & iPad · iOS 17 or iPadOS 17 and later",
+    "description": "Write a scene, sketch the shot and turn it into a comic page or a short animation. Bonfire keeps your manuscript, storyboards, artwork and 3D scenes in the same project.",
+    "price": "$25.99",
+    "url": "https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855",
+    "thumbnail": "bonfire-thumb.webp",
+    "frames": [
+      {
+        "image": "bonfire-home.webp",
+        "width": 1200,
+        "height": 1600,
+        "caption": "Bonfire’s Home screen on iPad"
+      },
+      {
+        "image": "bonfire-animate.webp",
+        "width": 1200,
+        "height": 1600,
+        "caption": "Frame timing in the Animate timeline on iPad"
+      }
+    ]
+  },
+  {
     "id": "team-awards",
     "section": "tools",
     "title": "Team Awards",

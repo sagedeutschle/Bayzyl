@@ -50,8 +50,14 @@ check(project('prismet-app').portfolio.every((shot) => /^Local (Mac|iPhone|brows
 check(/On the App Store/.test(wording('prismet-app').status) && /not a promise that every detail is already in the App Store version/.test(wording('prismet-app').summary), 'Arcade separates the available app from preview imagery');
 check(project('command-helm-remote').portfolio.every((shot) => shot.evidence === 'Native iPhone capture · built-in sample data'), 'Command Helm retains native sample-data provenance');
 check(project('command-helm-remote').links.some((link) => link.href === 'https://apps.apple.com/us/app/command-helm/id6829226962') && /iPhone · iPad/.test(wording('command-helm-remote').facts) && /configured connection are required/.test(wording('command-helm-remote').summary), 'Command Helm retains its reviewed store link, platforms and host requirement');
-check(project('savepoint').portfolio.every((shot) => shot.evidence === 'Native component preview · sample project · November 2026'), 'Savepoint imagery is labeled as component previews, not device screenshots');
-check(wording('savepoint').status === 'In development' && project('savepoint').links.length === 0 && /rather than a complete application session or a publicly released product/.test(wording('savepoint').summary), 'Savepoint does not claim a public release or full app capture');
+check(project('savepoint').portfolio.every((shot) => shot.evidence === 'Native component preview · sample project · November 2026'), 'Bonfire retains the historical component previews');
+check(wording('savepoint').title === 'Bonfire' && wording('savepoint').status === 'Released December 2026' &&
+  /iPhone · iPad/.test(wording('savepoint').facts) && /November 2026 component previews/.test(wording('savepoint').summary),
+  'Bonfire distinguishes the iPhone and iPad release from the earlier component previews');
+const bonfire = live.pages.get('work/savepoint.html');
+check(bonfire.includes('href="https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855"') &&
+  bonfire.includes('href="../products/bonfire"'), 'Bonfire links to the App Store and the released screenshots');
+check(home.includes('href="work/savepoint.html">Bonfire</a>'), 'the register retains the work URL under the released name');
 for (const [path, html] of live.pages) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   check(new Set(ids).size === ids.length, `${path}: unique ids`);

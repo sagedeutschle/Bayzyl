@@ -97,7 +97,10 @@ mkdirSync(join(DIST, 'products'), { recursive: true });
 for (const item of shop) {
   const { id } = item;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) throw Error('Invalid or duplicate product id');
-  if (item.url !== 'https://gtrktscrb.itch.io/' + id) throw Error('Check the itch.io destination for ' + id);
+  const destination = id === 'bonfire'
+    ? 'https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855'
+    : 'https://gtrktscrb.itch.io/' + id;
+  if (item.url !== destination) throw Error('Check the store destination for ' + id);
   if (!Array.isArray(details[id]) || !details[id].length || details[id].some(line => typeof line !== 'string' || !line.trim())) {
     throw Error('Add verified buyer information to data/product-details.json for ' + id);
   }
