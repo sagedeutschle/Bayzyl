@@ -3,6 +3,11 @@ import * as T from 'three';
 import {revelers} from './revelers.js';
 import {viaduct} from './viaduct.js';
 import {lane,gate} from './street-map.js';
+import * as S from './surface.js';
+import {baker} from './trim.js';
+import {discPaint,discGeometry,bayOrnament,bayType,belvedere,hallCrown,kiosk,bench,planter,frame,B} from './facade.js';
+import {hooks} from './hooks.js';
+import {still} from './interact.js';
 
 const {cos,sin,PI:pi}=Math;
 const brass=0xbb7942,gold=0xffc061,ivory=0xffedc1,navy=0x172039,ink=0x0c1224,metal=0x425776,ice=0x70efff;
@@ -13,19 +18,6 @@ function paint(w,h,draw){
   const texture=new T.CanvasTexture(canvas);
   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
   return texture;
-}
-function tile(g,w,h){
-  const grd=g.createLinearGradient(0,0,w,h);
-  grd.addColorStop(0,'#354962');grd.addColorStop(.6,'#29344c');grd.addColorStop(1,'#273045');
-  g.fillStyle=grd;g.fillRect(0,0,w,h);
-  for(let x=0;x<4;x++)for(let y=0;y<4;y++){
-    g.strokeStyle='#11182fc4';g.lineWidth=3;g.strokeRect(128*x,128*y,128,128);
-    g.strokeStyle='#a7cee345';g.lineWidth=1;g.strokeRect(128*x+2,128*y+2,124,124);
-    g.fillStyle='#06091f33';g.fillRect(x*128+6,y*128+7,13,3);
-  }
-  for(let i=0;i<10000;i++){
-    g.fillStyle=i%2?'#819ec01c':'#030b1619';g.fillRect((i*71.97)%w,(i*i*3.165)%h,1+i%4,1);
-  }
 }
 function backdrop(world){
   const dome=new T.Mesh(new T.SphereGeometry(240,56,24),new T.ShaderMaterial({
@@ -50,7 +42,22 @@ function backdrop(world){
   }
   world.add(new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),
     new T.PointsMaterial({color:0xffeadc,size:.26,fog:false})));
-  const planet=new T.Group();planet.position.set(12,43,-132);planet.rotation.z=-.24;world.add(planet);
+  // One shooting star every 31 s, visible for 1.2 s; never at rest.
+  const streak=new T.Mesh(new T.PlaneGeometry(9,.09),new T.MeshBasicMaterial({map:paint(256,4,(g,w,h)=>{
+    const fade=g.createLinearGradient(0,0,w,0);fade.addColorStop(0,'rgba(255,240,220,0)');fade.addColorStop(1,'rgba(255,240,220,1)');
+    g.fillStyle=fade;g.fillRect(0,0,w,h);
+  }),transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+  streak.rotation.z=-.255;streak.visible=false;world.add(streak);
+  function sky(t){
+    if(still()){streak.visible=false;return;}
+    const u=((t+9)%31)/1.2;
+    streak.visible=u<1;
+    if(u<1){
+      const e=1-(1-u)**2;
+      streak.position.set(-80+130*e,128-34*e,-175);streak.material.opacity=sin(pi*u)**.6;
+    }
+  }
+  const planet=new T.Group();planet.name='planet';planet.position.set(12,43,-132);planet.rotation.z=-.24;world.add(planet);
   const marble=paint(1024,512,(g,w,h)=>{
     for(let i=0;i<h;i++){
       g.fillStyle='hsl('+(201+8*sin(i*.13))+',62%,'+(53+13*sin(i*.046)+5*sin(i*.39)+2*cos(i*.85))+'%)';
@@ -60,17 +67,19 @@ function backdrop(world){
     }
   });
   planet.add(new T.Mesh(new T.SphereGeometry(19,52,40),new T.MeshStandardMaterial({map:marble,fog:false})));
+  const rings=[];
   for(const [r,d] of [[22,1],[23.5,3.2],[27,.3],[28,.5],[29,2.3]]){
     const band=new T.Mesh(new T.RingGeometry(r,r+d,96),new T.MeshBasicMaterial({color:0xffcd98,side:T.DoubleSide,transparent:true,opacity:.56,fog:false}));
-    band.rotation.x=pi*.53;planet.add(band);
+    band.rotation.x=pi*.53;planet.add(band);rings.push(band);
   }
+  return {planet,rings,sky};
 }
 export function boulevard(group,plots,block){
   const world=new T.Group();group.add(world);world.position.z=lane;
   const dummy=new T.Object3D(),color=new T.Color(),batches=new Map();
-  const solid=new T.MeshStandardMaterial({metalness:.28,roughness:.45}),lit=new T.MeshBasicMaterial();
+  const solid=S.family(new T.MeshStandardMaterial({metalness:.28,roughness:.45}),'arch'),lit=new T.MeshBasicMaterial();
   const cube=new T.BoxGeometry(),drum=new T.CylinderGeometry(1,1,1,12),orb=new T.IcosahedronGeometry(1,0);
-  const glass=new T.MeshStandardMaterial({transparent:true,opacity:.16,roughness:.1,depthWrite:false});
+  const glass=S.family(new T.MeshStandardMaterial({transparent:true,opacity:.16,roughness:.1,depthWrite:false}),'glass');
   let ox=0,oz=0,yaw=0;
   const base=(x=0,z=0,a=0)=>{ox=x;oz=z;yaw=a;};
   function place(obj,x,y,z,a=0){
@@ -105,10 +114,43 @@ export function boulevard(group,plots,block){
     place(dummy,x,y,z);dummy.rotation.x=-pi/2;dummy.scale.set(w,d,1);dummy.updateMatrix();
     pools.push([dummy.matrix.clone(),tint]);
   }
-  backdrop(world);
-  const map=paint(512,512,tile);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(11,10.25);
-  const floor=new T.Mesh(new T.PlaneGeometry(88,82),new T.MeshStandardMaterial({map,metalness:.12,roughness:.65}));
+  const {planet,rings,sky}=backdrop(world);
+  const ashlar=S.family(new T.MeshStandardMaterial({map:S.tex('ashlar').map}),'floor.ashlar',{w:88,h:82});
+  const floor=new T.Mesh(new T.PlaneGeometry(88,82),ashlar);
   floor.rotation.x=-pi/2;floor.position.y=.012;world.add(floor);
+  // Ground work, in world-local coordinates (local z is global z plus 64): basket
+  // fields on the shop aprons and side plazas, brass plaza borders, kerbs, and
+  // the compass and star discs, which share one atlas material and one draw.
+  const bake=baker('avenue');
+  const fields=[[7.16,8.5,-97.2,-67.2],[7.16,8.5,-60.8,-30.8],[27,40.5,-102.5,-89.5],[31.5,41.3,-61,-44],[25,41,-38,-29.8]];
+  {
+    const pos=[],uv=[],idx=[],nor=[];
+    for(const s of [-1,1])fields.forEach(([a,b,z0,z1],k)=>{
+      const [x0,x1]=s>0?[a,b]:[-b,-a],n=pos.length/3;
+      for(const [x,z] of [[x0,z0],[x1,z0],[x1,z1],[x0,z1]]){pos.push(x,.0165,z-lane);nor.push(0,1,0);uv.push(x/.8,z/.8);}
+      idx.push(n,n+2,n+1,n,n+3,n+2);
+      if(k<2)return;
+      const cx=(x0+x1)/2,cz=(z0+z1)/2-lane;
+      for(const t of [z0,z1])bake.box(brass,'metal',cx,.029,t-lane,x1-x0,.025,.1);
+      for(const t of [x0,x1])bake.box(brass,'metal',t,.029,cz,.1,.025,z1-z0-.1);
+    });
+    const geometry=new T.BufferGeometry().setIndex(idx);
+    geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    geometry.setAttribute('normal',new T.Float32BufferAttribute(nor,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    const basket=S.family(new T.MeshStandardMaterial({map:S.tex('basket').map,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),'floor.basket');
+    world.add(new T.Mesh(geometry,basket));
+  }
+  for(const s of [-1,1])for(const [z0,z1] of [[-97.2,-94.6],[-90,-84.3],[-79.7,-74],[-69.4,-67.2],[-60.8,-58.6],[-54,-48.3],[-43.7,-38],[-33.4,-30.8]]){
+    // One piece length for every run (the baker bevels at most 40 distinct sizes); the last piece overlaps its neighbour.
+    const L=1.3,n=Math.ceil((z1-z0)/L),step=n>1?(z1-z0-L)/(n-1):0;
+    for(let j=0;j<n;j++)bake.chamfer(0x5a6178,'matte',s*7.06,.045,z0+L/2+step*j-lane,.2,.09,L,.03);
+  }
+  {
+    const disc=new T.MeshStandardMaterial({map:paint(1024,1536,discPaint),roughness:.5,metalness:.15,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+    // The marble family sets the shared env numbers; the disc keeps its own map.
+    S.family(disc,'floor.marble',{maps:false});disc.roughness=.5;disc.metalness=.15;
+    world.add(new T.Mesh(discGeometry(),disc));
+  }
   // Radiant inlays draw a path to the six halls. The central avenue stays clear.
   for(const s of [-1,1]){
     for(const [x,w,c] of [[3.9,.068,brass],[4.08,.045,gold],[6.72,.1,brass],[6.93,.04,ice]]){
@@ -172,6 +214,7 @@ export function boulevard(group,plots,block){
     }
   }
   for(const plot of plots)facade(plot);
+  for(const plot of plots)if(plot.shop)bayOrnament(bake,plot,bayType[plot.id]);
   facade({name:'Casino',x:0,z:gate,yaw:pi,accent:0xff6593,width:32,height:18,door:2.54});
   // The upstairs terraces project three metres over the walking exit.
   // A stepped marquee and cornice wrap their outer face.
@@ -208,14 +251,18 @@ export function boulevard(group,plots,block){
       }
     }
   }
+  for(const plot of plots.slice(0,6))hallCrown(bake,plot);
   base();
   // Balcony rails run between, never across, the open thresholds.
   function rail(x,z,w,a=0){
     base(x,z,a);
-    for(const h of [.16,.81,1.18])box(0,h,0,w,h<.3?.28:.079,.18,h===.81?ice:brass,h===.81);
+    // Chamfered rails and posts are baked with the avenue trim: no extra draw.
+    const f=frame(bake,x,z,a);
+    for(const h of [.16,1.18])f.cham(brass,B,0,h,0,w,h<.3?.28:.079,.18,.02);
+    box(0,.81,0,w,.079,.18,ice,true);
     box(0,.62,0,w,1,.045,0x77ddff,2);
     const n=Math.ceil(w/2.65);
-    for(let j=0;j<=n;j++)box((j/n-.5)*w,.63,0,.13,1.27,.19,metal);
+    for(let j=0;j<=n;j++)f.cham(metal,B,(j/n-.5)*w,.63,0,.13,1.27,.19,.02);
   }
   rail(.5,-40,25);
   for(const s of [-1,1]){
@@ -286,9 +333,6 @@ export function boulevard(group,plots,block){
     }
     block(s*10.4,lane-39.6,.46,.46);
   }
-  base(13,-27);block(13,-27+lane,5.8,4);
-  for(const s of [-1,1])cylinder(s*1.8,.34,0,.24,.64,brass);
-  box(0,.68,0,5.7,.14,1.4,navy);box(0,1.14,-.63,5.65,.85,.15,metal);
   // Brass lift headers and inset guides mark both routes off the plaza.
   for(const side of [-1,1]){
     base(36.99*side,-16,-side*pi/2);
@@ -304,8 +348,18 @@ export function boulevard(group,plots,block){
   for(const {shape,mat,items} of batches.values()){
     const mesh=new T.InstancedMesh(shape,mat,items.length);
     items.forEach(([matrix,tint],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color.set(tint));});
+    if(mat===solid)S.finishByTint(mesh,{metal:[brass,gold,metal],gloss:[ink]});
     world.add(mesh);
   }
+  belvedere(bake,block);
+  // Side plaza furniture: each piece registers its own footprint.
+  for(const s of [-1,1]){
+    kiosk(bake,s*33.5,-95.2);block(s*33.5,-95.2,3,2.6);
+    for(const [x,z] of [[31.2,-100],[37.8,-100],[38,-34.5]]){bench(bake,s*x,z);block(s*x,z,2,.7);}
+    for(const [x,z,d] of [[33.8,-27.4,.9],[24.2,-27.4,.9],[29.6,-94,.8],[38.6,-94,.8]]){planter(bake,s*x,z,2.4,d);block(s*x,z,2.4,d);}
+    for(const z of [-51.15,-76.85]){planter(bake,s*7.6,z,.5,1.6);block(s*7.6,z,.5,1.6);}
+  }
+  bake.build(world);
   const spill=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:glow,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),pools.length);
   pools.forEach(([matrix,tint],i)=>{spill.setMatrixAt(i,matrix);spill.setColorAt(i,color.set(tint));});
   world.add(spill);
@@ -315,10 +369,25 @@ export function boulevard(group,plots,block){
     for(const s of [-1,1]){
       for(const z of [-19,4,21])walk(s*2.85,.023,z,0,s,14.6);
       for(const z of [-28,-6,12,28])walk(s*22,.023,z,0,-s,12.42);
-      for(const z of [-32,33])walk(s*18,.023,z,s,0,10.32);
+      for(const z of [-32,33])walk(s>0&&z===-32?21.2:s*18,.023,z,s,0,s>0&&z===-32?6.0:10.32);
       stand(s*6.36,.02,14,s*1.5);stand(s*6.44,.02,-12,s*1.42);
       stand(s*30,.02,-10.2,2.6);
     }
   }});
-  return (t,lifts)=>{dispatch(t);people(t);railTime(t,lifts);};
+  // The planet's rings answer a fire or an echo: the tilt eases to level, the
+  // bands brighten and one ripple runs through them. NEVER shows the end state.
+  let p0=null,e0=null;
+  hooks.set('planet',{fire:t0=>{p0=t0;},echo:t0=>{e0=t0;}});
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const planetTick=t=>{
+    if(p0===null&&e0===null)return;
+    if(p0!==null){
+      const x=clamp((t-p0)/2.5),l=x*x*(3-2*x);
+      planet.rotation.z=-.24*(1-l);
+      for(const band of rings)band.material.opacity=.56+.3*l;
+    }
+    const k=sin(pi*clamp((t-Math.max(p0??-Infinity,e0??-Infinity))/2.5));
+    rings.forEach((band,i)=>band.scale.setScalar(1+.05*sin(pi*clamp(k*1.7-i*.17))));
+  };
+  return (t,lifts)=>{dispatch(t);people(t);railTime(t,lifts);sky(t);planetTick(t);};
 }

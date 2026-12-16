@@ -1,6 +1,10 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {baker} from './trim.js';
+import {hooks} from './hooks.js';
 
-const tau=Math.PI*2,{sin,cos,abs}=Math;
+const tau=Math.PI*2,pi=Math.PI,{sin,cos,abs}=Math;
+const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
 const brass=0xd59752,teal=0x083044,ice=0x80fffe;
 function surface(paint){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
@@ -84,9 +88,12 @@ export function reef(group){
   for(const s of [-1,1])panel(tile,s*16,10,0,32,20,-s*tau/4);
   panel(tile,0,10,-16,32,20);panel(tile,0,20,0,32,32,0,tau/4);
   const parts=new Map(),tmp=new T.Object3D(),color=new T.Color();
-  const lit=new T.MeshStandardMaterial({roughness:.42,metalness:.23});
+  const lit=S.family(new T.MeshStandardMaterial({roughness:.42,metalness:.23}),'arch',{finish:false});
   const glow=new T.MeshBasicMaterial();
+  // The coral stands under the new rock arches still draw their random() calls but emit nothing.
+  let quiet=false;
   function part(shape,tint,x,y,z,w,h,d,a=0,light=false){
+    if(quiet)return;
     const key=shape+(light?'lit':'');
     if(!parts.has(key))parts.set(key,{shape,mat:light?glow:lit,list:[]});
     tmp.position.set(x,y,z);tmp.rotation.set(0,0,a);tmp.scale.set(w,h,d);tmp.updateMatrix();
@@ -148,6 +155,7 @@ export function reef(group){
     const side=i%3-1,depth=11.25+random()*2.42;
     const x=side?side*depth:random()*26.6-13.3,z=side?random()*26.6-13.3:-depth;
     const y=.4+random()*(depth-10)*.54,c=coral[i%5];
+    quiet=(abs(x)<4.8&&z<-11.6)||Math.hypot(abs(x)-12.4,z+12.4)<3.2;
     part('rock',i%2?0x074064:0x132556,x,0,z,1.1+random(),y,1.3,random()*.3);
     if(random()<.62){
       for(let k=-1;k<=1;k++){
@@ -158,6 +166,7 @@ export function reef(group){
       part('stem',0xa9507d,x,y*.75,z,.34,2.1,.34);
       for(let j=0;j<4;j++)part('rock',c,x+sin(j)*.3,y*.72+j*.32,z,.9-j*.095,.17,.71,sin(j)*.32);
     }
+    quiet=false;
   }
   for(const {shape,mat,list} of parts.values()){
     const geo=shape==='box'?new T.BoxGeometry():shape==='stem'?new T.CylinderGeometry(.63,1,1,5,1,true):new T.IcosahedronGeometry(1);
@@ -252,13 +261,179 @@ export function reef(group){
   specks.setAttribute('position',new T.Float32BufferAttribute(bubbles,3));
   const plankton=new T.Points(specks,new T.PointsMaterial({color:0xb1ffff,size:.054,transparent:true,opacity:.68,depthWrite:false}));
   group.add(plankton);
+  // Viewing rail, benches and plaques bake into one trim baker; rock arches, kelp, jellyfish and the
+  // manta shadow follow. Every new random draw comes from local generators, never from random().
+  const bake=baker('reef'),cyan=0x6be9f7;
+  const post=(x,z)=>bake.chamfer(brass,'metal',x,.525,z,.1,1.05,.1,.02);
+  const run=(x0,z0,x1,z1)=>{
+    const len=Math.hypot(x1-x0,z1-z0),mx=(x0+x1)/2,mz=(z0+z1)/2,along=abs(x1-x0)>abs(z1-z0);
+    for(const y of [1.05,.55])bake.chamfer(brass,'metal',mx,y,mz,along?len:.09,.06,along?.09:len,.02);
+    const n=Math.round(len/2.4);
+    for(let i=0;i<=n;i++)post(x0+(x1-x0)*i/n,z0+(z1-z0)*i/n);
+    for(let d=.11;d<len;d+=.22)bake.box(brass,'metal',x0+(x1-x0)*d/len,.5,z0+(z1-z0)*d/len,.018,.9,.018);
+  };
+  run(-9.45,-9.45,9.45,-9.45);run(-9.45,-9.45,-9.45,-3.2);run(9.45,-9.45,9.45,-3.2);
+  for(const s of [-1,1]){
+    const x=s*6.9,z=-7.9;
+    bake.chamfer(0x0a4a66,'matte',x,.46,z,3.2,.06,.5,.02);
+    bake.chamfer(0x0a4a66,'matte',x,.69,z+.22,3.2,.4,.06,.02);
+    for(const u of [-1.45,1.45])for(const v of [-.2,.2])bake.cyl(brass,'metal',x+u,.215,z+v,.03,.43,6);
+  }
+  // Pictogram plaques (no text): manta, fusilier and moon jellyfish in cyan on ink plates.
+  const ink=0x0a0c1d;
+  for(const [px,icon] of [[-6,'manta'],[0,'fusilier'],[6,'jelly']]){
+    bake.chamfer(ink,'matte',px,.78,-9.42,.9,.22,.03,.01);
+    const bx=(dx,dy,w,h,roll=0)=>bake.box(cyan,'matte',px+dx,.78+dy,-9.395,w,h,.01,0,0,roll);
+    if(icon==='manta'){bx(0,0,.075,.075,pi/4);bx(-.12,.015,.22,.035,-.35);bx(.12,.015,.22,.035,.35);bx(0,-.085,.012,.07);}
+    else if(icon==='fusilier'){bx(0,0,.26,.075);bx(.12,0,.07,.045);bx(0,.05,.1,.02);bx(-.15,.03,.08,.02,.7);bx(-.15,-.03,.08,.02,-.7);}
+    else{bx(0,.04,.18,.04);bx(0,.065,.12,.035);bx(0,.085,.06,.03);for(const u of [-.06,0,.06])bx(u,-.045,.012,.09+(u?0:.01));}
+  }
+  bake.build(group);
+  // Rock arches: displaced icospheres, flat shaded, grey height ramp, tinted per instance.
+  const lcg=(s=>()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296))(811);
+  const lattice=Array.from({length:256},lcg),fade=u=>u*u*(3-2*u);
+  const noise=(x,y,z)=>{
+    const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=fade(x-ix),fy=fade(y-iy),fz=fade(z-iz);
+    const at=(a,b,c)=>lattice[((a*73856093)^(b*19349663)^(c*83492791))&255];
+    const lerp=(a,b,u)=>a+(b-a)*u;
+    return lerp(lerp(lerp(at(ix,iy,iz),at(ix+1,iy,iz),fx),lerp(at(ix,iy+1,iz),at(ix+1,iy+1,iz),fx),fy),
+      lerp(lerp(at(ix,iy,iz+1),at(ix+1,iy,iz+1),fx),lerp(at(ix,iy+1,iz+1),at(ix+1,iy+1,iz+1),fx),fy),fz);
+  };
+  function boulder(detail){
+    const g=new T.IcosahedronGeometry(1,detail),p=g.attributes.position,shade=new Float32Array(p.count*3);
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.22*(noise(x*1.7+9,y*1.7+9,z*1.7+9)*2-1);
+      p.setXYZ(i,x*k,y*k,z*k);
+      shade.fill(y*k<-.3?.45:y*k<.3?.75:1,i*3,i*3+3);
+    }
+    g.setAttribute('color',new T.BufferAttribute(shade,3));g.computeVertexNormals();
+    return g;
+  }
+  const rockMat=S.detail(new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.85,metalness:0}),{kind:'grain',scale:1.5,bump:.4,tone:.08,tri:true});
+  const tints=[0x274a5f,0x2d5a66,0x35606a,0x4a5d6e],big=[],small=[];
+  const stone=(list,x,y,z,sx,sy,sz,yaw)=>list.push([x,y,z,sx,sy,sz,yaw]);
+  const spin=(cx,cz,yaw,u,v)=>[cx+u*cos(yaw)+v*sin(yaw),cz-u*sin(yaw)+v*cos(yaw)];
+  // Hero arch: two pillar stacks of five and a lintel cluster of six.
+  for(const s of [-1,1])for(let j=0;j<5;j++){
+    const r=[2.2,2.0,1.8,1.55,1.3][j];
+    stone(big,s*3,[1,2.6,4.1,5.4,6.3][j],-14.3+(j%2?.3:-.2),r,r*.9,r*.85,j+s);
+  }
+  for(let j=0;j<6;j++)stone(big,-2.5+j,6.4+(j%2)*.7+(j===2||j===3?.4:0),-14.3,1.2,1.05,1.1,j*1.3);
+  // Flank arches, yawed toward the room.
+  for(const s of [-1,1]){
+    const yaw=s*.785;
+    for(const u of [-1.5,1.5])for(let j=0;j<4;j++){
+      const [x,z]=spin(s*12.4,-12.4,yaw,u,j%2?.2:-.15),r=[1.3,1.2,1,.8][j];
+      stone(small,x,[.8,1.9,3,3.9][j],z,r,r*.9,r*.85,j+u);
+    }
+    for(const u of [-.6,.6]){const [x,z]=spin(s*12.4,-12.4,yaw,u,0);stone(small,x,4.4,z,.85,.7,.8,u);}
+  }
+  for(let i=0;i<14;i++){
+    const a=lcg()*tau,cx=i<7?0:(i%2?12.4:-12.4),r=(i<7?5.4:2.8)*lcg()+(i<7?.6:.8);
+    const x=cx+r*cos(a)*(i<7?1.1:.8),z=(i<7?-13.7:-12.4)+r*sin(a)*.5,k=.5+.6*lcg();
+    stone(small,x,k*.45,Math.max(-15.2,z),k,k*.7,k,a);
+  }
+  // One InstancedMesh for every boulder (hero, flanks, loose), all on the detail-2 shape.
+  const stones=[...big,...small],rocks=new T.InstancedMesh(boulder(2),rockMat,stones.length);
+  stones.forEach(([x,y,z,sx,sy,sz,yaw],i)=>{
+    tmp.position.set(x,y,z);tmp.rotation.set(0,yaw,0);tmp.scale.set(sx,sy,sz);tmp.updateMatrix();
+    rocks.setMatrixAt(i,tmp.matrix);rocks.setColorAt(i,color.set(tints[i%4]));
+  });
+  group.add(rocks);
+  // Kelp: 60 ribbons in ten clumps, swaying from the passed time only.
+  const kelpTime={value:0},ribbon=[],ribbonTint=[],ribbonIdx=[],low=new T.Color(0x0f5a46),high=new T.Color(0x3fb36f);
+  for(let k=0;k<=10;k++){
+    const y=k*.8,w=.11*(1-k/10);
+    ribbon.push(-w,y,0,w,y,0);
+    for(let c=0;c<2;c++)ribbonTint.push(...low.clone().lerp(high,k/10).toArray());
+    if(k<10)ribbonIdx.push(k*2,k*2+1,k*2+2,k*2+1,k*2+3,k*2+2);
+  }
+  const kelpGeo=new T.BufferGeometry();
+  kelpGeo.setAttribute('position',new T.Float32BufferAttribute(ribbon,3));kelpGeo.setAttribute('color',new T.Float32BufferAttribute(ribbonTint,3));kelpGeo.setIndex(ribbonIdx);
+  const kelpMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});
+  kelpMat.onBeforeCompile=shader=>{
+    shader.uniforms.uTime=kelpTime;
+    shader.vertexShader='uniform float uTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      float sway=pow(position.y/8.,1.6)*.32;
+      transformed.x+=sin(uTime*.9+instanceMatrix[3].x*.7+position.y*.45)*sway;
+      transformed.z+=cos(uTime*.8+instanceMatrix[3].z*.7+position.y*.4)*sway;
+    `);
+  };
+  kelpMat.customProgramCacheKey=()=>'reef-kelp';
+  const kelp=new T.InstancedMesh(kelpGeo,kelpMat,60);
+  const clumps=[];for(const s of [-1,1]){for(const z of [-8,-2,5,10])clumps.push([s*13.3,z]);clumps.push([s*8.5,-13.3]);}
+  for(let i=0;i<60;i++){
+    const [cx,cz]=clumps[i%10],h=5+4*lcg();
+    tmp.position.set(cx+(lcg()-.5)*1.1,0,cz+(lcg()-.5)*1.1);tmp.rotation.set(0,lcg()*tau,0);tmp.scale.set(1,h/8,1);tmp.updateMatrix();
+    kelp.setMatrixAt(i,tmp.matrix);
+  }
+  group.add(kelp);
+  // Nine moon jellyfish on slow loops around the tank edge. Each instance is a bell plus eight
+  // tentacle ribbons in one geometry (tentacles in a dimmer vertex colour), so the school is one draw.
+  const bellGeo=new T.LatheGeometry([[0,.1],[.18,.12],[.3,.06],[.34,0],[.3,-.05],[.2,-.08],[0,-.06]].map(([r,y])=>new T.Vector2(r,y)),10);
+  const jPos=[...bellGeo.attributes.position.array],jIdx=[...bellGeo.index.array],jCol=new Array(bellGeo.attributes.position.count*3).fill(1);
+  for(let k=0;k<8;k++){
+    const q=k*tau/8,base=jPos.length/3;
+    for(let n=0;n<=5;n++){
+      const w=.02*(1-n/5)+.004,r=.26+.03*sin(k+n),cx=cos(q)*r,cz=sin(q)*r;
+      jPos.push(cx-w*sin(q),-.05-n*.22,cz+w*cos(q),cx+w*sin(q),-.05-n*.22,cz-w*cos(q));
+      jCol.push(.73,.73,.73,.73,.73,.73);
+      if(n<5)jIdx.push(base+n*2,base+n*2+1,base+n*2+2,base+n*2+1,base+n*2+3,base+n*2+2);
+    }
+  }
+  const jellyGeo=new T.BufferGeometry();
+  jellyGeo.setAttribute('position',new T.Float32BufferAttribute(jPos,3));jellyGeo.setAttribute('color',new T.Float32BufferAttribute(jCol,3));jellyGeo.setIndex(jIdx);
+  const school=new T.InstancedMesh(jellyGeo,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.62,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide}),9);
+  // Instances move every frame: one fixed sphere over the jelly ring replaces per-frame bounds.
+  school.boundingSphere=new T.Sphere(new T.Vector3(0,6.5,0),17);
+  const jelly=Array.from({length:9},(_,i)=>({a:lcg()*tau,w:(.045+.012*(i%4))*(i%2?1:-1),r:13.2+.8*(lcg()*2-1),ph:lcg()*tau,sp:.17+.02*(i%5)}));
+  jelly.forEach((j,i)=>school.setColorAt(i,color.set([0xc9b6ff,0x8ff0ff,0xffb5d6][i%3])));
+  group.add(school);
+  // The manta's soft shadow on the pavement: a stacked diamond silhouette.
+  const silhouette=surface(g=>{
+    g.canvas.width=g.canvas.height=128;g.clearRect(0,0,128,128);
+    for(const grow of [6,4,2,0]){
+      g.fillStyle='rgba(255,255,255,.25)';g.beginPath();
+      g.moveTo(64,64-26-grow);g.lineTo(64+60+grow,64+8);g.lineTo(64+8,64+4+grow*.4);g.lineTo(64,64+44+grow);
+      g.lineTo(64-8,64+4+grow*.4);g.lineTo(64-60-grow,64+8);g.closePath();g.fill();
+    }
+  });
+  const shade=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:silhouette,color:0x00070f,transparent:true,opacity:.3,depthWrite:false,toneMapped:false}));
+  shade.position.y=.034;group.add(shade);
+  // Pearl and ring for the manta egg: hidden until hooks 'manta' fire(t0); NEVER shows the end state.
+  const pearl=new T.Mesh(new T.SphereGeometry(.12,16,12),new T.MeshBasicMaterial({color:0xfffaf0,toneMapped:false}));
+  const halo=new T.Mesh(new T.RingGeometry(.2,.34,32),new T.MeshBasicMaterial({color:0xffd27a,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
+  pearl.position.set(0,.14,0);halo.rotation.x=-tau/4;halo.position.y=.036;
+  pearl.visible=halo.visible=false;pearl.name='reef:pearl';halo.name='reef:ring';group.add(pearl,halo);
+  let m0=null;
+  hooks.set('manta',{fire(t0){m0=t0;}});
+  const apex=new T.Vector3(0,3.2,0),puck=new T.Object3D();
   const flex=new Float32Array(27);
   const grade=10.6/10.5,norm=Math.hypot(1,grade);
   return t=>{
     const stroke=t*1.33;
     glints.offset.set(.012*t,.015*sin(.45*t));
     ray.position.set(3.5*sin(.22*t),6.65+.84*sin(.45*t),-3+1.6*sin(t*.29));
+    if(m0!==null){
+      // The manta swoops over the medallion for 4.5 s, then returns; NEVER leaves it swimming and the pearl lit.
+      const u=t-m0,sw=sin(pi*clamp(u/4.5)),w=u>=4.5?0:sw*sw*(3-2*sw);
+      ray.position.lerp(apex,w);
+      pearl.visible=halo.visible=true;pearl.scale.setScalar(clamp(u/1.5));
+    }
     ray.rotation.set(-.11+.08*cos(.45*t),.5*cos(.22*t),.17*cos(.4*t),'YXZ');
+    shade.position.set(ray.position.x,.034,ray.position.z);shade.rotation.set(-pi/2,0,ray.rotation.y);
+    const grow=1+(ray.position.y-6.65)*.045;
+    shade.scale.set(6.6*grow,4.8*grow,1);shade.material.opacity=.26+.06*sin(t*.45);
+    kelpTime.value=t;
+    jelly.forEach((j,i)=>{
+      const a=j.a+j.w*t,r=j.r+.8*sin(t*.31+i),c=cos(a),beat=.85+.15*sin(t*1.8+i*1.3);
+      const x=r*sin(a),z=-r*c*(c>0?.62:1),y=6.5+2.5*sin(t*j.sp+j.ph);
+      puck.position.set(x,y,z);puck.rotation.set(sin(t*.9+i)*.08,a,cos(t*.8+i*1.7)*.08);
+      puck.scale.set(beat,.85+.3*sin(t*1.8+i*1.3+.6),beat);puck.updateMatrix();
+      school.setMatrixAt(i,puck.matrix);
+    });
+    school.instanceMatrix.needsUpdate=true;
     for(let i=0;i<flex.length;i++){
       const u=i/26;
       flex[i]=u*u*2.13*sin(stroke-u*1.82);

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {blocker} from './scene/street-map.js';
+import * as S from './scene/surface.js';
 
 // A cut-back console, tilted screen, illuminated marquee and coin door.
 // All cabinet trim is instanced once per cabinet. The monitor uses the
@@ -40,7 +41,7 @@ export function cabinet(room,b,game,index){
   }
   box(0,2.19,.03,1.2,.33,.93,ink);
   box(0,2.36,.03,1.19,.041,.91,trim);
-  const mesh=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.38,metalness:.29}),parts.length);
+  const mesh=new T.InstancedMesh(new T.BoxGeometry(),S.family(new T.MeshStandardMaterial({roughness:.38,metalness:.29}),'arch',{finish:false}),parts.length);
   parts.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,c)});group.add(mesh);
   function display(w,h,y,z,angle){
     const art=document.createElement('canvas');art.width=512;art.height=Math.round(512*h/w);

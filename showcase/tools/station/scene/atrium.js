@@ -4,10 +4,25 @@ import {terraces} from './terraces.js';
 import {access} from './access.js';
 import {revelers} from './revelers.js';
 import {lanterns} from './lanterns.js';
+import {still} from './interact.js';
 
 const brass=0xb07943,champagne=0xffd68a,pearl=0xfff3c9,night=0x1e1227;
 const garnet=0x700829,ice=0x6ee3ff;
 const tau=Math.PI*2;
+
+// Crown ball on a 40 s cycle in wheel-local coordinates: 26 s orbit, 4 s spiral in, 8 s seated in the 7, 2 s launch.
+// t=0 is mid-seat. The painted pocket i sits at canvas angle i*tau/37; canvas y is flipped against the mesh, so it is -i*tau/37 here.
+const seat=-31*tau/37,rs=2.66,ro=2.25;
+// Sweeps run the ball's way (negative) and end on the pocket angle / the orbit angle 0; both stay monotone.
+const dSpiral=(seat+31.2)%tau-tau,dLaunch=-seat%tau-tau;
+const ease=u=>u*u*(3-2*u),hermite=(a,d,m0,m1,u)=>a+u*(1-u)*(1-u)*m0+ease(u)*d-u*u*(1-u)*m1;
+export function crownBall(t){
+  const c=((t+32)%40+40)%40;
+  if(c<26)return [ro,-1.2*c];
+  if(c<30){const u=(c-26)/4;return [ro+(rs-ro)*ease(u),hermite(-31.2,dSpiral,-4.8,0,u)]}
+  if(c<38)return [rs,seat];
+  const u=(c-38)/2;return [rs+(ro-rs)*ease(u),hermite(seat,dLaunch,0,-2.4,u)];
+}
 
 export function atrium(world,kit){
   const {width,back,max,box,beam,pill,polo,orb}=kit;
@@ -19,22 +34,22 @@ export function atrium(world,kit){
     const sin=Math.sin(a),cos=Math.cos(a);
     const pt=(u,r)=>[x1+u*cos-r*sin,z1+u*sin+r*cos];
     bridges.push({x1,z1,x2,z2,y,width:w});
-    const band=(v,o,h,b,c,on=false)=>{
-      const [x,z]=pt(d/2,o);box(x,y+v,z,d+.75,h,b,c,-a,on);
+    const band=(v,o,h,b,c,on=false,r=false)=>{
+      const [x,z]=pt(d/2,o);box(x,y+v,z,d+.75,h,b,c,-a,on,r);
     };
-    band(-.31,0,.52,w,night);
+    band(-.31,0,.52,w,night,false,true);
     band(-.05,0,.08,w,garnet);
     for(const s of [-1,1]){
       const k=s*w*.5;
-      for(const [v,h,b,c,on] of [[-.6,.056,.14,champagne,true],[-.43,.25,.16,brass,false],
-        [-.25,.095,.19,pearl,true],[-.04,.15,.23,night,false],[.06,.054,.15,champagne,true],
-        [.94,.053,.14,champagne,false],[1,.024,.082,pearl,true]])band(v,k,h,b,c,on);
+      for(const [v,h,b,c,on,r] of [[-.6,.056,.14,champagne,true],[-.43,.25,.16,brass,false,true],
+        [-.25,.095,.19,pearl,true],[-.04,.15,.23,night,false,true],[.06,.054,.15,champagne,true],
+        [.94,.053,.14,champagne,false],[1,.024,.082,pearl,true]])band(v,k,h,b,c,on,r);
       const [cx,cz]=pt(d/2,k);glass.push([cx,y+.48,cz,d,.82,.043,-a]);
       for(let i=0;i<=20;i++){
         const [x,z]=pt(d*i/20,k);
         box(x,y+.46,z,.062,.98,.062,brass);
         if(i%4===0){
-          box(x,y-.24,z,.27,.76,.29,night,-a);
+          box(x,y-.24,z,.27,.76,.29,night,-a,false,true);
           orb(x,y-.23,z+.16,.085,champagne,true);
           orb(x,y+1.09,z,.11,pearl,true);
         }
@@ -69,8 +84,8 @@ export function atrium(world,kit){
     box(14,deck+.86,z,4.1,.054,.08,champagne);
     glass.push([14,deck+.44,z,4,.79,.03,0]);
     for(const x of [12,14,15.93])pill(x,deck+.46,z,.045,.045,.92,brass);
-    box(14.68,deck+.32,z-.73*s,2.37,.65,1.04,0x8c1240);
-    box(14.68,deck+.71,z-.32*s,2.41,.99,.31,garnet);
+    box(14.68,deck+.32,z-.73*s,2.37,.65,1.04,0x8c1240,0,false,true);
+    box(14.68,deck+.71,z-.32*s,2.41,.99,.31,garnet,0,false,true);
     box(14.68,deck+1.21,z-.32*s,2.44,.065,.32,champagne);
     for(const x of [13.55,15.81])box(x,deck+.7,z-.7*s,.22,.35,.97,garnet);
     for(const x of [14.07,15.16])box(x,deck+.87,z-.61*s,.54,.5,.27,0xeb8851);
@@ -136,10 +151,10 @@ export function atrium(world,kit){
   const logo=new T.Mesh(new T.PlaneGeometry(12,3),new T.MeshBasicMaterial({map:tex}));
   const mz=back+5.1,my=6.98;
   logo.position.set(0,my,mz);world.add(logo);
-  box(0,my,mz-.25,12.4,3.25,.46,night);
+  box(0,my,mz-.25,12.4,3.25,.46,night,0,false,true);
   for(const s of [-1,1]){
     for(let i=0;i<4;i++){
-      box(s*(6.1+i*.23),my,mz,.2,3.8-.52*i,.24,brass);
+      box(s*(6.1+i*.23),my,mz,.2,3.8-.52*i,.24,brass,0,false,true);
       box(s*(6.1+i*.23),my,mz+.14,.058,3.75-.52*i,.04,pearl,0,true);
     }
     for(let j=0;j<=2;j++)box(0,my+s*(1.5+j*.089),mz,12.1-.5*j,.054,.12,j===1?brass:champagne,0,true);
@@ -198,7 +213,7 @@ export function atrium(world,kit){
   world.add(windows);
   return t=>{
     wheel.rotation.z=.24*t;
-    marble.position.set(2.25*Math.cos(-1.2*t),2.25*Math.sin(-1.2*t),.16);
+    const [r,a]=crownBall(still()?0:t);marble.position.set(r*Math.cos(a),r*Math.sin(a),.16);
     for(const update of movers)update?.(t);
   };
 }

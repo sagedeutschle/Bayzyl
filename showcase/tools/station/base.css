@@ -507,6 +507,7 @@ body.station-paused .cs-room *,body.station-paused .cs-room *::before,body.stati
 }
 @media(prefers-reduced-motion:reduce){
   .cs-room *{transition:none!important}
+  .cs-room .sv-held .b{animation:none}
 }
 
 /* Eye-level casino cameras. The overhead directory retains all four loops. */
@@ -798,7 +799,7 @@ body.station-paused .cs-room *,body.station-paused .cs-room *::before,body.stati
 .cs-room.sv-walking:not(.cs-at-table) .cs-stick{bottom:18px;left:18px}
 .cs-room.sv-walking:not(.cs-at-table){height:max(300px,100svh - 113px);border-color:#406275}
 .cs-room .sv-hud .sv-nav{position:absolute;left:50%;top:17px;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:6px}
-.cs-room .sv-hud :is(.sv-place,.sv-open,.sv-fly,.sv-keys){
+.cs-room .sv-hud :is(.sv-place,.sv-open,.sv-talk,.sv-note,.sv-fly,.sv-keys){
   white-space:nowrap;color:#f2f9ff;background:#061221e8;font:650 14px/1.18 var(--body);padding:10px 13px;border-radius:7px;
   border:1px solid #62748b97;box-shadow:0 4px 19px #040a1554
 }
@@ -851,6 +852,24 @@ body.station-paused .cs-room *,body.station-paused .cs-room *::before,body.stati
 }
 .cs-room .sv-hud button.sv-ride:disabled{cursor:default;pointer-events:none;background:#113142;color:#97ffea}
 @media(pointer:fine){.cs-room .sv-hud button.sv-ride:not(:disabled)::before{content:'E';padding:1px 5px;border:1px solid;border-radius:3px;margin-right:3px}}
+.cs-room .sv-hud button.sv-talk{
+  pointer-events:auto;color:#16270a;background:#c9f46f;border:1px solid #eaffb4;border-radius:7px;
+  font:750 14px/1.2 var(--body);white-space:nowrap;padding:10px 13px;box-shadow:0 3px 12px #05162188
+}
+.cs-room .sv-hud button.sv-talk[hidden]{display:none}
+@media(pointer:fine){.cs-room .sv-hud button.sv-talk:not(:disabled)::before{content:'E';padding:1px 5px;border:1px solid;border-radius:3px;margin-right:3px}}
+.cs-room .sv-hud .sv-note{display:block;white-space:pre-line;max-width:min(92vw,26rem);margin-top:8px;border-color:#c5f26b88;animation:svnote 9s both}
+.cs-room .sv-hud .sv-note:empty{display:none}
+@keyframes svnote{0%,88%{opacity:1}100%{opacity:0}}
+.cs-room .sv-hud .sv-held{position:absolute;right:clamp(176px,19vw,288px);bottom:22px;width:58px;height:96px;pointer-events:none;transform:rotate(-9deg);transform-origin:50% 100%;filter:drop-shadow(0 6px 10px #04081c99)}
+.cs-room .sv-hud .sv-held[hidden]{display:none}
+.sv-held .liq{fill:var(--drink)}
+.sv-held [data-g]{display:none}
+.sv-held[data-drink=lime] [data-g=lime],.sv-held[data-drink=ember] [data-g=ember],.sv-held[data-drink=berry] [data-g=berry]{display:block}
+.sv-held .b{fill:#ffffff66;animation:svrise 2.6s linear infinite}
+@keyframes svrise{to{transform:translateY(-44px);opacity:0}}
+@media(max-width:700px){.cs-room .sv-hud .sv-held{right:112px;bottom:124px}}
+.cs-room.sv-walking[data-scope]:not(.pa-active,.cs-flying)::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 min(42vh,44vw),#c9954f min(42vh,44vw),#c9954f calc(min(42vh,44vw) + 3px),#03060ff2 calc(min(42vh,44vw) + 4px))}
 .cs-room .sv-hud .sv-actions{position:absolute;inset:auto 50% 16px auto;transform:translateX(50%);display:flex;gap:10px}
 .cs-room .sv-hud .sv-actions button{min-height:44px;min-width:62px;pointer-events:auto;border-radius:22px;color:#cffdfc;background:#051b2de8;border:1px solid #6ccac7;touch-action:manipulation;font:800 18px Barlow,sans-serif}
 .cs-room .sv-hud .sv-actions button:is([aria-pressed=true],:active){background:#93fff3;color:#102037}

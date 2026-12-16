@@ -4,6 +4,7 @@ body{padding:0;background:#050a1b;overscroll-behavior:none}
 #station{width:100%;height:100dvh;min-height:350px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#1c3252,#05091b 68%);background-size:cover;background-position:center}
 #station::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#020818ea,transparent 18%,transparent 80%,#030714d9),linear-gradient(90deg,#03081591,transparent 24% 76%,#03081591)}
 #model,#lines{position:absolute;inset:0;width:100%;height:100%;display:block}
+#model[hidden],#lines[hidden]{display:none}
 #model{z-index:-1}
 #lines{pointer-events:none;fill:none;stroke-width:1.5}
 #lines path{opacity:.79}

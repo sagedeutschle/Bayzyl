@@ -2,6 +2,7 @@ import {atrium} from './atrium.js';
 import * as T from 'three';
 import {guests} from './guests.js';
 import {salon,planFloor} from './salon.js';
+import * as S from './surface.js';
 
 const tau=Math.PI*2;
 const velvet=0x650e38,oxblood=0x400d22,black=0x150f22,brass=0xc5833b,gold=0xffcd6a;
@@ -35,26 +36,29 @@ const gameColor=id=>['roulette','slots','wheel','numbers','coin'].includes(id)?0
   ['draw','holdem','omaha','three','stud','pai'].includes(id)?2:3;
 export function hall(world,tables,backdrop,centers=[],grand=false,walkway=null){
   const batches=new Map(),tmp=new T.Object3D(),color=new T.Color();
-  const enamel=new T.MeshStandardMaterial({roughness:.53,metalness:.15});
+  const enamel=S.family(new T.MeshStandardMaterial({roughness:.53,metalness:.15}),'arch',{period:4.6});
+  const bevelMat=S.family(new T.MeshStandardMaterial({roughness:.53,metalness:.15}),'arch',{period:4.6,chamfer:.025});
   const emissive=new T.MeshBasicMaterial({toneMapped:false});
   const ring=()=>new T.TorusGeometry(1,.028,5,32);
   const drum=()=>new T.CylinderGeometry(1,1,1,24);
   const cube=()=>new T.BoxGeometry();
   const ball=()=>new T.SphereGeometry(1,10,6);
+  const bevel=()=>S.chamferBox('full').clone();
   function place(shape,tint,x,y,z,w,h,d,angle=0,glow=false,tilt=0){
     const key=shape.name+(glow?'lit':'');
-    if(!batches.has(key))batches.set(key,{geometry:shape(),material:glow?emissive:enamel,parts:[]});
+    if(!batches.has(key))batches.set(key,{geometry:shape(),material:glow?emissive:shape===bevel?bevelMat:enamel,parts:[]});
     tmp.position.set(x,y,z);tmp.rotation.set(tilt,angle,0,'YXZ');tmp.scale.set(w,h,d);tmp.updateMatrix();
     batches.get(key).parts.push([tmp.matrix.clone(),tint]);
   }
   const polo=(x,y,z,rx,rz,c,l=false)=>place(ring,c,x,y,z,rx,rz,Math.min(rx,rz)*.67,0,l,tau/4);
   const pill=(x,y,z,rx,rz,h,c,l=false)=>place(drum,c,x,y,z,rx,h,rz,0,l);
-  const box=(x,y,z,w,h,d,c,a=0,l=false)=>place(cube,c,x,y,z,w,h,d,a,l);
+  // The last flag chamfers rails, counters, bar tops and similar solid edges; lit glass and glow strips stay sharp.
+  const box=(x,y,z,w,h,d,c,a=0,l=false,r=false)=>place(r&&!l?bevel:cube,c,x,y,z,w,h,d,a,l);
   const orb=(x,y,z,r,c,l=false)=>place(ball,c,x,y,z,r,r,r,0,l);
   const back=grand?-22:Math.min(...tables.map(t=>t.z))-4.5,max=grand?30:Math.max(...tables.map(t=>t.z))+4;
   const width=grand?18:Math.max(...tables.map(t=>Math.abs(t.x)))+4.7;
   const carpetMesh=new T.Mesh(new T.PlaneGeometry(width*2+16,max-back+10),
-    new T.MeshStandardMaterial({map:carpet(),roughness:.8}));
+    S.family(new T.MeshStandardMaterial({map:carpet(),roughness:.8}),'floor.carpet',{w:width*2+16,h:max-back+10}));
   carpetMesh.rotation.x=-tau/4;carpetMesh.position.z=(max+back)/2;world.add(carpetMesh);
   // Inlaid paths and soft pools mark the four colored playing salons.
   const rug=painting(1024,(g,size)=>{
@@ -75,11 +79,11 @@ export function hall(world,tables,backdrop,centers=[],grand=false,walkway=null){
   sky.name='panorama';sky.position.set(0,grand?6:-10.9,back-(grand?6:3.4));if(!walkway)world.add(sky);else{sky.geometry.dispose();sky.material.dispose();}
   if(backdrop){sky.material.map=backdrop;sky.material.color.set(0xe1bced);}
   const slots=(x,z,angle,hue,baseY=0)=>{
-    const part=(dx,y,dz,w,h,d,c,lit=false)=>box(x+dx*Math.cos(angle)+dz*Math.sin(angle),y+baseY,z+dz*Math.cos(angle)-dx*Math.sin(angle),w,h,d,c,angle,lit);
-    part(0,.89,0,.78,1.78,.46,black);
-    part(0,.87,.29,.78,.16,.38,brass);
+    const part=(dx,y,dz,w,h,d,c,lit=false,r=false)=>box(x+dx*Math.cos(angle)+dz*Math.sin(angle),y+baseY,z+dz*Math.cos(angle)-dx*Math.sin(angle),w,h,d,c,angle,lit,r);
+    part(0,.89,0,.78,1.78,.46,black,false,true);
+    part(0,.87,.29,.78,.16,.38,brass,false,true);
     part(0,1.34,.24,.7,.7,.04,hue,true);
-    part(0,1.34,.28,.6,.6,.08,velvet);
+    part(0,1.34,.28,.6,.6,.08,velvet,false,true);
     part(0,1.79,0,.78,.1,.48,hue,true);
     for(const i of [-1,0,1]){part(i*.18,1.34,.34,.142,.27,.04,pearl,true);part(i*.18,.96,.39,.08,.04,.08,hue,true);}
     part(0,.34,.24,.58,.15,.04,brass);
@@ -106,7 +110,7 @@ export function hall(world,tables,backdrop,centers=[],grand=false,walkway=null){
         pill(cx,.25,cz,.088,.088,.49,brass);
         pill(cx,.49,cz,.282,.282,.13,black);
         pill(cx,.55,cz,.24,.24,.07,velvet);
-        box(cx+.24*Math.sin(a),.73,cz+.24*Math.cos(a),.55,.42,.09,velvet,a);
+        box(cx+.24*Math.sin(a),.73,cz+.24*Math.cos(a),.55,.42,.09,velvet,a,false,true);
         box(cx+.24*Math.sin(a),.94,cz+.24*Math.cos(a),.55,.035,.09,gold,a);
       }
       for(let i=0;i<3;i++)pill(x+side*(r*.55+i*.1),.902,z-.22+i*.094,.065,.065,.085+.025*i,[pearl,ruby,blue][i],true);
@@ -160,7 +164,7 @@ export function hall(world,tables,backdrop,centers=[],grand=false,walkway=null){
     for(let k=-1;k<=1;k++)orb(x+k*.33,5.95+Math.abs(k)*.35,back,.18,pearl,true);
   }
   if(!grand)for(const h of [1.07,4.87,5.01,7.15]){
-    box(0,h,back,width*2,.29,.58,black);box(0,h,back+.32,width*2,.079,.07,gold,0,true);
+    box(0,h,back,width*2,.29,.58,black,0,false,true);box(0,h,back+.32,width*2,.079,.07,gold,0,true);
   }
   // Fit each tier, the reflecting pool and both jet rings to the same footprint.
   const showers=[];
@@ -229,6 +233,9 @@ export function hall(world,tables,backdrop,centers=[],grand=false,walkway=null){
   for(const {parts,geometry,material} of batches.values()){
     const mesh=new T.InstancedMesh(geometry,material,parts.length);
     parts.forEach(([m,c],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,color.set(c));});world.add(mesh);
+    if(material===emissive)continue;
+    S.finishByTint(mesh,{metal:[brass,gold],gloss:[black,0x150820],cloth:[velvet,oxblood]});
+    S.jitter(mesh);
   }
   const animate=guests(T,world,tables,plan);
   const halo=new T.Mesh(new T.TorusGeometry(2.15,.048,6,60),new T.MeshBasicMaterial({color:0xffec95}));

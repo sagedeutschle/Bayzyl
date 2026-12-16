@@ -90,7 +90,9 @@ function hide(){
 }
 function home(){
   hide();route='';root.hidden=false;
-  sound.show('station');overview?.live(true);
+  sound.show('station');
+  // After a context loss the overview is gone; reviving it would restore its camera state over the district buttons.
+  if(gl)overview?.live(true);
 }
 function walk(id,table){
   hide();route=id;lobby.hidden=false;
@@ -162,10 +164,19 @@ lobby.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>{if(location.hash==='#station'){home();history.replaceState(null,'',location.pathname+location.search)}});
 window.addEventListener('keydown',e=>{
   if(!document.querySelector('dialog[open]')&&e.code==='KeyE'&&!e.repeat&&!lobby.hidden&&!lobby.querySelector('.cs-at-table,.pa-active')){
-    const btn=lobby.querySelector('[data-bay]:not([hidden])');
+    // A lost WebGL context hides the HUD without hiding its buttons, so only a button that is on screen answers.
+    const btn=['.sv-talk','[data-bay]'].map(q=>lobby.querySelector(q+':not([hidden])')).find(n=>n?.getClientRects().length);
     if(btn){e.preventDefault();btn.click()}
   }
 },true);
+lobby.addEventListener('station-talk',e=>{
+  const {title,accent,say,options,choose}=e.detail;
+  const list=open(title,accent);
+  list.append(node('h3','',say));
+  const row=node('div','direct');
+  for(const o of options)row.append(button(o.label,()=>{menu.close();choose(o.id);}));
+  list.append(row);
+});
 function addWing(d,i){
   const central=d.id==='casino';
   const extra=d.games?.find(g=>webCabinets.includes(g));
@@ -201,7 +212,10 @@ sectors.forEach(addWing);
 addWing({name:'Casino',id:'casino',color:'#ffd38c'},6);
 function flat(){
   gl=false;map.hidden=true;el('compat').hidden=false;el('walk').hidden=true;
-  el('pause').hidden=true;el('lines').hidden=true;root.style.backgroundImage='url('+pictures.station+')';
+  el('pause').hidden=true;el('lines').setAttribute('hidden','');root.style.backgroundImage='url('+pictures.station+')';
+  // A lost context can leave the 3D camera state on the root; the district buttons are the map now.
+  delete root.dataset.deck;root.classList.remove('clear-view','orbiting');
+  for(const b of labels.values())b.style.left=b.style.top='';
 }
 let overview;
 try{overview=mount(map,{labels,sound,backdrop:()=>getArt('orbit'),onLoss:flat})}

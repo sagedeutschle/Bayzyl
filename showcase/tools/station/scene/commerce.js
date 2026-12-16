@@ -1,4 +1,8 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {shell} from './shell.js';
+import {hooks} from './hooks.js';
+import {embodied} from './embedded.js';
 
 const {PI:pi,sin,cos}=Math,tau=2*pi;
 const ink=0x121526,gold=0xc58b4a,brass=0xf6ce83,ivory=0xffebc2,warm=0xffce78;
@@ -102,7 +106,7 @@ export function commerce(group,id,{width,depth,height},block){
   const bank=id==='money';
   if(!bank&&id!=='products')return null;
   const half=width/2,wall=bank?jade:0x251d41,tint=bank?warm:0x86ecff;
-  const solid=new T.MeshStandardMaterial({metalness:.21,roughness:.43});
+  const solid=S.family(new T.MeshStandardMaterial({metalness:.21,roughness:.43}),'arch',{finish:false});
   const light=new T.MeshBasicMaterial({toneMapped:false});
   const glass=new T.MeshBasicMaterial({transparent:true,opacity:.18,depthWrite:false});
   const forms={
@@ -111,6 +115,7 @@ export function commerce(group,id,{width,depth,height},block){
   };
   const scratch=new T.Object3D(),frame=new T.Matrix4(),batches=new Map(),motions=[],shadows=[];
   const obstacle=(...args)=>{shadows.push(args);block(...args);};
+  const people=embodied(group);
   let joint=null;
   function local(x,y,z,yaw,make){
     const last=frame.clone();frame.multiply(new T.Matrix4().makeRotationY(yaw).setPosition(x,y,z));
@@ -177,43 +182,8 @@ export function commerce(group,id,{width,depth,height},block){
   }
   function visitor(x,z,facing,k,jacket){
     obstacle(x,z,.70,.69);
-    local(x,0,z,facing,()=>{
-      const skin=[0xe8ad88,0xb47a55,0x8f563e,0xf3c79e][k%4],hair=[ink,0x563331,0x271d29,0xcd9760][k%4];
-      for(const s of [-1,1]){
-        oval(ink,s*.112,.47,0,.126,.544,.144);
-        oval(0x26172a,s*.112,.077,.061,.124,.085,.213);
-        oval(jacket,s*.235,1.235,.022,.098,.23,.11,solid,-.17);
-        oval(jacket,s*.23,1.098,.193,.085,.215,.084,solid,1.69);
-        oval(skin,s*.184,1.112,.352,.082,.075,.092);
-      }
-      oval(jacket,0,1.124,0,.314,.449,.198);
-      oval(ivory,0,1.315,.132,.131,.203,.069);
-      bead(gold,0,1.32,.20,.045,.094,solid);
-      box(ink,0,1.161,.373,.389,.245,.042,solid,-.6);
-      box(ice,0,1.178,.342,.332,.188,.01,light,-.6);
-      pipe(skin,0,1.495,0,.087,.16);
-      moving(0,1.622,0,(q,t)=>{
-        q.rotation.y=.349*sin(t*(.64+.046*k)+z+x);
-        q.rotation.x=.13+.132*cos(.88*t+k+z);
-      },()=>{
-        oval(skin,0,0,0,.175,.211,.183);
-        oval(hair,0,.11,-.033,.19,.151,.203);
-        if(k%2)oval(hair,0,-.014,-.121,.181,.231,.108);
-        for(const s of [-1,1]){
-          oval(skin,s*.151,0,-.012,.043,.064,.041);
-          oval(ink,s*.062,.023,.155,.017,.018,.016);
-        }
-        oval(skin,0,-.019,.166,.028,.041,.043);
-        if(k%3===0)oval(hair,0,.195,-.12,.112,.114,.12);
-        if(k%4===2){
-          pipe(jacket,0,.183,-.021,.254,.029);pipe(jacket,0,.234,-.034,.17,.113);
-          pipe(brass,0,.212,-.034,.174,.032);
-        }else if(k%4===1){
-          for(const s of [-1,1])oval(night,s*.074,.034,.152,.059,.043,.014);
-          box(brass,0,.042,.171,.074,.017,.014);
-        }
-      });
-    });
+    people.person({x,z,yaw:facing,n:k,verb:'browse',base:frame.clone(),
+      look:{skin:[0xe8ad88,0xb47a55,0x8f563e,0xf3c79e][k%4],hair:[ink,0x563331,0x271d29,0xcd9760][k%4],coat:jacket,trouser:ink,shoe:0x26172a}});
   }
 
   // A visitor may be waiting, comparing a study or carrying a framed print.
@@ -398,7 +368,12 @@ export function commerce(group,id,{width,depth,height},block){
       pipe(steel,4.05,y+dy,z+.237,.194,1.024);
       for(const sign of [-1,1])pipe(gold,4.05,y+dy+.46*sign,z+.237,.205,.099);
     }
-    moving(0,y,z+.472,(q,t)=>q.rotation.z=.118*sin(.42*t),()=>{
+    // Each spin adds A = 5pi + pi/8, two and a half turns plus pi/8: that is half the
+    // pi/4 spoke spacing, so the eight spokes rest visibly offset after every spin.
+    let n=0,s0=null;
+    const A=5*pi+pi/8,spin=t=>s0===null?0:(n-1)*A+A*(1-(1-Math.min(1,Math.max(0,(t-s0)/2.4)))**3);
+    hooks.set('vault',{spin:t0=>{if(s0!==null)n++;else n=1;s0=t0;}});
+    moving(0,y,z+.472,(q,t)=>{q.name='vault-dial';q.rotation.z=.118*sin(.42*t)+spin(t);},()=>{
       for(let i=0;i<4;i++)box(brass,0,0,0,.12,2.67,.121,solid,0,0,i*pi/4);
       ring(gold,0,0,.058,1.34,solid);axis(gold,0,0,.09,.476,.121);axis(jade,0,0,.173,.355,.067);
       bead(ice,0,0,.22,.182,.253);
@@ -715,11 +690,13 @@ export function commerce(group,id,{width,depth,height},block){
     group.add(mesh);
   }
   function tick(t){
+    people.update(t);
     for(const move of motions)move(t);
     for(const {mesh,active} of animated){
       for(const {m,joint,i} of active)mesh.setMatrixAt(i,temp.multiplyMatrices(joint,m));
       mesh.instanceMatrix.needsUpdate=true;
     }
   }
+  shell(group,{width,depth,height,accent:tint,id},{style:'hall',trim:night,pale:ivory,pierW:.5,skip:{back:[[-width/2,width/2]]}});
   tick(0);return tick;
 }

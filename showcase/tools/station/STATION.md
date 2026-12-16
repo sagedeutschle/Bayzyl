@@ -55,3 +55,39 @@ Run the site server with its site folder pointing at the new dist build. Use an 
 For the embedded Library navigation check, point ARC_BASE at the local wrapper fixture. The site server rejects all framing. Keep that protection enabled.
 
 The tests do not certify a device build, platform content ratings, signing or a store release.
+
+## Friends tables
+
+See [Playing with friends](friends/README.md) for two to four players and the optional LAN host. Only shared-screen play is included in the public bundle.
+
+## Scene hooks
+
+Register a hook inside the object builder with `hooks.set(name,{verb(t0,...){}})` and invoke it with `hooks.call(name,verb,t0,...)`. Use the scene clock. The animation starts at `t0` and shows its final state immediately for `t0===NEVER`.
+
+| Hook | Verbs | Owner file |
+|---|---|---|
+| planet | fire, echo | scene/boulevard.js |
+| crystal | fire | scene/viaduct.js |
+| vault | spin | scene/commerce.js |
+| invader | fire | scene/shops.js |
+| starmap | fire | scene/promenade.js |
+| orrery | tempo | scene/promenade.js |
+| manta | fire | scene/reef.js |
+| band | sting | scene/club.js |
+| grotto | fire | scene/conservatory.js |
+
+### Rendering budgets
+
+Keep each view within 1.25 times its baseline triangle count and 1.2 times its baseline draw count. Hosts have a combined budget of 982,148 triangles and a limit of 60,000 per host. New NPCs have a limit of 40,000. Keep `station.js` under 3,469,742 bytes. Use one PMREM environment and avoid new data-URI images, lights, shadow maps or passes.
+
+### Terminus sightline
+
+Keep clear any geometry within 6 degrees of the line from (0,1.67,-100) to the planet at (12,43,-196). The telescope stands at (0,-100.6) with its stand point at (0,-99.0).
+
+### Sign tiers
+
+T0 landmark names (hall blades), T1 venue blades, T2 decision-point gantries (cross street, lifts), T3 floor inlays without text, T4 HUD verbs. No other visible text: every string must help the player act, choose, understand a state or recover.
+
+### Harness
+
+Run `node build.cjs` first. Set `CHROMIUM` to a headless Chromium executable if needed. Use `node harness/local.mjs launch.test.mjs web` for an isolated loopback server on an available port. Run `node harness/views.mjs` to capture views or `node harness/portraits.cjs sheet` for the host sheet. The six graphics fallback checks in `harness/fallback.mjs` also run as part of `node npcs.test.mjs`. Captures go under `qa/`.

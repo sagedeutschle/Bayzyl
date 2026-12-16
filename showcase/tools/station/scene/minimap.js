@@ -19,7 +19,8 @@ const paths={
   club:'M-9 9V-10L12 -15V5M-9 -4L12 -9M-9 9A5 4 0 1 1 -19 9A5 4 0 1 1 -9 9M12 5A5 4 0 1 1 2 5A5 4 0 1 1 12 5',
   orrery:'M-17 10C-25 -3 9 -25 17 -10C25 3 -9 25 -17 10ZM-17 -10C-25 3 9 25 17 10C25 -3 -9 -25 -17 -10Z',
   street:'M-15 13L-8 -14M15 13L8 -14M0 -10V-5M0 2V11',
-  cabinet:'M-12 -15H12V1L15 6V15H-15V6L-12 1ZM-6 -9H6V-3H-6ZM-11 7H11'
+  cabinet:'M-12 -15H12V1L15 6V15H-15V6L-12 1ZM-6 -9H6V-3H-6ZM-11 7H11',
+  bar:'M-10 -9H10L7 15H-7ZM-8.5 1H8.5M3 -9L9 -18'
 };
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const tint=n=>'#'+n.toString(16).padStart(6,'0');
@@ -174,6 +175,10 @@ export function minimap(canvas,plots,tables){
         }
       }
     }
+    const bx=X(12.9),by=Y(-92.3);
+    room(g,bx,by,8.6*scale,9.4*scale,'#c5f26b',false);
+    icon(g,'bar',bx,by-(expanded?7:0),26,'#c5f26b');
+    if(expanded)text(g,'Fizz bar',bx,by+20,16,8.6*scale-4,'#eef5ff');
     if(up){
       line(g,X(-39),bridge,X(39),bridge,ink,10);
       line(g,X(-39),bridge,X(39),bridge,mint,5);

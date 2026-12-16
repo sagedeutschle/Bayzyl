@@ -1,4 +1,7 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {shell as room} from './shell.js';
+import {embodied} from './embedded.js';
 
 const {PI,sin,cos}=Math, tau=PI*2;
 const dark=0x10172a,black=0x070c19,alloy=0x526581,gold=0xd69b57,
@@ -10,8 +13,9 @@ export function crew(group,id,{width,depth,height},block){
   const studio=id==='marketing',tint=studio?pink:ice,edge=studio?amber:0x49bfee,
     lining=studio?0x4e1b39:0x103849,trim=studio?gold:0x61a3b1;
   const half=width/2,back=-depth,mid=back/2;
-  const shell=new T.MeshLambertMaterial(),lit=new T.MeshBasicMaterial({toneMapped:false});
+  const shell=S.detail(new T.MeshLambertMaterial(),{kind:'grain',bump:.4,tone:.08,ao:.25,jitter:.05}),lit=new T.MeshBasicMaterial({toneMapped:false});
   const batches=[],animation=[],contacts=[];
+  const people=embodied(group);
   const tmp=new T.Object3D(),local=new T.Matrix4(),matrix=new T.Matrix4(),colour=new T.Color();
   const batch=(geometry,material=shell)=>{
     const parts=[];
@@ -222,49 +226,9 @@ export function crew(group,id,{width,depth,height},block){
   // Crew in work uniforms with ear defenders, headsets and articulated arms.
   function operator(x,z,yaw,index,host=false){
     const presenter=host&&index!==2;
-    const skin=[0xa96245,0xf0b583,0x7e402b,0xda8c63][index%4],suit=host?0xb42650:studio?0x4d345e:0x165576;
-    at(x,z,yaw,()=>{
-      for(const s of sides){
-        box(s*.107,.056,0,.137,.11,.27,black);
-        tube(s*.107,.48,-.04,.084,.83,.096,dark);
-        tube(s*.219,1.19,0,.076,.34,.076,suit,-.31);
-        if(presenter){
-          tube(s*.204,.915,.12,.058,.287,.058,suit,-.43);
-          globe(s*.19,.767,.187,.062,.079,.066,skin);
-        }else{
-          tube(s*.212,1.04,.204,.059,.33,.059,suit,1.39);
-          globe(s*.21,1.01,.385,.061,.053,.084,skin);
-        }
-        box(s*.221,1.25,.018,.15,.038,.163,trim,.28);
-      }
-      tube(0,.852,-.02,.185,.16,.143,black);tube(0,1.115,-.02,.204,.478,.139,suit);
-      globe(0,1.304,-.02,.231,.09,.137,suit);
-      led(-.084,1.244,.112,.069,.022,.01,tint);
-      tube(0,1.417,-.026,.086,.12,.087,skin);
-      const phase=index*1.618+x+z;
-      act((node,t)=>{
-        node.rotation.y=.269*sin(t*(.734+index*.08)+phase)+.081*sin(2.055*t+index);
-      },()=>{
-        for(const s of sides){
-          globe(s*.146,1.566,-.02,.049,.09,.083,black);
-          led(s*.195,1.57,-.023,.008,.05,.056,tint);
-        }
-        globe(0,1.56,-.014,.135,.17,.142,skin);
-        const hair=index%2?0x372030:0x1c1627;
-        globe(0,1.656,-.04,.151,.11,.159,hair);
-        if(index%3===1)globe(0,1.66,-.174,.094,.107,.104,hair);
-        box(0,1.736,-.014,.284,.034,.069,black);
-        for(const s of sides){
-          box(s*.055,1.556,.117,.035,.015,.012,pearl);
-          box(s*.055,1.556,.124,.015,.016,.012,black);
-          box(s*.142,1.675,-.014,.028,.13,.061,black);
-        }
-        globe(0,1.521,.123,.021,.028,.024,skin);
-        box(0,1.483,.109,.043,.01,.014,0x612e30);
-        tube(.135,1.521,.115,.008,.18,.008,black,-1.27);
-        box(.089,1.484,.2,.104,.024,.02,dark);
-      });
-    });
+    people.person({x,z,yaw,n:index,verb:presenter?'browse':'type',base:local.clone(),
+      look:{skin:[0xa96245,0xf0b583,0x7e402b,0xda8c63][index%4],hair:index%2?0x372030:0x1c1627,
+        coat:host?0xb42650:studio?0x4d345e:0x165576,trouser:dark,shoe:black}});
   }
   function desk(x,z,angle,i){
     const occupied=i%3!==2;
@@ -416,7 +380,8 @@ export function crew(group,id,{width,depth,height},block){
     }
     group.add(mesh);
   }
-  function tick(t){for(const update of animation)update(t);}
+  function tick(t){people.update(t);for(const update of animation)update(t);}
+  room(group,{width,depth,height,accent:tint,id},{style:'hall',trim:dark,pale:pearl,pierW:.5,skip:{back:[[-width/2,width/2]]}});
   tick(0);return tick;
 
   function command(){

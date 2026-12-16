@@ -7,6 +7,7 @@ import {hall} from './hall.js';
 import {areaAt,roam,wings,wrap} from './roam.js';
 import {promenade} from './promenade.js';
 import {markets,shopView,walkView,trainView} from './districts.js';
+import * as S from './surface.js';
 
 // The overhead floor and the view from each chair are one scene. Intersecting
 // each sign's camera ray with the baize places all tables on the same plane.
@@ -29,12 +30,14 @@ export function casino(root,getArt,stores){
   if(!context)throw Error('WebGL 2 unavailable');
   const gpu=new T.WebGLRenderer({...options,canvas,context});
   gpu.outputColorSpace=T.SRGBColorSpace;
+  gpu.toneMapping=T.NeutralToneMapping;gpu.toneMappingExposure=1.1;S.attach(gpu);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.04,480);
-  scene.add(new T.HemisphereLight(0xffedec,0x8245b8,2.05));
+  // Neutral tone mapping lowers the darks; S.LIFT holds mean luminance within a few percent (one edit reverts it).
+  const lift=S.LIFT.light;scene.add(new T.HemisphereLight(0xffedec,S.LIFT.ground,2.05*lift));
   function lamp(col,power,x,y,z){
     const l=new T.DirectionalLight(col,power);l.position.set(x,y,z);scene.add(l);
   }
-  lamp(0xffdda0,2.38,-4,8,2);lamp(0x998bff,1.8,2,4,-6);
+  lamp(0xffdda0,2.38*lift,-4,8,2);lamp(0x998bff,1.8*lift,2,4,-6);
   scene.fog=new T.FogExp2(0x401139,.009);
   // A fixed architectural footprint keeps the terraces and stair landings
   // connected at every screen width. The overhead directory still fits the DOM.
@@ -212,8 +215,10 @@ export function casino(root,getArt,stores){
       if(item.isInstancedMesh)resources.add(item);
       if(item.geometry)resources.add(item.geometry);
       if(item.material)for(const m of [item.material].flat()){
-        if(m.map&&m.map!==backdrop)resources.add(m.map);
-        resources.add(m);
+        for(const slot of ['map','normalMap','roughnessMap','metalnessMap','alphaMap','emissiveMap','aoMap','envMap']){
+          const tex=m[slot];if(tex&&tex!==backdrop&&!S.isShared(tex))resources.add(tex);
+        }
+        if(!S.isShared(m))resources.add(m);
       }
     });
     scene.remove(group);
@@ -228,6 +233,7 @@ export function casino(root,getArt,stores){
     animate=hall(main,tables,backdrop,centers,deck!=='directory',walkway);
     if(walking)city=street(group,stores,tables,walkway,path);
     if(deck!=='directory')annex=promenade(group,main);
+    S.settle(group);gpu.compileAsync?.(scene,camera).catch(()=>{});
   }
   getArt().then(bitmap=>{
     if(lost)return;
@@ -410,7 +416,7 @@ export function casino(root,getArt,stores){
   document.addEventListener('visibilitychange',()=>{previous=0;start();});
   canvas.addEventListener('webglcontextlost',ev=>{
     ev.preventDefault();drive.stop();lost=true;tour=null;finish();clear();canvas.remove();applyView();
-    room?.classList.remove('cs-modeled','cs-touring','cs-flying');resize.disconnect();backdrop?.dispose();gpu.dispose();
+    room?.classList.remove('cs-modeled','cs-touring','cs-flying');resize.disconnect();backdrop?.dispose();S.release(gpu);gpu.dispose();
   });
   function go(choice){
     if(!active||seat||lost||flight||!(choice==='directory'||Object.hasOwn(poses,choice)))return;
@@ -430,11 +436,27 @@ export function casino(root,getArt,stores){
     start();
   }
   return {
-    arcade(){
-      if(!active||flight||tour||seat||lost)return null;
+    arcade(fromSeat){
+      if(!active||flight||tour||(seat&&seat!==fromSeat)||lost)return null;
       drive.stop();active=false;resize.disconnect();previous=0;
       cancelAnimationFrame(raf);raf=0;
-      return {gpu,canvas,release(){
+      // A borrowed table submits frames only while pieces are moving or the
+      // camera changes. Walking and the gallery never draw during this lease.
+      let released=false;
+      function repaint(paint){
+        if(raf||lost||released||document.hidden)return;
+        raf=requestAnimationFrame(now=>{
+          raf=0;
+          if(lost||released||document.hidden)return;
+          if(!paused&&previous)t+=Math.min(.1,(now-previous)/1000);
+          previous=now;
+          if(paint(t))repaint(paint);
+          else previous=0;
+        });
+      }
+      return {gpu,canvas,scene,mainHall,tables,repaint,release(){
+        if(released)return;
+        released=true;cancelAnimationFrame(raf);raf=0;
         if(lost||!room?.isConnected)return;
         active=true;dirty=true;previous=0;resize.observe(room);fit();start();
       }};

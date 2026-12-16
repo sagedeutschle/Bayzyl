@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --test go.test.mjs sound.test.mjs && node settlers.test.mjs && node orbit.test.mjs && node hosts.test.mjs && node walk.test.mjs && node launch.test.mjs web casino mac"
+    "test": "node --test go.test.mjs sound.test.mjs && node settlers.test.mjs && node orbit.test.mjs && node hosts.test.mjs && node walk.test.mjs && node harness/local.mjs launch.test.mjs web casino mac && node surface.test.mjs && node crowd.test.mjs && node wings.test.mjs && node row.test.mjs && node props.test.mjs && node npcs.test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

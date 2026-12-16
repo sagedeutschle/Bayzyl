@@ -1,10 +1,21 @@
 import * as T from 'three';
+import * as S from './surface.js';
 import {liftLandings} from './landings.js';
+import {hooks} from './hooks.js';
 import {revelers} from './revelers.js';
 
 const {PI:pi,sin,cos,hypot}=Math,tau=pi*2;
 const navy=0x10223b,teal=0x126063,copper=0xb96640,bronze=0xe9ab62,cream=0xffedc2;
 const steel=0x415978,ink=0x101320,ice=0x72fff1,amber=0xffbe62,red=0xcb3734;
+
+function glowTexture(){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+  const g=canvas.getContext('2d'),light=g.createRadialGradient(32,32,0,32,32,32);
+  for(const [p,a] of [[0,1],[.35,.45],[1,0]])light.addColorStop(p,'rgba(255,255,255,'+a+')');
+  g.fillStyle=light;g.fillRect(0,0,64,64);
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+  return map;
+}
 
 // A coach is a loft of rounded rectangular sections. The outer two vehicles
 // taper smoothly into their windscreens instead of ending in a flat panel.
@@ -32,7 +43,7 @@ export function viaduct(group){
   const frames=new Map(),o=new T.Object3D(),tint=new T.Color();
   const shapes={box:new T.BoxGeometry(),bolt:new T.CylinderGeometry(1,1,1,10),
     stone:new T.OctahedronGeometry(),oval:new T.IcosahedronGeometry(),cab:carriage(true),body:carriage(false)};
-  const metal=new T.MeshStandardMaterial({metalness:.31,roughness:.395});
+  const metal=S.family(new T.MeshStandardMaterial({metalness:.31,roughness:.395}),'hull');
   const lit=new T.MeshBasicMaterial({toneMapped:false});
   const glass=new T.MeshBasicMaterial({transparent:true,opacity:.17,depthWrite:false});
   const train=new T.Group(),shift={value:0};group.add(train);
@@ -40,14 +51,16 @@ export function viaduct(group){
   // are intentional: the parent translates the entire street in world space.
   const trainSurfaces=[metal,lit].map(surface=>{
     const mat=surface.clone();
-    mat.onBeforeCompile=program=>{
+    const own=program=>{
       program.uniforms.travel=shift;
       program.vertexShader='uniform float travel; varying float crossingX;\n'+program.vertexShader.replace(
         '#include <project_vertex>','#include <project_vertex>\n crossingX = travel + (instanceMatrix * vec4(transformed,1.)).x;');
       program.fragmentShader='varying float crossingX;\n'+program.fragmentShader.replace(
         '#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(abs(crossingX)>41.6) discard;');
     };
-    return mat;
+    mat.onBeforeCompile=own;
+    // The tunnel cut runs first; the surface detail chains after it (clone() drops patches).
+    return S.redetail(mat);
   });
   let coach=false,offset=null;
   function part(shape,c,x,y,z,w,h,d,mat=metal,rz=0,rx=0,ry=0){
@@ -196,6 +209,23 @@ export function viaduct(group){
     for(const w of [.971,.78])box(w>.8?bronze:teal,0,cy,z+s*(w>.8?.18:.298),w*1.53,w*1.53,.14,metal,pi/4);
     gem(ice,0,cy,z+.445*s,.366,.703);
   }
+  // The apex crystal stays dark until the discovery hook lights it: a turquoise
+  // core that warms to ivory inside a soft halo. NEVER shows the lit state.
+  const core=new T.Mesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:ice,toneMapped:false}));
+  core.name='crystal-core';core.scale.set(.385,.73,.385);core.position.set(0,cy,-16);
+  const halo=new T.Sprite(new T.SpriteMaterial({map:glowTexture(),color:0xffd27a,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));
+  halo.name='crystal-halo';halo.scale.setScalar(3.2);halo.position.copy(core.position);
+  core.visible=halo.visible=false;group.add(core,halo);
+  let f0=null;
+  hooks.set('crystal',{fire:t0=>{f0=t0;}});
+  const unit=x=>Math.min(1,Math.max(0,x)),lit0=new T.Color(0xffedc2),dark0=new T.Color(ice);
+  function crystal(t){
+    if(f0===null)return;
+    const u=t-f0,l=unit(u/1.2);
+    core.visible=halo.visible=true;
+    core.material.color.copy(dark0).lerp(lit0,l);
+    halo.material.opacity=.7*l;halo.scale.setScalar(3.2+2.4*sin(pi*unit(u/1.6)));
+  }
   // Rail pads, transverse sleepers, guard rails and dark covered portals.
   for(let j=-45;j<=45;j++)box(steel,.919*j,8.57,-10,.171,.092,3.174);
   for(const side of [-1,1]){
@@ -306,7 +336,7 @@ export function viaduct(group){
       mesh.instanceMatrix.needsUpdate=true;
     }
     train.position.x=shift.value=(t*7.92+61)%122-61;
-    crowd(t);
+    crystal(t);crowd(t);
   }
   tick(0);return tick;
 }

@@ -64,7 +64,7 @@ export function planFloor(tables,centers,back,max,width,entrance=false){
 
 export function salon(world,{tables,plan,box,polo,orb,pill,slots}){
   const {back,width,landmarks}=plan;
-  const cube=new T.BoxGeometry(),globe=new T.SphereGeometry(1,6,4);
+  const cube=new T.BoxGeometry(),globe=new T.SphereGeometry(1,6,4),drum=new T.CylinderGeometry(1,1,1,10);
   const shapes=[
     suit([[0,-.82],[-.7,-.08],[-.8,.34],[-.63,.67],[-.31,.72],[0,.45],[.31,.72],[.63,.67],[.8,.34],[.7,-.08]]),
     suit([[0,.91],[.61,.05],[0,-.91],[-.61,.05]]),
@@ -95,12 +95,11 @@ export function salon(world,{tables,plan,box,polo,orb,pill,slots}){
       });
     }
   }
-  function bottle(x,y,z,i){
-    const hue=shades[i%4];
-    const h=(.23+.08*(i%3));
-    box(x,y+h*.44,z,.105,h,.1,hue,0,true);
-    box(x,y+h,z,.05,.135,.05,gold);
-    box(x,y+h*.4,z+.051,.097,.068,.01,white,0,true);
+  function jar(x,y,z,i){
+    const hue=shades[i%4],h=.12+.025*(i%3);
+    pill(x,y+h/2,z,.085,.085,h,hue);
+    box(x,y+h+.0125,z,.17,.025,.17,gold);
+    box(x,y+h*.4,z+.087,.097,.068,.01,white,0,true);
   }
   function reels(x,z,a,n){
     for(let k=-1;k<=1;k++){
@@ -116,17 +115,18 @@ export function salon(world,{tables,plan,box,polo,orb,pill,slots}){
   for(const {x,z,kind,i:n,count} of landmarks){
     const hue=shades[n%4];
     if(kind==='drinks'){
-      // The glasses stay upright on the rotating cocktail tray.
+      // The soda glasses stay upright on the rotating tray.
       pill(x,.07,z,.8,.8,.12,ink);
       pill(x,.32,z,.16,.16,.64,gold);
       pill(x,.77,z,.70,.70,.15,ink);polo(x,.85,z,.72,.72,gold,true);
       pill(x,1.18,z,.099,.099,.67,0x773451);
       for(let k=0;k<5;k++){
         const a=tau*k/5;
-        for(let part=0;part<3;part++)adorn(part===2?globe:cube,part===2?shades[k%4]:white,(o,t)=>{
+        // Tumbler, cream float and a tilted straw.
+        for(const [shape,tone,size,dy,tilt] of [[drum,shades[k%4],[.075,.16,.075],.08,0],[globe,white,[.07,.05,.07],.17,0],[cube,white,[.012,.14,.012],.22,.25]])adorn(shape,tone,(o,t)=>{
           const b=a+t*.68;
-          o.position.set(x+.49*Math.cos(b),.87+part*.13+.034*Math.sin(2*t+a),z+.49*Math.sin(b));
-          o.rotation.set(0,b,0);o.scale.set(...[[.16,.02,.16],[.04,.22,.04],[.1,.088,.1]][part]);
+          o.position.set(x+.49*Math.cos(b),.87+dy+.034*Math.sin(2*t+a),z+.49*Math.sin(b));
+          o.rotation.set(0,b,tilt);o.scale.set(...size);
         });
       }
       marque(x,z,2.04,hue,n);
@@ -145,16 +145,16 @@ export function salon(world,{tables,plan,box,polo,orb,pill,slots}){
   }
   // Working reels on the playable slot bank and in the gallery.
   for(const t of tables)if(t.id==='slots')for(let i=-1;i<=1;i++)reels(t.x+i*.81,t.z-.3,0,i+1);
-  // Backlit bottle shelves, stepped rail and the bright bar behind the first aisle.
+  // Backlit jar shelves, stepped rail and the bright bar behind the first aisle.
   for(let i=-7;i<7;i++){
     if(plan.entrance&&(i===0||i===-1))continue;
     const x=(i+.5)*width/7,span=width/7-.12;
     const hue=shades[(i+7)%4];
-    box(x,.57,back+.43,span,1.1,.84,ink);
+    box(x,.57,back+.43,span,1.1,.84,ink,0,false,true);
     for(const y of [.15,.89,1.11])box(x,y,back+.87,span,.056,.072,y===.89?hue:gold,0,true);
-    box(x,1.14,back+.48,span,.11,1,0x622434);
+    box(x,1.14,back+.48,span,.11,1,0x622434,0,false,true);
     for(let j=-2;j<=2;j++){
-      bottle(x+j*span*.14,1.22,back+.52,j+9+i);
+      jar(x+j*span*.14,1.22,back+.52,j+9+i);
       box(x+j*span*.15,.52,back+.88,.053,.57,.04,0x884917);
     }
     if(i%2)marque(x,back,3.78,hue,i+7,1.25);

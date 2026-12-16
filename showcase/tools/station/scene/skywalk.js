@@ -1,4 +1,5 @@
 import * as T from 'three';
+import * as S from './surface.js';
 
 // All dimensions are room-local metres. The two faces of a junction share
 // actual vertices so the handrails can stop at the entrances to other spans.
@@ -9,7 +10,8 @@ export function skywalk(group,id){
     reef:[0x113752,0x5af3ff,0x3fccef],club:[0x531932,0xff957f,0xe57d9e]
   }[id];
   const gold=0xd3954f,honey=0xffc367,cream=0xffe7b4,ink=0x141227;
-  const metal=new T.MeshStandardMaterial({roughness:.36,metalness:.28});
+  const metal=S.family(new T.MeshStandardMaterial(),'hull');
+  const figure=new T.MeshStandardMaterial({roughness:.36,metalness:.28});
   const glow=new T.MeshBasicMaterial({toneMapped:false});
   const windows=new T.MeshBasicMaterial({transparent:true,opacity:.20,depthWrite:false});
   const box=new T.BoxGeometry(),gem=new T.OctahedronGeometry(),drum=new T.CylinderGeometry(1,1,1,8);
@@ -274,7 +276,7 @@ export function skywalk(group,id){
   const hull=new T.BufferGeometry();
   hull.setAttribute('position',new T.Float32BufferAttribute(skin,3));
   hull.setAttribute('color',new T.Float32BufferAttribute(paints,3));hull.computeVertexNormals();
-  group.add(new T.Mesh(hull,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.56})));
+  group.add(new T.Mesh(hull,S.detail(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.56}),'baked')));
   for(const {shape,finish,items} of pieces.values()){
     const mesh=new T.InstancedMesh(shape,finish,items.length);
     items.forEach(([matrix,tint],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,c.set(tint));});
@@ -284,7 +286,7 @@ export function skywalk(group,id){
   // Shared low-poly tailoring. A planted foot translates opposite to the body
   // in stance, with a bent knee and heel lift during the return stroke.
   const walkers=routes.reduce((n,r)=>n+r.count,0);
-  const people=new T.InstancedMesh(new T.IcosahedronGeometry(),metal,walkers*24);
+  const people=new T.InstancedMesh(new T.IcosahedronGeometry(),figure,walkers*24);
   people.frustumCulled=false;people.instanceMatrix.setUsage(T.DynamicDrawUsage);group.add(people);
   const p=new T.Vector3(),v=new T.Vector3(),base=new T.Matrix4(),size=new T.Vector3(),rot=new T.Quaternion();
   const up=new T.Vector3(0,1,0),suits=[0xbc424b,0x2a6984,0xf1b653,0x228575,0x904888,0xe7dbcc];

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import * as S from './surface.js';
 import {carPose,doorOpening,ringRadius,shuttleZ,spacing} from './tracks.js';
 
 const {PI:pi,sin,cos}=Math,tau=2*pi;
@@ -12,7 +13,7 @@ const liveries={
 export function monorail(group,id){
   const ring=id==='orrery',deck=ring?11.55:11.4;
   const [paint,line,second]=liveries[id];
-  const materials=[new T.MeshStandardMaterial({roughness:.36,metalness:.38}),new T.MeshBasicMaterial()];
+  const materials=[S.family(new T.MeshStandardMaterial({roughness:.36,metalness:.38}),'hull'),new T.MeshBasicMaterial()];
   const block=new T.BoxGeometry(),head=new T.IcosahedronGeometry(1);
   const batches=new Map(),tmp=new T.Object3D(),shade=new T.Color(),cars=[];
   let car,leaf=0;

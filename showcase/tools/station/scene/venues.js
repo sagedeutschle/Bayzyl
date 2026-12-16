@@ -1,7 +1,10 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {shell as room} from './shell.js';
 import {shopLife} from './shops.js';
+import {embodied} from './embedded.js';
 
-const {PI,sin,cos}=Math,tau=2*PI,sides=[-1,1];
+const {PI,sin,cos}=Math,tau=2*PI,sides=[-1,1],lambert={kind:'grain',bump:.4,tone:.08,ao:.25,jitter:.05};
 const charcoal=0x1b2036,ink=0x0c0e1e,alloy=0x74829f,linen=0xffedc5,
   brass=0xe6ae59,coral=0xf35550,blue=0x408aca,mint=0x46ecd6,violet=0x92388c;
 const hex=c=>'#'+c.toString(16).padStart(6,'0');
@@ -101,7 +104,7 @@ export function venues(group,id,{width,depth,height,accent},block){
   const cafe=id==='spark',cloth=id==='coil',warm=cafe||cloth;
   const wall=cafe?0x643239:cloth?0x392140:id==='suit'?0x262049:0x102942;
   const trim=warm?brass:alloy;
-  const shell=new T.MeshLambertMaterial(),light=new T.MeshBasicMaterial({toneMapped:false});
+  const shell=S.detail(new T.MeshLambertMaterial(),lambert),light=new T.MeshBasicMaterial({toneMapped:false});
   const batches=[],shadows=[],pose=new T.Object3D(),local=new T.Matrix4(),tintColor=new T.Color();
   // Only the moving parts are uploaded again during a walk.
   let path;
@@ -463,10 +466,12 @@ export function venues(group,id,{width,depth,height,accent},block){
   // Share the existing instance batches. Evaluate each gesture only once
   // per frame even when a figure spans both flat and rounded geometry.
   const rounded=batch(new T.IcosahedronGeometry(1));
+  const people=embodied(group);
   shopLife(id,tint,{
     block:obstacle,
     box:(c,x,y,z,w,h,d,on=false,roll=0,pitch=0,yaw=0)=>(on?led:box)(x,y,z,w,h,d,c,pitch,yaw,roll),
     oval:(c,x,y,z,w,h,d)=>rounded(x,y,z,w,h,d,c),
+    people,
     animate(fn,build){
       const p=new T.Object3D();let stamp;
       move(0,0,0,build,t=>{
@@ -513,7 +518,8 @@ export function venues(group,id,{width,depth,height,accent},block){
     }
     group.add(mesh);
   }
-  const tick=t=>{for(const update of updates)update(t);};
+  const tick=t=>{people.update(t);for(const update of updates)update(t);};
   tick(0);
+  room(group,{width,depth,height,accent:tint,id},{trim,pale:linen,piers:[0,1,2,3,4,5].map(j=>-(j+.5)*depth/6),pierW:.17,back:.22,skip:{back:[[-3.5,3.5]]}});
   return tick;
 }

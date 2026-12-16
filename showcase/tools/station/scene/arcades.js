@@ -1,4 +1,5 @@
 import * as T from 'three';
+import * as S from './surface.js';
 
 // Miniature concessions, purely scenic. A single atlas and geometry batches
 // cover every storefront in this room, including ones facing different ways.
@@ -29,7 +30,7 @@ export function shops(group,specs){
     disc:()=>new T.CylinderGeometry(1,1,1,12),
     window:()=>new T.BoxGeometry()
   };
-  const paint=new T.MeshStandardMaterial({roughness:.39,metalness:.22});
+  const paint=S.family(new T.MeshStandardMaterial({roughness:.39,metalness:.22}),'arch',{finish:false});
   const light=new T.MeshBasicMaterial({toneMapped:false});
   const glass=new T.MeshBasicMaterial({color:0x88edff,transparent:true,opacity:.105,depthWrite:false});
   let nod=null;

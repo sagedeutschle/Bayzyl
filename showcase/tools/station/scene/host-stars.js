@@ -6,6 +6,9 @@ function lock(layer,from,to,width,ink,tip=.003){
     tip,width,Math.hypot(a,b,c),ink,Math.atan2(c,b),0,-Math.atan2(a,Math.hypot(b,c)));
 }
 
+// Each ear lives on its own pivot layer so it can flick (H10).
+export const earRig=(k,s,x,y,z)=>k.rig(s<0?'earL':'earR',[s*x,y-.09,z],'head');
+
 // Orient each ear along its own axis. The conical tips sit on broad, soft
 // bases and the pink inset follows the slope of the front of the shell.
 function ear(h,side,x,y,z,rise,spread,radius,tip,fur,lining,cap){
@@ -44,10 +47,10 @@ function ruff(h,s,white,fur){
 }
 
 function reynard(k){
-  const {head:h,body:b,tail:t,eyes,black,white,fur,gold}=k;
-  const espresso=0x321a29,lining=0xff907a,crimson=0xc50f43;
+  const {head:h,body:b,tail:t,armL,eyes,nose,black,white,fur,gold}=k;
+  const espresso=0x321a29,lining=0xff907a,crimson=k.satin(0xc50f43);
   // Upright ears with ink-dipped tips and a swept cowlick.
-  for(const s of [-1,1])ear(h,s,.259,1.447,-.074,.48,.147,.224,.026,fur,lining,espresso);
+  for(const s of [-1,1])ear(earRig(k,s,.259,1.447,-.074),s,.259,1.447,-.074,.48,.147,.224,.026,fur,lining,espresso);
   h.pelt(0,1.211,0,.485,.438,.414,fur);
   lock(h,[-.042,1.583,.074],[.141,1.733,.035],.096,fur);
   lock(h,[-.094,1.591,.017],[.025,1.733,.031],.069,fur);
@@ -67,24 +70,23 @@ function reynard(k){
       h.oval(s*x,y,z,.007,.007,.008,0x8e5a45);
   }
   h.line([[-.082,1.026,.582],[-.047,1.003,.573],[.015,.995,.558],[.08,1.012,.573],[.095,1.036,.578]],.011,espresso);
-  h.oval(0,1.116,.58,.08,.055,.055,black);
-  h.oval(-.023,1.135,.629,.022,.01,.007,0xaf8192);
+  nose(1.116,.58,.08,black);
   // Cream dress shirt, peaked lapels and folded silk bow tie.
   b.oval(0,.636,.258,.122,.209,.032,white);
   for(const s of [-1,1]){
     b.oval(s*.119,.662,.268,.064,.193,.028,espresso,0,0,s*-.439);
     b.line([[s*.187,.79,.25],[s*.103,.684,.296],[s*.038,.506,.289]],.009,gold);
     b.oval(s*.104,.775,.332,.101,.077,.052,crimson,0,0,.18*s);
-    b.oval(s*.086,.766,.377,.041,.014,.01,0x831334,0,0,.12*s);
+    b.oval(s*.086,.766,.377,.041,.014,.01,k.satin(0x831334),0,0,.12*s);
   }
   b.oval(0,.773,.375,.055,.058,.049,gold);
   b.box(0,.775,.421,.037,.037,.011,0xe5353f,0,0,Math.PI/4);
   // A pair of playing cards held in the paw opposite the waving arm.
   for(const [x,y,z,a] of [[-.501,.583,.231,.28],[-.418,.592,.247,-.112]]){
-    b.box(x,y,z,.138,.196,.014,white,0,0,a);
-    b.box(x,y+.021,z+.009,.064,.064,.008,a>0?black:crimson,0,0,a+Math.PI/4);
+    armL.box(x,y,z,.138,.196,.014,white,0,0,a);
+    armL.box(x,y+.021,z+.009,.064,.064,.008,a>0?black:crimson,0,0,a+Math.PI/4);
   }
-  b.oval(-.419,.498,.25,.068,.053,.033,fur);
+  armL.oval(-.419,.498,.25,.068,.053,.033,fur);
   // Broad curved brush, bright cuff and a rounded ivory tip.
   t.line([[0,.36,-.2],[-.252,.272,-.303],[-.51,.341,-.314]],.121,0xd64620);
   t.pelt(-.595,.55,-.307,.216,.389,.225,fur,0,0,.54);
@@ -98,17 +100,18 @@ function reynard(k){
 }
 
 function mookie(k){
-  const {head:h,body:b,tail:t,eyes,black,white,fur,rose,gold}=k;
+  const {head:h,body:b,tail:t,armL,eyes,nose,pad,black,white,fur,rose,gold}=k;
   const shell=0x394065,teal=0x57f4ed,pink=0xff427c,ink=0x16162a;
+  const gShell=k.enamel(shell),gTeal=k.enamel(teal),gPink=k.enamel(pink),gInk=k.enamel(ink);
   // Short triangular ears, satin crown band and oversized cushioned headphones.
-  for(const s of [-1,1])ear(h,s,.297,1.45,-.06,.391,.108,.218,.024,fur,0xf48699);
+  for(const s of [-1,1])ear(earRig(k,s,.297,1.45,-.06),s,.297,1.45,-.06,.391,.108,.218,.024,fur,0xf48699);
   h.pelt(0,1.207,0,.503,.443,.424,fur);
-  h.line([[-.489,1.236,-.145],[-.405,1.495,-.184],[-.221,1.647,-.177],[0,1.686,-.166],[.221,1.647,-.177],[.405,1.495,-.184],[.489,1.236,-.145]],.043,shell);
+  h.line([[-.489,1.236,-.145],[-.405,1.495,-.184],[-.221,1.647,-.177],[0,1.686,-.166],[.221,1.647,-.177],[.405,1.495,-.184],[.489,1.236,-.145]],.043,gShell);
   for(const s of [-1,1]){
-    h.oval(s*.473,1.224,-.059,.099,.184,.163,ink);
-    h.oval(s*.526,1.224,-.056,.086,.156,.142,teal);
-    h.oval(s*.562,1.224,-.057,.068,.132,.117,shell);
-    h.oval(s*.616,1.224,-.057,.024,.074,.074,pink);
+    h.oval(s*.473,1.224,-.059,.099,.184,.163,gInk);
+    h.oval(s*.526,1.224,-.056,.086,.156,.142,gTeal);
+    h.oval(s*.562,1.224,-.057,.068,.132,.117,gShell);
+    h.oval(s*.616,1.224,-.057,.024,.074,.074,gPink);
     h.line([[s*.6,1.331,-.064],[s*.622,1.293,-.134],[s*.62,1.224,-.155]],.009,gold);
   }
   // White blaze opening into a tuxedo mask and a round chin.
@@ -121,21 +124,19 @@ function mookie(k){
     lock(h,[s*.348,1.026,.163],[s*.536,.966,.157],.107,fur);
     lock(h,[s*.326,1.003,.122],[s*.443,.9,.126],.082,fur);
     h.oval(s*.119,1.042,.361,.157,.113,.107,white,0,0,-.059*s);
-    for(const [x,y,z] of [[.163,1.052,.463],[.178,1.02,.457],[.191,1.063,.454]])
-      h.oval(s*x,y,z,.008,.008,.007,0xae7983);
+    pad(s,.19,1.044,.446,.058,white);
     h.oval(s*.213,1.372,.352,.055,.018,.019,0xa6bfd4,0,.44*s,-s*.18);
     // Silvery guard hairs along the brow and at the inner base of each ear.
     lock(h,[s*.209,1.378,.367],[s*.261,1.397,.328],.009,0xd2f0ff,.001);
     lock(h,[s*.307,1.526,.136],[s*.323,1.611,.106],.016,0xc5dff2,.001);
     lock(h,[s*.304,1.526,.133],[s*.366,1.586,.116],.014,0xe5f7ff,.001);
-    h.oval(s*.301,1.096,.332,.059,.031,.017,rose,0,.52*s);
+    h.blush(s*.301,1.096,.332,.059,.031,.017,rose,fur,0,.52*s);
     for(const n of [-1,0,1]){
       h.line([[s*.22,1.042+n*.018,.435],[s*.372,1.059+n*.046,.409],[s*(.538+.024*n),1.037+n*.087,.311]],.0065,white);
     }
   }
-  // A honey-coloured rim separates the moving eyes from the dark mask.
-  for(const s of [-1,1])k.lids.oval(s*.195,1.224,.388,.098,.116,.032,0xffbe65);
-  eyes(.195,1.224,.397,.09);
+  // A honey-coloured socket separates the moving eyes from the dark mask.
+  eyes(.195,1.224,.397,.09,{pad:0xffbe65});
   // Pink nose and tiny tongue under two curled lips.
   h.oval(0,1.001,.447,.041,.038,.018,rose);
   h.line([[-.093,1.033,.465],[-.055,1.012,.466],[0,1.041,.463],[.055,1.012,.466],[.093,1.033,.465]],.01,black);
@@ -153,13 +154,13 @@ function mookie(k){
   b.box(.172,.59,.264,.047,.047,.012,pink,0,.39,.785);
   // Handheld controller with a proper cross pad and contrasting action buttons.
   const x=-.408,y=.517;
-  b.box(x,y,.267,.282,.132,.078,shell);
-  for(const s of [-1,1])b.oval(x+.133*s,y-.021,.271,.085,.098,.065,shell,0,0,.32*s);
-  b.box(x,y+.031,.309,.058,.014,.013,teal);
-  b.box(x-.117,y,.33,.09,.029,.032,teal);
-  b.box(x-.117,y,.33,.029,.09,.033,teal);
-  b.oval(x+.092,y-.017,.333,.023,.023,.014,gold);
-  b.oval(x+.15,y+.021,.332,.024,.024,.014,pink);
+  armL.box(x,y,.267,.282,.132,.078,shell);
+  for(const s of [-1,1])armL.oval(x+.133*s,y-.021,.271,.085,.098,.065,shell,0,0,.32*s);
+  armL.box(x,y+.031,.309,.058,.014,.013,teal);
+  armL.box(x-.117,y,.33,.09,.029,.032,teal);
+  armL.box(x-.117,y,.33,.029,.09,.033,teal);
+  armL.oval(x+.092,y-.017,.333,.023,.023,.014,gold);
+  armL.oval(x+.15,y+.021,.332,.024,.024,.014,pink);
   // A question-mark tail, finished with a white tip.
   t.pelt(-.589,.93,-.31,.101,.087,.089,white,0,0,-.43);
   t.line([[0,.36,-.2],[-.229,.26,-.303],[-.526,.241,-.315],[-.704,.345,-.31],[-.753,.62,-.31],[-.732,.842,-.31]],.074,fur);

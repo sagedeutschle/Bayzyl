@@ -1,4 +1,8 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {shell} from './shell.js';
+import {hooks} from './hooks.js';
+import {embodied} from './embedded.js';
 
 const {PI:pi,sin,cos}=Math,tau=2*pi;
 const ink=0x111329,navy=0x273953,steel=0x57677f,cream=0xffeec6,pearl=0xfffbf2,
@@ -18,7 +22,7 @@ const schemes={
 export function shops(group,id,{width,depth,height,accent},block){
   if(!Object.hasOwn(schemes,id))return null;
   const [floor,wall,roof,edge]=schemes[id],W=width/2,H=height,Z=-depth;
-  const lit=new T.MeshBasicMaterial({toneMapped:false}),matte=new T.MeshStandardMaterial({roughness:.64,metalness:.08});
+  const lit=new T.MeshBasicMaterial({toneMapped:false}),matte=S.family(new T.MeshStandardMaterial({roughness:.64,metalness:.08}),'arch',{finish:false});
   const cube=new T.BoxGeometry(),drum=new T.CylinderGeometry(1,1,1,12),ball=new T.IcosahedronGeometry(1);
   const parts=new Map(),anims=[],mobile=[];
   const tmp=new T.Object3D(),pose=new T.Object3D(),shade=new T.Color(),world=new T.Matrix4();
@@ -86,12 +90,21 @@ export function shops(group,id,{width,depth,height,accent},block){
   if(id==='disc'){
     // A pixel lantern in a neon halo, framed by short banks of jam cabinets.
     for(const [r,c] of [[1.98,iris],[2.14,aqua],[2.24,pink]])ring(c,0,2.9,Z+.076,r,.055,true,40);
-    moving((o,t)=>o.position.set(0,2.84+.125*sin(2*t),Z+.176),()=>{
-      const sprite=['40000000004','04000000040','00222222200','02212221220','22212221222','22222222222','02221112220','00222222200','00330003300'];
-      sprite.forEach((row,j)=>[...row].forEach((v,i)=>{
-        if(v!=='0')box([0,ink,pink,amber,aqua][v],(i-5)*.251,(4-j)*.251,0,.247,.247,.158,true);
-      }));
-    });
+    // Hitting the lantern swaps it for an aqua and lime twin that hops once. The
+    // original and the twin share one pose; NEVER leaves only the twin.
+    const sprite=['40000000004','04000000040','00222222200','02212221220','22212221222','22222222222','02221112220','00222222200','00330003300'];
+    let h0=null;
+    hooks.set('invader',{fire:t0=>{h0=t0;}});
+    const clamp=x=>Math.min(1,Math.max(0,x));
+    for(const [colors,twin] of [[[0,ink,pink,amber,aqua],false],[[0,ink,aqua,0xc5f26b,aqua],true]]){
+      moving((o,t)=>{
+        const k=h0===null?0:sin(pi*clamp((t-h0)/1.2)),l=h0===null?0:clamp((t-h0)/.2);
+        o.position.set(0,2.84+.125*sin(2*t)+.35*k,Z+.176-.14*k);
+        o.scale.setScalar(Math.max(1e-4,twin?l:1-l));
+      },()=>sprite.forEach((row,j)=>[...row].forEach((v,i)=>{
+        if(v!=='0')box(colors[v],(i-5)*.251,(4-j)*.251,0,.247,.247,.158,true);
+      })));
+    }
     for(const s of [-1,1]){
       for(let j=0;j<11;j++){
         const x=s*(1.566+j*.256),y=2.748+.77*(j/11);
@@ -392,7 +405,8 @@ export function shops(group,id,{width,depth,height,accent},block){
     });
   }
 
-  shopLife(id,accent||edge,{block,box,animate:moving,
+  const people=embodied(group);
+  shopLife(id,accent||edge,{block,box,animate:moving,people,
     oval:(c,x,y,z,w,h,d)=>place(ball,c,x,y,z,w,h,d)});
   for(const {shape,mat,items} of parts.values()){
     const mesh=new T.InstancedMesh(shape,mat,items.length);
@@ -405,6 +419,7 @@ export function shops(group,id,{width,depth,height,accent},block){
     group.add(mesh);
   }
   function tick(t){
+    people.update(t);
     for(const j of anims){
       pose.position.set(0,0,0);pose.rotation.set(0,0,0);pose.scale.setScalar(1);
       j.fn(pose,t);pose.updateMatrix();j.m.copy(pose.matrix);
@@ -414,93 +429,43 @@ export function shops(group,id,{width,depth,height,accent},block){
       mesh.instanceMatrix.needsUpdate=true;
     }
   }
+  shell(group,{width,depth,height,accent:accent||edge,id},{trim:roof,pale:wall,piers:[0,1,2,3,4].map(i=>-.96-i*1.66),pierW:.13,skip:{back:{
+    disc:[[-1.4,1.4],[-4.3,-2.5],[2.5,4.3]],isles:[[-4.5,-2],[2,4.5]],glyph:[[-4.7,4.7]],weave:[[-4.7,4.7]],shift:[[-4.7,4.7]],cube:[[-4.7,-2.2],[2.2,4.7]]}[id]}});
   tick(0);return tick;
 }
 
 // Work is staged at the same counter as its props. People turn and reach
 // within their own registered footprints; the centre lane stays navigable.
-export function shopLife(id,accent,{box,oval,animate,block}){
+export function shopLife(id,accent,{box,oval,animate,block,people}){
   const skins=[0xd18756,0xf6be96,0x8e4c32,0xb56e49,0xf2b47e];
   const hairs=[0x2c1820,0x892d29,0x211627,0x191422,0x713627];
   const jackets=[0x148787,0xb24a5f,0xff9541,0x3455a3,0x603d91];
   const sides=[-1,1];
+  const verbs={serve:'pour',press:'press',cast:'write',guest:'browse',play:'browse'};
   function shopper(x,z,yaw,n,task){
-    const seated=task==='cast'||task==='guest',skin=skins[n],hair=hairs[n],coat=jackets[n];
-    const lift=seated?-.125:0;
+    const seated=task==='cast'||task==='guest';
     if(!seated){
       block(x,z,.656,.68);
       oval(ink,x,.018,z,.391,.015,.318);
     }
-    const person=(node,t)=>{
-      node.position.set(x,lift,z);node.rotation.y=yaw+.068*sin(t*1.47+n);
-    };
-    animate(person,()=>{
-      for(const s of sides){
-        const u=s*.115,k=seated?.34:s*.057;
-        if(seated)box(navy,u,.769,.201,.176,.193,.415);
-        box(n%2?navy:ink,u,seated?.447:.437,k,.176,seated?.629:.715,.207);
-        box(n%2?ink:pearl,u,seated?.214:.082,k+.049,.197,.137,.32);
-        box(n%2?pearl:ink,u,seated?.152:.035,k+.06,.207,.05,.332);
-        box(coat,s*.227,1.193,.061,.134,.368,.184,false,s*.12,-.31);
-      }
-      box(coat,0,1.073,0,.404,.601,.265);
-      box(ink,0,.831,0,.42,.069,.278);
-      box(cream,0,1.287,.134,.057,.174,.014);
-      box(skin,0,1.398,0,.15,.163,.151);
-      if(task==='serve'||task==='press'){
-        box(walnut,0,.973,.151,.305,.55,.036);
-        box(cream,0,1.096,.175,.143,.06,.014);
-      }else{
-        box(ink,0,1.077,-.178,.366,.451,.159);
-        box(n%2?gold:green,0,1.038,-.266,.302,.259,.052);
-        box(cream,0,1.115,-.298,.106,.042,.017);
-        for(const s of sides)box(ink,s*.144,1.232,.135,.048,.277,.034);
-      }
-    });
-    // Independent head, neck and shoulder motion keeps gestures grounded.
+    people.person({x,z,yaw,n,verb:verbs[task]||'browse',seated,lift:seated?-.125:0,
+      look:{skin:skins[n],hair:hairs[n],coat:jackets[n],trouser:n%2?navy:ink,shoe:n%2?ink:pearl}});
+    // Props ride on the patron's frame in front of the hands.
     animate((o,t)=>{
-      person(o,t);o.position.y+=1.544;
-      o.rotation.y+=.29*sin(.98*t+n);o.rotation.x=.12+.139*sin(2.15*t+n);
+      o.position.set(x,seated?-.125:0,z);o.rotation.y=yaw+.068*sin(t*1.47+n);
     },()=>{
-      oval(skin,0,0,0,.173,.209,.176);
-      oval(hair,0,.122,-.017,.196,.131,.204);
-      oval(hair,0,.053,-.102,.181,.163,.129);
-      box(skin,0,-.026,.163,.049,.064,.047);
-      box(0x64323c,0,-.089,.145,.064,.016,.016);
-      if(n===2)oval(hair,.029,.214,-.167,.093,.106,.121);
-      for(const s of sides){
-        box(ink,.069*s,.013,.14,.031,.047,.036);
-        if(task==='cast'||task==='play')oval(ink,.179*s,.012,0,.066,.118,.1);
-        else oval(skin,.159*s,-.024,0,.038,.066,.052);
-        if(n===1||n===4)box(ink,s*.066,.015,.153,.099,.059,.019);
-      }
-      if(n===0||n===3){
-        oval(coat,0,.173,-.019,.213,.096,.214);
-        box(coat,0,.119,.151,.32,.032,.224);
-      }else if(n===1)oval(hair,.061,.185,-.136,.125,.138,.126);
-    });
-    animate((o,t)=>{
-      person(o,t);
-      const f=sin((task==='play'?5.6:1.91)*t+n);
-      o.position.y+=1.051;
-      o.rotation.x=task==='cast'?-.32+.34*f:task==='press'?-.18+.21*f:-.14+.13*f;
-    },()=>{
-      for(const s of sides){
-        box(coat,s*.206,.016,.258,.115,.123,.295,false,0,0,-s*.31);
-        oval(skin,s*.166,.026,.421,.08,.079,.081);
-      }
       if(task==='guest'){
-        box(cream,.157,.078,.433,.136,.151,.143);
-        box(walnut,.157,.157,.433,.105,.011,.106);
+        box(cream,.157,1.129,.433,.136,.151,.143);
+        box(walnut,.157,1.208,.433,.105,.011,.106);
         return;
       }
       if(task==='play'||seated)return;
       if(task==='serve'){
-        box(cream,0,.002,.412,.392,.029,.222);
-        oval(amber,0,.075,.414,.137,.064,.089);
+        box(cream,0,1.053,.412,.392,.029,.222);
+        oval(amber,0,1.126,.414,.137,.064,.089);
       }else{
-        box(task==='press'?green:ink,0,.042,.428,.312,.24,.057,false,0,-.196);
-        box(task==='press'?cream:aqua,0,.043,.391,.273,.192,.014,true,0,-.196);
+        box(task==='press'?green:ink,0,1.093,.428,.312,.24,.057,false,0,-.196);
+        box(task==='press'?cream:aqua,0,1.094,.391,.273,.192,.014,true,0,-.196);
       }
     });
   }

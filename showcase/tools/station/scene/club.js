@@ -1,4 +1,15 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {baker,TILE} from './trim.js';
+import {hooks} from './hooks.js';
+
+// Band sway gain: 1 until a sting, a half-sine swell to 2.4 over len seconds, exactly 1 again after it.
+// A NEVER start (long past) therefore returns exactly 1, never 1 plus rounding noise.
+export function bandGain(t,s0=null,len=1){
+  if(s0===null||!(len>0))return 1;
+  const u=(t-s0)/len;
+  return u<=0||u>=1?1:1+1.4*Math.sin(Math.PI*u);
+}
 
 // Supper club. All positions are in metres relative to the centre of the aisle.
 export function club(group){
@@ -9,7 +20,7 @@ export function club(group){
     pearl:new T.SphereGeometry(1,6,4),pipe:new T.CylinderGeometry(1,1,1,6),
     circle:new T.TorusGeometry(1,.015,5,56),stage:new T.CylinderGeometry(1,1,1,62)
   };
-  const surfaces=[new T.MeshStandardMaterial({roughness:.58,metalness:.15}),
+  const surfaces=[S.family(new T.MeshStandardMaterial({roughness:.58,metalness:.15}),'arch'),
     new T.MeshBasicMaterial({toneMapped:false})];
   const batches=new Map(),object=new T.Object3D(),shade=new T.Color();
   const joints=[],moving=[],shadowLocs=[],lightLocs=[];
@@ -23,8 +34,17 @@ export function club(group){
   }
   const box=(...args)=>add('box',...args),cyl=(c,x,y,z,r,h,lit=false,d=r)=>add('drum',c,x,y,z,r,h,d,lit);
   const bead=(c,x,y,z,r,lit=false)=>add('pearl',c,x,y,z,r,r,r,lit);
+  // Parquet laid over the ink floor box; the aisle carpet sits on top of it.
+  function parquet(){
+    // w and h make family() hand back its own repeat variant, so the shared parquet texture stays untouched.
+    const mat=S.family(new T.MeshStandardMaterial({color:wood}),'floor.parquet',{w:32,h:32});
+    if(mat.map)mat.color.set(0xffffff);
+    const floor=new T.Mesh(new T.PlaneGeometry(32,32),mat);
+    floor.rotation.x=-pi/2;floor.position.y=.021;group.add(floor);
+  }
   // Dark lacquered shell, portal and coffered ceiling.
   box(ink,0,-.08,0,32,.2,32);
+  parquet();
   box(ink,0,20.1,0,32,.2,32);
   box(ink,0,10,-15.93,32,20,.14);
   box(sea,0,18,15.93,14,4,.14);
@@ -104,9 +124,16 @@ export function club(group){
     for(let i=0;i<18;i++)box(lit,2.41*s,.059,-3+i*1.08,.15,.014,.15,true,0,0,pi/4);
     for(let tier=0;tier<3;tier++){
       const x=(4.83+tier*4.14)*s,y=.11+tier*.53;
-      box(tier===0?sea:ink,x,y/2,7.1,4.12,y,17.4);
-      box(lit,x-2*s,y,7.1,.07,.045,17.4,true);
+      // The west bar stands at floor level, so its tier-2 platform opens between z 3.9 and 10.9.
+      if(s<0&&tier===2){
+        box(ink,x,y/2,1.15,4.12,y,5.5);box(ink,x,y/2,13.35,4.12,y,4.9);
+        box(lit,x-2*s,y,1.15,.07,.045,5.5,true);box(lit,x-2*s,y,13.35,.07,.045,4.9,true);
+      }else{
+        box(tier===0?sea:ink,x,y/2,7.1,4.12,y,17.4);
+        box(lit,x-2*s,y,7.1,.07,.045,17.4,true);
+      }
       for(let row=0;row<3;row++){
+        if(s<0&&tier===2&&row===1)continue;
         const z=2.2+row*5.1;
         shadowLocs.push([x,y+.004,z+.47,2,1.63]);
         lightLocs.push([x,y+1.0,z,1.01,.93]);
@@ -260,13 +287,78 @@ export function club(group){
     }
     bead(ivory,x,10.88+lift,z,.3,true);
   }
+  bar();
   for(const {type,material,items} of batches.values()){
     const mesh=new T.InstancedMesh(shapes[type],material,items.length);
     items.forEach(([matrix,tint,joint],i)=>{
       mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,shade.set(tint));
       if(joint)moving.push({mesh,i,matrix,joint});
     });
+    if(material===surfaces[0])S.finishByTint(mesh,{metal:[gold],gloss:[ink],cloth:[wine,ruby]});
     group.add(mesh);
+  }
+  // The floor-level bar on the west wall. The baker emits matte, metal and glow meshes; the back-bar
+  // backing rays are baked into the glow output, so the bar adds no draw of its own.
+  function bar(){
+    const b=baker('club-bar'),M='matte',X='metal',G='glow',z0=clubBar.z;
+    // Straight-sided jars and canisters under flat lids wider than the body: no narrowed neck anywhere.
+    const jar=[[0,0],[.07,0],[.075,.03],[.075,.17],[.072,.18],[0,.18]];
+    const can=[[0,0],[.075,0],[.08,.02],[.08,.24],[0,.24]];
+    const hues=[0xe8a13a,0x57d6a0,0xff6f91,0x9b6bff,0xf4e3c1,0x6be9f7];
+    b.chamfer(ink,M,-12.8,.52,z0,.95,1.04,5.8,.03);
+    for(let k=0;k<6;k++)b.quad(TILE.flute,wood,-12.32,.52,z0+(k-2.5)*.95,.85,.9,pi/2);
+    b.chamfer(wood,M,-12.72,1.08,z0,1.2,.06,6.1,.02);
+    b.box(gold,X,-12.11,1.05,z0,.03,.05,6.1);
+    b.box(lit,G,-12.13,.95,z0,.02,.03,5.9);
+    b.box(gold,X,-12,.16,z0,.056,.056,5.6);
+    for(const dz of [-2.4,-.8,.8,2.4])b.box(gold,X,-12.16,.16,z0+dz,.3,.03,.03);
+    b.box(wood,M,-13.85,.02,z0,1.1,.04,5.8);
+    // Back-bar: a low cabinet with panelled doors, three lit shelves and standards.
+    b.chamfer(ink,M,-14.82,.53,z0,.55,1.06,5.8,.03);
+    for(let k=0;k<5;k++)b.quad(TILE.panel,wood,-14.54,.53,z0+(k-2)*1.1,.9,.8,pi/2);
+    const shelves=[1.38,1.88,2.38];
+    for(const y of shelves){
+      b.box(wood,M,-14.7,y,z0,.3,.035,5.6);
+      b.box(lit,G,-14.56,y-.03,z0,.02,.02,5.5);
+    }
+    for(const dz of [-2.82,2.82])b.box(ink,M,-14.7,1.93,z0+dz,.3,1.9,.05);
+    for(let r=0;r<3;r++)for(let i=0;i<14;i++){
+      const z=z0+(i-6.5)*.4,y=shelves[r]+.0175,c=hues[(i+r*2)%6];
+      if(i%3===2){b.lathe(can,c,G,-14.7,y,z,1,1,1,7);b.cyl(gold,X,-14.7,y+.255,z,.082,.03,8);}
+      else{b.lathe(jar,c,G,-14.7,y,z,1,1,1,7);b.cyl(gold,X,-14.7,y+.195,z,.08,.03,8);}
+    }
+    // Tea urn with a spigot and two handles, on the counter.
+    b.lathe([[0,0],[.18,0],[.24,.08],[.26,.3],[.2,.46],[.1,.5],[.07,.58],[0,.6]],gold,X,-12.9,1.11,z0+2.6,1,1,1,10);
+    b.box(gold,X,-12.6,1.31,z0+2.6,.12,.04,.04);
+    for(const t of [-1,1])b.box(gold,X,-12.9,1.5,z0+2.6+t*.3,.05,.2,.04);
+    // Six ruby-topped stools along the aisle side.
+    for(let k=0;k<6;k++){
+      const z=4.85+1.1*k;
+      b.lathe([[0,0],[.22,0],[.22,.03],[.04,.06],[.035,.55]],gold,X,-11.65,.03,z,1,1,1,10);
+      b.lathe([[0,.55],[.18,.57],[.2,.65],[.16,.72],[0,.73]],ruby,M,-11.65,.03,z,1,1,1,10);
+    }
+    // Brass gantry on two posts, carrying five lit bells.
+    b.box(gold,X,-12.8,3.23,z0,.06,.06,6.2);
+    for(const z of [4.2,10.4]){
+      b.cyl(gold,X,-13.8,1.615,z,.04,3.23,8);
+      b.box(gold,X,-13.3,3.23,z,1,.06,.06);
+    }
+    for(const z of [4.9,6.1,7.3,8.5,9.7]){
+      b.lathe([[0,0],[.14,0],[.2,.08],[.16,.22],[.06,.28],[0,.3]],lit,G,-12.8,2.43,z,1,1,1,12);
+      b.box(gold,X,-12.8,2.98,z,.02,.5,.02);
+    }
+    // Back-bar backing: a navy-to-teal gradient in 12 bands with 24 brass rays fanning up from
+    // its bottom centre. It is baked into the glow output, so it costs no separate draw.
+    const top=new T.Color(0x0b1730),low=new T.Color(0x123747),mix=new T.Color();
+    for(let i=0;i<12;i++){
+      mix.copy(top).lerp(low,(i+.5)/12);
+      b.box(mix.getHex(),G,-15.1,2.88-(i+.5)*1.9/12,z0,.006,1.9/12+.002,5.4);
+    }
+    for(let i=0;i<24;i++){
+      const a=-pi*.4+pi*.8*i/23,len=Math.min(1.9/cos(a),2.7/Math.max(.05,Math.abs(sin(a))));
+      b.box(0x8a6a3a,G,-15.09,.98+cos(a)*len/2,z0+sin(a)*len/2,.012,len,.025,0,a);
+    }
+    b.build(group);
   }
   // Vertex alpha makes light shafts fall off along their length. Each moving
   // circle stays attached to its own spot as the fixtures pan.
@@ -300,9 +392,12 @@ export function club(group){
   }
   // Sway around the waist on a common beat with a short stagger per musician.
   const final=new T.Matrix4();
+  let s0=null,sl=1;
+  hooks.set('band',{sting:(t0,len=1.2)=>{s0=t0;sl=len;}});
   const update=t=>{
+    const g=bandGain(t,s0,sl);
     for(const {x,y,phase,pivot} of joints){
-      const roll=.084*sin(5.9*t+phase),c=cos(roll),s=sin(roll);
+      const roll=.084*g*sin(5.9*t+phase),c=cos(roll),s=sin(roll);
       pivot.makeRotationZ(roll);
       pivot.setPosition(x-c*x+s*y,y-s*x-c*y,0);
     }
@@ -327,3 +422,7 @@ export function club(group){
   update(0);
   return update;
 }
+
+// Staff anchor in the club frame used by passengers.js. yaw is the direction the
+// barkeep faces: the facing vector is (sin yaw,cos yaw), so pi/2 looks toward +x.
+export const clubBar={x:-12.8,z:7.3,yaw:Math.PI/2,w:5.8,stand:[-13.8,7.3]};

@@ -14,6 +14,16 @@ export const markets={
         shop('souvenirs',10.62,12.45,-2.45),shop('spark',-10.62,12.45,2.45)],
   club:[shop('records',-12.78,-4.56,1.43),shop('perfume',12.78,-4.56,-1.43)]
 };
+// Wing-local solids for the walker: ['c',x,z,r] circles and ['r',x,z,hx,hz,yaw] rectangles.
+// clearPath pads each by .29 m. Lane 5 props that stand in wings are mirrored here.
+export const fixtures={
+  orrery:[['c',3.05,1.91,.5],['c',2.55,2.55,.5],['c',1.91,3.05,.5],['c',-1.91,3.05,.5],['c',-2.55,2.55,.5],['c',-3.05,1.91,.5],
+          ['c',-3.05,-1.91,.5],['c',-2.55,-2.55,.5],['c',-1.91,-3.05,.5],['c',1.91,-3.05,.5],['c',2.55,-2.55,.5],['c',3.05,-1.91,.5],
+          ['r',-4.0,6.4,.26,.21]],
+  gardens:[['r',6.0,-7.07,2.9,.07],['r',6.0,-4.93,2.9,.07],['r',-6.0,-7.07,2.9,.07],['r',-6.0,-4.93,2.9,.07]],
+  reef:[['r',6.9,-7.9,1.6,.35],['r',-6.9,-7.9,1.6,.35]],
+  club:[['r',-13.3,7.3,2.0,3.2],['r',-2.45,7.5,.3,.46]]
+};
 export function worldPose(id,[x,y,z,pitch,yaw,fov]){
   const [cx,cz,a]=frames[id];
   return [cx+x*cos(a)+z*sin(a),y,cz+z*cos(a)-x*sin(a),pitch,yaw+a,fov];
@@ -43,6 +53,7 @@ export function clearPath(id,wx,y,wz){
     const u=x-s.x,v=z-s.z;
     if(abs(u*cos(s.yaw)-v*sin(s.yaw))<3.02&&abs(v*cos(s.yaw)+u*sin(s.yaw))<1.72)return false;
   }
+  if(y<4.63)for(const f of fixtures[id]||[]){const dx=x-f[1],dz=z-f[2];const a=f[5]||0;const hit=f[0]==='c'?dx*dx+dz*dz<(f[3]+.29)**2:abs(dx*cos(a)-dz*sin(a))<f[3]+.29&&abs(dz*cos(a)+dx*sin(a))<f[4]+.29;if(hit)return false;}
   if(id==='atrium'){
     const walk=6.65+Math.min(1,Math.max(0,(abs(x)-10.4)/5.6))*2.55;
     return abs(z-28.76)>1.57||y<walk-.62||y>walk+1.4;

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {greeter} from './scene/hosts.js';
+import * as S from './scene/surface.js';
 import {pieces} from './pieces.js';
 import {pavilion} from './pavilion.js';
 import {vault} from './vaults.js';
@@ -19,8 +20,10 @@ function release(root){
     if(o.isInstancedMesh)assets.add(o);
     if(o.geometry)assets.add(o.geometry);
     if(o.material)for(const m of [o.material].flat()){
-      if(m.map)assets.add(m.map);
-      assets.add(m);
+      for(const slot of ['map','normalMap','roughnessMap','metalnessMap','alphaMap','emissiveMap','aoMap','envMap']){
+        const tex=m[slot];if(tex&&!S.isShared(tex))assets.add(tex);
+      }
+      if(!S.isShared(m))assets.add(m);
     }
   });
   for(const item of assets)item.dispose();
@@ -29,13 +32,14 @@ function release(root){
 // Only the three nearest venues need to be built as the player moves.
 export function gallery(lease,place,games,enter,step){
   const {canvas,gpu}=lease;
+  S.attach(gpu);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.03,210);
   const width=games.length,arc=2*PI/width,r=4.6/Math.tan(arc/2);
   const wrap=i=>(i%width+width)%width;
   const rooms=new Map(),ray=new T.Raycaster(),point=new T.Vector2();
-  const hemisphere=new T.HemisphereLight(0xfff6e9,0x947ed8,1.97);
+  const hemisphere=new T.HemisphereLight(0xfff6e9,0x947ed8,1.97*S.LIFT.light);
   scene.add(hemisphere);
-  const warm=new T.DirectionalLight(0xffdfac,2.04),rim=new T.DirectionalLight(0x97baff,1.61);
+  const warm=new T.DirectionalLight(0xffdfac,2.04*S.LIFT.light),rim=new T.DirectionalLight(0x97baff,1.61*S.LIFT.light);
   scene.add(warm,rim);
   scene.background=new T.Color(0x150d32);scene.fog=new T.FogExp2(0x281042,.026);
   const cat=greeter('street','#73ffdf');
@@ -67,6 +71,7 @@ export function gallery(lease,place,games,enter,step){
   for(let i=0;i<1500;i++)positions.push(70*sin(i*3.081),3+(i*1.623)%28,70*cos(i*3.081));
   dust.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   scene.add(new T.Points(dust,new T.PointsMaterial({size:.12,color:0xffecdb})));
+  S.settle(scene);
   let frame=0,closed=false,moment=0,last=0,turn,tween,selected=0,phase=0,hover=-1;
   let at=0,focus=0,boardEl,press,plan,seat,dirty=true;
   const reduced=()=>document.body.classList.contains('station-paused')||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -84,6 +89,7 @@ export function gallery(lease,place,games,enter,step){
       const g=id==='go'?go:rules[id];model.update(g.view(g.initial('41')),true);
     }
     const room={group,key,id,tick,model,cab,seated,mine};
+    S.settle(group);
     rooms.set(key,room);return room;
   }
   function neighbors(){

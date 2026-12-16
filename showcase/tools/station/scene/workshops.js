@@ -1,4 +1,7 @@
 import * as T from 'three';
+import * as S from './surface.js';
+import {shell} from './shell.js';
+import {embodied} from './embedded.js';
 
 const {PI:pi,sin,cos}=Math,tau=2*pi;
 const black=0x091324,steel=0x263a54,panel=0x47617b,white=0xddebf2,brass=0xc47332,
@@ -49,12 +52,13 @@ export function workshops(group,id,{width,depth,height},block){
   if(id!=='projects'&&id!=='machines')return null;
   const yard=id==='projects',W=width/2,H=height,D=depth,C=-D/2;
   const edge=yard?amber:mint,trim=yard?orange:blue;
-  const metal=new T.MeshStandardMaterial({roughness:.56,metalness:.26,flatShading:true});
+  const metal=S.family(new T.MeshStandardMaterial({roughness:.56,metalness:.26,flatShading:true}),'hull');
   const lit=new T.MeshBasicMaterial({toneMapped:false});
   const cube=new T.BoxGeometry(),round=new T.CylinderGeometry(1,1,1,10),
     pebble=new T.IcosahedronGeometry(1),globe=new T.SphereGeometry(1,14,8);
   const tmp=new T.Object3D(),joint=new T.Object3D(),color=new T.Color(),matrix=new T.Matrix4();
   const batches=new Map(),motions=[],movers=[];
+  const people=embodied(group);
   const vec=(x,y,z)=>new T.Vector3(x,y,z),up=vec(0,1,0);
   let pivot=null;
   function move(fn,build){
@@ -154,43 +158,9 @@ export function workshops(group,id,{width,depth,height},block){
   }
 
   function worker(x,z,angle,suit,n){
-    const skin=[0x9c5334,0xedae89,0x6f3929,0xc47b48][n%4];
     block(x,z,.65,.58);
-    move((node,t)=>{
-      node.position.set(x,0,z);node.rotation.y=angle+.099*sin(t*(1.18+.057*n)+x+.51*z);
-    },()=>{
-      for(const s of [-1,1]){
-        box(black,s*.132,.087,.055,.205,.174,.36);
-        box(steel,s*.132,.45,0,.184,.69,.22);
-        box(suit,s*.246,1.23,0,.123,.34,.19,false,0,.23,s*.19);
-        beam(suit,[s*.278,1.085,.056],[s*.171,1.19,.27],.113);
-        dot(skin,s*.171,1.19,.27,.074);
-      }
-      box(suit,0,1.06,0,.4,.6,.26);
-      box(black,0,.855,0,.43,.087,.292);
-      box(steel,0,1.125,-.174,.319,.409,.119);
-      box(black,0,1.146,-.241,.248,.256,.058);
-      for(let i=0;i<3;i++)box(i===2?cyan:panel,0,1.064+i*.079,-.275,.188,.037,.029,i===2);
-      for(const s of [-1,1]){
-        box(white,s*.136,.498,.116,.135,.056,.036);
-        box(steel,s*.218,.872,0,.094,.134,.192);
-      }
-      box(edge,0,1.28,0,.416,.048,.27,true);
-      box(skin,0,1.429,0,.149,.178,.155);
-      box(black,0,1.171,.29,.326,.046,.215,false,0,.52);
-      box(cyan,0,1.194,.303,.284,.014,.171,true,0,.52);
-    });
-    move((node,t)=>{
-      node.position.set(x,0,z);
-      node.rotation.y=angle+.474*sin(t*(.727+n*.067)+x+z);
-    },()=>{
-      for(const s of [-1,1])dot(black,s*.148,1.56,0,.057);
-      put(globe,skin,0,1.549,0,.161,.184,.17);
-      put(globe,white,0,1.669,-.017,.187,.111,.191);
-      rod(suit,0,1.63,.038,.204,.041);
-      box(black,0,1.572,.14,.265,.068,.063);
-      box(cyan,0,1.565,.173,.191,.021,.017,true);
-    });
+    people.person({x,z,yaw:angle,n,verb:'tinker',
+      look:{skin:[0x9c5334,0xedae89,0x6f3929,0xc47b48][n%4],hair:white,coat:suit,trouser:steel,shoe:black}});
   }
   function chest(x,z,y,c){
     box(c,x,y+.45,z,1.15,.9,1.06);box(steel,x,y+.885,z,1.18,.085,1.08);
@@ -230,7 +200,7 @@ export function workshops(group,id,{width,depth,height},block){
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
     geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();
-    group.add(new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.49})));
+    group.add(new T.Mesh(geometry,S.detail(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.49}),{kind:'grain',scale:1.1,bump:.4,tone:.08,ao:.25})));
     box(black,x,y+.14,z+8.223,1.24,.57,.06);
     for(const s of [-1,1]){
       box(steel,x+s*.71,y+.14,z+8.226,.166,.61,.069);
@@ -564,6 +534,7 @@ export function workshops(group,id,{width,depth,height},block){
     group.add(mesh);
   }
   function tick(t){
+    people.update(t);
     for(const p of motions){
       joint.position.set(0,0,0);joint.rotation.set(0,0,0);joint.scale.setScalar(1);
       p.fn(joint,t);joint.updateMatrix();p.matrix.copy(joint.matrix);
@@ -573,5 +544,6 @@ export function workshops(group,id,{width,depth,height},block){
       mesh.instanceMatrix.needsUpdate=true;
     }
   }
+  shell(group,{width,depth,height,accent:edge,id},{style:'hall',trim:steel,pale:panel,pierW:.5,skip:{back:[[-width/2,width/2]]}});
   tick(0);return tick;
 }

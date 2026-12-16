@@ -7,8 +7,54 @@ import {shops} from './arcades.js';
 import {skywalk} from './skywalk.js';
 import {monorail} from './monorail.js';
 import {passengers} from './passengers.js';
+import * as S from './surface.js';
+import {baker} from './trim.js';
+import {hooks,NEVER} from './hooks.js';
 
 const {PI:pi,cos,sin}=Math, tau=2*pi;
+const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
+// Orrery tempo as a closed form. The phase is t+(g-1)*A(t), where A integrates a rate that ramps
+// from the previous rate to the new one over R seconds. Before any call A(t)=0, so the phase is t.
+// call() keeps the phase continuous; NEVER means the end state at once (no ramp, rate g or 1).
+export function tempoCurve(g=4,R=.9){
+  let st={from:0,to:0,t0:0,A0:0};
+  const S=u=>u<=0?0:st.from*u+(st.to-st.from)*(u<R?u*u/(2*R):R/2+(u-R));
+  const A=t=>st.A0+S(t-st.t0);
+  return {
+    A,g,R,
+    phase:t=>t+(g-1)*A(t),
+    call(t0,fast=true,snap=false){
+      if(t0===NEVER){const r=fast?1:0;st={from:r,to:r,t0:0,A0:0};return;}
+      const a=A(t0),cur=st.from+(st.to-st.from)*clamp((t0-st.t0)/R);
+      st={from:snap?(fast?1:0):cur,to:fast?1:0,t0,A0:a};
+    }
+  };
+}
+// Host stars on the dial's star map: world positions, scaled by .09 around (0,-19).
+const stars=[['street',-1.05,-34.46],['atrium',1.05,13.48],['projects',-24.68,-105.52,'#58caff'],['products',27.32,-105.52,'#da91ff'],
+  ['marketing',-44.57,-65.32,'#ff548b'],['money',43.52,-62.68,'#50ffb3'],['agents',-30.32,-22.43,'#62ffe6'],['machines',27.68,-22.43,'#52ddff'],
+  ['orrery',1.32,36.9],['gardens',21.9,44.8],['club',-21.9,47.26],['reef',-1.2,66.85],['skybridge',-8,-80.93,'#ffd17b'],
+  ['disc',-10.12,-37.02],['isles',-10.12,-47.32],['glyph',-10.12,-57.62],['weave',-11.17,-70.38],['shift',-10.12,-83.32],['cube',-12.94,-93.62],
+  ['deck',10.12,-34.38],['suit',11.72,-44.68],['coil',10.12,-54.98],['spark',10.12,-70.38],['sum',10.12,-80.68]];
+const chains=[['disc','isles','glyph','weave','shift','cube'],['deck','suit','coil','spark','sum'],['street','atrium','orrery','reef']];
+function starmap(g,w){
+  const at=Object.fromEntries(stars.map(([id,x,z])=>[id,[w/2+x*.09*48.76,w/2+(z+19)*.09*48.76]]));
+  g.clearRect(0,0,w,w);
+  g.strokeStyle='rgba(233,184,114,.35)';g.lineWidth=1.5;
+  for(const r of [3,6,9]){g.beginPath();g.arc(w/2,w/2,r*48.76,0,tau);g.stroke();}
+  g.strokeStyle='rgba(255,237,194,.5)';g.lineWidth=2;
+  for(const chain of chains){
+    g.beginPath();chain.forEach((id,i)=>g[i?'lineTo':'moveTo'](...at[id]));g.stroke();
+  }
+  for(const [id,,,accent] of stars){
+    const [x,y]=at[id],hall=accent&&id!=='skybridge',tint=accent||'#ffedc2';
+    const halo=g.createRadialGradient(x,y,0,x,y,14);
+    halo.addColorStop(0,tint+'aa');halo.addColorStop(1,tint+'00');
+    g.fillStyle=halo;g.beginPath();g.arc(x,y,14,0,tau);g.fill();
+    g.fillStyle=tint;g.beginPath();g.arc(x,y,hall?9:6,0,tau);g.fill();
+    if(id==='skybridge'){g.strokeStyle=tint;g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,tau);g.stroke();}
+  }
+}
 function artwork(w,h,paint){
   const canvas=document.createElement('canvas');
   canvas.width=w;canvas.height=h;
@@ -49,7 +95,7 @@ function dial(g,w){
 }
 function crossing(group){
   const brass=0xc28245,lit=0xffdc91,midnight=0x091326,lapis=0x162d4b,ice=0x88ddff;
-  const metal=new T.MeshStandardMaterial({metalness:.22,roughness:.4});
+  const metal=S.family(new T.MeshStandardMaterial({metalness:.22,roughness:.4}),'hull');
   const unlit=new T.MeshBasicMaterial(),mesh=(geo,mat,x,y,z,parent=group)=>{
     const o=new T.Mesh(geo,mat);o.position.set(x,y,z);parent.add(o);return o;
   };
@@ -110,7 +156,7 @@ function crossing(group){
       add(bead,lit,radius*sin(a),20.32,radius*cos(a),.104,.104,.104,0,true);
     }
   }
-  const glow=new T.MeshBasicMaterial({color:lit}),gold=new T.MeshStandardMaterial({color:brass});
+  const glow=new T.MeshBasicMaterial({color:lit}),gold=S.family(new T.MeshStandardMaterial({color:brass}),'brass');
   for(const r of [3.6,6.2,10.5,14.1,14.32])mesh(new T.TorusGeometry(r,.067,6,96),r<11?gold:glow,0,20.48,0).rotation.x=pi/2;
   for(const b of batches.values()){
     const batch=new T.InstancedMesh(b.geo,b.on?unlit:metal,b.parts.length);
@@ -148,9 +194,55 @@ function crossing(group){
     mesh(new T.TorusGeometry(.68+.126*j,.02,5,32),glow,r,0,0,pivot);
     satellites.push(pivot);
   }
+  // Four lapis benches face the dial from radius 3.6, backs outward, on 40 degree arcs.
+  const bake=baker('orrery');
+  for(let k=0;k<4;k++){
+    const c=(45+90*k)*pi/180,at=(a,r)=>[r*cos(a),r*sin(a)];
+    for(let j=0;j<5;j++){
+      const a=c+(-16+8*j)*pi/180,[x,z]=at(a,3.625),[bx,bz]=at(a,3.94);
+      bake.chamfer(lapis,'matte',x,.42,z,.55,.08,.53,.02,-a);
+      bake.box(lapis,'matte',bx,.71,bz,.04,.5,.55,-a);
+      const [rx,rz]=at(a-4*pi/180,3.94);
+      bake.sweep('rail',brass,'metal',rx,.96,rz,.55,-(a+pi/2));
+    }
+    for(const d of [-18,0,18]){const [x,z]=at(c+d*pi/180,3.625);bake.cyl(brass,'metal',x,.19,z,.04,.38,6);}
+  }
+  bake.build(group);
+  // Soft shadows of the three satellites fall on the dial tile.
+  const soft=artwork(64,64,g=>{
+    const fade=g.createRadialGradient(32,32,0,32,32,32);
+    fade.addColorStop(0,'rgba(255,255,255,1)');fade.addColorStop(.5,'rgba(255,255,255,.55)');fade.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=fade;g.fillRect(0,0,64,64);
+  });
+  const shadows=new T.InstancedMesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({map:soft,color:0x040813,transparent:true,opacity:.42,depthWrite:false,toneMapped:false}),3);
+  // The puck positions change every frame, so give the batch a fixed sphere over the dial instead of
+  // disabling culling (the room box test is conservative and would otherwise draw it from the reef).
+  shadows.boundingSphere=new T.Sphere(new T.Vector3(0,.034,0),10.5);group.add(shadows);
+  const where=new T.Vector3(),puck=new T.Object3D();
+  // The star map stays hidden until the four-arm lap fires it; its 1024 canvas is painted then.
+  const chartMat=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false});
+  const chart=mesh(new T.PlaneGeometry(21,21),chartMat,0,.031,0);
+  chart.rotation.x=-pi/2;chart.visible=false;chart.name='orrery:starmap';
+  let s0=null;
+  hooks.set('starmap',{fire(t0){
+    if(!chartMat.map){chartMat.map=artwork(1024,1024,starmap);chartMat.needsUpdate=true;}
+    s0=t0;chart.visible=true;
+    if(t0===NEVER)chartMat.opacity=.92;
+  }});
+  const tempo=tempoCurve();
+  hooks.set('orrery',{tempo:(t0,fast=true,snap=false)=>tempo.call(t0,fast,snap)});
   return t=>{
-    globe.rotation.y=.085*t;specks.rotation.y=.013*t;
-    satellites.forEach((p,j)=>{p.rotation.z=j*2.8+t*(.28-j*.048);});
+    const ph=tempo.phase(t);
+    globe.rotation.y=.085*ph;specks.rotation.y=.013*ph;
+    satellites.forEach((p,j)=>{p.rotation.z=j*2.8+ph*(.28-j*.048);});
+    satellites.forEach((p,j)=>{
+      p.children[0].getWorldPosition(where);group.worldToLocal(where);
+      puck.position.set(where.x,.034,where.z);puck.rotation.set(-pi/2,0,0);
+      puck.scale.setScalar((.52+.14*j)*(1+.025*(where.y-11.42)));puck.updateMatrix();
+      shadows.setMatrixAt(j,puck.matrix);
+    });
+    shadows.instanceMatrix.needsUpdate=true;
+    if(s0!==null)chartMat.opacity=.92*clamp((t-s0)/1.2);
   };
 }
 
@@ -180,3 +272,6 @@ export function promenade(world,main){
     return main.visible;
   };
 }
+
+// Busker pocket published by the wings lane (W1); undefined until it lands.
+export const orreryBusker=undefined;

@@ -18,14 +18,14 @@ export function access(world,{width,back,box,pill,orb,beam,rides,entrance}){
   };
   function landing(sign,z,y,length){
     const x=sign*(edge-length/2);
-    box(x,y-.17,z,length,.34,1.84,ink);
+    box(x,y-.17,z,length,.34,1.84,ink,0,false,true);
     box(x,y-.08,z,length+.01,.073,1.88,gold);
     box(x,y-.012,z,length,.029,1.81,claret);
     const side=sign*(edge-length+.075);
     const dz=y===rise*2?.836:-.836;
     for(const a of [-1,1])post(side,y,z+a*.836,pearl);
     box(side,y+.84,z,.088,.092,1.69,gold);
-    box(x,y+.84,z+dz,length,.09,.09,gold);
+    box(x,y+.84,z+dz,length,.09,.09,gold,0,false,true);
     box(x,y+.23,z+dz,length,.043,.043,brass);
     for(let i=1;i<6;i++)box(sign*(edge-i*length/6),y+.51,z+dz,.042,.65,.042,brass);
     // The top floor only has one arriving escalator.

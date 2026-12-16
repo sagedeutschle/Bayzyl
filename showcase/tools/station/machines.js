@@ -1,10 +1,11 @@
 import * as T from 'three';
+import * as S from './scene/surface.js';
 
 // Fixed architectural details share one draw call per material and shape.
 export function kit(group){
   const m=new T.Object3D(),parts=new Map();
   const box=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,12,8),rod=new T.CylinderGeometry(1,1,1,12);
-  const std=new T.MeshStandardMaterial({roughness:.51,metalness:.24}),lit=new T.MeshBasicMaterial();
+  const std=S.family(new T.MeshStandardMaterial({roughness:.51,metalness:.24}),'arch',{finish:false}),lit=new T.MeshBasicMaterial();
   function part(shape,c,x,y,z,w,h,d,rx=0,ry=0,rz=0,glow=false){
     const key=shape.uuid+glow;
     if(!parts.has(key))parts.set(key,{shape,mat:glow?lit:std,items:[]});

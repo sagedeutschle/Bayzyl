@@ -1,5 +1,7 @@
 import {createStationSound as makeSound} from '../../prismet-site/pages/arcade/sound.js';
+import {arcadeEffects} from '../../prismet-site/pages/arcade/effects.js';
 import * as PrismetFloor from './salon.js';
+import {tableButton,openTable} from './friends/index.js';
 import * as StationOrbit from './scene/floor.js';
 import {bays} from './directory.js';
 let stationSound,routeKey,stationMotion;
@@ -1392,9 +1394,18 @@ export function createCasino(root,getArt){
   const fmt=n=>n.toLocaleString('en-US');
   const escape=s=>String(s).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
   const audio=casinoFoley();
+  const fx=arcadeEffects(stationSound);
+  root.addEventListener('station-cue',e=>{if(!active)return;for(const c of e.detail?.seq||[])fx.play(c.kind,c);});
+  root.addEventListener('station-redraw',()=>floor?.refresh());
   let arcade;
+  // Leaving the walk world drops delayed street cues and releases the telescope.
+  function leaveStreet(){
+    fx.cancel();
+    root.querySelector('.cs-room')?.dispatchEvent(new Event('station-release'));
+  }
   function openArcade(game,focus=false){
     if(!active||id||arcade||root.querySelector('.cs-flying,.cs-touring'))return;
+    leaveStreet();
     const room=root.querySelector('.cs-room');
     const lease=floor?.arcade();
     arcade=PrismetFloor.open(room,lease,stationSound,()=>{arcade=null;},game,focus);
@@ -1449,6 +1460,7 @@ export function createCasino(root,getArt){
     try{ localStorage.setItem(key,raw); }catch{storage=false;}
   }
   function enter(next){
+    leaveStreet();
     id=next;error='';lockUntil=0;picks=table()?.choices.length && id!=='numbers'?[0]:[];
     hold=[];last=undefined;number=0;
   }
@@ -1459,7 +1471,7 @@ export function createCasino(root,getArt){
   const still=()=>document.hidden||paused()||reduced.matches;
   function syncMotion(){
     if(still()){
-      show.stop();
+      show.stop();fx.cancel();
       root.querySelector('.cs-motion')?.classList.remove('cs-motion');
       root.querySelector('.cs-arriving')?.classList.remove('cs-arriving');
     }
@@ -1480,8 +1492,9 @@ export function createCasino(root,getArt){
       '<div class="cs-exit"><button type="button" data-trip-choice="next" aria-label="Next shop"></button>'+
       '<button type="button" data-trip-choice="exit">Exit</button></div></div>';
     const streetUI='<div class="sv-hud">'+
-      '<div class="sv-nav"><strong class="sv-place" aria-live="polite"></strong><button class="sv-open" type="button" hidden></button><button class="sv-ride" type="button" hidden></button></div>'+
+      '<div class="sv-nav"><strong class="sv-place" aria-live="polite"></strong><button class="sv-open" type="button" hidden></button><button class="sv-talk" type="button" hidden></button><button class="sv-ride" type="button" hidden></button><p class="sv-note" aria-live="polite"></p></div>'+
       '<button type="button" class="sv-plan" aria-label="Enlarge map" aria-expanded="false"><canvas width="512" height="512"></canvas></button>'+
+      '<div class="sv-held" role="img" hidden><svg viewBox="0 0 58 96" aria-hidden="true"><path d="M6 4H52L45 92H13Z" fill="#ffffff14" stroke="#dff7ff99" stroke-width="2"/><path class="liq" d="M8.4 26H49.6L45 88H13Z"/><g data-g="lime"><circle cx="44" cy="6" r="11" fill="none" stroke="#86cf3b" stroke-width="3"/></g><g data-g="ember"><path d="M40 -6L30 40" stroke="#b5651d" stroke-width="3"/></g><g data-g="berry"><circle cx="29" cy="20" r="11" fill="#fff0c8"/><circle cx="29" cy="7" r="4" fill="#d6285b"/></g><circle class="b" cx="22" cy="80" r="2.5"/><circle class="b" cx="34" cy="84" r="2"/><circle class="b" cx="28" cy="76" r="1.8"/></svg></div>'+
       '<div class="sv-keys"><span>WASD walk · Shift sprint · Space jump · Mouse look</span><span>Move with the stick · Drag to look</span><button type="button" class="sv-mouse" hidden>Lock cursor</button></div>'+
       '<div class="sv-actions"><button type="button" class="sv-sprint" aria-pressed="false">Sprint</button><button type="button" class="sv-jump">Jump</button></div>'+
       '<a class="sv-fly" href="#explore">Explore</a></div>';
@@ -1519,7 +1532,7 @@ export function createCasino(root,getArt){
     }
   }
   function visit(gameId){
-    show.stop();
+    show.stop();fx.cancel();
     const current=++travel,previous=id;
     const finish=()=>{
       if(!active||current!==travel)return;
@@ -1718,12 +1731,12 @@ export function createCasino(root,getArt){
       '<div class="cs-head"><div><a href="#station">‹ Station</a>'+
       (id?'<button data-act="lobby">‹ Casino</button>':
         '<button type="button" class="pa-entry" data-act="arcade" aria-label="Prismet Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l3 10H1zM12 7v8m-5 1h10M18 13h1"/><circle cx="12" cy="4" r="3"/></svg>Arcade</button>')+
-      '<button data-act="motion" aria-label="Pause motion">Ⅱ</button>'+
+      tableButton(id)+'<button data-act="motion" aria-label="Pause motion">Ⅱ</button>'+
       '</div>'+
       '<div class="cs-bank"><div class="cs-wallet" title="Play chips have no cash value"><b>'+fmt(bank.chips)+'</b> Play chips</div>'+
       (id?recap():'')+'</div></div>'+
       '<div class="cs-title"><h2 tabindex="-1">'+(g?'<span class="cs-mark" aria-hidden="true">'+casinoEmblem(id)+'</span>'+g.title:'Casino')+'</h2>'+
-      (!id?'<p>'+c.games.length+' games · No cash value</p>':'')+'</div>'+
+      (!id?'<p>No cash value</p>':'')+'</div>'+
       (storage?'':'<p class="cs-notice">Storage unavailable. Chips last until reload.</p>')+
       '<p class="cs-notice" role="alert"'+(error?'':' hidden')+'>'+escape(error)+'</p>'+
       (g?tableView(g):lobby())+'</div>';
@@ -1734,7 +1747,7 @@ export function createCasino(root,getArt){
       const warning=root.querySelector('[role=alert]');
       warning.hidden=false;warning.textContent='Street View needs WebGL 2. Use the station map or choose a game below.';
     }
-    stationSound.casino(root.querySelector('.cs-room'),audio.stop);
+    stationSound.casino(root.querySelector('.cs-room'),()=>{audio.stop();fx.cancel();});
     if(wasOpen&&root.querySelector('.cs-at-table details'))root.querySelector('.cs-at-table details').open=true;
   }
   function focus(selector,scroll=false){
@@ -1755,8 +1768,18 @@ export function createCasino(root,getArt){
     const button=event.target.closest('.cs-room button');
     if(!active||!button||button.disabled||button.closest('.cs-flying .cs-floor,.cs-touring .cs-floor'))return;
     if(button.closest('.pa-place'))return;
+    if(button.dataset.act==='friends'){
+      if(!arcade&&!show.busy()&&!root.querySelector('.cs-flying,.cs-touring')){
+        leaveStreet();
+        arcade=openTable(root.querySelector('.cs-room'),floor?.arcade(id),id,audio,()=>{
+          arcade=null;
+          if(active&&read())render();
+        },stationSound);
+      }
+      return;
+    }
     if(button.dataset.act==='arcade'){openArcade();return;}
-    if(button.hasAttribute('data-rise')||button.matches('.sv-mouse,.sv-sprint,.sv-jump'))return;
+    if(button.hasAttribute('data-rise')||button.matches('.sv-mouse,.sv-sprint,.sv-jump,.sv-talk'))return;
     if(button.matches('.sv-ride')){floor?.rideLift();return;}
     if(button.matches('.sv-plan')){
       const expand=button.getAttribute('aria-expanded')!=='true';
@@ -1844,7 +1867,7 @@ export function createCasino(root,getArt){
     }
   });
   window.addEventListener('storage',event=>{
-    if((event.key===key||event.key===null)&&read())render();
+    if(!arcade?.friends&&(event.key===key||event.key===null)&&read())render();
   });
   return {
     position:()=>floor?.position(),
@@ -1859,6 +1882,6 @@ export function createCasino(root,getArt){
       if(getArt&&!art)Promise.resolve().then(()=>getArt('casino')).then(image=>{art=image;paint();}).catch(()=>{});
     },
     openArcade,
-    close(){arcade?.close();active=false;travel++;show.stop();floor?.stop();}
+    close(){arcade?.close();active=false;travel++;show.stop();leaveStreet();floor?.stop();}
   };
 }
