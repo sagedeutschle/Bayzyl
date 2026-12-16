@@ -504,6 +504,9 @@ Arcade
 ## nav.tools
 Tools
 
+## nav.shop
+Shop
+
 ## nav.contact
 Contact
 
