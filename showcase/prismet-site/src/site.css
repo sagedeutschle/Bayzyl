@@ -734,7 +734,8 @@ footer a:hover { color: var(--ink); }
   .product-bar .brand { flex: 1; }
   .product-bar .brand strong { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .product-nav { order: 3; flex: 1 0 100%; justify-content: space-between; overflow-x: auto; }
-  .nav.product-nav a:not(.btn) { padding: 10px 8px; font-size: .88rem; }
+  .nav.product-nav a:not(.btn) { padding: 10px clamp(2px, .85vw, 8px); font-size: clamp(.75rem, 3.35vw, .88rem); }
+  .nav.product-nav { gap:0; }
 }
 
 .minecraft-gallery .gallery-slide { flex-basis: 92%; }
@@ -1095,3 +1096,13 @@ body:has(> .castle-hall) .bar :is(.theme, .castle-motion):hover { color: var(--b
   --motes: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAHgCAYAAACb9OC9AAADW0lEQVR42u3dPa6bQBQG0MFKZdaQxiWSezaWVXgTXs7tLVG6ccMGxnJ3U0XKr57yYucxcM4CkPjgMlcDzJQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA8+V8jpzPIYm/sxMBAAAAAMB/cLplnG65uVlss9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALM0UNaXQLnsjQcM6EWx75D0c9+V6uZdSShnG3v0AWmi00AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB/lfI6cz/HMY9rcDFgXW25Cw8X7qJmKGIzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAbpqgpBWi0eB81UxGDERgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFi7nc+R8DknwzU4EAAAAAAAAAAAAAAAAK+MvIl7F30gAAE93umWcbql910IDAAAAAIswRU0p0Aqz0NCwTgQ/jryH475cL/dSSinD2MsHtNCghQYAAAAAAAAAAAAAAAAAAACWylYjrIkVOTy0aNinrZ3wl8/d6LIDAAAALNvP65bvXnFQoKEnwqNmKmJ4bZ19X2tPrTfFCx/TQgMKGAAAAAAAAAAAAAAAgGZNUWOKahlY1/RN1oUGAAAAAAAAtmbtqzh6DwwN60TAmkfew3Ffrpd7KaWUYezd76CF1kIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwG9NUVMK0GjxPmqmIgYjMAAAAAAAwJpNUWOKGpKAX+1EAAAAAAAAAAAA/+h0yzjd0ldqG+ZLrHeycgY0XLzWrgIjMADAimxlgs8kFgAAAADgnTE0Xby+2lrEdVjl6qZeI73YMPbd9XIvw9h30gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+FBT1JQCNFq8j5qpiN+VXUxRQxLLstvSyQ5j310v9zKMfefSAwAAAAAAAAAAAAAAAADQgK+l1yooLgNTvwAAAABJRU5ErkJggg==");
 }
 /* ── end wizard relics ── */
+
+.work-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px; }
+.work-links a { display:inline-flex; align-items:center; min-height:44px; }
+
+.tool-downloads.arcade-about { max-width:none; }
+.tool-downloads ul { margin:0; padding:0; list-style:none; }
+.tool-downloads li { display:flex; flex-wrap:wrap; gap:.2rem 2rem; align-items:baseline; justify-content:space-between; border-top:1px solid var(--rule); padding:.9rem 0; }
+.tool-downloads li strong { font:400 1.2rem var(--serif); }
+.tool-downloads li div { display:flex; flex-wrap:wrap; gap:0 1.25rem; }
+.tool-downloads .link { display:inline-flex; align-items:center; min-height:44px; }

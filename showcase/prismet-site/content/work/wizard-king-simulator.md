@@ -4,13 +4,13 @@
 Wizard King Simulator
 
 ## subtitle
-A wizard’s castle on iPhone, iPad and Mac.
+Five settlers face their first winter. A wizard watches from above.
 
 ## tag
 Game
 
 ## status
-Support and privacy pages published
+Desktop game · $25 on itch.io
 
 ## year
 2026
@@ -19,11 +19,15 @@ Support and privacy pages published
 Design + engineering
 
 ## summary
-Wizard King Simulator takes place in a castle with rooms to explore and actions to try. Saved games resume from Continue on the title screen.
+Guide a settlement across fourteen eras, from its first winter to a Dyson sphere. Set priorities in the valley, then visit the castle while work continues below.
+
+The desktop edition is available on itch.io. The listing also includes a Mac ZIP with a signing limitation. Read the compatibility notes before buying for Mac.
 
 ## facts
-- Platforms: iPhone · iPad · Mac
-- Saves: On the device
+- Desktop release: Windows and Linux
+- Mac download: Ad-hoc signed · blocked by the standard Gatekeeper check
+- Saves: Separate save folder for the paid edition
 
 ## highlights
-- Support and privacy pages are published on this site
+- Explore the valley in flat or pop-up isometric views.
+- Meet the 150 guests of the Reservoir Court while the settlement works.

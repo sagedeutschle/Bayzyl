@@ -1,11 +1,11 @@
 {
   "littlebigville": [
-    "Extract the ZIP and open index.html in a desktop browser with WebGL 2.",
+    "For desktop play, download the itch.io ZIP, extract it and open index.html in a browser with WebGL 2.",
     "Reopen the same file in the same browser to continue your village.",
     "To move your save, open Notebook → Journal and choose Save a copy."
   ],
   "settlers-creed": [
-    "Play on itch.io or extract the browser download and open index.html to play offline.",
+    "The App Store collection includes four games. Play the original solo on itch.io or extract the browser download and open index.html offline.",
     "For an offline save, keep the game folder in place and return with the same browser profile.",
     "Each of the 11 board themes has its own score. Adjust music and effects separately in Settings."
   ],
@@ -13,6 +13,11 @@
     "The Night Garage opens nine stages and three linked night shifts for one player.",
     "Remap the keyboard or a standard gamepad. You can also adjust game speed, starting health and parry timing.",
     "Export your save to continue in another browser."
+  ],
+  "wizard-king-simulator": [
+    "The itch.io edition includes Windows and Linux downloads. The Windows build was tested under Wine.",
+    "Mac compatibility warning. The ad-hoc signed ZIP is blocked by the standard macOS Gatekeeper check.",
+    "The paid desktop edition keeps its saves in a separate folder."
   ],
   "artorias-godot-companion": [
     "The full kit includes 24 frames across two PNG atlases, a portrait and a playable Godot demo.",

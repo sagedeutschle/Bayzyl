@@ -1,13 +1,13 @@
 <!-- Project wording; the content below is intentionally separate from private inventory evidence. -->
 
 ## title
-Command Helm
+Command Helm Desktop
 
 ## subtitle
-A personal editor shaped around agent work.
+A Mac editor with a task console for your own computers.
 
 ## status
-Personal fork
+Public preview · Apple silicon
 
 ## year
 2026
@@ -16,14 +16,16 @@ Personal fork
 Editor customization, extension development and packaging on VSCodium.
 
 ## summary
-Command Helm is a personal VSCodium-based editor shaped around coding-agent work, custom panels and terminal continuity. A separate public-preview candidate explores a cleaner first-run experience; it is not presented as a public or notarized release.
+Command Helm Desktop is a VSCodium-based editor with Command Desk, the Vexillum theme and a task console. The GitHub releases page includes the Mac preview, a checksum file and installation notes. The preview is development-signed and has not been notarized. macOS may block first launch.
+
+The iPhone and iPad companion can also connect to a bridge without the desktop editor.
 
 ## facts
-- Phase: Personal fork
+- Preview: Apple silicon Mac · macOS 12 or later
 - Stack: VSCodium · TypeScript · Electron · Shell
-- Review: Source inspected · 31 October 2026
+- Companion: Optional iPhone or iPad app
 
 ## highlights
-- Builds a branded editor through a pinned source pipeline.
-- Adds agent workspaces, task panels and terminal-continuity tooling.
-- The public-preview candidate is separate from the everyday personal installation.
+- Open a folder, file, terminal or task from Command Desk.
+- Follow tasks through the same bridge used by the mobile companion.
+- The public preview is separate from the personal development build.

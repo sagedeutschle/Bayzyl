@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
+import { withPublicLinks } from '../../prismet-site/pages/lib/public-links.js';
 import { renderSite } from '../../prismet-site/pages/lib/render.js';
 import { loadSite, loadWork } from '../../prismet-site/content.mjs';
 const siteRoot = join(dirname(fileURLToPath(import.meta.url)), '../../prismet-site');
-const data = JSON.parse(readFileSync(join(siteRoot, 'data/projects.json')));
+const original = JSON.parse(readFileSync(join(siteRoot, 'data/projects.json')));
+const data = withPublicLinks(original);
 const manifest = JSON.parse(readFileSync(join(siteRoot, 'dist/edit/assets.json')));
 const assets = {
   has: (path) => path in manifest.files,
@@ -44,7 +46,9 @@ for (const p of data.projects.filter((p) => p.portfolio)) {
 const project = (slug) => data.projects.find((p) => p.slug === slug);
 const wording = (slug) => options.work[slug];
 check(project('shorepact').portfolio.every((shot) => /^Native (Mac|iPhone) 1\.1 candidate · /.test(shot.evidence)), 'Shorepact scenes identify the 1.1 candidate');
-check(/release candidate/.test(wording('shorepact').status) && /Apple availability follows review/.test(wording('shorepact').summary), 'Shorepact does not promise reviewed Apple availability');
+check(/App Store and itch\.io/.test(wording('shorepact').status) && /earlier native 1\.1 candidate/.test(wording('shorepact').summary)
+  && live.pages.get('work/shorepact.html').includes('href="https://apps.apple.com/us/app/settlers-creed/id6829396529"'),
+  'Settlers Creed links to the released collection and labels the earlier preview');
 check(/browser playtest requires an invitation/.test(wording('shorepact').summary) && /three companion games currently stay on one device/.test(wording('shorepact')['story.outcome']), 'Shorepact preserves invite access and original-game-only crossplay scope');
 check(project('prismet-app').portfolio.every((shot) => /^Local (Mac|iPhone|browser) design preview · 9 November 2026$/.test(shot.evidence)), 'Arcade newer imagery remains a dated local design preview');
 check(/On the App Store/.test(wording('prismet-app').status) && /not a promise that every detail is already in the App Store version/.test(wording('prismet-app').summary), 'Arcade separates the available app from preview imagery');
@@ -58,6 +62,49 @@ const bonfire = live.pages.get('work/savepoint.html');
 check(bonfire.includes('href="https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855"') &&
   bonfire.includes('href="../products/bonfire"'), 'Bonfire links to the App Store and the released screenshots');
 check(home.includes('href="work/savepoint.html">Bonfire</a>'), 'the register retains the work URL under the released name');
+// Storefronts, previews and source repositories are different destinations.
+// Check the built standalone pages as well as the shared editor renderer.
+const edited = structuredClone(data);
+edited.projects.find(p => p.slug === 'bayzyl').links = [];
+check(withPublicLinks(edited).projects.find(p => p.slug === 'bayzyl').links.length === 0, 'editor changes override release defaults');
+check(JSON.stringify(original) === JSON.stringify(JSON.parse(readFileSync(join(siteRoot, 'data/projects.json')))), 'adding release links does not change source records');
+const builtPage = path => readFileSync(join(siteRoot, 'dist', path), 'utf8');
+const shop = builtPage('shop.html');
+const breakdown = builtPage('portfolio-breakdown.html');
+const containsLink = (html, url) => html.includes('href="' + url + '"');
+const appleProducts = {
+  'prismet-app': '6785993194', 'shorepact': '6829396529', 'savepoint': '6829991855',
+  'littlebigville': '6840604060', 'the-borrowed-sea': '6847126640', 'command-helm-remote': '6829226962',
+};
+for (const [slug, id] of Object.entries(appleProducts)) {
+  const app = project(slug).links.find(l => l.href.startsWith('https://apps.apple.com/') && l.href.endsWith('/id' + id));
+  check(!!app, slug + ' has the verified App Store ID');
+  for (const page of [home, live.pages.get('work/' + slug + '.html'), shop, breakdown]) {
+    check(containsLink(page, app.href), slug + ' has the same destination on every primary surface');
+  }
+}
+for (const [slug, path] of [['bayzyl','Bayzyl/releases/latest'], ['command-helm','command-helm-desktop/releases']]) {
+  const release = 'https://github.com/sagedeutschle/' + path;
+  for (const page of [home, live.pages.get('work/' + slug + '.html'), shop, breakdown, builtPage('tools.html')]) {
+    check(containsLink(page, release), slug + ' has a public package link');
+  }
+  const repo = release.split('/releases')[0];
+  check(containsLink(live.pages.get('work/' + slug + '.html'), repo), slug + ' keeps source separate from downloads');
+}
+check(containsLink(shop, 'https://gtrktscrb.itch.io/wizard-king-simulator'), 'the desktop game has a public listing');
+for (const wallpaper of JSON.parse(readFileSync(join(siteRoot, 'data/shop.json'))).filter(item => item.section === 'wallpapers')) {
+  check(containsLink(live.pages.get('work/livedesk.html'), wallpaper.url), 'LiveDesk links to ' + wallpaper.id);
+}
+check(containsLink(home, '/shop#downloads') && shop.includes('id="downloads"'), 'the app downloads section is reachable');
+for (const [path, slug] of [
+  ['bayzyl.html', 'bayzyl'], ['shorepact.html', 'shorepact'], ['bonfire/support.html', 'savepoint'],
+  ['borrowed-sea/support.html', 'the-borrowed-sea'], ['shorepact/support.html', 'shorepact'],
+  ['littlebigville/support.html', 'littlebigville'], ['wizard-king-simulator/support.html', 'wizard-king-simulator'],
+]) {
+  const editions = project(slug).links.filter(l => /apps\.apple\.com|itch\.io|\/releases\/latest$/.test(l.href));
+  check(editions.length > 0 && editions.every(l => containsLink(builtPage(path), l.href)), path + ' links all public editions');
+}
+check(!home.includes('Apple availability follows review') && !builtPage('shorepact.html').includes('Apple availability follows review'), 'no obsolete Apple review messaging');
 for (const [path, html] of live.pages) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   check(new Set(ids).size === ids.length, `${path}: unique ids`);

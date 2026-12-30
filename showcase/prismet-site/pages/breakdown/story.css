@@ -22,10 +22,10 @@ h1,h2,b{font:400 min(10.1vw,16svh)/1.02 Anton,Impact,sans-serif;text-transform:u
 .title p,.lead,#overview,aside p{font:normal 3.4vw/1.14 Georgia,serif;letter-spacing:-.035em}
 .title p{color:var(--lime);margin-top:2vw}
 .edge{right:var(--pad);bottom:5svh}
-#overview,#overview div{display:flex;align-items:center;justify-content:space-between}
+#overview,#overview > *{display:flex;align-items:center;justify-content:space-between}
 #overview{padding:7vw var(--pad) 3vw;font-size:3vw}
-#overview div{gap:2vw}
-#overview div+div{border-left:1px solid;padding-left:4vw}
+#overview > *{gap:2vw}
+#overview > * + *{border-left:1px solid;padding-left:4vw}
 b{font-size:10vw}
 article{display:grid;grid-template-columns:42fr 55fr;gap:4vw;align-items:center;min-height:90svh;margin:0 var(--pad);padding:8vw 0}
 article+article{border-top:1px solid #89968070}
@@ -52,8 +52,8 @@ h1{font-size:min(16.4vw,13svh)}
 .title p{font-size:6.2vw;margin-top:4vw}
 .edge,.edge a,footer,footer a{font-size:clamp(10px,2.8vw,14px)}
 #overview{font-size:4vw;padding-block:10vw}
-#overview div{flex-direction:column;align-items:start}
-#overview div+div{padding-left:6vw}
+#overview > *{flex-direction:column;align-items:start}
+#overview > * + *{padding-left:5vw}
 b{font-size:14vw}
 article{display:flex;flex-direction:column;align-items:stretch;gap:8vw;min-height:auto;padding:13vw 0}
 h2{font-size:clamp(40px,11vw,75px);margin:4vw 0}
@@ -77,3 +77,15 @@ h1{transform:scaleX(1.12);transform-origin:left}
 h1{font-size:14svh}
 .title p{font-size:5svh;margin-top:1svh}
 }
+
+#overview a { font:inherit; letter-spacing:inherit; }
+#overview a:hover, #overview a:focus-visible { text-decoration:none; color:#486322; }
+.destinations { display:flex; align-items:center; flex-wrap:wrap; gap:0 1.2rem; margin-top:1.3rem; }
+.destinations a { display:inline-flex; align-items:center; min-height:44px; border:0; margin:0; padding:0; text-decoration:underline; text-underline-offset:.35em; }
+.destinations a:first-child { color:#38571a; }
+#worlds .destinations a:first-child, aside .destinations a:first-child { color:var(--lime); }
+.destinations a:hover { text-decoration-thickness:2px; }
+aside .destinations { justify-content:center; }
+
+
+.snapshot { padding:0 var(--pad); font-size:clamp(14px,1.2vw,19px); }

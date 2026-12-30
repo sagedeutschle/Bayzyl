@@ -33,6 +33,7 @@ export function renderProduct(product, details) {
   const canonical = 'https://prismet.xyz/products/' + encodeURIComponent(id);
   const action = price === 'Free' ? (product.downloadOnly ? 'Download' : 'Play') : 'Buy';
   const store = id === 'bonfire' ? 'the App Store' : 'itch.io';
+  const apple = product.appleURL ? `<a class="shop-action" href="${escape(product.appleURL)}"><span>Get on the App Store <span aria-hidden="true">↗</span></span><strong>Free</strong></a>` : '';
   const help = id === 'bonfire' ? `<nav class="actions" aria-label="Bonfire">
           <a class="sample" href="/bonfire/support">Support</a>
           <a class="sample" href="/bonfire/privacy">Privacy policy</a>
@@ -72,7 +73,7 @@ export function renderProduct(product, details) {
       <p>${description}</p>
       <div class="purchase">
         <a class="shop-action" href="${url}"><span>${action} on ${store} <span aria-hidden="true">↗</span></span><strong>${escape(price)}</strong></a>
-        ${sample}${help}
+        ${apple}${sample}${help}
       </div>
       <ul aria-label="Product details">${details.map(line => `<li>${escape(line)}</li>`).join('')}</ul>
     </div>

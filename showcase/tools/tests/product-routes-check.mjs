@@ -39,6 +39,11 @@ try {
     assert.doesNotMatch(html, /\/dashboard\/|(?:localhost|127\.0\.0\.1):8786|data-edit=/);
   }
   assert.equal((await fetch(base + '/products/not-a-published-item')).status, 404);
+  for (const [slug, id] of [['littlebigville','6840604060'], ['settlers-creed','6829396529']]) {
+    const html = await (await fetch(base + '/products/' + slug)).text();
+    assert.ok(html.includes('href="https://gtrktscrb.itch.io/' + slug + '"'), slug + ' offers its itch.io edition');
+    assert.ok(html.includes('href="https://apps.apple.com/us/app/' + slug + '/id' + id + '"'), slug + ' offers the correct Apple edition');
+  }
   const bonfire = await (await fetch(base + '/products/bonfire')).text();
   const apple = 'https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855';
   assert.ok(shop.includes('href="/products/bonfire"') && shop.includes('href="' + apple + '"'));

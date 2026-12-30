@@ -8,6 +8,7 @@ function card(product, featured = false) {
   const isFree = price === 'Free';
   const freeAction = product.downloadOnly ? 'Download' : 'Play';
   const store = id === 'bonfire' ? 'the App Store' : 'itch.io';
+  const apple = product.appleURL ? `<a class="sample" href="${escape(product.appleURL)}" aria-label="Get ${escape(title)} on the App Store">App Store <span aria-hidden="true">↗</span></a>` : '';
   const sample = product.sample ? `<a class="sample" href="${escape(product.url)}#demo">${escape(product.sample)}</a>`
     : id === 'virtual-desktop-for-mac' ? '<a class="sample" href="/virtual-desktop/index.html">Watch the Mac demo</a>' : '';
   return `<article class="product${featured ? ' feature' : ''}" id="${id}" aria-labelledby="${id}-title">
@@ -19,7 +20,7 @@ function card(product, featured = false) {
       <p class="format">${escape(platform)}</p>
       <div class="name-price"><h3 id="${id}-title"><a href="/products/${id}">${escape(title)}</a></h3><span>${price}</span></div>
       <p class="description">${escape(description)}</p>
-      <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? freeAction+' '+title+' free on '+store : 'View '+title+' on '+store)}">${isFree ? freeAction+' free' : 'View on '+store} <span aria-hidden="true">↗</span></a>${sample}</div>
+      <div class="actions"><a class="shop-action" href="${escape(product.url)}" aria-label="${escape(isFree ? freeAction+' '+title+' free on '+store : 'View '+title+' on '+store)}">${isFree ? freeAction+' on '+store : 'View on '+store} <span aria-hidden="true">↗</span></a>${apple}${sample}</div>
     </div>
     <template class="product-images">${frames.map(f => `<a href="${media(f.image)}">${escape(f.caption)}</a>`).join('')}</template>
   </article>`;
@@ -34,11 +35,40 @@ const groups = [
   ['prints', 'Printable art', ''],
 ];
 
-export function renderShop(products) {
+// Direct choices for desktop releases and mobile apps. Keep browser games,
+// paid assets and the six LiveDesk listings in their illustrated departments.
+function downloads(published) {
+  const entries = [
+    ['prismet-app', 'Prismet Arcade', 'iPhone, iPad & Mac'],
+    ['shorepact', 'Settlers Creed', 'Four tabletop games · Solo browser edition'],
+    ['littlebigville', 'Littlebigville', 'Apple devices · Offline desktop ZIP'],
+    ['the-borrowed-sea', 'The Borrowed Sea', 'iPhone, iPad & Mac'],
+    ['savepoint', 'Bonfire', 'Creative studio for Apple devices'],
+    ['command-helm-remote', 'Command Helm', 'iPhone & iPad · Requires a host bridge'],
+    ['command-helm', 'Command Helm Desktop', 'Apple silicon preview · Not notarized'],
+    ['bayzyl', 'Bayzyl', 'Minecraft Java · Paper, Bukkit & Fabric'],
+    ['qr-tools', 'QR Scanner & pocket tools', 'Browser tools'],
+  ];
+  const rows = entries.map(([slug, title, note]) => {
+    const project = published.get(slug);
+    if (!project) return '';
+    const actions = project.links.filter(l => !l.detailOnly && (l.href.startsWith('https://') || l.href === '/arcade'));
+    const links = actions.map(({label, href}) =>
+      `<a href="${escape(href)}" aria-label="${escape(title)} — ${escape(label)}">${escape(label)} <span aria-hidden="true">${href.startsWith('/') ? '→' : '↗'}</span></a>`
+    ).join('');
+    return `<li><div><a href="/work/${slug}.html">${escape(title)}</a><small>${escape(note)}</small></div><div class="actions">${links}</div></li>`;
+  });
+  return `<section class="department shell" id="downloads" aria-labelledby="downloads-heading">
+    <div class="section-header"><h2 id="downloads-heading">App Store &amp; GitHub</h2></div>
+    <ul class="download-list">${rows.join('\n')}</ul>
+  </section>`;
+}
+
+export function renderShop(products, published) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#19191C"><meta name="description" content="Find Bonfire for iPhone and iPad on the App Store. Browse Prismet’s games, assets, tools, prints and animated KDE wallpapers on itch.io.">
+<meta name="theme-color" content="#19191C"><meta name="description" content="Get Prismet games, tools and apps from the App Store, GitHub and itch.io. Browse assets, prints and animated KDE wallpapers.">
 <title>Games, apps, tools, prints &amp; wallpapers · Prismet Shop</title>
 <link rel="canonical" href="https://prismet.xyz/shop"><meta property="og:title" content="Prismet Shop · Games, apps, tools, prints &amp; wallpapers">
 <meta property="og:description" content="Browse Prismet’s games, apps, asset packs, tools, printable art and animated KDE wallpapers.">
@@ -53,14 +83,14 @@ export function renderShop(products) {
 <main id="main">
 <div class="intro"><div class="shell">
   <h1>Games, apps, tools, prints <i>&amp;</i> wallpapers.</h1>
-  <nav class="departments" aria-label="Browse products">${groups.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav>
+  <nav class="departments" aria-label="Browse products"><a href="#downloads">App Store &amp; GitHub</a>${groups.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav>
 </div></div>
 ${groups.map(([id,name,description])=>{
   const entries=products.filter(p=>p.section===id);
   return `<section class="department shell" id="${id}" aria-labelledby="${id}-heading">
     <div class="section-header"><h2 id="${id}-heading">${name}</h2>${description?`<p>${description}</p>`:''}</div>
     <div class="products ${id}">${entries.map(p=>card(p, id==='games' && p.id==='littlebigville')).join('\n')}</div>
-  </section>`;
+  </section>${id === 'games' ? downloads(published) : ''}`;
 }).join('\n')}
 </main>
 <footer class="site-footer"><div class="shell"><a class="brand" href="/">Prismet</a><a href="#main">Back to top ↑</a></div></footer>

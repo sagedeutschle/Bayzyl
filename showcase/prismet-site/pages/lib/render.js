@@ -134,7 +134,7 @@ const bar = (root = '') => {
 
 const footer = (root = '') => `<footer><div class="wrap">
   <span${T('footer.copyright').a}>${T('footer.copyright').h}</span>
-  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a>${[['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].map(([key, label]) => (owner[key] ? `<a href="${esc(owner[key])}">${label}</a>` : '')).join('')}</nav>
+  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="/shop#downloads">App downloads</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a>${[['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].map(([key, label]) => (owner[key] ? `<a href="${esc(owner[key])}">${label}</a>` : '')).join('')}</nav>
 </div></footer>`;
 
 const factRows = (slug, extra = [], limit = Infinity) => [...extra, ...factPairs(work(slug, 'facts')).map(([k, v], i) => ({
@@ -146,20 +146,23 @@ const beamLabel = (id) => T(`beam.${id}`);
 const status = (p) => (isTodo(p) ? T('project.in_progress') : P(p.slug, 'status'));
 const typeLine = (p) => (W[p.slug].tag ? P(p.slug, 'tag') : beamLabel(p.beam));
 
-// Access links, classified so the register can show them as Source · App Store · Live.
+// Keep the register short. Secondary actions (support, setup, individual
+// wallpaper downloads) are still available on the full project page.
 function accessOf(p, root = '') {
-  const links = (p.links || []).map((l) => {
-    const kind = /github/i.test(l.label) || /github\.com/.test(l.href) ? 'source' : /app store/i.test(l.label) ? 'appstore' : 'live';
-    const href = l.href.startsWith('/') ? root + '..' + l.href : l.href;
-    const external = /^https?:/.test(l.href);
-    return { ...l, kind, external, href: l.href.startsWith('/') ? (root ? '..' + l.href : l.href) : href };
-  });
-  return links;
+  return (p.links || []).filter(l => root || !l.detailOnly).map(l => ({
+    ...l,
+    external: /^https?:/.test(l.href),
+    href: root && l.href.startsWith('/') ? '..' + l.href : l.href,
+  }));
 }
-const accessLabel = { source: 'access.source', appstore: 'access.appstore', live: 'access.live' };
-// Source and App Store keep their short register words; every other link says where it goes, in its own label.
-const accessText = (l) => (l.kind === 'live' && l.label ? esc(l.label) : T(accessLabel[l.kind]).h);
-const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}">${withLabel ? esc(l.label) : accessText(l)}${l.external ? arrow : ''}</a>`).join('');
+// Keep release downloads distinct from source code and setup guides.
+const accessText = l => {
+  if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(l.href)) return T('access.source').h;
+  if (/^https:\/\/apps\.apple\.com\//.test(l.href)) return T('access.appstore').h;
+  return esc(l.label || T('access.live').p);
+};
+const fileDownload = l => !l.external && /\.(csv|zip)$/.test(l.href) ? ' download' : '';
+const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}"${fileDownload(l)}>${withLabel ? esc(l.label) : accessText(l)}${l.external ? arrow : ''}</a>`).join('');
 
 // ── layout (projects.json → layout, featuredOrder, per-project hidden) ──────────────────────
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -442,7 +445,7 @@ const row = (p) => {
     <span class="row-wing"><span${beamLabel(p.beam).a}>${beamLabel(p.beam).h}</span></span>
     <span class="row-stack">${(p.stack || []).slice(0, 3).map(esc).join(' · ')}</span>
     <span class="row-status"><span${st.a}>${st.h}</span></span>
-    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}">${accessText(l)}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
+    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}"${fileDownload(l)}>${accessText(l)}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
   </div>`;
 };
 
@@ -489,7 +492,7 @@ const sec = (id, attrs, inner) => (hiddenSections.has(id) && !ANNOTATE ? '' :
 
 const SECTIONS = {
   selected: () => sec('selected', 'aria-labelledby="selected-title"', `<div class="wrap">
-  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2><a class="link" href="portfolio-breakdown.html">Portfolio Breakdown →</a></div>
+  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2><div class="work-links"><a class="link" href="portfolio-breakdown.html">Portfolio Breakdown →</a><a class="link" href="/shop#downloads">Get the apps →</a></div></div>
   <div class="doors portfolio-chapters">
   ${featuredSlugs.map((s, i) => portfolioChapter(bySlug[s], i)).join('\n')}
   ${PREVIEW ? projects.filter((p) => !featuredSlugs.includes(p.slug) && !isTodo(p) && !p.hidden).map((p, i) => portfolioChapter(p, featuredSlugs.length + i, true)).join('\n') : ''}

@@ -3,7 +3,7 @@
     "id": "littlebigville",
     "section": "games",
     "title": "Littlebigville",
-    "platform": "Offline desktop browser",
+    "platform": "Apple devices · Offline desktop browser",
     "description": "Play as Pip, a field mouse in a village of 30 neighbors. Fish the creek, plant vegetables and build a cottage across the footbridge.",
     "price": "Free",
     "url": "https://gtrktscrb.itch.io/littlebigville",
@@ -28,7 +28,7 @@
     "id": "settlers-creed",
     "section": "games",
     "title": "Settlers Creed",
-    "platform": "Browser · solo strategy",
+    "platform": "Apple devices · Solo browser edition",
     "description": "Trade resources, lay roads and race up to three bots to ten points. Learn your first turn on the island and return to your saved table.",
     "price": "Free",
     "url": "https://gtrktscrb.itch.io/settlers-creed",
@@ -69,6 +69,24 @@
         "width": 480,
         "height": 270,
         "caption": "A fight in the glasshouse"
+      }
+    ]
+  },
+  {
+    "id": "wizard-king-simulator",
+    "section": "games",
+    "title": "Wizard King Simulator",
+    "platform": "Windows & Linux · see Mac notes",
+    "description": "Guide five settlers through their first winter. Visit the castle while the valley grows through fourteen eras. Check the Mac signing notes before purchasing.",
+    "price": "$25",
+    "url": "https://gtrktscrb.itch.io/wizard-king-simulator",
+    "thumbnail": "wizard-king-simulator.webp",
+    "frames": [
+      {
+        "image": "wizard-king-simulator.webp",
+        "width": 1000,
+        "height": 563,
+        "caption": "The settlement in the valley"
       }
     ]
   },

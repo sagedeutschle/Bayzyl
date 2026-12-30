@@ -41,3 +41,20 @@ dialog::backdrop{background:#101014DD}.dialog-head,.dialog-controls{display:flex
 dialog figure{margin:.75rem 0}dialog img{width:100%;height:min(58dvh,620px);object-fit:contain;display:block;background:#18181B}dialog figcaption{padding:.55rem 0 0;color:#CAC9D0}.dialog-controls p{margin:0;font-size:.9rem}
 @media(max-width:850px){.assets,.wallpapers{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}}
 @media(max-width:630px){.shell{width:calc(100% - 36px)}.bar-inner{min-height:52px}.site-bar nav{gap:14px}.brand{font-size:1.3rem}.brand img{width:30px}.intro h1{font-size:clamp(2.48rem,11vw,4rem);max-width:12ch}.departments{column-gap:1.05rem;font-size:.88rem;margin-top:.8rem;padding-bottom:.5rem}.department{padding-top:1.6rem}.section-header{display:block}.section-header p{margin-top:.55rem}.games,.assets,.wallpapers,.prints{grid-template-columns:1fr}.products{row-gap:2.2rem}.feature,:is(.tools,.apps)>.product{display:flex}.feature .art{aspect-ratio:1.7}.feature .product-copy{padding:1.4rem;min-height:0}.feature h3{font-size:2.65rem}:is(.tools,.apps)>.product{align-items:stretch;gap:0}:is(.tools,.apps) .product-copy{padding-top:1rem}.description{margin-bottom:.6rem}.section-header h2{font-size:2rem}dialog{padding:.7rem}.dialog-controls{gap:.5rem}}
+
+.download-list { list-style:none; padding:0; margin:0; }
+.download-list li { display:flex; align-items:center; justify-content:space-between; gap:1rem 2rem; padding:1.1rem 0; border-top:1px solid var(--rule); }
+.download-list li > div:first-child a { font-size:1.2rem; font-weight:670; text-decoration:none; }
+.download-list li > div:first-child a:hover { text-decoration:underline; }
+.download-list small { display:block; font-size:.95rem; color:var(--mute); margin-top:.18rem; }
+.download-list .actions { margin:0; justify-content:flex-end; color:var(--accent); }
+.download-list .actions a { min-height:44px; gap:.35em; }
+@media(max-width:760px) {
+  .download-list li { display:block; }
+  .download-list .actions { margin-top:.3rem; justify-content:flex-start; row-gap:0; }
+}
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

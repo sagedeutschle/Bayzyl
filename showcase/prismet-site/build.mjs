@@ -20,6 +20,8 @@ import { loadSite, loadWork } from './content.mjs';
 import { renderSite } from './pages/lib/render.js';
 import { renderShop } from './shop.mjs';
 import { renderProduct } from './product.mjs';
+import { withPublicLinks } from './pages/lib/public-links.js';
+import { addEditionLinks } from './editions.mjs';
 import { themeCss } from './pages/lib/theme.js';
 import { stylesCss } from './pages/lib/styles.js';
 
@@ -27,7 +29,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const SHOWCASE = join(HERE, '..');
 const PREVIEW = process.argv.includes('--preview');
 const DIST = join(HERE, PREVIEW ? 'dist-preview' : 'dist');
-const data = JSON.parse(readFileSync(join(HERE, 'data/projects.json'), 'utf8'));
+const data = withPublicLinks(JSON.parse(readFileSync(join(HERE, 'data/projects.json'), 'utf8')));
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(join(DIST, 'work'), { recursive: true });
@@ -85,13 +87,24 @@ if (PREVIEW) for (const f of ['editor.js', 'editor.css']) if (existsSync(join(HE
 copyFileSync(join(SHOWCASE, 'assets/og/entrance.jpg'), join(DIST, 'assets/og.jpg'));
 // /favicon.ico: browsers and the old /steam page ask for it by name; the server looks in site/ first, so this answers it.
 copyFileSync(join(SHOWCASE, 'assets/icons/favicon.ico'), join(DIST, 'favicon.ico'));
-// pages/: standalone pages shipped as they are (the editor at /edit with the renderer it shares with this build in
+// pages/: standalone pages copied before adding shared download links (the editor at /edit with the renderer it shares with this build in
 // lib/; later /privacy and /support). The server maps the extension-less routes to these files.
 if (existsSync(join(HERE, 'pages'))) cpSync(join(HERE, 'pages'), DIST, { recursive: true });
 // Use the public shop as the sole publication list. The private company catalog
 // contains unreleased products and must never be part of the site build.
 const shop = readData('shop.json');
 const details = readData('product-details.json');
+// The portfolio supplies secondary destinations so product pages and the
+// shop use the same App Store links as the work register.
+const published = new Map(data.projects.filter(p => !p.hidden).map(p => [p.slug, p]));
+const appleEditions = { 'settlers-creed': 'shorepact', littlebigville: 'littlebigville' };
+for (const item of shop) {
+  const slug = appleEditions[item.id];
+  if (!slug) continue;
+  const apple = published.get(slug)?.links.find(l => l.href.startsWith('https://apps.apple.com/'));
+  if (!apple) throw Error('Missing Apple edition for ' + item.id);
+  item.appleURL = apple.href;
+}
 const ids = new Set();
 mkdirSync(join(DIST, 'products'), { recursive: true });
 for (const item of shop) {
@@ -107,7 +120,8 @@ for (const item of shop) {
   ids.add(id);
   writeFileSync(join(DIST, 'products', id + '.html'), renderProduct(item, details[id]));
 }
-writeFileSync(join(DIST, 'shop.html'), renderShop(shop));
+writeFileSync(join(DIST, 'shop.html'), renderShop(shop, published));
+addEditionLinks(DIST, published);
 const OG_URL = `https://prismet.xyz/${versioned('assets/og.jpg', join(DIST, 'assets/og.jpg'))}`;
 const prismPath = 'art/wizard-prism.webp';
 const sharedUrls = { js: JS_URL, og: OG_URL, prism: versioned(prismPath, join(DIST, prismPath)) };

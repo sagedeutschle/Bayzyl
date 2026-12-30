@@ -10,7 +10,7 @@ Two to four nations settle a hex-map sea on one device.
 Strategy game
 
 ## status
-Support and privacy pages published
+Free on the App Store
 
 ## year
 2026
