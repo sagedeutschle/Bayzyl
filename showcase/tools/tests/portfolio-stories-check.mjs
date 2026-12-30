@@ -13,7 +13,7 @@ const expected=['bayzyl','shorepact','savepoint','prismet-app','the-helm','prism
 const originalStories=['bayzyl','the-helm','prismcode'];
 let count=0;const check=(value,label)=>{assert.ok(value,label);count++;};
 check(JSON.stringify(data.projects.filter(p=>p.story).map(p=>p.slug).sort())===JSON.stringify([...expected].sort()),'only the seven reviewed projects have stories');
-check(data.projects.reduce((n,p)=>n+(p.portfolio?.length||0),0)===54,'54 reviewed portfolio views retained after the app refresh');
+check(data.projects.reduce((n,p)=>n+(p.portfolio?.length||0),0)===59,'59 reviewed portfolio views: the app refresh plus Third Shift Saints and Virtual Desktop');
 const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 for(const mode of ['live','edit','preview']){
  const output=renderSite({...options,...(mode==='live'?{}:{[mode]:true})});
