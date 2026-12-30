@@ -157,7 +157,9 @@ function accessOf(p, root = '') {
   return links;
 }
 const accessLabel = { source: 'access.source', appstore: 'access.appstore', live: 'access.live' };
-const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}">${withLabel ? esc(l.label) : T(accessLabel[l.kind]).h}${l.external ? arrow : ''}</a>`).join('');
+// Source and App Store keep their short register words; every other link says where it goes, in its own label.
+const accessText = (l) => (l.kind === 'live' && l.label ? esc(l.label) : T(accessLabel[l.kind]).h);
+const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}">${withLabel ? esc(l.label) : accessText(l)}${l.external ? arrow : ''}</a>`).join('');
 
 // ── layout (projects.json → layout, featuredOrder, per-project hidden) ──────────────────────
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -440,7 +442,7 @@ const row = (p) => {
     <span class="row-wing"><span${beamLabel(p.beam).a}>${beamLabel(p.beam).h}</span></span>
     <span class="row-stack">${(p.stack || []).slice(0, 3).map(esc).join(' · ')}</span>
     <span class="row-status"><span${st.a}>${st.h}</span></span>
-    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}">${T(accessLabel[l.kind]).h}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
+    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}">${accessText(l)}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
   </div>`;
 };
 
