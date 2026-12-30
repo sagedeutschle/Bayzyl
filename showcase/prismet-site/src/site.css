@@ -387,7 +387,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .row-status { font-size: var(--t-sm); color: var(--ink-2); }
 .row-stack { font-size: .72rem; color: var(--ink-3); letter-spacing: .02em; line-height: 1.4; }
 .row-access { display: flex; flex-wrap: wrap; gap: 4px 12px; position: relative; z-index: 1; font-size: var(--t-sm); }
-.row-access a { text-decoration: none; border-bottom: 1px solid var(--rule); min-height: 32px; display: inline-flex; align-items: center; position: relative; }
+.row-access a { text-decoration: none; border-bottom: 1px solid var(--rule); display: inline-block; padding-block: 7px 5px; line-height: 1.3; position: relative; }   /* inline-block keeps the ↗ beside a label that wraps */
 .row-access a::before { content: ""; position: absolute; inset: -7px min(-4px, calc((100% - 46px) / 2)); }   /* ≥44×44 hit area; the underline stays where it was */
 .row-access a:hover { border-color: var(--brass); color: var(--brass-ink); }
 .row[hidden] { display: none; }
@@ -395,20 +395,20 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .drafting { padding: 18px 0 0; color: var(--ink-3); font-style: italic; font-size: var(--t-sm); }
 .drafting span { font-style: normal; color: var(--ink-2); }
 @media (min-width: 901px) {
-  #work .ledger-head, #work .row { grid-template-columns: 10px 72px minmax(0, 2.6fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .9fr); }
+  #work .ledger-head, #work .row { grid-template-columns: 10px 72px minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.5fr); }   /* access is wide enough for a link's own name */
   #work .row { padding-block: 8px; }
   #work .row-thumb { width: 72px; height: 48px; }
   #work .row-record em { display: block; white-space: nowrap; }
 }
 @media (max-width: 900px) {
   .ledger-head { display: none; }
-  .row { grid-template-columns: 10px 72px minmax(0, 1fr) auto; grid-template-areas: "tick thumb record record" "tick thumb status access"; gap: 4px 14px; align-items: start; padding: 12px 0; }
+  .row { grid-template-columns: 10px 72px minmax(0, 1fr); grid-template-areas: "tick thumb record" "tick thumb status" "tick thumb access"; gap: 4px 14px; align-items: start; padding: 12px 0; }
   .row-tick { grid-area: tick; height: 100%; }
   .row-thumb { grid-area: thumb; width: 72px; height: 48px; }
   .row-record { grid-area: record; }
   .row-wing, .row-stack { display: none; }
-  .row-status { grid-area: status; align-self: center; }
-  .row-access { grid-area: access; justify-self: end; align-self: center; }
+  .row-status { grid-area: status; }
+  .row-access { grid-area: access; justify-self: start; }   /* links get their own line, so a long name never squeezes the status */
 }
 /* under 700px the wing chips take their short names (projects.json beams[].short); on phones they pair up under a
    full-width "All" instead of one ragged chip per line. display:none swaps the label, so a chip's name is what it shows. */
