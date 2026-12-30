@@ -489,7 +489,7 @@ const sec = (id, attrs, inner) => (hiddenSections.has(id) && !ANNOTATE ? '' :
 
 const SECTIONS = {
   selected: () => sec('selected', 'aria-labelledby="selected-title"', `<div class="wrap">
-  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2></div>
+  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2><a class="link" href="portfolio-breakdown.html">Portfolio Breakdown →</a></div>
   <div class="doors portfolio-chapters">
   ${featuredSlugs.map((s, i) => portfolioChapter(bySlug[s], i)).join('\n')}
   ${PREVIEW ? projects.filter((p) => !featuredSlugs.includes(p.slug) && !isTodo(p) && !p.hidden).map((p, i) => portfolioChapter(p, featuredSlugs.length + i, true)).join('\n') : ''}
