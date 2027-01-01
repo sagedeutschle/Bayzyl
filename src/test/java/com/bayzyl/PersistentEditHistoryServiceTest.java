@@ -1,8 +1,10 @@
 package com.bayzyl;
 
+import com.bayzyl.testsupport.MemoryWorld;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.block.BlockState;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.IllegalPluginAccessException;
@@ -97,6 +99,38 @@ final class PersistentEditHistoryServiceTest {
             // Slot 2 is older than the stub in slot 1; undoing it would skip the stubbed edit.
             assertEquals(1, loaded.undoActions().size());
             assertEquals(0, loaded.undoActions().get(0).getChanges().get(0).getLocation().getBlockX());
+        }
+    }
+
+    /** What a chest held cannot be saved here. Undoing such a move after a restart would bring back an empty chest. */
+    @Test
+    void editsThatMovedContentsAreNotOfferedAfterARestartAndNeitherIsAnythingOlder() {
+        JavaPlugin plugin = mock(JavaPlugin.class);
+        when(plugin.getDataFolder()).thenReturn(dataFolder);
+        MemoryWorld memory = new MemoryWorld();
+        UUID player = UUID.randomUUID();
+        EditAction newest = new EditAction(List.of(new BlockChange(new Location(memory.world(), 1, 64, 0),
+                memory.data("minecraft:air"), memory.data("minecraft:stone"))));
+        CompactChangeList.Builder chest = new CompactChangeList.Builder(memory.world());
+        chest.add(2, 64, 0, memory.data("minecraft:air"), memory.data("minecraft:chest"), null, mock(BlockState.class));
+        EditAction oldest = new EditAction(List.of(new BlockChange(new Location(memory.world(), 3, 64, 0),
+                memory.data("minecraft:air"), memory.data("minecraft:stone"))));
+
+        try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
+            BukkitScheduler scheduler = mock(BukkitScheduler.class);
+            when(scheduler.runTaskAsynchronously(any(JavaPlugin.class), any(Runnable.class)))
+                    .thenThrow(new IllegalPluginAccessException("Write it now"));
+            bukkit.when(Bukkit::getScheduler).thenReturn(scheduler);
+            bukkit.when(() -> Bukkit.getWorld("memory")).thenReturn(memory.world());
+            bukkit.when(() -> Bukkit.createBlockData(anyString())).thenAnswer(call -> memory.data(call.getArgument(0)));
+
+            new PersistentEditHistoryService(plugin).save(player, List.of(newest, new EditAction(chest.build()), oldest), List.of());
+            List<EditAction> loaded = new PersistentEditHistoryService(plugin).load(player).undoActions();
+            assertEquals(1, loaded.size());
+            assertEquals(1, loaded.getFirst().getChanges().getFirst().getLocation().getBlockX());
+
+            new PersistentEditHistoryService(plugin).save(player, List.of(new EditAction(chest.build())), List.of());
+            assertTrue(new PersistentEditHistoryService(plugin).load(player).undoActions().isEmpty());
         }
     }
 }

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "bzlblender-test",
+  "version": "1.0.0",
+  "name": "BzlBlender live test",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["com.bayzyl.blender.gametest.LiveTest"] },
+  "mixins": ["bzlblender-test.mixins.json"],
+  "depends": { "bzlblender": "*" }
+}

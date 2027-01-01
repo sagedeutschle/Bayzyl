@@ -2,6 +2,7 @@ package com.bayzyl;
 
 import com.bayzyl.shape.ShapeAdapter;
 import com.bayzyl.shape.ShapeBounds;
+import com.bayzyl.shape.ShapeOffsets;
 import com.bayzyl.safety.OperationLimits;
 import com.bayzyl.safety.WorkEstimate;
 import org.bukkit.Bukkit;
@@ -309,6 +310,9 @@ public final class ShapeService {
     }
 
     private Set<Long> previewSpherePoints(SphereRequest request, HemisphereMode hemisphereMode) {
+        if (hemisphereMode == HemisphereMode.FULL && !request.evenCenter() && request.thickness() <= 1) {
+            return setOf(ShapeOffsets.mixedSphere(request.radiusX(), request.radiusY(), request.radiusZ(), request.hollow()));
+        }
         Set<Long> points = new LinkedHashSet<>();
         double centerX = request.evenCenter() ? 0.5 : 0.0;
         double centerZ = request.evenCenter() ? 0.5 : 0.0;
@@ -357,7 +361,19 @@ public final class ShapeService {
         return points;
     }
 
+    /** These are packed the same way as the points here, and the client mod previews them. */
+    private static Set<Long> setOf(long[] offsets) {
+        Set<Long> points = new LinkedHashSet<>(offsets.length * 2);
+        for (long offset : offsets) {
+            points.add(offset);
+        }
+        return points;
+    }
+
     private Set<Long> previewCylinderPoints(CylinderRequest request) {
+        if (!request.evenCenter() && request.thickness() <= 1) {
+            return setOf(ShapeOffsets.mixedCylinder(request.radiusX(), request.radiusZ(), request.height(), request.hollow()));
+        }
         Set<Long> points = new LinkedHashSet<>();
         double centerX = request.evenCenter() ? 0.5 : 0.0;
         double centerZ = request.evenCenter() ? 0.5 : 0.0;
@@ -395,20 +411,7 @@ public final class ShapeService {
     }
 
     private Set<Long> previewPyramidPoints(PyramidRequest request) {
-        Set<Long> points = new LinkedHashSet<>();
-        int size = request.size();
-        for (int y = 0; y <= request.size(); y++) {
-            int radius = size - y;
-            for (int x = -radius; x <= radius; x++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if (request.hollow() && Math.abs(x) != radius && Math.abs(z) != radius) {
-                        continue;
-                    }
-                    points.add(encodePoint(x, y, z));
-                }
-            }
-        }
-        return points;
+        return setOf(ShapeOffsets.mixedPyramid(request.size(), request.hollow()));
     }
 
     private boolean insideEllipsoid(double x, double y, double z, double rx, double ry, double rz) {

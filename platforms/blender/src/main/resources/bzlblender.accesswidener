@@ -1,0 +1,4 @@
+accessWidener v2 official
+
+# Lets the build view hand mouse movement to the game's own look code while the right button is held.
+accessible field net/minecraft/client/MouseHandler mouseGrabbed Z

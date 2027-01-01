@@ -34,7 +34,7 @@ public final class HistoryService {
     // Per-player active async undo/redo tasks. Used as a re-entry guard so
     // a second /undo while one is in flight is refused, mirroring the paste
     // scheduler's "Already performing an edit" message.
-    private final Map<UUID, TaskHandle> asyncHistoryTasks = new ConcurrentHashMap<>();
+    private final Map<UUID, RunningTask> asyncHistoryTasks = new ConcurrentHashMap<>();
     private BukkitTask evictionTask;
     private BukkitTask compactionTask;
 
@@ -100,6 +100,11 @@ public final class HistoryService {
         this.globalMaskService = globalMaskService;
     }
 
+    /** The mask that limits which blocks this player's edits may replace, or null. */
+    BlockMask globalMask(UUID playerId) {
+        return globalMaskService == null ? null : globalMaskService.get(playerId);
+    }
+
     static final class RecordAttempt {
         private boolean appended;
     }
@@ -122,7 +127,8 @@ public final class HistoryService {
     }
 
     private List<BlockChange> applyGlobalMask(UUID playerId, List<BlockChange> changes) {
-        if (globalMaskService == null || changes == null || changes.isEmpty()) {
+        // Whatever writes a compact list has already left masked blocks alone.
+        if (globalMaskService == null || changes == null || changes.isEmpty() || changes instanceof CompactChangeList) {
             return changes;
         }
         BlockMask gmask = globalMaskService.get(playerId);
@@ -134,7 +140,7 @@ public final class HistoryService {
             if (gmask.matches(change.getBefore().getMaterial())) {
                 kept.add(change);
             } else {
-                change.restore(change.getBefore());
+                change.undo();
             }
         }
         return kept;
@@ -192,7 +198,7 @@ public final class HistoryService {
                 List<BlockChange> blockChanges = action.getChanges();
                 for (int index = blockChanges.size() - 1; index >= 0; index--) {
                     BlockChange change = blockChanges.get(index);
-                    change.restore(change.getBefore());
+                    change.undo();
                 }
                 undoEntities(action.getEntityChanges(), true);
                 refreshBiomeChunks(action);
@@ -216,10 +222,8 @@ public final class HistoryService {
             @Override
             public void run() {
                 org.bukkit.entity.Player p = playerLookup.find(playerId);
-                if (p == null || !p.isOnline()) {
-                    cancelSelf();
-                    return;
-                }
+                // Without its player it still goes on, but their history and selection are no longer in memory.
+                boolean here = p != null && p.isOnline();
                 long start = System.nanoTime();
                 long processedThisTick = 0;
                 try {
@@ -234,7 +238,7 @@ public final class HistoryService {
                         List<BlockChange> blockChanges = currentAction.getChanges();
                         if (changeIndex >= 0) {
                             BlockChange change = blockChanges.get(changeIndex--);
-                            change.restore(change.getBefore());
+                            change.undo();
                             processedThisTick++;
                             processedTotal++;
                         }
@@ -249,11 +253,13 @@ public final class HistoryService {
                                 change.getWorld().setBiome(change.getX(), change.getZ(), change.getBefore());
                             }
                             refreshBiomeChunks(currentAction);
-                            applySelection(playerId, currentAction.getBeforeSelection());
+                            if (here) {
+                                applySelection(playerId, currentAction.getBeforeSelection());
+                            }
                             currentAction = null;
                         }
                     }
-                    if (totalToProcess > 0) {
+                    if (here && totalToProcess > 0) {
                         int percent = (int) ((processedTotal * 100L) / totalToProcess);
                         while (percent >= nextProgressReport && nextProgressReport <= 75) {
                             ChatOutput.send(p, org.bukkit.ChatColor.GRAY + "Undo " + nextProgressReport + "% (" + processedTotal + "/" + totalToProcess + " blocks)");
@@ -261,8 +267,10 @@ public final class HistoryService {
                         }
                     }
                     if (currentAction == null && !actionIter.hasNext()) {
-                        savePlayer(playerId);
-                        ChatOutput.send(p, org.bukkit.ChatColor.GREEN + "Undo completed: " + actions.size() + " action(s), " + processedTotal + " blocks.");
+                        if (here) {
+                            savePlayer(playerId);
+                            ChatOutput.send(p, org.bukkit.ChatColor.GREEN + "Undo completed: " + actions.size() + " action(s), " + processedTotal + " blocks.");
+                        }
                         cancelSelf();
                     }
                 } catch (Exception ex) {
@@ -277,7 +285,7 @@ public final class HistoryService {
             }
         };
         holder[0] = tickScheduler.scheduleRepeating(runnable, 1L, 1L);
-        asyncHistoryTasks.put(playerId, holder[0]);
+        asyncHistoryTasks.put(playerId, new RunningTask(holder[0], runnable));
 
         org.bukkit.entity.Player p = playerLookup.find(playerId);
         if (p != null) {
@@ -310,8 +318,9 @@ public final class HistoryService {
         if (totalBlocks <= taskPolicy.chunkedThreshold()) {
             int redone = 0;
             for (EditAction action : actions) {
+                redoEntities(action.getEntityChanges(), EntityChange.Kind.DELETE);
                 for (BlockChange change : action.getChanges()) {
-                    change.restore(change.getAfter());
+                    change.redo();
                 }
                 if (!action.getBiomeChanges().isEmpty()) {
                     BiomeCommandUtil.applyHistory(action.getBiomeChanges(), false);
@@ -319,10 +328,7 @@ public final class HistoryService {
                 for (BiomeColumnChange change : action.getBiomeColumnChanges()) {
                     change.getWorld().setBiome(change.getX(), change.getZ(), change.getAfter());
                 }
-                for (EntityChange entityChange : action.getEntityChanges()) {
-                    loadEntityChunk(entityChange);
-                    entityChange.redo();
-                }
+                redoEntities(action.getEntityChanges(), EntityChange.Kind.CREATE);
                 refreshBiomeChunks(action);
                 applySelection(playerId, action.getAfterSelection());
                 redone++;
@@ -343,7 +349,7 @@ public final class HistoryService {
             @Override
             public void run() {
                 org.bukkit.entity.Player p = playerLookup.find(playerId);
-                if (p == null || !p.isOnline()) { cancelSelf(); return; }
+                boolean here = p != null && p.isOnline();
                 long start = System.nanoTime();
                 long processedThisTick = 0;
                 try {
@@ -352,25 +358,28 @@ public final class HistoryService {
                             && System.nanoTime() - start < taskPolicy.timeBudgetNanos()) {
                         if (currentAction == null) {
                             currentAction = actionIter.next();
+                            redoEntities(currentAction.getEntityChanges(), EntityChange.Kind.DELETE);
                             changeIndex = 0;
                         }
                         List<BlockChange> blockChanges = currentAction.getChanges();
                         if (changeIndex < blockChanges.size()) {
                             BlockChange change = blockChanges.get(changeIndex++);
-                            change.restore(change.getAfter());
+                            change.redo();
                             processedThisTick++;
                             processedTotal++;
                         }
                         if (changeIndex >= blockChanges.size()) {
                             if (!currentAction.getBiomeChanges().isEmpty()) BiomeCommandUtil.applyHistory(currentAction.getBiomeChanges(), false);
                             for (BiomeColumnChange change : currentAction.getBiomeColumnChanges()) change.getWorld().setBiome(change.getX(), change.getZ(), change.getAfter());
-                            for (EntityChange entityChange : currentAction.getEntityChanges()) { loadEntityChunk(entityChange); entityChange.redo(); }
+                            redoEntities(currentAction.getEntityChanges(), EntityChange.Kind.CREATE);
                             refreshBiomeChunks(currentAction);
-                            applySelection(playerId, currentAction.getAfterSelection());
+                            if (here) {
+                                applySelection(playerId, currentAction.getAfterSelection());
+                            }
                             currentAction = null;
                         }
                     }
-                    if (totalToProcess > 0) {
+                    if (here && totalToProcess > 0) {
                         int percent = (int) ((processedTotal * 100L) / totalToProcess);
                         while (percent >= nextProgressReport && nextProgressReport <= 75) {
                             ChatOutput.send(p, org.bukkit.ChatColor.GRAY + "Redo " + nextProgressReport + "% (" + processedTotal + "/" + totalToProcess + " blocks)");
@@ -378,8 +387,10 @@ public final class HistoryService {
                         }
                     }
                     if (currentAction == null && !actionIter.hasNext()) {
-                        savePlayer(playerId);
-                        ChatOutput.send(p, org.bukkit.ChatColor.GREEN + "Redo completed: " + actions.size() + " action(s), " + processedTotal + " blocks.");
+                        if (here) {
+                            savePlayer(playerId);
+                            ChatOutput.send(p, org.bukkit.ChatColor.GREEN + "Redo completed: " + actions.size() + " action(s), " + processedTotal + " blocks.");
+                        }
                         cancelSelf();
                     }
                 } catch (Exception ex) {
@@ -393,7 +404,7 @@ public final class HistoryService {
             }
         };
         holder[0] = tickScheduler.scheduleRepeating(runnable, 1L, 1L);
-        asyncHistoryTasks.put(playerId, holder[0]);
+        asyncHistoryTasks.put(playerId, new RunningTask(holder[0], runnable));
 
         org.bukkit.entity.Player p = playerLookup.find(playerId);
         if (p != null) ChatOutput.send(p, org.bukkit.ChatColor.GREEN + "Starting chunked redo of " + totalBlocks + " blocks. Progress will be shown every 25%.");
@@ -404,10 +415,22 @@ public final class HistoryService {
         return asyncHistoryTasks.containsKey(playerId);
     }
 
+    /**
+     * Sees every running undo and redo through at once, for when the server stops. Half of one can leave holes, and
+     * entities it has already taken away would never come back.
+     */
+    void finishAll() {
+        for (UUID playerId : List.copyOf(asyncHistoryTasks.keySet())) {
+            for (RunningTask task = asyncHistoryTasks.get(playerId); task != null; task = asyncHistoryTasks.get(playerId)) {
+                task.step().run();
+            }
+        }
+    }
+
     public void cancelAllAsyncTasks() {
         int cancelled = 0;
-        for (TaskHandle task : asyncHistoryTasks.values()) {
-            try { task.cancel(); } catch (Throwable ignored) {}
+        for (RunningTask task : asyncHistoryTasks.values()) {
+            try { task.handle().cancel(); } catch (Throwable ignored) {}
             cancelled++;
         }
         asyncHistoryTasks.clear();
@@ -509,14 +532,36 @@ public final class HistoryService {
         for (int index = entityChanges.size() - 1; index >= 0; index--) {
             EntityChange change = entityChanges.get(index);
             if ((change.getKind() == EntityChange.Kind.DELETE) == respawnPhase) {
-                loadEntityChunk(change);
-                change.undo();
+                undoEntity(change);
             }
         }
     }
 
-    private void loadEntityChunk(EntityChange change) {
-        org.bukkit.Location location = change.getLocation();
+    /** Like undo, so that nothing hangs on a wall that is already gone or not there yet. */
+    private static void redoEntities(List<EntityChange> entityChanges, EntityChange.Kind kind) {
+        for (EntityChange change : entityChanges) {
+            if (change.getKind() == kind) {
+                applyEntity(change, change::redo);
+            }
+        }
+    }
+
+    static void undoEntity(EntityChange change) {
+        applyEntity(change, change::undo);
+    }
+
+    /** One entity that cannot stand where it should must not keep the others from coming back. */
+    private static void applyEntity(EntityChange change, Runnable apply) {
+        try {
+            loadEntityChunk(change);
+            apply.run();
+        } catch (RuntimeException ex) {
+            java.util.logging.Logger.getLogger("Bayzyl").warning("Could not restore an entity: " + ex.getMessage());
+        }
+    }
+
+    private static void loadEntityChunk(EntityChange change) {
+        org.bukkit.Location location = change.position();
         World world = location == null ? null : location.getWorld();
         if (world == null) {
             return;
@@ -580,6 +625,10 @@ public final class HistoryService {
     @FunctionalInterface
     interface TaskHandle {
         void cancel();
+    }
+
+    /** An undo or redo that is spread over ticks. Every step does as much as fits into one. */
+    private record RunningTask(TaskHandle handle, Runnable step) {
     }
 
     @FunctionalInterface

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- BzlBlender, an optional Fabric mod with a build view: grab a selection of up to 10,000,000 blocks, see the result as a ghost, and place it. It moves, turns, mirrors, copies and repeats builds, and previews brushes and the clipboard. [Install and controls](docs/install/BzlBlender.md).
+- Large edits made through the mod are spread over ticks, keep chest and sign contents, and give them back on undo.
+- A long undo or redo now finishes when its player leaves or the server stops. It used to stop halfway.
+
 ## 0.3.0-alpha.1
 
 - Preview roads and material refits, apply a plan explicitly and undo it in one step.

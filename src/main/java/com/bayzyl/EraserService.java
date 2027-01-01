@@ -86,7 +86,7 @@ public final class EraserService {
         for (Entity entity : entities) {
             Location origin = entity.getLocation().getBlock().getLocation();
             ClipboardEntity clipboardEntity = ClipboardEntity.from(entity, origin);
-            entityChanges.add(EntityChange.deleted(clipboardEntity, origin));
+            entityChanges.add(EntityChange.deleted(clipboardEntity, origin, entity));
             if (entity instanceof ItemFrame frame) {
                 frame.setItem(new org.bukkit.inventory.ItemStack(Material.AIR), false);
                 frame.setItemDropChance(0.0f);

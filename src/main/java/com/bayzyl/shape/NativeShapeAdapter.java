@@ -14,9 +14,7 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 public final class NativeShapeAdapter implements ShapeAdapter {
     @Override
@@ -132,159 +130,24 @@ public final class NativeShapeAdapter implements ShapeAdapter {
 
     // Package-private so tests can check the generated geometry without a live world.
     List<int[]> generateSphereOffsets(int radiusX, int radiusY, int radiusZ, boolean hollow) {
-        Set<Long> offsets = new LinkedHashSet<>();
-        double rx = radiusX + 0.5;
-        double ry = radiusY + 0.5;
-        double rz = radiusZ + 0.5;
-        double invX = 1.0 / rx;
-        double invY = 1.0 / ry;
-        double invZ = 1.0 / rz;
-        int ceilX = (int) Math.ceil(rx);
-        int ceilY = (int) Math.ceil(ry);
-        int ceilZ = (int) Math.ceil(rz);
-
-        double nextX = 0.0;
-        xLoop:
-        for (int x = 0; x <= ceilX; x++) {
-            double currX = nextX;
-            nextX = (x + 1) * invX;
-            double nextY = 0.0;
-            yLoop:
-            for (int y = 0; y <= ceilY; y++) {
-                double currY = nextY;
-                nextY = (y + 1) * invY;
-                double nextZ = 0.0;
-                for (int z = 0; z <= ceilZ; z++) {
-                    double currZ = nextZ;
-                    nextZ = (z + 1) * invZ;
-                    double distance = lengthSq3(currX, currY, currZ);
-                    if (distance > 1.0) {
-                        if (z != 0) {
-                            break;
-                        }
-                        if (y != 0) {
-                            break yLoop;
-                        }
-                        break xLoop;
-                    }
-
-                    if (hollow
-                            && lengthSq3(nextX, currY, currZ) <= 1.0
-                            && lengthSq3(currX, nextY, currZ) <= 1.0
-                            && lengthSq3(currX, currY, nextZ) <= 1.0) {
-                        continue;
-                    }
-
-                    addSymmetric3d(offsets, x, y, z);
-                }
-            }
-        }
-
-        return decodeOffsets(offsets);
+        return decodeOffsets(ShapeOffsets.sphere(radiusX, radiusY, radiusZ, hollow));
     }
 
     // Package-private so tests can check the generated geometry without a live world.
     List<int[]> generateCylinderOffsets(int radiusX, int radiusZ, int height, boolean hollow) {
-        Set<Long> offsets = new LinkedHashSet<>();
-        double rx = radiusX + 0.5;
-        double rz = radiusZ + 0.5;
-        double invX = 1.0 / rx;
-        double invZ = 1.0 / rz;
-        int ceilX = (int) Math.ceil(rx);
-        int ceilZ = (int) Math.ceil(rz);
-
-        double nextX = 0.0;
-        xLoop:
-        for (int x = 0; x <= ceilX; x++) {
-            double currX = nextX;
-            nextX = (x + 1) * invX;
-            double nextZ = 0.0;
-            for (int z = 0; z <= ceilZ; z++) {
-                double currZ = nextZ;
-                nextZ = (z + 1) * invZ;
-                double distance = lengthSq2(currX, currZ);
-                if (distance > 1.0) {
-                    if (z != 0) {
-                        break;
-                    }
-                    break xLoop;
-                }
-
-                if (hollow
-                        && lengthSq2(nextX, currZ) <= 1.0
-                        && lengthSq2(currX, nextZ) <= 1.0) {
-                    continue;
-                }
-
-                for (int y = 0; y < height; y++) {
-                    addSymmetricHorizontal(offsets, x, y, z);
-                }
-            }
-        }
-
-        return decodeOffsets(offsets);
+        return decodeOffsets(ShapeOffsets.cylinder(radiusX, radiusZ, height, hollow));
     }
 
     // Package-private so tests can check the generated geometry without a live world.
     List<int[]> generatePyramidOffsets(int size, boolean hollow) {
-        Set<Long> offsets = new LinkedHashSet<>();
-        int originalSize = size;
-        for (int y = 0; y <= originalSize; y++) {
-            size--;
-            for (int x = 0; x <= size; x++) {
-                for (int z = 0; z <= size; z++) {
-                    if (hollow && z != size && x != size) {
-                        continue;
-                    }
-                    addSymmetricHorizontal(offsets, x, y, z);
-                }
-            }
-        }
-        return decodeOffsets(offsets);
+        return decodeOffsets(ShapeOffsets.pyramid(size, hollow));
     }
 
-    private void addSymmetric3d(Set<Long> offsets, int x, int y, int z) {
-        offsets.add(encodeOffset(x, y, z));
-        offsets.add(encodeOffset(-x, y, z));
-        offsets.add(encodeOffset(x, y, -z));
-        offsets.add(encodeOffset(-x, y, -z));
-        offsets.add(encodeOffset(x, -y, z));
-        offsets.add(encodeOffset(-x, -y, z));
-        offsets.add(encodeOffset(x, -y, -z));
-        offsets.add(encodeOffset(-x, -y, -z));
-    }
-
-    private void addSymmetricHorizontal(Set<Long> offsets, int x, int y, int z) {
-        offsets.add(encodeOffset(x, y, z));
-        offsets.add(encodeOffset(-x, y, z));
-        offsets.add(encodeOffset(x, y, -z));
-        offsets.add(encodeOffset(-x, y, -z));
-    }
-
-    private List<int[]> decodeOffsets(Set<Long> encoded) {
-        List<int[]> offsets = new ArrayList<>(encoded.size());
-        for (long value : encoded) {
-            offsets.add(new int[]{
-                    (int) ((value >> 42) - 1_048_576L),
-                    (int) (((value >> 21) & 0x1F_FFFFL) - 1_048_576L),
-                    (int) ((value & 0x1F_FFFFL) - 1_048_576L)
-            });
+    private List<int[]> decodeOffsets(long[] packed) {
+        List<int[]> offsets = new ArrayList<>(packed.length);
+        for (long offset : packed) {
+            offsets.add(new int[]{ShapeOffsets.x(offset), ShapeOffsets.y(offset), ShapeOffsets.z(offset)});
         }
         return offsets;
-    }
-
-    private long encodeOffset(int x, int y, int z) {
-        long ox = x + 1_048_576L;
-        long oy = y + 1_048_576L;
-        long oz = z + 1_048_576L;
-        return (ox << 42) | (oy << 21) | oz;
-    }
-
-    private double lengthSq2(double x, double z) {
-        return x * x + z * z;
-    }
-
-    private double lengthSq3(double x, double y, double z) {
-        return x * x + y * y + z * z;
     }
 }

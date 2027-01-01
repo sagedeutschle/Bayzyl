@@ -55,6 +55,9 @@ Preset paint brushes for fire, clouds, lightning, vines, roots, and bark — eac
 ### Generation
 `/forestgen` `/pumpkins` `/generatebiome` `/biomeinfo`
 
+### BzlBlender, an optional mod for your own game
+Take hold of a whole build, see it move as a ghost, and drop it where it belongs. Drag arrows or use Blender-style keys to move, turn, mirror and repeat a selection of up to 10,000,000 blocks. It also previews brushes and the clipboard in the world. The server makes the edit, so permissions and `/undo` still apply, and players without the mod notice nothing. It is new and not in the downloads above yet. [Install and controls](docs/install/BzlBlender.md).
+
 ### Builder profiles & shared kits
 Save a complete loadout (toolbar, runtime toggles, preferences) as a profile. Share themed kits across the server with `/kit menu`, `/kitmake`, `/kitupdate`. Kits support themes, icons, aliases, and inline notes.
 
@@ -91,6 +94,7 @@ Choose the package for your Minecraft Java 26.3 server or host instance. Use Jav
 - [Paper installation](docs/install/Paper.md)
 - [Spigot and CraftBukkit installation](docs/install/Bukkit.md)
 - [Fabric and Essential installation](docs/install/Fabric.md)
+- [BzlBlender, the optional mod for builders on a Paper or Bukkit server](docs/install/BzlBlender.md)
 
 For Paper 1.21.11 running Java 21, download the [previous release](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.2).
 
@@ -119,7 +123,7 @@ cd Bayzyl
 ./gradlew build
 ```
 
-Use Java 25. The Paper JAR lands in `build/libs/` and the Bukkit JAR in `platforms/bukkit/build/libs/`. Build the Fabric edition with `(cd platforms/fabric && ./gradlew build)`. To package the three builds with their install guides, run `python3 scripts/package-release.py build/release`.
+Use Java 25. The Paper JAR lands in `build/libs/` and the Bukkit JAR in `platforms/bukkit/build/libs/`. Build the Fabric edition with `(cd platforms/fabric && ./gradlew build)`. Build the BzlBlender mod with `(cd platforms/blender && ./gradlew build)`. To package the three builds with their install guides, run `python3 scripts/package-release.py build/release`.
 
 Design notes for individual systems live in [`docs/`](docs/): [detail brushes](docs/DETAIL_BRUSHES.md), [parametric noise brushes](docs/PARAMETRIC_NOISE_BRUSHES.md), and [WorldEdit parity](docs/TOOL_WORLDEDIT_PARITY.md). A Python [terrain schematic generator](terrain_schematic_generator/) is included as an experimental tool.
 
@@ -129,7 +133,7 @@ Design notes for individual systems live in [`docs/`](docs/): [detail brushes](d
 
 Planned v2 work, highlights:
 
-- **BzlBlender** — optional Fabric companion mod for client-side ghost rendering and floating GUI panels
+- **BzlBlender** — free angles, scaling, and support for worlds hosted with the Fabric edition
 - **Vanilla generator tools** — Bayzyl-style wrappers around `/place feature`, bounded chunk regen, parametric noise brushes
 - **Server maintenance pillar** — tick profiling, build impact reports, optimization suggestions
 - Further platform work: Folia, Forge and broader Fabric command coverage

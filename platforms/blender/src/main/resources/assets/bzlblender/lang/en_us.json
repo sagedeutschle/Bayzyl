@@ -1,0 +1,9 @@
+{
+  "key.category.bzlblender.bzlblender": "BzlBlender",
+  "key.bzlblender.build_view": "Open the build view",
+  "bzlblender.view.title": "Build view",
+  "bzlblender.view.search": "Search blocks",
+  "bzlblender.connected": "Bayzyl is connected. Press %s for the build view.",
+  "bzlblender.waiting": "Bayzyl has not answered yet. Try again in a moment.",
+  "bzlblender.absent": "This server does not run a Bayzyl that works with BzlBlender."
+}

@@ -240,6 +240,10 @@ public final class Bayzyl extends JavaPlugin {
             Bukkit.getPluginManager().registerEvents(new CrashRecoveryListener(crashRecoveryService), this);
         }
 
+        new com.bayzyl.blender.server.BlenderBridge(this, selectionManager, clipboardManager, editService, historyService,
+                visualizationManager, toolManager, adminModeService, bayzylAccess, recentEditTrailService,
+                builderKitService, builderProfileService, brushPresetService).start();
+
         tabInfoPanelService.start();
 
         // Evict in-memory undo/redo entries older than 20 minutes. Persistent
@@ -265,6 +269,7 @@ public final class Bayzyl extends JavaPlugin {
         // so they can't continue running against a half-disabled plugin.
         boolean quiesced = quiesce(List.of(
                 () -> { if (editService != null) editService.cancelAllAsyncTasks(); },
+                () -> { if (historyService != null) historyService.finishAll(); },
                 () -> { if (historyService != null) historyService.cancelAllAsyncTasks(); }));
         quiesced &= quiesce(List.of(() -> {
             if (runtimePreferencesService != null && ramAlertService != null && messageThemeService != null

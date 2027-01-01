@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "bzlblender",
+  "version": "${version}",
+  "name": "BzlBlender",
+  "description": "Pick up, move, turn and copy whole builds on servers that run Bayzyl.",
+  "authors": ["Sage Deutschle"],
+  "contact": {
+    "sources": "https://github.com/sagedeutschle/Bayzyl"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "accessWidener": "bzlblender.accesswidener",
+  "entrypoints": { "client": ["com.bayzyl.blender.client.BzlBlender"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.167.0",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}

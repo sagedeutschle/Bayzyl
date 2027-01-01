@@ -2,6 +2,8 @@ build/
 .gradle/
 out/
 bin/
+run/
+logs/
 .DS_Store
 *.class
 

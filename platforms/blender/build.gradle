@@ -1,0 +1,73 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.6'
+}
+
+version = '0.1.0-alpha.1'
+group = 'com.bayzyl'
+
+base {
+    archivesName = 'bzlblender-mc26.3'
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.167.0+26.3'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.3'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+// The messages, the placement rules and the brush shapes are the plugin's own classes, compiled into the mod as well.
+sourceSets.main.java {
+    srcDir '../../src/main/java'
+    include 'com/bayzyl/blender/client/**', 'com/bayzyl/blender/protocol/**', 'com/bayzyl/blender/geometry/**',
+            'com/bayzyl/shape/ShapeOffsets.java'
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'bzlblender-test'
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/bzlblender.accesswidener')
+    runs {
+        clientGameTest {
+            // The live test starts a Paper server first and passes its address on.
+            property 'bzlblender.server', providers.gradleProperty('bzlblender.server').getOrElse('')
+            property 'bzlblender.quick', providers.gradleProperty('bzlblender.quick').getOrElse('false')
+            // Keeps macOS from bringing the hidden test window's application to the front.
+            environmentVariable 'SDL_MAC_BACKGROUND_APP', '1'
+            vmArg '-Xmx1500m'
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+jar {
+    from('../../LICENSE')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

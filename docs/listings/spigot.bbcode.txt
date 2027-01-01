@@ -1,0 +1,117 @@
+LISTING TEXT FOR SPIGOTMC (BBCode). Paste everything below the line "PASTE FROM HERE" into the resource description.
+Describes 0.3.0-alpha.1 exactly as released on 2026-11-29. Update the version facts when a new build ships.
+
+POST THIS BY HAND. SpigotMC's rules say: do not access the forums via automated mechanisms.
+
+Fields to fill in on the site
+  Title:        Bayzyl
+  Tag line:     Plan survival builds, preview roads and refits, trace leaks, audit redstone
+  Version:      0.3.0-alpha.1
+  Category:     the closest the picker offers to tools / world editing
+  Tested versions: 26.3 only. Do not tick older versions.
+  Source code:  https://github.com/sagedeutschle/Bayzyl
+  Support:      https://github.com/sagedeutschle/Bayzyl/issues
+  File:         bayzyl-bukkit-0.3.0-alpha.1.jar (inside the Bukkit ZIP of the GitHub release). This is the build
+                for Spigot and CraftBukkit. The Paper build is linked in the text.
+
+Read on SpigotMC's own rules page, 2026-12-30
+  - An external download URL must be a direct link.
+  - Posting someone else's plugin is not allowed. Bayzyl's source is public and unobfuscated, which fits the code rules.
+  - Advertising belongs only on the resource page and must stay secondary. This text has none.
+  - Keep content in English as much as possible.
+  - No rule about AI-written code or descriptions appears on that page.
+Not confirmed from a rules page (seen only on live listings through a third-party index)
+  - That the version picker offers 26.3, that .jar and .zip uploads are both accepted, and that free resources go
+    live without a review.
+
+PASTE FROM HERE" into the resource description.
+Describes 0.3.0-alpha.1 exactly as released on 2026-11-29. Update the version facts when a new build ships.
+
+Fields to fill in on the site
+  Title:        Bayzyl
+  Tag line:     Plan survival builds, preview roads and refits, trace leaks, audit redstone
+  Version:      0.3.0-alpha.1
+  Category:     Tools and Utilities
+  Tested versions: 26.3 (tick only what the picker offers; do not tick older versions)
+  Source code:  https://github.com/sagedeutschle/Bayzyl
+  Support:      https://github.com/sagedeutschle/Bayzyl/issues
+  File:         bayzyl-bukkit-0.3.0-alpha.1.jar (from the Bukkit ZIP of the GitHub release). This is the build that runs on Spigot and CraftBukkit. Paper servers can use it too; the Paper-specific jar is linked in the text.
+
+PASTE FROM HERE
+------------------------------------------------------------
+
+[B][SIZE=5]Builder tools for Minecraft Java servers[/SIZE][/B]
+
+Select a build and ask Bayzyl about it: what order to rebuild it in survival, where the water goes if you pull that plug, why the villager can't reach the workstation. It also has a full set of selection, shape, brush and clipboard commands, so you can do the editing in the same place.
+
+[B]Alpha.[/B] 0.3.0-alpha.1 runs on Minecraft Java [B]26.3[/B] with [B]Java 25[/B]. It does not load on other versions yet. Back up your world before you edit it.
+
+[IMG]https://raw.githubusercontent.com/sagedeutschle/Bayzyl/v0.3.0-alpha.1/docs/images/bayzyl-timelapse.gif[/IMG]
+
+[B][SIZE=4]Check a build before you change it[/SIZE][/B]
+[LIST]
+[*][B]Build Phases[/B] [FONT=Courier New]/buildphases list[/FONT]: a creative build split into survival construction stages, with a materials list per stage and a private ghost outline you can project onto another plot.
+[*][B]Road Planner[/B] [FONT=Courier New]/roadplanner preview width:5 slope:4[/FONT]: a route between two points, direct or with switchbacks, showing the cuts, fill and retaining walls before anything is placed.
+[*][B]Refit[/B] [FONT=Courier New]/refit preview oak poplar[/FONT]: a material swap that keeps each stair's facing and shape, and lists the pieces it could not convert.
+[*][B]Leak Test[/B] [FONT=Courier New]/leaktest[/FONT]: look at a plug and see where water could spread if you removed it.
+[*][B]Walk Test[/B] [FONT=Courier New]/walktest villager[/FONT]: a ground route for a villager, baby villager, player or iron golem, or the first thing in the way.
+[*][B]Vibration Map[/B] [FONT=Courier New]/vibrationmap step[/FONT]: which sculk sensors hear a sample event, and what wool in the path would change.
+[*][B]Redstone Audit[/B] [FONT=Courier New]/redstoneaudit[/FONT]: findings for a selected circuit. [FONT=Courier New]show <n>[/FONT] explains one, [FONT=Courier New]fix <n>[/FONT] repairs an eligible backwards repeater.
+[/LIST]
+Road Planner and Refit only preview. Nothing changes until you run [FONT=Courier New]apply[/FONT], and [FONT=Courier New]/undo[/FONT] reverses it in one step. The other tools leave the build as it is.
+
+[B][SIZE=4]Edit[/SIZE][/B]
+[LIST]
+[*][B]Selections and movement:[/B] /wand, /corner1, /corner2, /expand, /contract, /measure, /ruler, /surface, /ascend, /descend, /thru
+[*][B]Edits:[/B] /set, /replace, /copy, /cut, /paste, /move, /stack, /rotate, /flip, /walls, /overlay, /smooth, /naturalize, /cleanup
+[*][B]Shapes:[/B] spheres, domes, bowls, cylinders and pyramids, solid or hollow, plus /generate for shapes from a formula
+[*][B]Brushes:[/B] bind one to any held item with /brush, then adjust it with /mask, /material, /size and /density
+[*][B]Weighted mixes:[/B] [FONT=Courier New]/set 60%stone,30%cobblestone,10%mossy_cobblestone[/FONT]
+[*][B]Undo that survives a restart[/B], per player, and /oops to undo and tell your team
+[*][B]Shared kits and builder profiles[/B] for a build team's items and settings
+[/LIST]
+Every option is written name:value, Tab completes it, and [FONT=Courier New]/bayzyl help find water[/FONT] searches all 116 commands by what you want to do.
+
+WorldEdit is optional. Bayzyl has its own selection, editing, shape and history commands. Loading and saving schematic files needs WorldEdit.
+
+[IMG]https://raw.githubusercontent.com/sagedeutschle/Bayzyl/v0.3.0-alpha.1/docs/images/showcase-plaza-dome.webp[/IMG]
+[I]Screenshots show vanilla blocks placed with Bayzyl commands on an earlier build.[/I]
+
+[B][SIZE=4]Install[/SIZE][/B]
+[LIST=1]
+[*]Use Spigot, CraftBukkit or Paper for Minecraft Java 26.3, running on Java 25.
+[*]Stop the server. Back up your worlds and plugins/Bayzyl/.
+[*]Put the jar in plugins/. The download here is the Spigot and CraftBukkit build. Paper has its own build in the [URL='https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.3.0-alpha.1']GitHub release[/URL].
+[*]Start the server and check that the log reports 0.3.0-alpha.1.
+[/LIST]
+
+[B][SIZE=4]First five minutes[/SIZE][/B]
+[LIST=1]
+[*]Stand at one corner of a small area and type [FONT=Courier New]/bayzyl corner1[/FONT]. Walk to the opposite corner and type [FONT=Courier New]/bayzyl corner2[/FONT].
+[*][FONT=Courier New]/bayzyl measure[/FONT] shows the size. [FONT=Courier New]/bayzyl set poplar_planks[/FONT] fills it. [FONT=Courier New]/bayzyl undo[/FONT] puts it back.
+[*]Select something you have already built and run [FONT=Courier New]/buildphases list[/FONT].
+[/LIST]
+
+[B][SIZE=4]Permissions[/SIZE][/B]
+[LIST]
+[*][FONT=Courier New]bayzyl.use[/FONT] (everyone): commands and tools that do not change the world
+[*][FONT=Courier New]bayzyl.edit[/FONT] (op): world edits and editing tools
+[*][FONT=Courier New]bayzyl.generate[/FONT] (op): procedural generation commands and brushes
+[*][FONT=Courier New]bayzyl.genstructure[/FONT] (op): placing and rerolling vanilla structures
+[*][FONT=Courier New]bayzyl.kit.create[/FONT], [FONT=Courier New]bayzyl.kit.delete[/FONT] (op): managing shared kits
+[*][FONT=Courier New]bayzyl.eraser.unlimited[/FONT] (op): removing the eraser radius limit
+[*][FONT=Courier New]bayzyl.toggle[/FONT], [FONT=Courier New]bayzyl.runtime[/FONT], [FONT=Courier New]bayzyl.wetoggle[/FONT] (op): runtime settings and the WorldEdit integration switch
+[*][FONT=Courier New]bayzyl.adminmode[/FONT], [FONT=Courier New]bayzyl.jail[/FONT] (op): admin mode and its player controls
+[*][FONT=Courier New]bayzyl.admin[/FONT] (op): everything
+[/LIST]
+
+[B][SIZE=4]Links[/SIZE][/B]
+[LIST]
+[*][URL='https://github.com/sagedeutschle/Bayzyl/blob/v0.3.0-alpha.1/docs/builder-guide.md']Builder guide[/URL]
+[*][URL='https://github.com/sagedeutschle/Bayzyl/blob/v0.3.0-alpha.1/docs/plugin-commands.md']All 116 commands[/URL]
+[*][URL='https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.3.0-alpha.1']Release notes and checksums[/URL]
+[*][URL='https://github.com/sagedeutschle/Bayzyl']Source code[/URL] (MIT)
+[*][URL='https://github.com/sagedeutschle/Bayzyl/issues']Report a problem[/URL]
+[/LIST]
+
+If a result surprises you, the smallest layout that reproduces it is the most useful thing you can send.

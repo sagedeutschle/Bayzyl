@@ -33,6 +33,8 @@ public final class VisualizationManager {
     private final SelectionManager selectionManager;
     private final Map<UUID, VisualizationSettings> settings = new ConcurrentHashMap<>();
     private final Set<UUID> centerMarkers = ConcurrentHashMap.newKeySet();
+    /** Players whose client mod draws their own selection, so particles would only clutter it. */
+    private final Set<UUID> drawnByMod = ConcurrentHashMap.newKeySet();
     private static final Color DEFAULT_SAGE = Color.fromRGB(120, 255, 165);
     private final Map<SelectionType, Color> typeColors = new EnumMap<>(SelectionType.class);
     private int emitBudget = MAX_TOTAL_EMITS;
@@ -51,6 +53,20 @@ public final class VisualizationManager {
     public void clear(UUID playerId) {
         settings.remove(playerId);
         centerMarkers.remove(playerId);
+    }
+
+    public void setDrawnByMod(UUID playerId, boolean drawn) {
+        if (drawn) {
+            drawnByMod.add(playerId);
+        } else {
+            drawnByMod.remove(playerId);
+        }
+    }
+
+    /** The colour this player's selection box has, whoever draws it. */
+    public Color outlineColor(UUID playerId) {
+        Color chosen = getSettings(playerId).getColor();
+        return chosen == null ? DEFAULT_SAGE : chosen;
     }
 
     public void showSelectionCenter(UUID playerId) {
@@ -81,7 +97,9 @@ public final class VisualizationManager {
                 && ownSelection.getPos1() != null
                 && ownSelection.getPos1().getWorld() != null
                 && config.isEnabled()) {
-            renderOwn(viewer, ownSelection, config);
+            if (!drawnByMod.contains(viewer.getUniqueId())) {
+                renderOwn(viewer, ownSelection, config);
+            }
             viewerColor = resolveColor(ownSelection, config);
         }
 

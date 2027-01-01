@@ -33,6 +33,11 @@ public final class PersistentEditHistoryService {
      * thread for tens of seconds while yaml.set churns through ~10M write calls.
      */
     private static final int MAX_PERSIST_CHANGES_PER_ACTION = 50_000;
+    /**
+     * The same for edits made with the BzlBlender mod. Placing a build again and again is normal there, and every
+     * edit saves the recent ones once more on the main thread.
+     */
+    private static final int MAX_PERSIST_CHANGES_PER_MOD_ACTION = 1_000;
 
     private final JavaPlugin plugin;
     private final File file;
@@ -86,15 +91,30 @@ public final class PersistentEditHistoryService {
             return;
         }
         for (int i = 0; i < Math.min(PERSISTED_LIMIT, actions.size()); i++) {
-            writeAction(path + "." + i, actions.get(i));
+            EditAction action = actions.get(i);
+            writeAction(path + "." + i, action);
+            if (!isPersistable(action)) {
+                // Reading stops at a stub, so nothing after it would ever be used.
+                return;
+            }
         }
+    }
+
+    /**
+     * What a chest or sign holds cannot be saved here. Undoing such an edit after a restart would bring back empty
+     * chests and blank signs and remove the filled ones, so it is better not to offer it.
+     */
+    private static boolean isPersistable(EditAction action) {
+        int most = action.getChanges() instanceof CompactChangeList ? MAX_PERSIST_CHANGES_PER_MOD_ACTION
+                : MAX_PERSIST_CHANGES_PER_ACTION;
+        return action.getChanges().size() <= most && !action.holdsContents();
     }
 
     private void writeAction(String path, EditAction action) {
         // Oversize action: persist a stub so the slot exists in undo history (and we
         // don't try to re-load garbage), but skip the heavy per-block payload.
         // In-memory undo still works for this action while the session is alive.
-        if (action.getChanges().size() > MAX_PERSIST_CHANGES_PER_ACTION) {
+        if (!isPersistable(action)) {
             yaml.set(path + ".tooLargeToPersist", true);
             yaml.set(path + ".blockCount", action.getChanges().size());
             writeSelection(path + ".beforeSelection", action.getBeforeSelection());

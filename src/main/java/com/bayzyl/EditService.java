@@ -73,6 +73,7 @@ public final class EditService {
     private final Map<UUID, Integer> pasteProgress = new ConcurrentHashMap<>();
     /** Records whatever a running paste/cut already changed, so a cancelled task still leaves an undoable edit. */
     private final Map<UUID, Runnable> partialHistoryFlushers = new ConcurrentHashMap<>();
+    private final BulkEdits bulkEdits;
     private CrashRecoveryService crashRecoveryService;
 
     public EditService(JavaPlugin plugin, EditAdapter adapter, ClipboardManager clipboardManager, HistoryService historyService, SelectionManager selectionManager) {
@@ -81,6 +82,12 @@ public final class EditService {
         this.clipboardManager = clipboardManager;
         this.historyService = historyService;
         this.selectionManager = selectionManager;
+        this.bulkEdits = new BulkEdits(plugin, historyService, selectionManager);
+    }
+
+    /** Moves, copies and pastes that are spread over ticks. They count as this player's running edit. */
+    public BulkEdits bulkEdits() {
+        return bulkEdits;
     }
 
     public void setAdminModeService(AdminModeService adminModeService) {
@@ -602,10 +609,12 @@ public final class EditService {
     }
     
     public boolean hasPasteTask(UUID playerId) {
-        return asyncPasteTasks.containsKey(playerId) || partialHistoryFlushers.containsKey(playerId);
+        return asyncPasteTasks.containsKey(playerId) || partialHistoryFlushers.containsKey(playerId)
+                || bulkEdits.isBusy(playerId);
     }
     
     public void cancelPasteTask(UUID playerId) {
+        bulkEdits.playerLeft(playerId);
         BukkitTask task = asyncPasteTasks.remove(playerId);
         try {
             if (task != null) task.cancel();
@@ -627,6 +636,11 @@ public final class EditService {
     /** Stops every task and records partial edits before shutdown persists player history. */
     public void cancelAllAsyncTasks() {
         RuntimeException failure = null;
+        try {
+            bulkEdits.finishAll();
+        } catch (RuntimeException ex) {
+            failure = new IllegalStateException("Could not finish a running move", ex);
+        }
         java.util.Set<UUID> players = new java.util.HashSet<>(asyncPasteTasks.keySet());
         players.addAll(partialHistoryFlushers.keySet());
         for (UUID playerId : players) {

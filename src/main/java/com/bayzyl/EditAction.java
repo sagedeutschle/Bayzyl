@@ -39,6 +39,12 @@ public final class EditAction {
         return changes;
     }
 
+    /** Whether undoing this puts back what blocks held, such as the items in a chest. */
+    boolean holdsContents() {
+        return changes instanceof CompactChangeList compact ? compact.holdsContents()
+                : changes.stream().anyMatch(BlockChange::hasContents);
+    }
+
     public List<EntityChange> getEntityChanges() {
         return entityChanges;
     }
@@ -73,7 +79,7 @@ public final class EditAction {
      * entries that were rewritten with deduped state.
      */
     public int compact(BlockDataInterner interner) {
-        if (compacted || changes.isEmpty()) {
+        if (compacted || changes.isEmpty() || changes instanceof CompactChangeList) {
             compacted = true;
             return 0;
         }
@@ -84,7 +90,7 @@ public final class EditAction {
             org.bukkit.block.data.BlockData beforeI = interner.intern(original.getBefore());
             org.bukkit.block.data.BlockData afterI = interner.intern(original.getAfter());
             if (beforeI != original.getBefore() || afterI != original.getAfter()) {
-                changes.set(i, new BlockChange(original.getLocation(), beforeI, afterI, original.appliesPhysics()));
+                changes.set(i, original.withStates(beforeI, afterI));
                 rewritten++;
             }
         }

@@ -425,7 +425,7 @@ public final class EditUtil {
         for (Entity entity : collected) {
             entityDebug(player, "cut: " + entitySummary(entity));
             ClipboardEntity clipboardEntity = ClipboardEntity.from(entity, origin);
-            changes.add(EntityChange.deleted(clipboardEntity, origin));
+            changes.add(EntityChange.deleted(clipboardEntity, origin, entity));
             if (entity instanceof org.bukkit.entity.ItemFrame frame) {
                 frame.setItemDropChance(0.0f);
             }
@@ -690,6 +690,15 @@ public static List<BlockChange> pasteClipboard(Player player,
             entities.add(ClipboardEntity.from(entity, origin));
         }
         return entities;
+    }
+
+    /** Whether an edit takes this entity along with a selection. Creatures stay where they are, armor stands do not. */
+    static boolean comesWith(Entity entity, Selection selection) {
+        if (entity instanceof LivingEntity && !(entity instanceof org.bukkit.entity.ArmorStand)) {
+            return false;
+        }
+        return entity instanceof Hanging ? supportInsideSelection(entity, selection)
+                : intersectsSelection(entity.getLocation(), selection);
     }
 
     private static List<Entity> collectEntities(World world, Location center, int radius, Selection selection) {

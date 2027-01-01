@@ -16,6 +16,7 @@ public final class EntityChange {
     private final Kind kind;
     private final ClipboardEntity entity;
     private final Location location;
+    /** The entity's id when this change last dealt with it. Null when that is not known. */
     private UUID liveEntityId;
 
     private EntityChange(Kind kind, ClipboardEntity entity, Location location, UUID liveEntityId) {
@@ -29,8 +30,9 @@ public final class EntityChange {
         return new EntityChange(Kind.CREATE, entity, location.clone(), liveEntity == null ? null : liveEntity.getUniqueId());
     }
 
-    public static EntityChange deleted(ClipboardEntity entity, Location location) {
-        return new EntityChange(Kind.DELETE, entity, location.clone(), null);
+    /** @param removed the entity that leaves the world */
+    public static EntityChange deleted(ClipboardEntity entity, Location location, Entity removed) {
+        return new EntityChange(Kind.DELETE, entity, location.clone(), removed.getUniqueId());
     }
 
     public static EntityChange restored(Kind kind, ClipboardEntity entity, Location location, UUID liveEntityId) {
@@ -40,30 +42,39 @@ public final class EntityChange {
     public void undo() {
         if (kind == Kind.CREATE) {
             removeLiveEntity();
-            return;
+        } else {
+            bringBack();
         }
-        Entity recreated = entity.spawn(requireWorld(), location);
-        liveEntityId = recreated.getUniqueId();
     }
 
     public void redo() {
         if (kind == Kind.CREATE) {
-            Entity recreated = entity.spawn(requireWorld(), location);
-            liveEntityId = recreated.getUniqueId();
+            bringBack();
+        } else {
+            removeLiveEntity();
+        }
+    }
+
+    private void bringBack() {
+        UUID last = getLiveEntityId();
+        if (last != null && Bukkit.getEntity(last) != null) {
+            // It is there already. Somebody who moved it after this change has undone that.
+            liveEntityId = last;
             return;
         }
-        removeLiveEntity();
+        liveEntityId = entity.spawn(requireWorld(), location).getUniqueId();
+        EntityIds.changed(last, liveEntityId);
     }
 
     private void removeLiveEntity() {
         if (liveEntityId == null) {
             return;
         }
+        liveEntityId = EntityIds.current(liveEntityId);
         Entity existing = Bukkit.getEntity(liveEntityId);
         if (existing != null) {
-            existing.remove();
+            EntityContents.discard(existing, entity);
         }
-        liveEntityId = null;
     }
 
     private World requireWorld() {
@@ -86,7 +97,12 @@ public final class EntityChange {
         return location.clone();
     }
 
+    /** Where the entity itself stands. {@link #getLocation()} is the corner its build is measured from. */
+    Location position() {
+        return entity.position(location);
+    }
+
     public UUID getLiveEntityId() {
-        return liveEntityId;
+        return liveEntityId == null ? null : EntityIds.current(liveEntityId);
     }
 }

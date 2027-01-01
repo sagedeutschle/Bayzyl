@@ -308,14 +308,29 @@ public final class ClipboardEntity {
         );
     }
 
-    public Entity spawn(World world, Location origin) {
-        Location spawn = origin.clone().add(supportOffsetX, supportOffsetY, supportOffsetZ);
+    /** Where the entity stands when its build starts at {@code origin}. */
+    Location position(Location origin) {
+        Location position = origin.clone().add(supportOffsetX, supportOffsetY, supportOffsetZ);
         if (facing != null) {
-            spawn.add(0.5 + facing.getModX(),
+            position.add(0.5 + facing.getModX(),
                     0.5 + facing.getModY(),
                     0.5 + facing.getModZ());
         }
+        return position;
+    }
 
+    /** Whether enough is known to put it down again. Only item frames can do without a snapshot. */
+    boolean canSpawn() {
+        return snapshot != null || rotation != null;
+    }
+
+    /** The entity as it was recorded, only to look at. It is not put into the world. Null without a snapshot. */
+    Entity recorded(World world) {
+        return snapshot == null ? null : snapshot.createEntity(world);
+    }
+
+    public Entity spawn(World world, Location origin) {
+        Location spawn = position(origin);
         if (snapshot != null) {
             Entity placed = snapshot.createEntity(spawn);
             if (placed instanceof ItemFrame frame) {
