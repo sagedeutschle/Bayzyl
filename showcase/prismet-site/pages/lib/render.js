@@ -8,7 +8,7 @@
 //   work     { slug: content/work/<slug>.md as { key: text } }
 //   assets   { size(p) → { w, h }, has(p) → boolean, url(p) → the URL to write for p (throws when p is missing) };
 //            p is a path under showcase/, such as assets/minecraft/x.webp
-//   urls     { css, js, og }: the URLs of site.css, site.js and the share image
+//   urls     { css, js, og, prism? }: stylesheet, script, share image and entrance illustration
 //   styles   data/styles.json, parsed (optional): the wording it styles is marked so its rules can find it
 //   pages    data/pages.json, parsed (optional): sections added to the home page and whole pages, built from the
 //            section library (sections.js). drafts: true also renders pages still marked draft (the editor's preview)
@@ -88,19 +88,7 @@ const hue = (id) => `--h:var(--${id});--hi:var(--${id}-ink)`;
 const arrow = '<svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9.5 9.5 3M4.5 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // The artifact preview can't load fonts from its own files, so it uses Google Fonts; production self-hosts.
 const GOOGLE_FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">';
-// The mark: a beam refracted through a brass prism into six distinct bands of dispersed light.
-const mark = (size = 28) => `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
-  <path d="M41 30 63 15V20Z" fill="#EF6573"/>
-  <path d="M41 30 63 20V25Z" fill="#F4A24D"/>
-  <path d="M41 30 63 25V30Z" fill="#E7CA65"/>
-  <path d="M41 30 63 30V35Z" fill="#69BB84"/>
-  <path d="M41 30 63 35V40Z" fill="#64A2DA"/>
-  <path d="M41 30 63 40V45Z" fill="#A27CDE"/>
-  <path d="M41 30 63 15" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
-  <path d="M2 30H21" fill="none" stroke="var(--ink)" stroke-width="3"/>
-  <path d="M21 30H41" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/>
-  <path d="M31 9 49 48H13Z" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linejoin="round"/>
-</svg>`;
+const mark = (root = '') => `<img class="mark" src="${root}${FAVICON}" width="36" height="36" alt="">`;
 
 const head = ({ title, desc, root = '', noindex = false, url = '', project = null }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,8 +102,8 @@ const head = ({ title, desc, root = '', noindex = false, url = '', project = nul
 <meta property="og:image:alt" content="${esc(project?.appIconAlt || plain(site('og.image_alt')))}">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="${project?.appIcon ? 'summary' : 'summary_large_image'}">${url ? `\n<meta property="og:url" content="https://prismet.xyz/${esc(url)}">` : ''}
-<meta name="theme-color" content="#0F161D" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#E4E8EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19191C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
 ${project?.appIcon ? `<link rel="icon" type="image/png" sizes="64x64" href="${esc(project.appIcon)}-64.png">
 <link rel="apple-touch-icon" href="${esc(project.appIcon)}-192.png">` : `<link rel="icon" type="image/svg+xml" href="${root}${FAVICON}">`}
 <link rel="preload" href="${root}assets/fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
@@ -126,25 +114,27 @@ const scripts = (root = '') => (PREVIEW ? `<script src="${root}editor.js"></scri
 const HOME = (root = '') => (PREVIEW ? (root || './') : `${root}index.html`);
 
 const bar = (root = '') => {
-  const [w, arcade, tools, big, a, contact] = ['nav.work', 'nav.arcade', 'nav.tools', 'nav.build_big', 'nav.about', 'nav.contact'].map((key) => T(key));
+  const [w, shop, arcade, tools, big, a, contact] = ['nav.work', 'nav.shop', 'nav.arcade', 'nav.tools', 'nav.build_big', 'nav.about', 'nav.contact'].map((key) => T(key));
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="bar product-bar"><div class="wrap">
-  <a class="brand" href="${HOME(root)}">${mark(28)}<strong>Prismet</strong><span>${esc(owner.name)}</span></a>
+  <a class="brand" href="${HOME(root)}">${mark(root)}<strong>Prismet</strong><span>${esc(owner.name)}</span></a>
   <nav class="nav product-nav" aria-label="Main">
     <a href="${HOME(root)}#work"${w.a}>${w.h}</a>
+    <a href="/shop"${shop.a}>${shop.h}</a>
     <a href="${root}arcade.html"${arcade.a}>${arcade.h}</a>
     <a href="${root}tools.html"${tools.a}>${tools.h}</a>
     <a href="${root}bayzyl.html"${big.a}>${big.h}</a>
     <a href="${HOME(root)}#about"${a.a}>${a.h}</a>
     <a href="${HOME(root)}#hire"${contact.a}>${contact.h}</a>${navPages(root)}
   </nav>
+  <button class="btn castle-motion" type="button" id="castle-motion" aria-label="Pause castle animation" title="Pause castle animation" hidden><span aria-hidden="true"></span></button>
   <button class="btn theme keep" type="button" id="theme-toggle" aria-label="${esc(T('footer.day_night').p)}" data-to-day="${esc(T('theme.to_day').p)}" data-to-night="${esc(T('theme.to_night').p)}"><span class="sun" aria-hidden="true"></span></button>
 </div></header>`;
 };
 
 const footer = (root = '') => `<footer><div class="wrap">
   <span${T('footer.copyright').a}>${T('footer.copyright').h}</span>
-  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a></nav>
+  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="/shop#downloads">App downloads</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}${roleFooter(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a>${[['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].map(([key, label]) => (owner[key] ? `<a href="${esc(owner[key])}">${label}</a>` : '')).join('')}</nav>
 </div></footer>`;
 
 const factRows = (slug, extra = [], limit = Infinity) => [...extra, ...factPairs(work(slug, 'facts')).map(([k, v], i) => ({
@@ -156,18 +146,23 @@ const beamLabel = (id) => T(`beam.${id}`);
 const status = (p) => (isTodo(p) ? T('project.in_progress') : P(p.slug, 'status'));
 const typeLine = (p) => (W[p.slug].tag ? P(p.slug, 'tag') : beamLabel(p.beam));
 
-// Access links, classified so the register can show them as Source · App Store · Live.
+// Keep the register short. Secondary actions (support, setup, individual
+// wallpaper downloads) are still available on the full project page.
 function accessOf(p, root = '') {
-  const links = (p.links || []).map((l) => {
-    const kind = /github/i.test(l.label) || /github\.com/.test(l.href) ? 'source' : /app store/i.test(l.label) ? 'appstore' : 'live';
-    const href = l.href.startsWith('/') ? root + '..' + l.href : l.href;
-    const external = /^https?:/.test(l.href);
-    return { ...l, kind, external, href: l.href.startsWith('/') ? (root ? '..' + l.href : l.href) : href };
-  });
-  return links;
+  return (p.links || []).filter(l => root || !l.detailOnly).map(l => ({
+    ...l,
+    external: /^https?:/.test(l.href),
+    href: root && l.href.startsWith('/') ? '..' + l.href : l.href,
+  }));
 }
-const accessLabel = { source: 'access.source', appstore: 'access.appstore', live: 'access.live' };
-const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}">${withLabel ? esc(l.label) : T(accessLabel[l.kind]).h}${l.external ? arrow : ''}</a>`).join('');
+// Keep release downloads distinct from source code and setup guides.
+const accessText = l => {
+  if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(l.href)) return T('access.source').h;
+  if (/^https:\/\/apps\.apple\.com\//.test(l.href)) return T('access.appstore').h;
+  return esc(l.label || T('access.live').p);
+};
+const fileDownload = l => !l.external && /\.(csv|zip)$/.test(l.href) ? ' download' : '';
+const accessLinks = (p, root = '', withLabel = false) => accessOf(p, root).map((l) => `<a class="link" href="${esc(l.href)}"${fileDownload(l)}>${withLabel ? esc(l.label) : accessText(l)}${l.external ? arrow : ''}</a>`).join('');
 
 // ── layout (projects.json → layout, featuredOrder, per-project hidden) ──────────────────────
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -180,6 +175,11 @@ const sectionOrder = [...(L.sections || []).filter((id) => ALL_IDS.includes(id))
 const CUSTOM = (PAGES?.pages || []).filter((p) => p && validSlug(p.slug) && (ANNOTATE || DRAFTS || p.status !== 'draft'));
 const NAV_PAGES = CUSTOM.filter((p) => p.nav && p.status === 'published');
 const navPages = (root) => NAV_PAGES.map((p) => `<a href="${root}${p.slug}.html">${esc(p.navLabel || p.title || p.slug)}</a>`).join('');
+// The page written for recruiters is a library page with the slug "recruiters". While it is published, the hero's
+// employer link opens it and the footer names it; without it the employer link goes to LinkedIn, as it did before.
+const ROLE_PAGE = CUSTOM.find((p) => p.slug === 'recruiters' && p.status === 'published');
+const roleHref = (root = '') => (ROLE_PAGE ? `${root}recruiters.html` : owner.linkedin);
+const roleFooter = (root) => (ROLE_PAGE && !NAV_PAGES.includes(ROLE_PAGE) ? `<a href="${roleHref(root)}">${esc(ROLE_PAGE.navLabel || ROLE_PAGE.title || ROLE_PAGE.slug)}</a>` : '');
 const hiddenSections = new Set(L.hiddenSections || []);
 const shown = projects.filter((p) => !p.hidden && !isTodo(p));
 const featuredSlugs = (data.featuredOrder || []).filter((s) => bySlug[s] && shown.includes(bySlug[s]));
@@ -187,77 +187,21 @@ const off = (isOff) => (isOff ? ' is-off' : '');
 const tierOf = (p) => (featuredSlugs.includes(p.slug) ? 'principal' : p.tier === 'cabinet' ? 'cabinet' : 'records');
 const href = (p, root = '') => `${root}work/${p.slug}.html`;
 
-// ── the hall plan (hero + navigation): six wings around a rotunda, the prism in its floor ────
+// Six bound folios open the corresponding wing of the project register.
 function plan() {
-  // Surveyed, not sketched: every line ends on the surface it meets. Corridor walls start on the rotunda's circle and
-  // stop at the room's inner wall, which opens a doorway between them; the white beam runs on the cross axis from the
-  // inner ring to the prism's face; the beacon runs north from the rotunda to the court wall.
-  const W_ = 720, H_ = 540, cx = 360, cy = 270, R = 78, Ri = 60, half = 7;
-  const count = (id) => shown.filter((p) => p.beam === id).length;
-  const rooms = { desktop: [48, 60], apps: [48, 216], worlds: [48, 372], minecraft: [472, 60], web: [472, 216], ai: [472, 372] };
-  const rw = 200, rh = 108;
-  const f = (v) => String(Math.round(v * 10) / 10);
-  const wings = SPECTRUM.map((id, i) => {
-    const [rx, ry] = rooms[id], left = rx < cx;
-    const ex = left ? rx + rw : rx, ey = ry + rh / 2;          // the room's inner wall, at its middle
-    const dx = ex - cx, dy = ey - cy, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
-    // A wall `half` either side of the corridor's axis: from the rotunda's circle to the room's inner wall (x = ex).
-    const wall = (s) => {
-      const fx = cx + nx * s * half, fy = cy + ny * s * half, t0 = Math.sqrt(R * R - half * half), t1 = (ex - fx) / ux;
-      return [fx + ux * t0, fy + uy * t0, ex, fy + uy * t1];
-    };
-    const [a, b] = [wall(1), wall(-1)], top = Math.min(a[3], b[3]), bot = Math.max(a[3], b[3]);
-    // The room's walls, open where the corridor comes in.
-    const room = left
-      ? `M${ex} ${f(bot)}V${ry + rh}H${rx}V${ry}H${ex}V${f(top)}`
-      : `M${ex} ${f(top)}V${ry}H${rx + rw}V${ry + rh}H${ex}V${f(bot)}`;
-    const n = count(id), label = beamLabel(id), lead = shown.find((p) => p.beam === id);
-    return `<a class="wing" href="#work" data-beam="${id}" style="--i:${i}" aria-label="${esc(label.p)}: ${n} record${n === 1 ? '' : 's'}">
-      <path class="wall" d="M${f(a[0])} ${f(a[1])}L${f(a[2])} ${f(a[3])}" pathLength="1"/>
-      <path class="wall" d="M${f(b[0])} ${f(b[1])}L${f(b[2])} ${f(b[3])}" pathLength="1"/>
-      <path class="inlay" d="M${f(cx + ux * R)} ${f(cy + uy * R)}L${ex} ${ey}" stroke="var(--${id})" pathLength="1"/>
-      <rect class="room-fill" x="${rx}" y="${ry}" width="${rw}" height="${rh}"/>
-      <path class="room" d="${room}" pathLength="1"/>
-      <text class="room-name" x="${rx + rw / 2}" y="${ry + 46}" text-anchor="middle"${ed(`beam.${id}`, site(`beam.${id}`))}>${esc(label.p)}</text>
-      <text class="room-lead" x="${rx + rw / 2}" y="${ry + 74}" text-anchor="middle">${lead ? esc(plain(work(lead.slug, 'title'))) + (n > 1 ? ` + ${n - 1}` : '') : ''}</text>
-    </a>`;
+  const caption = T('plan.caption');
+  const books = SPECTRUM.map((id) => {
+    const entries = shown.filter((p) => p.beam === id);
+    const label = beamLabel(id);
+    const lead = entries[0] ? esc(plain(work(entries[0].slug, 'title'))) : '';
+    const others = entries.length > 1 ? ` <span class="wing-more">+ ${entries.length - 1}</span>` : '';
+    return `<li><a href="#work" data-beam="${id}" aria-label="${esc(label.p)}: ${entries.length} record${entries.length === 1 ? '' : 's'}">
+      <span class="folio-title"${label.a}>${label.h}</span>${lead ? `<small>${lead}${others}</small>` : ''}
+    </a></li>`;
   }).join('');
-  // Four piers carry the dome, standing in the ambulatory between the two rings on the diagonals, clear of every corridor.
-  const pd = (R + Ri) / 2 / Math.SQRT2;
-  const piers = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<rect class="pier" x="${f(cx + sx * pd - 4.5)}" y="${f(cy + sy * pd - 4.5)}" width="9" height="9" pathLength="1"/>`).join('');
-  // The prism: an equilateral triangle centred on the rotunda; the beam meets its left face on the cross axis.
-  const ph = 72, pw = 42, apex = cy - ph * 2 / 3, base = cy + ph / 3, face = cx - pw * (cy - apex) / ph;
-  return `<figure class="plan plan-strip" id="plan">
-<svg viewBox="0 0 ${W_} ${H_}" role="group" aria-label="${esc(T('plan.caption').p)}">
-  <defs><radialGradient id="prism-light"><stop stop-color="var(--ai-ink)" stop-opacity=".7"/><stop offset="1" stop-color="var(--ai-ink)" stop-opacity="0"/></radialGradient></defs>
-  <g class="g-court"><rect class="court" x="24" y="24" width="${W_ - 48}" height="${H_ - 48}" pathLength="1"/><rect class="court inner" x="34" y="34" width="${W_ - 68}" height="${H_ - 68}" pathLength="1"/></g>
-  <g class="g-rotunda">
-    <path class="beacon" d="M${cx} ${cy - R}V34" pathLength="1"/>
-    <circle class="rotunda" cx="${cx}" cy="${cy}" r="${R}" pathLength="1"/>
-    <circle class="rotunda inner" cx="${cx}" cy="${cy}" r="${Ri}" pathLength="1"/>
-    ${piers}
-    <g class="optics" aria-hidden="true">
-      <circle class="prism-halo" cx="${cx}" cy="${cy}" r="94" fill="url(#prism-light)"/>
-      <path class="beam-in" d="M${cx - Ri} ${cy}H${f(face)}"/>
-      <g class="refraction">
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 30}V${cy - 10}Z" fill="var(--ai-ink)"/>
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 10}V${cy + 10}Z" fill="var(--live)"/>
-        <path d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy + 10}V${cy + 30}Z" fill="#7654AD"/>
-        <path class="refraction-edge" d="M${f(2 * cx - face)} ${cy}L${cx + Ri - 3} ${cy - 30}"/>
-      </g>
-      <path class="prism" d="M${cx} ${f(apex)}L${cx + pw} ${f(base)}L${cx - pw} ${f(base)}Z" pathLength="1"/>
-      <path class="prism-facet" d="M${cx} ${f(apex)}V${f(base)}H${cx + pw}Z"/>
-      <path class="beam-in" d="M${f(face)} ${cy}H${f(2 * cx - face)}"/>
-    </g>
-  </g>
-  <g class="g-wings">${wings}</g>
-</svg>
-<div class="lantern" aria-hidden="true"></div>
-<figcaption>
-  <span${T('plan.caption').a}>${T('plan.caption').h}</span>
-  <ul class="wing-list" aria-label="Wings">${SPECTRUM.map((id) => { const b = beamLabel(id), n = count(id); return `<li><a href="#work" data-beam="${id}" style="${hue(id)}" aria-label="${esc(b.p)}: ${n} record${n === 1 ? '' : 's'}"><i></i><span${b.a}>${b.h}</span><small>${(() => { const lead = shown.find((p) => p.beam === id); return lead ? esc(plain(work(lead.slug, 'title'))) + (n > 1 ? ` <span class="wing-more">+ ${n - 1}</span>` : '') : ''; })()}</small></a></li>`; }).join('')}</ul>
-</figcaption>
-</figure>`;
+  return `<figure class="plan-strip" id="plan"><figcaption${caption.a}>${caption.h}</figcaption>
+    <ul class="wing-list" aria-label="Wings">${books}</ul>
+  </figure>`;
 }
 
 // ── signature modules: one per room, only where the data exists ─────────────────────────────
@@ -506,7 +450,7 @@ const row = (p) => {
     <span class="row-wing"><span${beamLabel(p.beam).a}>${beamLabel(p.beam).h}</span></span>
     <span class="row-stack">${(p.stack || []).slice(0, 3).map(esc).join(' · ')}</span>
     <span class="row-status"><span${st.a}>${st.h}</span></span>
-    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}">${T(accessLabel[l.kind]).h}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
+    <span class="row-access">${links.length ? links.map((l) => `<a href="${esc(l.href)}"${fileDownload(l)}>${accessText(l)}${l.external ? arrow : ''}</a>`).join('') : `<span class="muted"${T('access.private').a}>${T('access.private').h}</span>`}</span>
   </div>`;
 };
 
@@ -546,37 +490,14 @@ function skills() {
 const GIGS = [['mc-plugin', 'minecraft'], ['mc-server', 'minecraft'], ['ios-app', 'apps'], ['web-tool', 'web'], ['ai-agents', 'ai'], ['linux-desktop', 'desktop']];
 const tileFor = { 'steam-rewind': 'steamrewind', 'debt-clock': 'debtclock', 'uncle-scam': 'unclescam' };
 const k = (key, vars) => T(key, vars);
-// Original generated ornaments frame the page; project evidence and editable structure stay untouched.
-const opticalRail = () => `<div class="optical-rail" aria-hidden="true">${img('assets/magic/enchanted-optics.webp', { alt: '', cls: 'magic-fragment', sizesAttr: '(max-width: 600px) 180px, 240px' })}</div>`;
-const heroOptics = () => `<div class="hero-optics" aria-hidden="true">
-  <div class="optic-depth">${img('assets/magic/enchanted-optics.webp', { alt: '', cls: 'hero-crystal', lazy: false, sizesAttr: '(max-width: 600px) 320px, 500px' })}</div>
-  <svg class="hero-prism" viewBox="0 0 360 240" width="360" height="240" aria-hidden="true" focusable="false">
-    <defs><radialGradient id="hero-prism-light"><stop stop-color="var(--ai-ink)" stop-opacity=".28"/><stop offset="1" stop-color="var(--ai-ink)" stop-opacity="0"/></radialGradient></defs>
-    <g class="hero-prism-core">
-      <circle cx="170" cy="126" r="92" fill="url(#hero-prism-light)"/>
-      <path class="hero-entry-beam" d="M12 132H132"/>
-      <g class="hero-prism-fan">
-        <path d="M208 132 336 78V94Z" fill="#EF6573"/>
-        <path d="M208 132 336 94V110Z" fill="#F4A24D"/>
-        <path d="M208 132 336 110V126Z" fill="#E7CA65"/>
-        <path d="M208 132 336 126V142Z" fill="#69BB84"/>
-        <path d="M208 132 336 142V158Z" fill="#64A2DA"/>
-        <path d="M208 132 336 158V174Z" fill="#A27CDE"/>
-        <path d="M208 132 336 94M208 132 336 110M208 132 336 126M208 132 336 142M208 132 336 158" fill="none" stroke="var(--ground)" stroke-width=".65" opacity=".45"/>
-        <path class="hero-refraction-edge" d="M208 132 336 78"/>
-      </g>
-      <path class="hero-prism-glass" d="M170 66 230 170H110Z"/>
-      <path class="hero-prism-facet" d="M170 66V170H230Z"/>
-      <path class="hero-entry-beam interior" d="M132 132H208"/>
-    </g>
-  </svg>
-</div>`;
+const heroRelic = () => `<img class="hero-relic" src="${esc(urls.prism || 'art/wizard-prism.webp')}" width="1152" height="984" alt="A glass prism wearing an embroidered indigo wizard hat rests on a walnut end table carved with curling leaves. A white beam enters from the left and fans into a rainbow on the right.">`;
+
 const sec = (id, attrs, inner) => (hiddenSections.has(id) && !ANNOTATE ? '' :
   `<section id="${id}" data-section="${id}" class="home-section${off(hiddenSections.has(id))}" ${attrs}>${inner}</section>`);
 
 const SECTIONS = {
   selected: () => sec('selected', 'aria-labelledby="selected-title"', `<div class="wrap">
-  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2></div>
+  <div class="sec-head"><h2 id="selected-title"${k('selected.title_new').a}>${k('selected.title_new').h}</h2><div class="work-links"><a class="link" href="portfolio-breakdown.html">Portfolio Breakdown →</a><a class="link" href="/shop#downloads">Get the apps →</a></div></div>
   <div class="doors portfolio-chapters">
   ${featuredSlugs.map((s, i) => portfolioChapter(bySlug[s], i)).join('\n')}
   ${PREVIEW ? projects.filter((p) => !featuredSlugs.includes(p.slug) && !isTodo(p) && !p.hidden).map((p, i) => portfolioChapter(p, featuredSlugs.length + i, true)).join('\n') : ''}
@@ -596,7 +517,7 @@ const SECTIONS = {
   ${imageGallery({ id: 'minecraft-build-gallery', title: T('plate.gallery_title').p, shots: (data.plateGallery?.shots || []).filter((shot) => validAsset(shot.src) && has(shot.src)) })}
 </div>`),
   lenses: () => sec('lenses', 'aria-labelledby="lenses-title"', `<div class="wrap">
-  <div class="sec-head"><div><h2 id="lenses-title"${k('lenses.title').a}>${k('lenses.title').h}</h2><p${k('lenses.intro').a}>${k('lenses.intro').h}</p></div>${opticalRail()}</div>
+  <div class="sec-head"><div><h2 id="lenses-title"${k('lenses.title').a}>${k('lenses.title').h}</h2><p${k('lenses.intro').a}>${k('lenses.intro').h}</p></div></div>
   <div class="lenses">${lenses.map((l) => { const t = k(`lens.${l.id}.title`), d = k(`lens.${l.id}.blurb`); return `<a class="lens" href="${esc(l.href)}">
     ${img('assets/prismet/tiles/' + tileFor[l.id] + '.webp', { alt: '', sizesAttr: '64px' })}
     <span class="lens-text"><span class="plaque live"${k('lenses.live').a}>${k('lenses.live').h}</span><h3${t.a}>${t.h}</h3><p${d.a}>${d.h}</p></span></a>`; }).join('')}</div>
@@ -641,94 +562,23 @@ const layoutState = {
 };
 
 
-// ── margin instruments: the wizard's margin notes beside the column, shown only where a wide window leaves room ──
-// Two tall ornaments, one per side, in the site's own vocabulary but with a hand's texture rather than a plotter's:
-// ink lines wobble through a turbulence displacement, shards are grainy watercolour washes with soft violet mist
-// behind them, glints bloom, rings are ruled twice, dots are placed one by one, and a faint paper grain sits over the
-// band. Everything is drawn from the tokens, so day mode follows; no raster, no text, no request. The CSS hides the
-// panels under 1400px, scales them with the margin, draws them once and drifts the shard layers with the scroll.
-const marginArt = () => {
-  const prng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const f1 = (n) => +n.toFixed(1);
-  const side = (id, seed, spec) => {
-    const R = prng(seed), j = (v, a) => f1(v + (R() - .5) * 2 * a);
-    const defs = `<defs>
-<filter id="${id}-ink" x="-20%" y="-4%" width="140%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.6" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".24"/></filter>
-<filter id="${id}-wash" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="4" seed="${seed + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="B" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${seed + 7}" result="g"/><feColorMatrix in="g" type="luminanceToAlpha" result="l"/><feComponentTransfer in="l" result="ga"><feFuncA type="linear" slope="2.4" intercept=".2"/></feComponentTransfer><feComposite in="d" in2="ga" operator="in" result="grainy"/><feGaussianBlur in="d" stdDeviation="1.6" result="bleed"/><feMerge><feMergeNode in="bleed"/><feMergeNode in="grainy"/></feMerge></filter>
-<filter id="${id}-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="${id}-mist" x="-60%" y="-40%" width="220%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-<filter id="${id}-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="${seed + 11}"/><feColorMatrix type="saturate" values="0"/></filter>
-<linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ink)" stop-opacity=".38"/><stop offset=".42" stop-color="var(--ai-ink)" stop-opacity=".26"/><stop offset="1" stop-color="var(--ai)" stop-opacity=".58"/></linearGradient>
-<radialGradient id="${id}-halo"><stop offset="0" stop-color="var(--ai-ink)" stop-opacity=".34"/><stop offset="1" stop-color="var(--ai-ink)" stop-opacity="0"/></radialGradient>
-<radialGradient id="${id}-spark"><stop offset="0" stop-color="var(--lantern)" stop-opacity=".85"/><stop offset=".38" stop-color="var(--lantern)" stop-opacity=".22"/><stop offset="1" stop-color="var(--lantern)" stop-opacity="0"/></radialGradient>
-<linearGradient id="${id}-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="${id}-band"><rect width="240" height="1400" fill="url(#${id}-fade)"/></mask>
-</defs>`;
-    const ink = `filter="url(#${id}-ink)"`, wash = `filter="url(#${id}-wash)"`, glow = `filter="url(#${id}-glow)"`, mist = `filter="url(#${id}-mist)"`;
-    // the ruled margin: one pen pass, then a lighter second pass a hair to the side, ticks of uneven length
-    const ticks = []; for (let y = 70; y <= 1330; y += 35) ticks.push(`M${j(y % 175 === 0 ? 206 : 214, 1.2)} ${j(y, .6)}H${j(222, .5)}`);
-    const rail = `<g class="ma-rail-g" ${ink}><path class="ma-rail" pathLength="1" d="M222 48V1352"/><path class="ma-rail second" pathLength="1" d="M${j(223.5, .4)} ${j(60, 6)}V${j(1340, 6)}"/><path class="ma-ticks" d="${ticks.join('')}"/><path class="ma-term" d="M222 32l5 8-5 8-5-8zM222 1352l5 8-5 8-5-8z"/></g>`;
-    // filaments: a wide violet mist, the thread itself, and a thinner companion
-    const fil = `M${j(152, 10)} ${j(56, 8)}C${j(62, 16)} ${j(256, 20)} ${j(232, 16)} ${j(418, 20)} ${j(122, 14)} ${j(640, 20)}S${j(42, 16)} ${j(982, 20)} ${j(172, 14)} ${j(1182, 20)} ${j(98, 12)} ${j(1330, 16)} ${j(130, 10)} ${j(1382, 8)}`;
-    const fil2 = `M${j(168, 10)} ${j(84, 8)}C${j(94, 16)} ${j(282, 20)} ${j(240, 16)} ${j(446, 20)} ${j(142, 14)} ${j(664, 20)}S${j(74, 16)} ${j(1004, 20)} ${j(192, 14)} ${j(1204, 20)}`;
-    const filaments = `<path class="ma-mist-line" ${mist} d="${fil}"/><g ${ink}><path class="ma-fil" pathLength="1" d="${fil}"/><path class="ma-fil thin" pathLength="1" d="${fil2}"/></g>`;
-    // soft violet weather behind the clusters
-    const clouds = spec.clouds.map(([x, y, rx, ry]) => `<ellipse class="ma-cloud" ${mist} cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id}-halo)"/>`).join('');
-    // a shard: mist behind, a grainy wash of glass, an inked edge, one brass highlight, one facet line
-    const shard = (x, y, h, rot, i) => { const w = h * .42, t = w * .6, a = h / 2, hw = w / 2, k = h * .05;
-      const p = [[0, -a], [hw, -a + t], [hw * 1.06, a - t], [0, a], [-hw, a - t], [-hw * .94, -a + t]].map(([px, py]) => `${j(px, k)} ${j(py, k)}`);
-      return `<g class="ma-shard" style="--i:${i}" transform="translate(${x} ${y}) rotate(${rot})"><circle class="ma-shard-mist" ${mist} r="${f1(h * .8)}" fill="url(#${id}-halo)"/><path class="ma-glass" ${wash} fill="url(#${id}-glass)" d="M${p.join('L')}Z"/><path class="ma-edge-ink" ${ink} d="M${p.join('L')}Z"/><path class="ma-edge" ${ink} d="M${p[0]}L${p[5]}L${p[4]}"/><path class="ma-facet" ${ink} d="M${p[0]}L${j(0, 1)} ${j(a, 1)}"/><path class="ma-hatch" ${ink} d="${[.15, .4, .65].map((q) => `M${j(-hw * .7, 1)} ${j(a - t - (a * 2 - t * 2) * q, 1)}L${j(hw * .2, 1)} ${j(a - t - (a * 2 - t * 2) * q - h * .18, 1)}`).join('')}"/></g>`; };
-    // a glint: a bloom of lantern light under a small four-point star
-    const glint = (x, y, r, i) => `<g class="ma-glint" style="--i:${i}"><circle cx="${x}" cy="${y}" r="${f1(r * 1.9)}" fill="url(#${id}-spark)"/><path class="ma-star" ${glow} d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z"/></g>`;
-    const layer = (cls, shards, glints, from) => `<g class="${cls}">${shards.map((p, k) => shard(...p, from + k)).join('')}${glints.map((p, k) => glint(...p, from + shards.length + k)).join('')}</g>`;
-    // the prized artifact: a prism inside a twice-ruled ring of hand-placed dots, splitting one beam into the six wings
-    const sigil = (x, y) => { const dots = []; for (let k = 0; k < 14; k++) { const a = k * Math.PI / 7 + R() * .2, r = 58 + (R() - .5) * 3; dots.push(`<circle cx="${f1(r * Math.cos(a))}" cy="${f1(r * Math.sin(a))}" r="${f1(1.1 + R() * 1.1)}"/>`); }
-      return `<g class="ma-sigil" transform="translate(${x} ${y})"><circle ${mist} r="52" fill="url(#${id}-halo)"/><g ${ink}><circle class="ma-ring" r="44" pathLength="1"/><circle class="ma-ring second" r="${j(45.6, .4)}" cx="${j(0, 1)}" cy="${j(0, 1)}" pathLength="1"/></g><g class="ma-dots">${dots.join('')}</g><path class="ma-beam" ${ink} d="M-78 ${j(6, 1)}C${j(-50, 4)} ${j(5, 2)} ${j(-30, 4)} ${j(6, 2)} -14 6"/><path class="ma-prism" ${wash} fill="url(#${id}-glass)" d="M${j(0, 1)} ${j(-26, 1)} ${j(24, 1)} ${j(16, 1)}H${j(-24, 1)}Z"/><path class="ma-prism-ink" ${ink} d="M0-26 24 16H-24Z"/><path class="ma-prism-facet" ${ink} d="M0-26V16"/><g class="ma-fan" ${glow}>${['desktop', 'apps', 'worlds', 'minecraft', 'web', 'ai'].map((b, k) => `<path class="b-${b}" d="M16 4Q${j(44, 3)} ${j(2 + (k - 2.5) * 3, 2)} ${j(76, 5)} ${-17 + k * 7}"/>`).join('')}</g></g>`; };
-    // a star chart: a handful of stars joined by faint pencil lines, one of them bright
-    const chart = (x, y) => { const pts = []; for (let k = 0; k < 7; k++) pts.push([j(0, 34), j(0, 44)]);
-      const lines = pts.slice(1).map((p, k) => `M${pts[k][0]} ${pts[k][1]}L${p[0]} ${p[1]}`).join('') + `M${pts[6][0]} ${pts[6][1]}L${pts[2][0]} ${pts[2][1]}`;
-      return `<g class="ma-chart" transform="translate(${x} ${y})"><path class="ma-chart-line" ${ink} d="${lines}"/>${pts.map(([px, py], k) => `<circle class="ma-dot" cx="${px}" cy="${py}" r="${f1(1 + R() * 1.2)}"/>`).join('')}<circle class="ma-chart-bright" cx="${pts[3][0]}" cy="${pts[3][1]}" r="7" fill="url(#${id}-spark)"/></g>`; };
-    // circuit runes: short leads from the rail, ending in a dot or a pad
-    const traces = `<g class="ma-trace" ${ink}>${spec.traces.map(([y1, x1, y2, x2, pad]) => `<path d="M222 ${y1}H${x1}V${y2}H${x2}"/>${pad ? `<rect x="${x2 - 8}" y="${y2 - 4}" width="8" height="8"/>` : `<circle cx="${x2 - 3}" cy="${y2}" r="3"/>`}`).join('')}</g>`;
-    // ink spatter and dust
-    const dust = []; for (let k = 0; k < 16; k++) dust.push(`<circle cx="${j(120, 110)}" cy="${j(700, 660)}" r="${f1(.5 + R() * 1.3)}"/>`);
-    const grain = `<rect class="ma-grain" width="240" height="1400" filter="url(#${id}-grain)" mask="url(#${id}-band)"/>`;
-    return defs + grain + clouds + rail + filaments + traces + spec.instruments.map(([kind, x, y]) => (kind === 'sigil' ? sigil(x, y) : chart(x, y))).join('') +
-      `<g class="ma-dust">${dust.join('')}</g>` +
-      layer('ma-deep', spec.deep[0], spec.deep[1], 0) + layer('ma-mid', spec.mid[0], spec.mid[1], 6) + layer('ma-near', spec.near[0], spec.near[1], 12);
-  };
-  const left = side('ma-l', 7, {
-    clouds: [[70, 230, 60, 130], [150, 760, 56, 150], [60, 1240, 54, 120]],
-    traces: [[300, 190, 340, 162, false], [745, 200, 700, 180, false], [1120, 196, 1160, 172, true]],
-    instruments: [['sigil', 120, 520], ['chart', 110, 980]],
-    deep: [[[90, 400, 30, 10], [70, 880, 26, -8], [180, 1310, 28, 6]], [[190, 205, 5], [140, 470, 5], [45, 1010, 5]]],
-    mid: [[[170, 250, 22, 20], [40, 640, 18, -30], [130, 1100, 36, 22]], [[100, 130, 7], [75, 590, 6], [95, 1350, 6]]],
-    near: [[[60, 180, 44, -18], [160, 760, 50, 14], [50, 1260, 20, -15]], [[30, 330, 9], [150, 1220, 9], [200, 840, 8]]],
-  });
-  const right = side('ma-r', 19, {
-    clouds: [[80, 300, 58, 140], [140, 900, 60, 150], [70, 1300, 50, 110]],
-    traces: [[200, 198, 236, 176, true], [520, 194, 560, 162, false], [1060, 204, 1100, 180, false]],
-    instruments: [['chart', 112, 430], ['sigil', 118, 900]],
-    deep: [[[95, 120, 26, -6], [62, 820, 22, 10], [175, 1360, 26, -4]], [[195, 300, 5], [135, 610, 5], [50, 1090, 5]]],
-    mid: [[[165, 330, 20, -22], [45, 560, 30, 24], [140, 1020, 34, -16]], [[105, 160, 6], [60, 760, 7], [180, 1250, 6]]],
-    near: [[[70, 240, 46, 16], [150, 700, 40, -12], [60, 1180, 24, 20]], [[40, 420, 9], [190, 960, 8], [120, 1300, 9]]],
-  });
-  const panel = (cls, inner, mirror) => `<div class="margin-art ${cls}" aria-hidden="true"><svg viewBox="0 0 240 1400" width="240" height="1400" focusable="false">${mirror ? `<g transform="translate(240 0) scale(-1 1)">${inner}</g>` : inner}</svg></div>`;
-  return panel('left', left, false) + panel('right', right, true);
-};
+// Decorative light is confined to the lanterns at the edges of the stone hall.
+const castleHall = `<div class="castle-hall" aria-hidden="true">
+  <span class="castle-lantern west"></span><span class="castle-lantern east"></span>
+</div>`;
 
 const indexBody = `${bar()}
-${marginArt()}
-<main id="main" class="portfolio-home"${ANNOTATE ? '' : ' data-optical-motion'}>
+${castleHall}
+<main id="main" class="portfolio-home"${ANNOTATE ? '' : ' data-relic-motion'}>
 <section class="entrance" aria-labelledby="hero-title"><div class="wrap">
   <div class="entrance-text">
     <p class="plaque brass"${k('hero.eyebrow').a}>${k('hero.eyebrow').h}</p>
     <p class="salute"${k('hero.title').a}>${k('hero.title').h}</p>
     <h1 id="hero-title">${esc(owner.name)}</h1>
     <p class="lede"${k('hero.lede').a}>${k('hero.lede').h}</p>
-    <div class="ctas"><a class="btn primary" href="${hiddenSections.has('selected') ? '#work' : '#selected'}"${k('hero.cta_primary').a}>${k('hero.cta_primary').h}</a><a class="btn" href="${esc(owner.linkedin)}"${k('hero.cta_employer').a}>${k('hero.cta_employer').h}</a><a class="link hero-freelance" href="${esc(owner.fiverr)}"${k('hero.cta_secondary').a}>${k('hero.cta_secondary').h}</a></div>
+    <div class="ctas"><a class="btn primary" href="${hiddenSections.has('selected') ? '#work' : '#selected'}"${k('hero.cta_primary').a}>${k('hero.cta_primary').h}</a><a class="btn" href="${esc(roleHref())}"${k('hero.cta_employer').a}>${k('hero.cta_employer').h}</a><a class="link hero-freelance" href="${esc(owner.fiverr)}"${k('hero.cta_secondary').a}>${k('hero.cta_secondary').h}</a></div>
   </div>
-  <div class="entrance-visual">${heroOptics()}</div>
+  <div class="entrance-visual">${heroRelic()}</div>
   ${plan()}
 </div></section>
 ${sectionOrder.map((id) => (SECTIONS[id] ? SECTIONS[id]() : homeSection(id))).join('\n')}
@@ -794,7 +644,7 @@ shown.forEach((p, i) => {
   const hasPortfolio = portfolioOf(p).length > 0;
   const front = !isFlag && p.cover ? `<figure class="frontispiece${p.cover.includes('/icons/') ? ' icon' : ''}"><div class="wrap">${img(p.cover, { root: '../', alt: (p.shotAlts || [])[0] || plain(work(s, 'title')), lazy: false, priority: true, sizesAttr: frontSizes(p.cover) })}</div></figure>` : '';
   const body = `${bar('../')}
-${marginArt()}
+${castleHall}
 <main id="main" data-room="${p.room || 'cabinet'}" data-beam="${p.beam}" style="${hue(p.beam)}">
   <div class="wrap p-head">
     <p class="crumbs"><a href="../index.html#work">${T('nav.work').h}</a> <span>/</span> <a href="../index.html#${p.beam}">${b.h}</a></p>
@@ -836,7 +686,7 @@ ${scripts('../')}`;
 projects.filter((p) => !shown.includes(p)).forEach((p) => {
   const s = p.slug, w = (isTodo(p) || !p.cover) && !/decree|sidepanel/.test(s) ? T('project.drafting_stub') : T('project.withdrawn');
   const body = `${bar('../')}
-${marginArt()}
+${castleHall}
 <main id="main" class="withdrawn"><div class="wrap">
   <h1>${inline(work(s, 'title'))}</h1>
   <p${w.a}>${w.h}</p>
@@ -850,7 +700,7 @@ ${footer('../')}`;
 CUSTOM.forEach((pg) => {
   const list = (pg.sections || []).filter((s) => s && (ANNOTATE || !s.hidden));
   const body = `${bar()}
-${marginArt()}
+${castleHall}
 <main id="main" class="x-page">
 ${list.map((s, i) => renderSection(s, pg.slug, sectionCtx(i === 0))).join('\n')}
 </main>
@@ -864,7 +714,7 @@ ${scripts()}`;
   const t = T('colophon.title');
   const paras = Object.keys(S).filter((key) => /^colophon\.p\d+$/.test(key)).sort((a, b) => a.slice(10) - b.slice(10));
   const body = `${bar()}
-${marginArt()}
+${castleHall}
 <main id="main" class="colophon"><div class="wrap">
   <h1${t.a}>${t.h}</h1>
   <div class="prose">${paras.map((key) => `<p${k(key).a}>${k(key).h}</p>`).join('')}</div>

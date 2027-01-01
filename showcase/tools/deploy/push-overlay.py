@@ -2,7 +2,7 @@
 """Push a new image = the deployed v13 image + one layer holding /app/server.js and /app/site/.
 
 usage: push-overlay.py <deploy-dir> <new-tag>
-<deploy-dir> holds server.js and site/ (required), and optionally:
+<deploy-dir> holds server.js, site/, both npm manifests and the locked node_modules/ws/, and optionally:
   public/        files to add or replace under /app/public (e.g. a scrubbed steam.html)
   data/projects.json  the public project catalog to replace under /app/data
   whiteouts.txt  one path per line, relative to /app, to DELETE from the image (OCI whiteout
@@ -10,6 +10,7 @@ usage: push-overlay.py <deploy-dir> <new-tag>
 Needs FLY_API_TOKEN. Prints the image ref to pass to `fly deploy --image`.
 """
 import base64, gzip, hashlib, io, json, os, sys, tarfile, time, urllib.request, urllib.error
+from pathlib import Path
 
 REG = 'https://registry.fly.io'
 REPO = 'prismet-site-restless-horizon-217'
@@ -35,6 +36,18 @@ def sha(b):
 
 
 DRY_RUN = bool(os.environ.get('DRY_RUN'))  # DRY_RUN=1: build the layer, list it, write <deploy-dir>/layer.tar.gz, push nothing
+
+# Reject stale hand-assembled overlays before contacting the registry.
+stage = Path(deploy_dir)
+source = Path(__file__).resolve().parents[2] / 'server'
+for name in ('package.json', 'package-lock.json'):
+    if (stage / name).read_bytes() != (source / name).read_bytes():
+        sys.exit(f'{name} is stale. Re-run assemble-overlay.sh.')
+locked = json.loads((source / 'package-lock.json').read_bytes())['packages']['node_modules/ws']
+ws = stage / 'node_modules/ws'
+installed = json.loads((ws / 'package.json').read_bytes())
+if installed['name'] != 'ws' or installed['version'] != locked['version']:
+    sys.exit('ws does not match package-lock.json. Re-run assemble-overlay.sh.')
 
 # 1. base manifest + config, straight from the registry
 if not DRY_RUN:
@@ -66,6 +79,16 @@ with tarfile.open(fileobj=raw, mode='w', format=tarfile.PAX_FORMAT) as tar:
         path = os.path.join(deploy_dir, name)
         if name.endswith('.js') and os.path.isfile(path):
             add(path, f'app/{name}')
+    # Hide any obsolete ws files from v13 without removing unrelated packages.
+    for name in ('package.json', 'package-lock.json'):
+        add(str(stage / name), f'app/{name}')
+    add(str(ws), 'app/node_modules/ws')
+    tar.addfile(tarfile.TarInfo('app/node_modules/ws/.wh..wh..opq'))
+    add(str(ws / 'lib'), 'app/node_modules/ws/lib')
+    for name in ('LICENSE', 'package.json', 'index.js', 'wrapper.mjs', 'browser.js'):
+        add(str(ws / name), f'app/node_modules/ws/{name}')
+    for path in sorted((ws / 'lib').glob('*.js')):
+        add(str(path), f'app/node_modules/ws/lib/{path.name}')
     # Package only the reviewed public catalog, not arbitrary server state.
     catalog = os.path.join(deploy_dir, 'data', 'projects.json')
     if os.path.isfile(catalog):

@@ -1,5 +1,99 @@
 # prismet.xyz — handoff (2026-10-03)
 
+## A page for recruiters — 2027-01-01 (local branch, not pushed)
+
+`recruiters.html` is the short page for someone hiring: who Sage is (Computer Science and Engineering at The Ohio
+State University, graduating in 2029, looking for a software engineering internship or co-op), four projects with
+their case studies and public links, skills, how he works, and the LinkedIn and GitHub profiles. Sage asked for no
+GPA and no course list; the page also carries no email address and no resume link, because neither exists to publish.
+
+How it is made: a library page in `data/pages.json` (slug `recruiters`, published, not in the navigation), so every
+word, the order of its sections and the records it shows are edited at `/edit` like any other page. The four doors
+come from the `records` section, so their store and source links are the register's. The profile list is a new
+library section, `links` (`pages/lib/sections.js`): `- Label: address` lines drawn as the home page's `.doors-list`,
+with the same address rule as a button (https or a path in the site). `site.css` gained two rules for library
+sections: `**bold**` takes the primary ink, as in About, and the links list keeps the reading width.
+
+What follows the page (`pages/lib/render.js`, `ROLE_PAGE`): while it is published, the hero's "Discuss a role" opens
+it and the footer of every rendered page names it by its title; as a draft or hidden page, or without one, the
+button goes to LinkedIn as before, so unpublishing it at `/edit` cannot leave a dead link. The home page's About has
+one new paragraph, `about.p0` in `content/site.md`, flagged there as proposed; Sage's paragraphs are unchanged.
+
+Facts behind the page's claims, checked on 2027-01-01: 463 annotated test methods under `src/test` (the page says
+"more than 400"); `.github/workflows/plugin.yml` builds, tests and packages the install files; the browser edition of
+Settlers Creed ships the compiled rules as WebAssembly (`tools/deploy/pack-shorepact.mjs`); Command Helm's durable
+queue and persistent terminal sessions, and Prismet Arcade's shared Swift package, are described in their public
+repositories.
+
+Evidence (branch `site/recruiter-page`, based on main `d6fffa3`): the build and `verify.mjs`; `edit-check.mjs` with
+new checks for the `links` section and for the employer link in each page status, three of them after a red run;
+`portfolio-check.mjs` with contracts that hold whatever the words say (the page is published and indexable, each
+record it names is shown with its case study and the register's public links, both profiles are the owner's); the
+other rule checks of the build job; and `gate.sh` against a local server, which now asks for `/recruiters.html`.
+`site-check.mjs` lists the page and `edit-smoke.mjs` now finds the page it makes by title, since the site has a
+page of its own; neither was run, because Playwright is not installed on the Mac the change was made on. In their
+place, headless Chrome loaded the page, the home page, a record and the colophon at 1440 and 390 wide, and the page
+again in the light theme: no console or network errors, no horizontal overflow, no broken image. Not covered: the
+browser job itself, a real phone, and the private word list (no list on that Mac; the Action has it). Nothing was
+pushed or deployed.
+
+## Wordgame daily board on the web — 2026-12-09
+
+`/arcade/wordle?mode=daily` took its word from the built-in list by date seed, so the web
+board never matched the apps' daily word. It now plays the word from this site's own feed:
+`pages/arcade/daily-word.js` asks `GET /api/wordle?date=<the player's local date>` once and
+`pages/arcade/extended.js` builds the board from the answer.
+
+Rules: the date, save slot and streak of this one board use the player's local calendar day
+(every other daily board stays on UTC). The engine state carries `daily: true` only for a
+word that came from the feed; a stored daily board without that mark is discarded, so a
+board saved by the earlier version is never shown as the day's word. The board is stored as
+soon as it opens, so a reload does not ask the feed again; a restart keeps the same word.
+When the feed fails there is no board: the page shows a Retry control, or, for a day the
+feed no longer serves (400), a pointer to today's board. Free play and shared seeds still
+use the built-in list. Guesses are still limited to the native collection of 475 words plus
+the day's word, as in the apps.
+
+Evidence before release (branch `claude/web-wordgame-daily-feed`, based on main `b6ba932`):
+`puzzle-games-check.mjs` covers the feed reader (date match, five letters, 400, 502, 429,
+no connection, bad JSON, time limit, release of an unread reply) and the daily mark, each
+after a red run. `site-check.mjs` has 24 new browser checks at 1440 and 390 with the feed
+stubbed by a test word that the built-in lists lack; 12 failed before the change, 6 failed
+again with single behaviours removed, and all 219 checks pass after it. The rule checks of
+the build job that cover the Arcade, the 29 server tests
+and `gate.sh` against a local server passed. A headless run against a local server with the
+real feed stored a board whose word has the same fingerprint as the live feed, with one
+feed request and no console error; no answer was printed. Not covered: a real phone or
+tablet, and browsers other than Chromium. Sage authorized the release on 2026-12-09. A
+normal revert restores the built-in daily word.
+
+## Daily puzzle second source — 2026-12-09
+
+`/api/wordle` had one source. If the date-addressed fetch failed (blocked address, outage,
+changed format), every app got 502 and the daily broker's published copy went unused. The
+service now reads that copy as a second source when the first fetch fails: a public storage
+object (`DAILY_WORD_FALLBACK_URL` in `server/wordle-daily.js`) that the daily broker fills
+each night from at least two independent publishers.
+
+Rules: the copy is used only when it holds a five-letter answer for exactly the requested
+date (it holds the New York date only, so other active dates still return 502 during an
+outage); the JSON body stays `{answer,date,sourceName:"Daily"}`; a second-source reply adds
+the header `x-daily-origin: fallback` and one server log line; that answer is cached for at
+most one minute so the first source is retried; both fetches share the one request deadline
+(3.6 s and 2.4 s by default). `WORDLE_FALLBACK_URL=off` disables it. No secret, dependency
+or migration is involved.
+
+Evidence before release (branch `claude/wordle-feed-fallback-20261209`, based on main
+`25dab4c`): the 17 existing server tests passed unchanged and 12 new tests passed after a
+red run (10 failed on the missing feature); the product-route check passed; `gate.sh` passed
+against a local server with `GATE_WORDLE=require`. A live run with the first source stubbed
+to fail served the New York date from the real published copy in under one second, with the
+same fingerprint as the live feed, and refused a date the copy does not hold; no answer was
+printed. The checks do not establish how the deployed server behaves when the first source
+really fails: watch for the `x-daily-origin: fallback` header and the server log line.
+Sage authorized the release on 2026-12-09. A normal revert restores the single source.
+Released as main `b6ba932` (#33); the deploy run's live gate passed on 2026-12-09.
+
 ## Exact daily puzzle — 2026-11-02 local candidate
 
 The daily endpoint candidate reads the public date-addressed Wordle JSON response
@@ -346,7 +440,7 @@ it, in this file included.
 | Live | https://prismet.xyz, Fly app `prismet-site-restless-horizon-217`, release **v22** (2026-10-03 18:17 UTC), image tag `site-11-0ca1c66`, built from `main` at `0ca1c66` by the GitHub Action: the first automatic deploy |
 | Source of truth | this repository, `showcase/`, on `main` (merged from `claude/funny-wozniak-4j636o` through [PR #2](https://github.com/sagedeutschle/Bayzyl/pull/2) on 2026-10-03) |
 | Deploys | the GitHub Action `site` (`.github/workflows/site.yml`): every push under `showcase/` builds, verifies and gates the site; from `main` it deploys to Fly. The `FLY_API_TOKEN` secret is set (Sage, 2026-10-03); every commit to `main` under `showcase/` now goes live by itself |
-| Editing | https://prismet.xyz/edit: enter the PIN, edit, Publish; the server commits to `main` with its stored token and the Action deploys. Guide: `showcase/EDITING.md`. Locked out until the `EDIT_GITHUB_TOKEN` and `EDIT_PIN` secrets exist |
+| Editing | https://prismet.xyz/edit: enter the PIN, edit, Publish; the server commits to `main` with its stored token and the Action deploys. Guide: `showcase/EDITING.md`. Both secrets set (2026-10-03, synced to Fly; `/api/edit/status` reports `configured: true`) |
 | Preview with Edit mode | https://claude.ai/artifact/C51vasTVQgxsp6JLJjccCv (private; the round-3 build). Its database (`edits`, `layout/main`) is empty as of 2026-10-03; the `/edit` page supersedes it for words |
 | Decisions only Sage can make | `showcase/prismet-site/ASK-SAGE.md` (wording claims, captures, authorship, `PROJECTS_URL`, the Mac copy, Volhaven) |
 | In flight elsewhere | Codex (at Sage's request) holds a local, unpushed candidate limited to `content/work` reconciliation, selected asset metadata, the `/privacy` and `/support` pages and route coverage. The server already maps those two routes (v22); the pages themselves are not in the repo yet |
@@ -574,7 +668,8 @@ after the commit protects the site.
 
 ## 9. Waiting on Sage
 
-1. **The two editor secrets** (section 6): `EDIT_GITHUB_TOKEN` and `EDIT_PIN` as repository secrets, then one deploy.
+1. **The editor token never expires** (made without an expiry on 2026-10-03). Regenerate it with a one-year expiry when
+   convenient and update the `EDIT_GITHUB_TOKEN` secret, then run the workflow once.
 2. **The Mac copy** of `~/Desktop/GtrktscrB/business/showcase` was never pushed: a different `projects.json` and
    `build.mjs`, seven project copy files, seven Mac-only projects, 29 assets, `ART-CANON.md`, more Long Now captures.
    Codex is reconciling `content/work` from it; the rest is still Sage's call.

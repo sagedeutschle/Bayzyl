@@ -54,11 +54,15 @@ try {
   await page.goto(`${base}/edit`, { waitUntil: 'networkidle' });
   check('the page loads under the live CSP without errors', errors.length === 0, errors.join('; '));
   await page.waitForSelector('#pin-form:visible', { timeout: 10000 });
+  check('the locked editor shows the Prismet gateway without private controls', await page.isHidden('.top') &&
+    await page.isVisible('#editor-access') && await page.isVisible('.gateway img'));
   await page.fill('#pin', '000000'); await page.click('#pin-form button');
   check('a wrong PIN is refused with the tries left', await until(() => /Wrong PIN\. 4 tries left/.test(document.querySelector('#pin-status').textContent)), await page.textContent('#pin-status'));
   await page.fill('#pin', '123456'); await page.click('#pin-form button');
   await page.waitForSelector('#tree .row', { timeout: 15000 });
   check('the right PIN unlocks and lists the site', (await page.$$('#tree .row')).length > 20 && await page.isHidden('#connect'));
+  check('the workspace keeps its private marker after unlocking', await page.isVisible('.top .privacy') &&
+    (await page.textContent('.top .privacy')).trim() === 'Not public');
   check('the preview is the site, rendered in the page under the live CSP', await until(() => document.getElementById('frame').contentDocument?.querySelector('[data-edit="hero.lede"]') && document.getElementById('frame').contentDocument.fonts !== undefined));
   check('the inspector lists the selection\'s words', (await page.$$('#inspector .field')).length > 5);
 
@@ -139,7 +143,9 @@ try {
   { const pg = JSON.parse(gh.written.get('showcase/prismet-site/data/pages.json') || '{}'), pj = JSON.parse(gh.written.get('showcase/prismet-site/data/projects.json') || '{}');
     // the quote joins whatever home sections the site already has (build-big since 2026-10-19), so find it rather than assume it is first
     const quote = (pg.home || []).find((s) => s.type === 'quote');
-    check('pages.json arrives with the page and the home section, and the home order names it', pg.pages?.[0]?.title === 'About' && pg.pages[0].status === 'published' && pg.pages[0].sections[0].props.title === 'About this workshop' && Boolean(quote) && pj.layout.sections.includes(quote.id), JSON.stringify(pg).slice(0, 200)); }
+    // the new page joins whatever pages the site already has (the page for recruiters since 2027-01-01), so find it too
+    const made = (pg.pages || []).find((p) => p.title === 'About');
+    check('pages.json arrives with the page and the home section, and the home order names it', made?.status === 'published' && made.sections[0].props.title === 'About this workshop' && Boolean(quote) && pj.layout.sections.includes(quote.id), JSON.stringify(pg.pages?.at(-1) ?? pg).slice(0, 200)); }
   { const up = [...gh.written.keys()].find((k) => k.startsWith('showcase/assets/uploads/')), bytes = up && gh.written.get(up);
     check('the image arrives as a WebP in the same commit, and the record names it', Boolean(bytes) && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP' && gh.written.get('showcase/prismet-site/data/projects.json').includes(up.replace('showcase/', '')), up || 'no upload'); }
   check('the commit message names the files', /site\.md \(1\); projects\.json; theme\.json/.test(commits[0]?.body.message || ''), commits[0]?.body.message);

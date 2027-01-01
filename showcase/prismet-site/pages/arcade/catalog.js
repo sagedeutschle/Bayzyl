@@ -34,4 +34,4 @@ export function matchesCatalog(entry, query) {
   const haystack=normalized([entry.id,entry.title,entry.category,entry.description,...(entry.aliases||[])].join(' '));
   return normalized(query).split(/\s+/).every(word=>haystack.includes(word));
 }
-export const collectionCount = (query, count) => normalized(query) ? `${count} of ${catalog.length} in the collection` : `${catalog.length} in the collection`;
+export const collectionCount = (query, count, total=catalog.length) => normalized(query) ? `${count} of ${total} in the collection` : `${total} in the collection`;

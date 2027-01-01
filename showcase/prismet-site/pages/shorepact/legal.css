@@ -1,22 +1,32 @@
+/* Shared by Prismet's support and privacy documents. */
+@font-face { font-family: Marcellus; font-display: swap; src: url("/assets/fonts/Marcellus.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 100 800; font-display: swap; src: url("/assets/fonts/MartianMono.woff2") format("woff2"); }
 :root {
-  --bg: #0a0a0c;
-  --panel: #101014;
-  --line: rgba(243, 239, 231, 0.12);
-  --ink: #f3efe7;
-  --ink2: #bbb6ad;
-  --accent: #a99bff;
-  --accent2: #71e1d0;
+  color-scheme: dark;
+  --display: Marcellus, Georgia, serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --hall: url("/art/castle-hall.webp");
+  --bg: #19191c;
+  --panel: #232327;
+  --line: #565461;
+  --ink: #f2f0f5;
+  --ink2: #cac9d0;
+  --accent: #cec6ee;
+  --accent2: #c9c1ff;
   --focus: #ffffff;
+  --gutter: clamp(1rem, 5vw, 3rem);
 }
+@media (max-width: 600px) { :root { --hall: url("/art/castle-hall-mobile.webp"); } }
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f7f4ee;
+    color-scheme: light;
+    --bg: #f6f6f8;
     --panel: #ffffff;
-    --line: rgba(20, 18, 28, 0.14);
-    --ink: #17141f;
-    --ink2: #4a4556;
-    --accent: #5a45d6;
-    --accent2: #0a7a6c;
+    --line: #c8c4d3;
+    --ink: #232329;
+    --ink2: #494952;
+    --accent: #574a76;
+    --accent2: #4d3987;
     --focus: #17141f;
   }
 }
@@ -24,30 +34,69 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: #18171f;
+  isolation: isolate;
   color: var(--ink);
+  overflow-wrap: anywhere;
   font: 1rem/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#14131b24, #14131b88), var(--hall) center / cover;
 }
 a { color: var(--accent2); text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--panel); padding: .5rem .75rem; z-index: 10; }
-.wrap { max-width: 720px; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem) 1rem 4rem; }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-.top a { min-height: 44px; display: inline-flex; align-items: center; }
-.wordmark { font-weight: 700; letter-spacing: .04em; text-decoration: none; color: var(--ink); }
-.top nav { display: flex; gap: 1.25rem; }
-h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.wrap {
+  max-width: 48rem;
+  margin: clamp(0rem, 6vw - 2rem, 4rem) auto;
+  padding: 0 var(--gutter) 3rem;
+  background: var(--bg);
+  box-shadow: 0 16px 44px #09071366;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+  margin: 0 calc(-1 * var(--gutter)) clamp(1.5rem, 4vw, 2.5rem);
+  padding: 1.25rem var(--gutter);
+  background: linear-gradient(90deg, #14131bf5, #14131baa 55%, #14131bd9), var(--hall) center 43% / cover #191821;
+  border-bottom: 2px solid #a59ace;
+}
+.top a { min-height: 44px; display: inline-flex; align-items: center; color: #f2f0f5; }
+.top a:focus-visible { outline-color: white; }
+.wordmark { gap: .6rem; font: 1.15rem var(--display); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.wordmark::before { content: ""; width: 46px; height: 46px; background: url("/prismet-mark.svg") center / contain no-repeat; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.top nav [aria-current] { color: #e0d9ff; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+h1 { font: clamp(1.9rem, 6vw, 2.8rem)/1.15 var(--display); margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
 .meta { color: var(--ink2); margin: 0 0 2rem; }
-h2 { font-size: 1.2rem; margin: 2.25rem 0 .5rem; color: var(--accent); }
+h2 { font: 1.45rem/1.3 var(--display); margin: 2.25rem 0 .5rem; color: var(--accent); }
+code { font: .9em var(--mono); }
 p, li { color: var(--ink); }
 ul { padding-left: 1.2rem; }
 li { margin: .35rem 0; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.25rem; margin: 1rem 0; }
-details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .25rem 1.1rem; margin: .65rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 1.1rem 1.25rem; margin: 1rem 0; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: .25rem 1.1rem; margin: .65rem 0; }
 summary { cursor: pointer; padding: .75rem 0; font-weight: 600; min-height: 44px; }
 details p { margin: 0 0 1rem; color: var(--ink2); }
 footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink2); font-size: .9rem; }
 
 .product-icon { display: block; border-radius: 12px; margin-bottom: 1rem; }
+@media (forced-colors: active) {
+  body::before { display: none; }
+  .top { background: Canvas; }
+}
+@media print {
+  :root { color-scheme: light; --bg: white; --panel: white; --ink: black; --ink2: black; --accent: black; --accent2: black; }
+  body { background: white; }
+  body::before, .top, .skip { display: none; }
+  .wrap { margin: 0; padding: 0; max-width: none; box-shadow: none; }
+}

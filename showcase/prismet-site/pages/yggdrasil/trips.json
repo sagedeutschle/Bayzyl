@@ -1,0 +1,1012 @@
+{
+  "build": "Visits v5",
+  "placementBuild": "R14",
+  "routes": [
+    {
+      "name": "Firelink Shrine",
+      "map": "m39_33_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1058,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1059,
+          "map": "m39_33_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1060,
+          "map": "m39_33_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1061,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 41,
+        "bossParts": 1,
+        "npcParts": 3,
+        "treasures": 3,
+        "missingPatrolLinks": 4
+      }
+    },
+    {
+      "name": "High Wall of Lothric",
+      "map": "m39_21_00_00",
+      "landing": 3,
+      "gate": 4,
+      "home": 5,
+      "samples": [
+        {
+          "seq": 1050,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1051,
+          "map": "m39_21_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 1052,
+          "map": "m39_21_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": true
+        },
+        {
+          "seq": 1053,
+          "map": "m39_21_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1054,
+          "map": "m39_21_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1055,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 100,
+        "bossParts": 1,
+        "npcParts": 2,
+        "treasures": 16,
+        "missingPatrolLinks": 46
+      }
+    },
+    {
+      "name": "Undead Settlement",
+      "map": "m39_22_00_00",
+      "landing": 2,
+      "gate": 3,
+      "home": 4,
+      "samples": [
+        {
+          "seq": 1003,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1004,
+          "map": "m39_22_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1005,
+          "map": "m39_22_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1006,
+          "map": "m39_22_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1007,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 103,
+        "bossParts": 1,
+        "npcParts": 2,
+        "treasures": 15,
+        "missingPatrolLinks": 18
+      }
+    },
+    {
+      "name": "Road of Sacrifices",
+      "map": "m39_23_00_00",
+      "landing": 2,
+      "gate": 3,
+      "home": 5,
+      "samples": [
+        {
+          "seq": 28,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 29,
+          "map": "m39_23_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": true
+        },
+        {
+          "seq": 30,
+          "map": "m39_23_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 31,
+          "map": "m39_23_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 32,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 33,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 111,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 12
+      }
+    },
+    {
+      "name": "Cathedral of the Deep",
+      "map": "m39_24_00_00",
+      "landing": 2,
+      "gate": 3,
+      "home": 5,
+      "samples": [
+        {
+          "seq": 42,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 43,
+          "map": "m39_24_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 44,
+          "map": "m39_24_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 45,
+          "map": "m39_24_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 46,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 47,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 150,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 41
+      }
+    },
+    {
+      "name": "Catacombs of Carthus",
+      "map": "m39_25_00_00",
+      "landing": 3,
+      "gate": 4,
+      "home": 5,
+      "samples": [
+        {
+          "seq": 54,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 55,
+          "map": "m39_25_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 56,
+          "map": "m39_25_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 57,
+          "map": "m39_25_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 58,
+          "map": "m39_25_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 59,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Irithyll",
+      "map": "m39_26_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 64,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 65,
+          "map": "m39_26_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 66,
+          "map": "m39_26_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 67,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 63,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 11
+      }
+    },
+    {
+      "name": "Irithyll Dungeon",
+      "map": "m39_27_00_00",
+      "landing": 3,
+      "gate": 4,
+      "home": 5,
+      "samples": [
+        {
+          "seq": 70,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 71,
+          "map": "m39_27_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 72,
+          "map": "m39_27_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 73,
+          "map": "m39_27_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": true
+        },
+        {
+          "seq": 74,
+          "map": "m39_27_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 75,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 26,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 18
+      }
+    },
+    {
+      "name": "Lothric Castle",
+      "map": "m39_28_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 10,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 11,
+          "map": "m39_28_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 12,
+          "map": "m39_28_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 13,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 32,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 9
+      }
+    },
+    {
+      "name": "Grand Archives",
+      "map": "m39_29_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 4,
+      "samples": [
+        {
+          "seq": 4,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 5,
+          "map": "m39_29_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 6,
+          "map": "m39_29_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 7,
+          "map": null,
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 8,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 20,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 7
+      }
+    },
+    {
+      "name": "Archdragon Peak",
+      "map": "m39_32_00_00",
+      "landing": 2,
+      "gate": 7,
+      "home": 8,
+      "samples": [
+        {
+          "seq": 79,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 80,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": false,
+          "falling": false
+        },
+        {
+          "seq": 81,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 82,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 83,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 84,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 85,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 86,
+          "map": "m39_32_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 87,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Kiln of the First Flame",
+      "map": "m39_34_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 90,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 91,
+          "map": "m39_34_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 92,
+          "map": "m39_34_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 93,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Painted World of Ariandel",
+      "map": "m39_35_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1010,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1011,
+          "map": "m39_35_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1012,
+          "map": "m39_35_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1013,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Grand Roof",
+      "map": "m39_36_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 4,
+      "samples": [
+        {
+          "seq": 16,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 17,
+          "map": "m39_36_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 18,
+          "map": "m39_36_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 19,
+          "map": "m39_36_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 20,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Kiln of Flame",
+      "map": "m39_37_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1016,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1017,
+          "map": "m39_37_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1018,
+          "map": "m39_37_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1019,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "The Dreg Heap",
+      "map": "m39_38_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1022,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1023,
+          "map": "m39_38_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1024,
+          "map": "m39_38_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1025,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "The Ringed City",
+      "map": "m39_39_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1028,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1029,
+          "map": "m39_39_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1030,
+          "map": "m39_39_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1031,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Filianore’s Rest",
+      "map": "m39_40_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1034,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1035,
+          "map": "m39_40_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1036,
+          "map": "m39_40_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1037,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Dragon Ruins",
+      "map": "m39_41_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 22,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 23,
+          "map": "m39_41_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 24,
+          "map": "m39_41_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 25,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    },
+    {
+      "name": "Round Plaza",
+      "map": "m39_42_00_00",
+      "landing": 1,
+      "gate": 2,
+      "home": 3,
+      "samples": [
+        {
+          "seq": 1044,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1045,
+          "map": "m39_42_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1046,
+          "map": "m39_42_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        },
+        {
+          "seq": 1047,
+          "map": "m11_10_00_00",
+          "hp": 2100,
+          "standing": true,
+          "falling": false
+        }
+      ],
+      "placements": {
+        "enemies": 0,
+        "bossParts": 0,
+        "npcParts": 0,
+        "treasures": 0,
+        "missingPatrolLinks": 0
+      }
+    }
+  ]
+}

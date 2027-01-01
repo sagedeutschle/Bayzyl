@@ -1,8 +1,5 @@
-/* prismet.xyz — the workshop and the register it keeps.
-   One hall plan (six wings around a rotunda, the prism in its floor) is the navigation. Night is slate and chalk,
-   sampled from Sage's night builds; day is cloud and ink, from the build above the clouds. Brass for labels, one
-   lantern, and the six wing hues as inlays. Original amethyst glass and violet filament artwork frame the homepage,
-   with input-driven depth confined to decorative layers. */
+/* Prismet's castle library uses the six original project wings as its catalogue.
+   Stone backs the reading surfaces; carved wood supports the books and project exhibits. */
 
 /* ── fonts (self-hosted, SIL OFL; subset to Latin plus arrows and math symbols) ─────────── */
 @font-face { font-family: 'Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/Marcellus.woff2) format('woff2'); }
@@ -12,20 +9,20 @@
 /* ── tokens ───────────────────────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
-  --ground: #0F161D;        /* the night sky over the dark spire */
-  --surface: #17212B;
-  --raised: #1E2934;
-  --ink: #E6E1D4;           /* chalk */
-  --ink-2: #B5BCC0;
-  --ink-3: #8C959B;
-  --line: #3C5770;          /* survey line, decorative only */
-  --hair: rgba(230, 225, 212, .12);
-  --rule: rgba(230, 225, 212, .22);
-  --brass: #C9A260;
-  --brass-ink: #D9B978;
-  --on-brass: #17130A;
-  --lantern: #F2C27A;
-  --live: #9C8BD6;          /* amethyst, from the spire crown: only for things running on prismet.xyz */
+  --ground: #19191C;        /* graphite */
+  --surface: #232327;
+  --raised: #2C2D32;
+  --ink: #F2F0F5;           /* porcelain */
+  --ink-2: #CAC9D0;
+  --ink-3: #C4C3CF;
+  --line: #5A5A65;          /* survey line, decorative only */
+  --hair: rgba(242, 240, 245, .12);
+  --rule: rgba(242, 240, 245, .22);
+  --brass: #A59ACE;         /* accent token retained for saved editor themes */
+  --brass-ink: #CBC4E5;
+  --on-brass: #201E29;
+  --lantern: #CEC6EE;
+  --live: #B7ADE0;          /* amethyst, from the spire crown: only for things running on prismet.xyz */
   --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 18px 40px rgba(0, 0, 0, .35);
   /* the six wings (muted inlays) and their text-safe companions */
   --desktop: #A8323E;   --desktop-ink: #F0848F;
@@ -57,20 +54,20 @@
 /* day tokens: applied by system preference unless the toggle says dark, or by the toggle saying light */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --ground: #E4E8EA; --surface: #F3F5F6; --raised: #FFFFFF;
-    --ink: #141B22; --ink-2: #45515B; --ink-3: #5C6872;
-    --line: #2D5878; --hair: rgba(20, 27, 34, .13); --rule: rgba(20, 27, 34, .28);
-    --brass: #73551F; --brass-ink: #6A4D1A; --on-brass: #FBF8F1; --lantern: #B9842E; --live: #5A4890;
-    --shadow: 0 1px 0 rgba(20, 27, 34, .06), 0 16px 36px rgba(20, 27, 34, .14);
+    --ground: #ECECEF; --surface: #F6F6F8; --raised: #FFFFFF;
+    --ink: #232329; --ink-2: #494952; --ink-3: #50505B;
+    --line: #777780; --hair: rgba(35, 35, 41, .13); --rule: rgba(35, 35, 41, .28);
+    --brass: #645884; --brass-ink: #574A76; --on-brass: #FCFBFF; --lantern: #80769B; --live: #625481;
+    --shadow: 0 1px 0 rgba(35, 35, 41, .06), 0 16px 36px rgba(35, 35, 41, .14);
     --desktop-ink: #A32030; --apps-ink: #9D5112; --worlds-ink: #7E6510; --minecraft-ink: #2F6B4C; --web-ink: #2B5C8A; --ai-ink: #5E4486;
   }
 }
 :root[data-theme="light"] {
-  --ground: #E4E8EA; --surface: #F3F5F6; --raised: #FFFFFF;
-  --ink: #141B22; --ink-2: #45515B; --ink-3: #5C6872;
-  --line: #2D5878; --hair: rgba(20, 27, 34, .13); --rule: rgba(20, 27, 34, .28);
-  --brass: #73551F; --brass-ink: #6A4D1A; --on-brass: #FBF8F1; --lantern: #B9842E; --live: #5A4890;
-  --shadow: 0 1px 0 rgba(20, 27, 34, .06), 0 16px 36px rgba(20, 27, 34, .14);
+  --ground: #ECECEF; --surface: #F6F6F8; --raised: #FFFFFF;
+  --ink: #232329; --ink-2: #494952; --ink-3: #50505B;
+  --line: #777780; --hair: rgba(35, 35, 41, .13); --rule: rgba(35, 35, 41, .28);
+  --brass: #645884; --brass-ink: #574A76; --on-brass: #FCFBFF; --lantern: #80769B; --live: #625481;
+  --shadow: 0 1px 0 rgba(35, 35, 41, .06), 0 16px 36px rgba(35, 35, 41, .14);
   --desktop-ink: #A32030; --apps-ink: #9D5112; --worlds-ink: #7E6510; --minecraft-ink: #2F6B4C; --web-ink: #2B5C8A; --ai-ink: #5E4486;
 }
 
@@ -109,7 +106,7 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
 .caps { font-family: var(--mono); font-stretch: 87.5%; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: .72rem; }
 .plaque, .facts dt, .directory dt, .ledger-head, .door-text .typeline, .crumbs, .sig-head h2, .p-body h2, .plates h2, .threads h2, .ledger-group h3, .skills-title, .hire h4, .next small, .rack-group h3, .plate figcaption::before { font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: .06em; font-weight: 400; font-variation-settings: 'opsz' 20; text-transform: none; font-style: normal; }
 
-/* plaques: a label-holder with a brass hairline. The status of a record, the name of a wing. */
+/* plaques: a label-holder with a fine accent rule. The status of a record, the name of a wing. */
 .plaque { display: inline-flex; align-items: center; gap: .55em; font-size: .72rem; line-height: 1; color: var(--ink-2); padding: .65em .85em; border: 1px solid var(--rule); border-radius: var(--radius); }
 .plaque.brass { color: var(--brass-ink); border-color: color-mix(in srgb, var(--brass) 55%, transparent); }
 .plaque.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--h); }
@@ -161,7 +158,6 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
 .salute { font-family: var(--display); font-weight: 400; font-size: var(--t-md); color: var(--brass-ink); margin-top: 18px; letter-spacing: .02em; }
 .entrance h1 { margin-top: 8px; font-size: clamp(2rem, 4.2vw, 3.65rem); line-height: 1.08; }
 .entrance .lede { margin-top: 18px; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
-.entrance .plan { width: 100%; max-width: 440px; justify-self: center; }
 .lede { margin-top: 22px; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); max-width: 34rem; font-variation-settings: 'opsz' 20; }
 .directory { display: flex; flex-wrap: wrap; gap: 20px 28px; margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
 .directory div { display: flex; gap: 10px; align-items: baseline; }
@@ -172,165 +168,58 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
 .directory a:hover { border-color: var(--brass); }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
-/* ── enchanted optics: reserved illustration space, separate from words and project evidence ── */
+/* ── prism relic ──────────────────────────────────────────────────────────────────────────── */
 .portfolio-home > .entrance, .portfolio-home > .home-section { position: relative; isolation: isolate; }
-.entrance-visual { min-width: 0; width: 100%; max-width: 500px; justify-self: center; }
-.hero-optics, .optical-rail { position: relative; pointer-events: none; user-select: none; overflow: clip; }
-.hero-optics { width: 100%; padding: 18px; }
-.optic-depth { transform: translate(var(--decor-x, 0px), calc(var(--decor-y, 0px) + var(--decor-scroll, 0px))); transition: transform 350ms var(--ease); }
-.hero-crystal { width: 100%; height: auto; }
-/* The prism occupies the crescent's empty left-centre; its fan points into the surrounding glass. */
-.hero-prism { display: block; position: absolute; width: 72%; max-width: 360px; height: auto; left: 0; top: 50%; transform: translateY(-50%); overflow: visible; }
-.hero-prism-core { transform-origin: 170px 126px; transform: rotate(var(--hero-prism-turn, 0deg)); transition: transform 220ms var(--ease); }
-.hero-prism-fan { transform-origin: 208px 132px; transform: rotate(var(--hero-beam-turn, 0deg)) scaleY(var(--hero-fan-spread, 1)); transition: transform 260ms var(--ease); }
-.hero-prism-glass { fill: color-mix(in srgb, var(--ai-ink) 12%, transparent); stroke: var(--brass); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hero-prism-facet { fill: var(--ai-ink); opacity: .2; }
-.hero-entry-beam { fill: none; stroke: var(--ink); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
-.hero-entry-beam.interior { opacity: .55; stroke-width: 1; }
-.hero-refraction-edge { fill: none; stroke: var(--brass); stroke-width: 1; vector-effect: non-scaling-stroke; }
-
-/* One companion illustration shares the tools heading row; cards start after this row. */
-#lenses .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: 20px; }
-.optical-rail { width: 240px; padding: 14px; justify-self: end; }
-.optical-rail img { width: 100%; height: auto; transform: translateY(var(--decor-scroll, 0px)); transition: transform 400ms var(--ease); }
+.entrance-visual { min-width: 0; width: 100%; max-width: 32rem; justify-self: center; }
+.hero-relic { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .hero-relic { transform: translate(var(--relic-x, 0px), var(--relic-y, 0px)); transition: transform 180ms ease-out; }
+}
 .wing-more { display: inline-block; white-space: nowrap; }
-/* The illustration owns the hero's visual column. The same six wing links become a clear navigation strip. */
-.entrance .plan-strip { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; padding-top: 16px; border-top: 1px solid var(--hair); }
-.entrance .plan-strip > svg, .entrance .plan-strip > .lantern { display: none; }
-.entrance .plan-strip figcaption { position: static; margin: 0; }
-.entrance .plan-strip .wing-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 24px; margin-top: 8px; }
 @media (max-width: 900px) {
   .entrance-visual { max-width: 380px; }
-  .hero-optics { padding: 10px; }
 }
 @media (max-width: 600px) {
   .entrance-visual { max-width: 320px; }
-  .entrance .plan-strip .wing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
-  #lenses .sec-head { grid-template-columns: 1fr; gap: 8px; }
-  .optical-rail { width: 180px; justify-self: center; padding: 8px; }
-}
-@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
-  .optic-depth, .optical-rail img, .hero-prism-core, .hero-prism-fan { transform: none; transition: none; }
 }
 
-/* ── margin instruments: the wizard's margin notes beside the column, only where a wide window leaves room.
-   Fixed to the viewport in the band between its edge and the 1240px column; hidden under 1400px (phones, tablets
-   and small laptops have no spare margin), scaled by that band's width, hugging the column's edge like a ruled margin.
-   The drawing has a hand's texture: inked lines wobble, washes are grainy, mist and bloom are soft. Lines draw once;
-   shards and glints appear after them; the three depth layers drift with the scroll where the browser supports
-   scroll-driven animation. Pointer-transparent, aria-hidden, nothing to read. ── */
-.margin-art { position: fixed; top: var(--bar); bottom: 0; z-index: 1; width: calc((100vw - var(--maxw)) / 2); display: none; align-items: center; pointer-events: none; user-select: none; }
-.margin-art.left { left: 0; justify-content: flex-end; padding-right: 22px; }
-.margin-art.right { right: 0; justify-content: flex-start; padding-left: 22px; }
-@media (min-width: 1400px) and (min-height: 520px) { .margin-art { display: flex; } }
-.margin-art svg { height: min(100%, 1400px); width: auto; max-width: 100%; overflow: visible; color-interpolation-filters: sRGB; }
-.ma-grain { fill: var(--ink); opacity: .045; }
-.ma-cloud, .ma-shard-mist { opacity: .55; }
-/* day: the violet mist is a lighter wash on paper */
-:root[data-theme="light"] .ma-cloud, :root[data-theme="light"] .ma-shard-mist { opacity: .3; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ma-cloud, :root:not([data-theme="dark"]) .ma-shard-mist { opacity: .3; } }
-.ma-rail, .ma-ticks, .ma-term, .ma-ring { fill: none; stroke: var(--brass); stroke-width: 1.1; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .6; }
-.ma-rail.second, .ma-ring.second { opacity: .22; stroke-width: .8; }
-.ma-term { fill: var(--brass); opacity: .7; }
-.ma-mist-line { fill: none; stroke: var(--ai-ink); stroke-width: 11; stroke-linecap: round; opacity: .09; }
-.ma-fil { fill: none; stroke: var(--ai-ink); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .5; }
-.ma-fil.thin { stroke-width: .8; opacity: .3; }
-.ma-trace path { fill: none; stroke: var(--line); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .9; }
-.ma-trace circle, .ma-trace rect { fill: var(--line); stroke: none; }
-.ma-glass, .ma-prism { stroke: none; }                                   /* the gradient and the wash filter draw the glass */
-.ma-edge-ink, .ma-prism-ink { fill: none; stroke: var(--ai-ink); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .7; }
-.ma-prism-ink { stroke: var(--brass); stroke-width: 1.4; opacity: .9; }
-.ma-edge { fill: none; stroke: var(--brass-ink); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .7; }
-.ma-facet, .ma-prism-facet { fill: none; stroke: var(--ink); stroke-width: .7; vector-effect: non-scaling-stroke; opacity: .22; }
-.ma-hatch { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .28; }
-.ma-star { fill: var(--lantern); opacity: .9; }
-.ma-dots circle, .ma-dot { fill: var(--brass); opacity: .7; }
-.ma-chart-line { fill: none; stroke: var(--ink-3); stroke-width: .7; vector-effect: non-scaling-stroke; opacity: .45; }
-.ma-chart-bright { opacity: .9; }
-.ma-dust circle { fill: var(--ai-ink); opacity: .4; }
-.ma-beam { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .8; }
-.ma-fan path { fill: none; stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .6; }
-.ma-fan .b-desktop { stroke: var(--desktop-ink); } .ma-fan .b-apps { stroke: var(--apps-ink); } .ma-fan .b-worlds { stroke: var(--worlds-ink); }
-.ma-fan .b-minecraft { stroke: var(--minecraft-ink); } .ma-fan .b-web { stroke: var(--web-ink); } .ma-fan .b-ai { stroke: var(--ai-ink); }
-/* draws once per load: the rail, then the filaments and the rings; shards, glints and instruments appear after the lines */
-.margin-art [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 1s); }
-.margin-art .ma-fil { --d: .2; } .margin-art .ma-fil.thin { --d: .45; } .margin-art .ma-ring { --d: .6; }
-.ma-shard, .ma-glint, .ma-sigil, .ma-chart, .ma-trace, .ma-dust, .ma-cloud, .ma-mist-line { animation: ma-appear .9s var(--ease) both; animation-delay: calc(.6s + var(--i, 4) * .07s); }
-@keyframes ma-appear { from { opacity: 0; } }
-/* depth: the near layer drifts most as the page scrolls; without scroll-driven animation the shards stay put */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ma-deep, .ma-mid, .ma-near { animation: ma-drift linear both; animation-timeline: scroll(root block); }
-    .ma-deep { --drift: -26px; } .ma-mid { --drift: -54px; } .ma-near { --drift: -92px; }
-  }
+/* The hall is painted once behind the document. Only the small pools of lamplight animate. */
+body:has(> .castle-hall) { isolation: isolate; }
+.castle-hall {
+  position: fixed; inset: var(--bar) 0 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: #101017 url("art/castle-hall.webp") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
-@keyframes ma-drift { to { transform: translateY(var(--drift, 0px)); } }
-
-/* the hall plan: surveyed linework. Weights are screen pixels (non-scaling): court 1.5, rotunda 1.25, rooms, walls and
-   piers 1, the inner court and inner ring 1 at half strength, inlays 2. Axis-aligned lines snap to the pixel grid. */
-.plan { margin: 0; position: relative; --survey: var(--line); --beacon: var(--lantern); --glow: color-mix(in srgb, var(--lantern) 26%, transparent); --glow-blend: screen; --prism-fill: color-mix(in srgb, var(--brass) 14%, transparent); }
-:root[data-theme="light"] .plan, :root.day .plan { --survey: #5E7B93; --beacon: var(--brass); --glow: color-mix(in srgb, #F8D0A0 34%, transparent); --glow-blend: multiply; --glow-stop: 58%; --prism-fill: color-mix(in srgb, var(--brass) 8%, transparent); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .plan { --survey: #5E7B93; --beacon: var(--brass); --glow: color-mix(in srgb, #F8D0A0 34%, transparent); --glow-blend: multiply; --glow-stop: 58%; --prism-fill: color-mix(in srgb, var(--brass) 8%, transparent); } }
-.plan svg { width: 100%; height: auto; overflow: visible; font-family: var(--serif); }
-.plan .court, .plan .rotunda, .plan .room, .plan .wall, .plan .pier { fill: none; stroke: var(--survey); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.plan .court { stroke-width: 1.5; }
-.plan .rotunda { stroke-width: 1.25; }
-.plan .court.inner, .plan .rotunda.inner { stroke-width: 1; stroke-opacity: .5; }
-.plan .court, .plan .room, .plan .pier { shape-rendering: crispEdges; }
-.plan .pier { fill: color-mix(in srgb, var(--survey) 40%, transparent); }
-.plan .prism { fill: var(--prism-fill); stroke: var(--brass); stroke-width: 1.5; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.plan .beam-in { stroke: var(--ink); stroke-width: 1.5; opacity: .85; vector-effect: non-scaling-stroke; }
-/* Only light and glass move. The surveyed wings and every link remain stationary. */
-.plan .optics { pointer-events: none; transform-origin: 360px 270px; transform: translate(var(--prism-x, 0px), var(--prism-y, 0px)) rotate(var(--prism-turn, 0deg)); transition: transform 220ms var(--ease); }
-.plan .refraction { transform-origin: 388px 270px; transform: rotate(var(--fan-turn, 0deg)) scaleY(var(--fan-spread, 1)); transition: transform 280ms var(--ease); }
-.plan .prism-halo { opacity: var(--prism-light, .45); transition: opacity 220ms var(--ease); }
-.plan .prism-facet { fill: var(--ai-ink); opacity: .18; }
-.plan .prism { fill: color-mix(in srgb, var(--ai-ink) 10%, transparent); }
-.plan .refraction-edge { stroke: var(--brass); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-@media (prefers-reduced-motion: reduce) {
-  .plan .optics, .plan .refraction { transform: none; }
-  .plan .prism-halo { opacity: .45; }
+.castle-lantern {
+  --light-color: #8be3ff;
+  position: absolute; top: 48.8%; left: 16.7%;
+  width: clamp(40px, 6vw, 100px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, var(--light-color), transparent);
+  opacity: .13; mix-blend-mode: screen;
 }
-
-.plan .beacon { stroke: var(--beacon); stroke-width: 1; opacity: .7; vector-effect: non-scaling-stroke; }
-.plan .inlay { stroke-width: 2; vector-effect: non-scaling-stroke; }
-.plan .room-fill { fill: var(--surface); opacity: 0; transition: opacity .25s; }
-.plan .room-name { font-family: var(--display); font-size: 18px; fill: var(--ink); font-weight: 400; letter-spacing: .01em; }
-.plan .room-lead { font-size: 16px; fill: var(--ink-2); font-weight: 400; }
-.plan .wing { cursor: pointer; outline: none; }
-.plan .wing:hover .room-fill, .plan .wing:focus-visible .room-fill { opacity: 1; }
-.plan .wing:hover .room, .plan .wing:focus-visible .room { stroke: var(--ink); stroke-width: 1.5; }
-.plan .wing:focus-visible .room { stroke: var(--brass); stroke-width: 3; }
-.plan .wing:hover .room-name { fill: var(--brass-ink); }
-/* One lantern. At rest it pools in the rotunda; on a wing it widens to light the room. */
-.lantern { position: absolute; left: var(--lx, 50%); top: var(--ly, 50%); width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; opacity: var(--lo, .55);
-  background: radial-gradient(closest-side, var(--glow), transparent var(--glow-stop, 72%)); mix-blend-mode: var(--glow-blend); transition: left .45s var(--ease), top .45s var(--ease), width .45s var(--ease), opacity .45s; }
-.plan:has(.wing:hover, .wing:focus-visible) .lantern { width: 42%; }
-.plan figcaption { margin-top: 10px; font-size: var(--t-sm); color: var(--ink-3); font-style: italic; }
-/* The caption hangs below the drawing, so the figure is the drawing and the lantern's 50% is the rotunda. */
-@media (min-width: 901px) { .plan { margin-bottom: 40px; } .plan figcaption { position: absolute; top: 100%; left: 0; right: 0; } }
-.wing-list { display: none; list-style: none; padding: 0; margin: 12px 0 0; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-style: normal; }
-.wing-list a { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--hair); }
-.wing-list i { width: 14px; height: 3px; background: var(--h); border-radius: var(--radius); flex: none; }
-.wing-list small { margin-left: auto; color: var(--ink-3); font-size: .82rem; font-style: italic; text-align: right; }
-/* drawing: the plan assembles once per session. The finished state is the default; .draw animates from undrawn. */
-.plan.draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 1s); }
-.plan.draw .g-court [pathLength] { --d: 0; }
-.plan.draw .g-rotunda [pathLength] { --d: .35; }
-.plan.draw .wing [pathLength] { --d: calc(.6 + var(--i, 0) * .09); }
-.plan.draw .prism, .plan.draw .pier { animation: draw .9s var(--ease) .35s forwards, fill-in .5s var(--ease) 1.1s both; }   /* the inlay fills once its edge is drawn */
-.plan.draw text { opacity: 0; animation: appear .4s .9s forwards; }
-.plan.draw .wing text { animation-delay: calc(1.3s + var(--i, 0) * .09s); }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes appear { to { opacity: 1; } }
-@keyframes fill-in { from { fill-opacity: 0; } }
+.castle-lantern.east { left: 83.2%; --light-color: #d3a7ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .castle-lantern { animation: castle-light 5.6s ease-in-out infinite alternate; }
+  .castle-lantern.east { animation-delay: -2.8s; animation-duration: 6.7s; }
+}
+@keyframes castle-light { from { opacity: .09; } to { opacity: .35; } }
+:root[data-castle-motion="paused"] .castle-lantern { animation-play-state: paused; }
+.castle-motion { width: 44px; padding: 0; flex: none; justify-content: center; }
+.castle-motion[hidden] { display: none; }
+.castle-motion span { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+:root[data-castle-motion="paused"] .castle-motion span {
+  width: 0; height: 0; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0;
+}
+@media (prefers-reduced-motion: reduce) { .castle-motion { display: none; } }
+@media (max-aspect-ratio: 4/5) {
+  .castle-hall { background-image: url("art/castle-hall-mobile.webp"); }
+  .castle-lantern { top: 38.6%; left: 17.6%; }
+  .castle-lantern.east { left: 82.4%; }
+}
 
 @media (max-width: 900px) {
   .entrance .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .entrance .plan { max-width: none; }
-  .plan svg { display: none; }
-  .wing-list { display: grid; }
-  .lantern { display: none; }
 }
 @media (max-width: 600px) {
   .entrance .wrap { padding-block: 28px; }
@@ -355,7 +244,7 @@ section { scroll-margin-top: calc(var(--bar) + 12px); }
 
 /* ── sections ─────────────────────────────────────────────────────────────────────────────── */
 section { padding-block: clamp(40px, 6vw, 80px); }
-#work { background: var(--surface); border-block: 1px solid var(--hair); }
+#work { background-color: var(--surface); border-block: 1px solid var(--hair); }
 .count { font-family: var(--mono); font-stretch: 87.5%; text-transform: uppercase; font-variant-numeric: tabular-nums; font-weight: 600; font-size: .72rem; letter-spacing: .1em; color: var(--ink-3); }
 
 /* principal works: four doors, one family. Each module sits on its room's material inside a 16:10 frame, inset by one
@@ -371,7 +260,7 @@ section { padding-block: clamp(40px, 6vw, 80px); }
 .door-media:hover { border-color: var(--rule); }
 .door-media .mod { position: absolute; inset: 0; margin: 0; padding: 5%; padding: 5cqw; }
 .door-text > * { align-self: start; }
-.door-text .typeline { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: .95rem; color: var(--hi); }
+.door-text .typeline { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: .95rem; color: var(--ink-2); }
 .door-text .typeline i { width: 18px; height: 3px; background: var(--h); border-radius: var(--radius); }
 .door-text h3 { margin-top: 6px; font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem); }
 .door-text h3 a { text-decoration: none; }
@@ -391,7 +280,7 @@ section { padding-block: clamp(40px, 6vw, 80px); }
 .project-chapter:last-child { padding-bottom: 0; border-bottom: 0; }
 .chapter-heading { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 24px; align-items: start; margin-bottom: 22px; }
 .chapter-number { font: 400 2.2rem/1 var(--display); color: var(--brass-ink); padding-top: 4px; }
-.chapter-name .typeline { color: var(--hi); font-size: var(--t-sm); margin-bottom: 8px; }
+.chapter-name .typeline { color: var(--ink-2); font-size: var(--t-sm); margin-bottom: 8px; }
 .chapter-name h3 { font-size: clamp(2rem, 3.2vw, 3.2rem); line-height: 1.05; }
 .chapter-name h3 a { text-decoration: none; }
 .chapter-name h3 a:hover { color: var(--brass-ink); }
@@ -456,18 +345,18 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 }
 
 /* door modules */
-.bench-door { background: #2A2C2E; display: flex; flex-direction: column; gap: 2.5cqw; }
+.bench-door { background: var(--surface); display: flex; flex-direction: column; gap: 2.5cqw; }
 .bench-door img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: center 58%; }
-.bench-door figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: #FFAA00; font-family: var(--mono); font-stretch: 87.5%; font-size: .78rem; line-height: 1.25; }
-.bench-door figcaption span { color: #E6E1D4; font-family: var(--serif); font-style: italic; font-size: .92rem; font-stretch: normal; }
-.tile-mosaic { background: #0B0C14; display: grid; grid-template-columns: repeat(3, 24.75cqw); grid-auto-rows: 24.75cqw; gap: 3cqw; justify-content: center; align-content: center; }
+.bench-door figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--brass-ink); font-family: var(--mono); font-stretch: 87.5%; font-size: .78rem; line-height: 1.25; }
+.bench-door figcaption span { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: .92rem; font-stretch: normal; }
+.tile-mosaic { background: var(--surface); display: grid; grid-template-columns: repeat(3, 24.75cqw); grid-auto-rows: 24.75cqw; gap: 3cqw; justify-content: center; align-content: center; }
 .tile-mosaic img { width: 100%; height: 100%; border-radius: 18%; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
-.face-quad { background: #1C0006; display: flex; flex-direction: column; justify-content: center; gap: 3cqw; }
+.face-quad { background: var(--surface); display: flex; flex-direction: column; justify-content: center; gap: 3cqw; }
 .face-row { display: grid; gap: 3cqw; }      /* columns are set per row, in proportion to each face */
 .face-row img { width: 100%; height: auto; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
 .plate-door { display: flex; align-items: center; justify-content: center; }
 .plate-door img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-[data-room="notebook"] .plate-door { background: #17212B; }   /* a detail of the A/B panel, cut at the panel's own top-left corner */
+[data-room="notebook"] .plate-door { background: var(--surface); }   /* a detail of the A/B panel, cut at the panel's own top-left corner */
 
 /* facts: the ledger table */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0; }
@@ -494,11 +383,11 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .row-link { font-family: var(--display); font-weight: 400; font-size: 1rem; text-decoration: none; }
 .row-link::after { content: ""; position: absolute; inset: 0; }                         /* the whole row opens the record */
 .row-link:hover { color: var(--brass-ink); }
-.row-wing { font-size: var(--t-sm); color: var(--hi); }
+.row-wing { font-size: var(--t-sm); color: var(--ink-2); }
 .row-status { font-size: var(--t-sm); color: var(--ink-2); }
 .row-stack { font-size: .72rem; color: var(--ink-3); letter-spacing: .02em; line-height: 1.4; }
 .row-access { display: flex; flex-wrap: wrap; gap: 4px 12px; position: relative; z-index: 1; font-size: var(--t-sm); }
-.row-access a { text-decoration: none; border-bottom: 1px solid var(--rule); min-height: 32px; display: inline-flex; align-items: center; position: relative; }
+.row-access a { text-decoration: none; border-bottom: 1px solid var(--rule); display: inline-block; padding-block: 7px 5px; line-height: 1.3; position: relative; }   /* inline-block keeps the ↗ beside a label that wraps */
 .row-access a::before { content: ""; position: absolute; inset: -7px min(-4px, calc((100% - 46px) / 2)); }   /* ≥44×44 hit area; the underline stays where it was */
 .row-access a:hover { border-color: var(--brass); color: var(--brass-ink); }
 .row[hidden] { display: none; }
@@ -506,20 +395,20 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .drafting { padding: 18px 0 0; color: var(--ink-3); font-style: italic; font-size: var(--t-sm); }
 .drafting span { font-style: normal; color: var(--ink-2); }
 @media (min-width: 901px) {
-  #work .ledger-head, #work .row { grid-template-columns: 10px 72px minmax(0, 2.6fr) minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, .9fr); }
+  #work .ledger-head, #work .row { grid-template-columns: 10px 72px minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.5fr); }   /* access is wide enough for a link's own name */
   #work .row { padding-block: 8px; }
   #work .row-thumb { width: 72px; height: 48px; }
   #work .row-record em { display: block; white-space: nowrap; }
 }
 @media (max-width: 900px) {
   .ledger-head { display: none; }
-  .row { grid-template-columns: 10px 72px minmax(0, 1fr) auto; grid-template-areas: "tick thumb record record" "tick thumb status access"; gap: 4px 14px; align-items: start; padding: 12px 0; }
+  .row { grid-template-columns: 10px 72px minmax(0, 1fr); grid-template-areas: "tick thumb record" "tick thumb status" "tick thumb access"; gap: 4px 14px; align-items: start; padding: 12px 0; }
   .row-tick { grid-area: tick; height: 100%; }
   .row-thumb { grid-area: thumb; width: 72px; height: 48px; }
   .row-record { grid-area: record; }
   .row-wing, .row-stack { display: none; }
-  .row-status { grid-area: status; align-self: center; }
-  .row-access { grid-area: access; justify-self: end; align-self: center; }
+  .row-status { grid-area: status; }
+  .row-access { grid-area: access; justify-self: start; }   /* links get their own line, so a long name never squeezes the status */
 }
 /* under 700px the wing chips take their short names (projects.json beams[].short); on phones they pair up under a
    full-width "All" instead of one ragged chip per line. display:none swaps the label, so a chip's name is what it shows. */
@@ -678,15 +567,14 @@ footer a:hover { color: var(--ink); }
 .sig-head p { color: var(--ink-2); font-size: var(--t-sm); font-style: italic; }
 
 /* ── rooms: the material of each page ─────────────────────────────────────────────────────── */
-[data-room="bench"] .sig { background: #2A2C2E; color: #E6E1D4; --brass: #C9A260; --live: #9C8BD6; --ink: #E6E1D4; --ground: #2A2C2E; --surface: #343639; --ink-2: #C8C3B6; --ink-3: #9A958A; --rule: rgba(230, 225, 212, .22); --hair: rgba(230, 225, 212, .1); --brass-ink: #E0BC6E; }
 [data-room="bench"] .sig { padding-block: 28px 32px; }
-[data-room] .sig { color-scheme: dark; }   /* every band stays dark in day mode, so native controls and scrollbars do too */
+[data-room] .sig { background: var(--surface); color: var(--ink); }
 .stepper { display: grid; gap: 14px; }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; max-width: 820px; }
 .js .step { grid-area: 1 / 1; }
 .js .step:not([aria-current]) { display: none; }
 .step img { width: 100%; height: auto; border: 1px solid var(--hair); }
-.step-cmd { margin-top: 12px; font-family: var(--mono); font-stretch: 87.5%; font-size: .9rem; color: #FFAA00; overflow-wrap: anywhere; }
+.step-cmd { margin-top: 12px; font-family: var(--mono); font-stretch: 87.5%; font-size: .9rem; color: var(--brass-ink); overflow-wrap: anywhere; }
 .step-cmd code { font-size: inherit; }
 .step-title { margin-top: 6px; color: var(--ink-2); font-style: italic; }
 .step-n { font-style: normal; color: var(--ink-3); font-size: .72rem; margin-right: 8px; }
@@ -712,11 +600,11 @@ footer a:hover { color: var(--ink); }
 .elevation figcaption { display: grid; gap: 6px; justify-items: start; }
 @media (min-width: 1000px) { .elevation figcaption { margin-top: 14px; } }
 .elevation .elev-title { font-family: var(--mono); font-stretch: 87.5%; text-transform: uppercase; font-size: .72rem; font-weight: 600; letter-spacing: .06em; font-weight: 500; font-variation-settings: 'opsz' 20; font-size: .95rem; color: var(--ink-3); }
-.elevation .cmd { font-size: .76rem; line-height: 1.45; color: #FFAA00; overflow-wrap: anywhere; }
+.elevation .cmd { font-size: .76rem; line-height: 1.45; color: var(--brass-ink); overflow-wrap: anywhere; }
 .elevation .cmd b { font-weight: 400; color: var(--ink); white-space: nowrap; }   /* the numbers the drawing is dimensioned from */
 .elevation small { margin-top: 2px; font-style: italic; font-size: var(--t-sm); line-height: 1.4; color: var(--ink-2); }
 
-[data-room="arcade"] .sig { background: #0B0C14; color: #F2F4FC; --brass: #C9A260; --live: #9C8BD6; --ink: #F2F4FC; --ground: #0B0C14; --surface: #161828; --ink-2: #C3C5D4; --ink-3: #8E91A3; --rule: rgba(242, 244, 252, .2); --hair: rgba(242, 244, 252, .1); --brass-ink: #E2B65C; padding-block: 28px 36px; }
+[data-room="arcade"] .sig { padding-block: 28px 36px; }
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 14px; }
 @media (min-width: 760px) { .tiles { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 14px; } }   /* 21 tiles, three full rows */
 .tiles li { text-align: center; font-size: .9rem; }
@@ -726,8 +614,8 @@ footer a:hover { color: var(--ink); }
 .tiles a { text-decoration: none; display: block; }
 .tiles a:hover span { color: var(--brass-ink); }
 
-[data-room="bridge"] .sig { background: #1C0006; color: #E9DADA; --brass: #C9A260; --live: #9C8BD6; --ink: #E9DADA; --ground: #1C0006; --surface: #2A0A12; --ink-2: #D2BCBC; --ink-3: #A58C8C; --rule: rgba(233, 218, 218, .25); --hair: rgba(233, 218, 218, .1); --brass-ink: #FF4D6A; padding-block: 28px 36px; }
-[data-room="bridge"] .sig-head h2 { font-family: var(--mono); font-stretch: 87.5%; font-style: normal; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #FF4D6A; }
+[data-room="bridge"] .sig { padding-block: 28px 36px; }
+[data-room="bridge"] .sig-head h2 { font-family: var(--mono); font-stretch: 87.5%; font-style: normal; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-ink); }
 [data-room="bridge"] .sig-head h2::after { content: " // KDE PLASMA 6"; color: var(--ink-3); }
 .rack-group { margin-top: 18px; }
 .rack-group h3 { font-size: .95rem; color: var(--ink-3); margin-bottom: 10px; }
@@ -737,7 +625,7 @@ footer a:hover { color: var(--ink); }
 .rack-row img { width: 100%; height: auto; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
 @media (max-width: 700px) { .rack-row.n2 { grid-template-columns: 1fr; } }
 
-[data-room="museum"] .sig { background: #1B1710; color: #EADFC8; --brass: #C9A260; --live: #9C8BD6; --ink: #EADFC8; --ground: #1B1710; --surface: #26211A; --ink-2: #CFC3A8; --ink-3: #9F9480; --rule: rgba(234, 223, 200, .25); --hair: rgba(234, 223, 200, .1); --brass-ink: #F8C060; padding-block: 28px 36px; }
+[data-room="museum"] .sig { padding-block: 28px 36px; }
 .eras { display: grid; gap: 14px; }
 .era-stage { display: grid; aspect-ratio: 16 / 9; border: 1px solid var(--hair); overflow: hidden; max-width: 760px; }
 .era-stage img { width: 100%; height: 100%; object-fit: cover; transition: clip-path .5s var(--ease), opacity .5s; }
@@ -748,7 +636,7 @@ footer a:hover { color: var(--ink); }
 .era-dial label { position: relative; }
 .era-dial input { position: absolute; opacity: 0; inset: 0; }
 .era-dial span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); font-style: italic; cursor: pointer; }
-.era-dial input:checked + span { background: #EADFC8; color: #1B1710; border-color: #EADFC8; }
+.era-dial input:checked + span { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .era-dial input:focus-visible + span { outline: 2px solid var(--brass-ink); outline-offset: 3px; }
 @media (min-width: 1000px) {   /* the placards stand beside the stage, like labels beside an exhibit */
   .js .eras { grid-template-columns: minmax(0, 760px) auto; justify-content: start; align-items: end; column-gap: 28px; }
@@ -762,7 +650,7 @@ footer a:hover { color: var(--ink); }
 .js .eras:has(input[value="dyson"]:checked) .era-dyson, .js .eras:has(input[value="dyson"]:checked) .era-industrial { clip-path: inset(0); }
 @supports not selector(:has(a)) { .era-dial { display: none; } .era-stage { display: grid; grid-template-columns: repeat(3, 1fr); aspect-ratio: auto; } .era-stage img, .js .era-stage img { grid-area: auto; } }
 
-[data-room="notebook"] .sig { padding-block: 24px 32px; background: #17212B; color: #E6E1D4; --ground: #0F161D; --surface: #17212B; --raised: #1E2934; --ink: #E6E1D4; --ink-2: #B5BCC0; --ink-3: #8C959B; --line: #4E7090; --rule: rgba(230, 225, 212, .22); --hair: rgba(230, 225, 212, .12); --brass: #C9A260; --brass-ink: #D9B978; --live: #9C8BD6; border-block: 1px solid color-mix(in srgb, #2D5878 80%, transparent); }
+[data-room="notebook"] .sig { padding-block: 24px 32px; border-block: 1px solid var(--rule); }
 .notebook-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .notebook-plate { margin: 0; }
 .notebook-plate img { width: 100%; height: auto; border: 1px solid var(--hair); }
@@ -790,8 +678,6 @@ footer a:hover { color: var(--ink); }
 @keyframes settle { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
-  .plan.draw [pathLength] { stroke-dashoffset: 0; }
-  .plan.draw text { opacity: 1; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 
@@ -804,7 +690,7 @@ footer a:hover { color: var(--ink); }
 
 /* ── Sage's type preference: Marcellus for words, Martian Mono for technical data.
    Native regular weight throughout; hierarchy comes from size, space and colour. ── */
-.plan figcaption, .plan .room-lead, .wing-list small, .drafting, .seek-hint, .tiles .tile-note, .plate figcaption, .threads small,
+.wing-list small, .drafting, .seek-hint, .tiles .tile-note, .plate figcaption, .threads small,
 .plate-grid figcaption, .sig-head p, .elevation small, .notebook-plate figcaption, .row-record em, .skills small, .case .plan-note em,
 .lens h3, .era-caption, .step-title, .bench-door figcaption span, em { font-style: normal; }
 .brand span { font-family: var(--serif); font-size: .875rem; letter-spacing: .02em; color: var(--ink-3); }
@@ -820,6 +706,7 @@ footer a:hover { color: var(--ink); }
 .x-sec .prose { color: var(--ink-2); font-size: var(--t-md); line-height: 1.6; max-width: 40rem; }
 .x-sec .prose p + p, .x-sec .prose ul { margin-top: 14px; }
 .x-sec .prose ul { padding-left: 1.2em; }
+.x-sec .prose strong { color: var(--ink); }
 .x-split .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
 .x-split.flip .x-media { order: 2; }
 .x-media { margin: 0; }
@@ -834,6 +721,7 @@ footer a:hover { color: var(--ink); }
 .x-gallery .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .x-gallery figure { margin: 0; }
 .x-gallery figcaption { font: var(--t-xs)/1.3 var(--mono); color: var(--ink-3); margin-top: 6px; }
+.x-links .doors-list { max-width: 40rem; margin-bottom: 0; }
 .x-divider { padding: 0; }
 .x-divider hr { border: 0; border-top: 1px solid var(--rule); }
 .x-spacer { padding: 0; }
@@ -848,7 +736,8 @@ footer a:hover { color: var(--ink); }
   .product-bar .brand { flex: 1; }
   .product-bar .brand strong { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .product-nav { order: 3; flex: 1 0 100%; justify-content: space-between; overflow-x: auto; }
-  .nav.product-nav a:not(.btn) { padding: 10px 8px; font-size: .88rem; }
+  .nav.product-nav a:not(.btn) { padding: 10px clamp(2px, .85vw, 8px); font-size: clamp(.75rem, 3.35vw, .88rem); }
+  .nav.product-nav { gap:0; }
 }
 
 .minecraft-gallery .gallery-slide { flex-basis: 92%; }
@@ -884,3 +773,338 @@ footer a:hover { color: var(--ink); }
 .chapter-icon { width: 100%; height: auto; border-radius: 18%; }
 #work .row-thumb.app-icon { width: auto; max-width: 100%; aspect-ratio: 1; border: 0; border-radius: 18%; }
 .work-app-icon { display: block; border-radius: 18%; margin-bottom: .65rem; }
+
+/* Mortar stays visible at the edges; a wash in the color of the chosen theme quiets the stone behind type. */
+:root {
+  --castle-stone: url("/art/castle-masonry.webp");
+  --castle-timber: url("/art/castle-shelf.webp");
+  --stone-wash: color-mix(in srgb, var(--ground) 70%, transparent);
+  --stone-edge: color-mix(in srgb, var(--ground) 42%, transparent);
+  --stone-size: 320px 192px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --stone-wash: color-mix(in srgb, var(--ground) 87%, transparent); --stone-edge: color-mix(in srgb, var(--ground) 78%, transparent); }
+}
+:root[data-theme="light"] { --stone-wash: color-mix(in srgb, var(--ground) 87%, transparent); --stone-edge: color-mix(in srgb, var(--ground) 78%, transparent); }
+
+.castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) {
+  width: min(1180px, calc(100% - clamp(24px, 15vw, 300px)));
+  margin-inline: auto;
+  background-color: var(--ground);
+  background-image: linear-gradient(90deg, var(--stone-edge), var(--stone-wash) min(4vw, 48px), var(--stone-wash) calc(100% - min(4vw, 48px)), var(--stone-edge)), var(--castle-stone);
+  background-size: auto, var(--stone-size);
+  background-position: 0 0, center top;
+  border-inline: 0;
+  box-shadow: inset 4px 0 0 #0b0a1024, inset -4px 0 0 #0b0a1030, 0 8px 20px #08070d66;
+}
+.castle-hall ~ main:not(.portfolio-home), .portfolio-home > .entrance + section {
+  position: relative;
+}
+.castle-hall ~ main:not(.portfolio-home)::before, .portfolio-home > .entrance + section::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 14px; pointer-events: none;
+  background: #413641 var(--castle-timber) left center / 165px 14px repeat-x;
+  box-shadow: 0 3px 5px #0a091560;
+}
+.castle-hall ~ footer, body:has(> .castle-hall) .bar {
+  background-color: var(--ground);
+  background-image: linear-gradient(var(--stone-wash), var(--stone-wash)), var(--castle-stone);
+  background-size: auto, var(--stone-size);
+  box-shadow: 0 3px 0 #100f1880, 0 7px 12px #100e1650;
+}
+.castle-hall ~ footer { position: relative; }
+.portfolio-home .entrance {
+  --ink: #f5f3fa; --ink-2: #d6d6e0; --ink-3: #b9b8c8;
+  --surface: #28272f; --ground: #15141c; --rule: #54515f; --hair: #38363f;
+  --brass: #b5abd0; --brass-ink: #d0c7e7; --on-brass: #18151c;
+  color: var(--ink); border-bottom: 0;
+}
+.entrance .wrap {
+  width: min(76%, 1160px); padding: clamp(54px, 7vh, 94px) clamp(16px, 3.7vw, 62px) 32px;
+  column-gap: clamp(16px, 2vw, 40px); row-gap: 36px;
+}
+.entrance .plaque {
+  padding: 0; border: 0; color: #d6cfed; gap: .75em;
+  font: 500 .73rem/1.5 var(--mono); letter-spacing: .065em; text-transform: uppercase;
+}
+.entrance .salute { color: var(--ink-2); margin-top: 23px; font-size: 1.05rem; }
+.entrance h1 { font-size: clamp(2.6rem, 4.7vw, 4.85rem); line-height: 1; }
+.entrance .lede { font-size: clamp(1.05rem, 1.22vw, 1.19rem); line-height: 1.55; }
+.entrance .ctas { gap: 8px 12px; }
+@media (min-width: 901px) {
+  .entrance-text { isolation: isolate; position: relative; }
+  .entrance-text::before {
+    content: ""; position: absolute; inset: -24px -20px -24px -32px; z-index: -1; pointer-events: none;
+    background: #101017a8;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 89%, transparent), linear-gradient(transparent, #000 12%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .entrance .wrap { width: 85%; }
+}
+@media (max-width: 900px) {
+  .entrance .wrap { width: min(80%, 640px); padding: 30px 16px 22px; gap: 16px; }
+  .entrance-visual { grid-row: 1; }
+  .entrance .entrance-text {
+    padding: 17px clamp(14px, 3vw, 25px) 21px;
+    background: linear-gradient(105deg, #15141bcd, #15141bb3 75%, #15141b86), var(--castle-stone) center / var(--stone-size) repeat #222128;
+    box-shadow: inset 0 2px #97909d4d, inset 0 -4px #0c0b116b, 0 4px 7px #08061188;
+  }
+  .entrance .salute { margin-top: 15px; }
+}
+@media (max-width: 600px) {
+  .castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) { width: calc(100% - 16px); }
+  .entrance .wrap { width: 100%; padding: 10px 17px 18px; gap: 14px; }
+  .entrance .entrance-text { padding: 17px 18px 20px; }
+  .entrance .lede { margin-top: 13px; }
+  .entrance .ctas { margin-top: 16px; }
+}
+/* The small controls are fittings in the hall rather than bright slabs over the artwork. */
+body:has(> .castle-hall) .bar :is(.theme, .castle-motion) {
+  border: 0; background: transparent; color: var(--ink);
+}
+body:has(> .castle-hall) .bar :is(.theme, .castle-motion):hover { color: var(--brass-ink); text-shadow: 0 0 4px currentColor; }
+.entrance .btn {
+  color: #f5f2f7; border: 1px solid #665563;
+  background: linear-gradient(#18111a78, #18111a88), var(--castle-timber) center / auto 100% repeat-x #352b30;
+  box-shadow: inset 0 1px #c2abb150, inset 0 -2px #120f17a0, 0 2px 3px #08070cb0;
+}
+.entrance .btn.primary { border-color: #ac98a8; }
+.entrance .btn:not(.primary) { background: transparent; box-shadow: none; border: 0; text-decoration: underline; text-underline-offset: .28em; }
+.entrance .btn.primary:hover { color: white; background: linear-gradient(#20162242, #20162270), var(--castle-timber) center / auto 100% repeat-x #4a3c45; }
+.entrance .btn:not(.primary):hover { background: transparent; color: #eee4ff; text-decoration-thickness: 2px; }
+
+/* The image frame and its supporting wood ledge travel with each exhibit as visitors browse the gallery. */
+.castle-hall ~ main .gallery-image {
+  border: 0; border-bottom: 10px solid transparent;
+  background: linear-gradient(#13121aa8, #13121aa8) padding-box, var(--castle-stone) center / var(--stone-size) padding-box, var(--castle-timber) left bottom / 140px 10px repeat-x border-box;
+  box-shadow: inset 0 1px 4px #090810b0, 0 3px 4px #0a081652;
+}
+.castle-hall ~ main .gallery-image .gallery-expand { border: 0; color: #fff; background: #1b1824d9; }
+.portfolio-home .sec-head, .portfolio-home .hire { border-top: 0; padding-top: 12px; }
+.portfolio-home .sec-head::after, .portfolio-home .hire::after { content: none; }
+.portfolio-home .project-chapter { border-bottom-color: var(--hair); }
+.portfolio-home .plaque.status { border: 0; padding-inline: 0; }
+.portfolio-home .plaque.status::before, .portfolio-home .hire-list i { display: none; }
+.portfolio-home .row-thumb.blank { background: transparent; border: 0; }
+.portfolio-home .chip i { width: 5px; height: 13px; align-self: flex-start; margin-top: -10px; background: linear-gradient(to right, var(--h), color-mix(in srgb, var(--h), white 28%) 45%, var(--h)); clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); }
+.portfolio-home .row-tick { width: 2px; background: color-mix(in srgb, var(--h) 65%, transparent); }
+
+@media print {
+  .castle-hall, .castle-motion { display: none; }
+  .castle-hall ~ main:not(.portfolio-home), .portfolio-home > :not(.entrance) { width: 100%; border: 0; }
+}
+
+/* ── The archive bookshelf in the entrance. The book art is sliced to keep its tooled ends intact. ── */
+.entrance .plan-strip { grid-column: 1 / -1; width: 100%; min-width: 0; max-width: none; margin: 0; }
+.plan-strip figcaption {
+  margin: 0 0 .4rem; color: #e8e2ec; text-align: center;
+  font: 400 .9375rem/1.45 var(--display); text-shadow: 0 1px 3px #07060b;
+}
+.plan-strip .wing-list {
+  --columns: 3;
+  display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0; margin: 0; list-style: none; padding: 0;
+  background: linear-gradient(#120f14b3, #1b141995), url("art/castle-masonry.webp") center / 240px 144px repeat;
+  border-inline: 5px ridge #49372c;
+  box-shadow: inset 0 7px 8px #0b080c9c, 0 4px 8px #09070c85;
+}
+.plan-strip li {
+  position: relative; display: flex; align-items: end; justify-content: center;
+  min-width: 0; padding: .8rem .16rem 1.25rem;
+}
+.plan-strip li::after {
+  content: none; pointer-events: none; position: absolute; left: -5px; bottom: 0;
+  width: calc(100% * var(--columns) + 10px); height: 1.25rem;
+  background: #392c25 url("art/castle-shelf.webp") left center / auto 100% repeat-x;
+  image-rendering: pixelated; box-shadow: 0 3px 4px #090609bd;
+}
+.plan-strip li:nth-child(3n + 1)::after { content: ""; }
+.plan-strip .wing-list a {
+  --spine-tone: none;
+  position: relative; isolation: isolate; display: grid; align-content: center; justify-items: center;
+  gap: 1px; min-width: 0; min-height: 4.2rem; width: 100%;
+  margin: 0; padding: .98rem clamp(25px, 2.7vw, 42px) .5rem clamp(20px, 2.25vw, 35px);
+  background: none; border: 0; text-align: center; text-decoration: none;
+  color: #fbf5f3; text-shadow: 0 1px 1px #181019, 1px 1px #24151c;
+}
+.plan-strip .wing-list a::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: solid transparent; border-width: 16px 43px 9px 31px;
+  border-image: url("art/folio-spine.webp") 16 63 9 43 fill / 16px 43px 9px 31px / 0 stretch;
+  filter: var(--spine-tone); image-rendering: pixelated;
+}
+.plan-strip .wing-list a[data-beam="desktop"] { --spine-tone: hue-rotate(318deg) saturate(.89); width: 97%; }
+.plan-strip .wing-list a[data-beam="apps"] { --spine-tone: saturate(.96); }
+.plan-strip .wing-list a[data-beam="worlds"] { --spine-tone: hue-rotate(23deg) saturate(.72); width: 98%; }
+.plan-strip .wing-list a[data-beam="minecraft"] { --spine-tone: hue-rotate(75deg) saturate(.67); width: 94%; }
+.plan-strip .wing-list a[data-beam="web"] { --spine-tone: hue-rotate(156deg) saturate(.67); width: 97%; }
+.plan-strip .wing-list a[data-beam="ai"] { --spine-tone: hue-rotate(248deg) saturate(.75); }
+.plan-strip .folio-title { font: 400 clamp(.98rem, 1.3vw, 1.2rem)/1.15 var(--display); text-wrap: balance; }
+.plan-strip .wing-list small { margin: 0; color: #ebe3e4; font: 400 .8125rem/1.18 var(--display); text-align: center; }
+.plan-strip .wing-list a:is(:hover, :focus-visible) .folio-title { text-decoration: underline; text-underline-offset: 3px; }
+.plan-strip .wing-list a:focus-visible { outline: 2px solid #ece1ff; outline-offset: 2px; z-index: 2; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .plan-strip .wing-list a { transition: transform 160ms ease-out; }
+  .plan-strip .wing-list a:hover { transform: translateY(-3px); }
+}
+@media (max-width: 63.5rem) {
+  .plan-strip .wing-list { --columns: 2; }
+  .plan-strip li:nth-child(3n + 1)::after { content: none; }
+  .plan-strip li:nth-child(2n + 1)::after { content: ""; }
+}
+@media (max-width: 32rem) {
+  .plan-strip .wing-list { --columns: 1; }
+  .plan-strip li:nth-child(n)::after { content: ""; }
+  .plan-strip li { padding-inline: 4%; padding-top: .45rem; padding-bottom: 1rem; }
+  .plan-strip li::after { height: 1rem; }
+  .plan-strip .wing-list a { min-height: 3.65rem; padding-top: .8rem; }
+  .plan-strip figcaption { padding-inline: .5rem; }
+}
+
+/* ── The wizard's workshop: relics in the free space ──────────────────────────────────────────────────────────
+   Pixel sprites drawn by showcase/tools/wizard-art/relics.py (data URIs at the end of this file, no extra requests).
+   An enchanted ceiling of stars over the entrance, a magic circle turning behind the prism, relics floating in the
+   castle's side aisles beside each principal work and section, sigils between chapters, and motes of light rising in
+   the aisles. Every piece is decorative (pseudo-elements, no text), sits behind content, keeps its finished state under
+   reduced motion, and stops with the castle's pause button. */
+:root {
+  /* the stone panel is min(1180px, 100vw - clamp(24px, 15vw, 300px)) wide; the aisles are what is left either side */
+  --aisle: calc((100vw - min(1180px, 100vw - clamp(24px, 15vw, 300px))) / 2);
+  --relic-scale: 2;
+}
+@media (min-width: 1600px) { :root { --relic-scale: 3; } }
+@media (min-width: 2100px) { :root { --relic-scale: 4; } }
+
+/* the enchanted ceiling: two star layers and the constellations, fading out before the shelves */
+.portfolio-home > .entrance::before, .portfolio-home > .entrance::after {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: min(70%, 520px); pointer-events: none;
+  image-rendering: pixelated; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 58% 100% at 50% 0%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 58% 100% at 50% 0%, #000 35%, transparent 78%);
+}
+.portfolio-home > .entrance::before { background: var(--vault-stars-a) 0 0 / 1080px 360px repeat-x; opacity: .85; }
+.portfolio-home > .entrance::after { background: var(--vault-figures) 120px 18px / 1080px 360px repeat-x, var(--vault-stars-b) 540px 0 / 1080px 360px repeat-x; opacity: .7; }
+
+/* the crescent moon above the prism, and the magic circle turning behind it */
+.entrance .wrap { position: relative; }
+.entrance .wrap::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; top: clamp(4px, 1vw, 14px); left: 50%; translate: -50% 0;
+  width: calc(var(--relic-moon-w) * 3); height: calc(var(--relic-moon-h) * 3);
+  background: var(--relic-moon) center / contain no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px #f3e7c099) drop-shadow(0 0 28px #b49ae055);
+}
+.entrance-visual { position: relative; }
+.portfolio-home > .entrance { overflow-x: clip; }   /* the turning circle's corners must not widen the page on a phone */
+.entrance-visual::before, .entrance-visual::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: 41%;
+  width: 112%; aspect-ratio: 1; translate: -50% -50%;
+  background: var(--magic-outer) center / contain no-repeat; mix-blend-mode: screen; opacity: .62;
+  filter: drop-shadow(0 0 4px #eec75a88) drop-shadow(0 0 14px #b49ae066);
+}
+.entrance-visual::after { width: 78%; background-image: var(--magic-inner); opacity: .5; }
+
+@media (max-width: 900px) {   /* the prism stacks above the text: keep the moon clear of the hat */
+  .entrance .wrap::before { left: 7%; translate: none; width: calc(var(--relic-moon-w) * 2); height: calc(var(--relic-moon-h) * 2); }
+}
+
+/* relics in the aisles: one beside each principal work, one beside the later sections */
+.portfolio-home .project-chapter { position: relative; }
+.portfolio-home .project-chapter::before, .portfolio-home > :where(.home-section:not(#selected))::after {
+  --w: var(--relic-orb-w); --h: var(--relic-orb-h); --art: var(--relic-orb);
+  content: ""; position: absolute; z-index: 1; pointer-events: none; display: none;
+  top: clamp(60px, 9vw, 140px); width: calc(var(--w) * var(--relic-scale)); height: calc(var(--h) * var(--relic-scale));
+  background: var(--art) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px #b49ae088) drop-shadow(0 6px 10px #05040acc);
+}
+/* chapters sit inside the panel's padding, sections are the panel: centre each relic in its aisle */
+.portfolio-home .project-chapter::before { --edge: calc(-1 * var(--gutter) - var(--aisle) / 2 - var(--w) * var(--relic-scale) / 2); left: var(--edge); }
+.portfolio-home .project-chapter:nth-child(even of .project-chapter)::before { left: auto; right: var(--edge); }
+.portfolio-home > :where(.home-section:not(#selected))::after { --edge: calc(-1 * var(--aisle) / 2 - var(--w) * var(--relic-scale) / 2); left: var(--edge); }
+.portfolio-home > :is(#lenses, #plate)::after { left: auto; right: var(--edge); }
+.project-chapter:nth-child(1 of .project-chapter)::before { --w: var(--relic-tome-w); --h: var(--relic-tome-h); --art: var(--relic-tome); }
+.project-chapter:nth-child(3 of .project-chapter)::before { --w: var(--relic-potion-w); --h: var(--relic-potion-h); --art: var(--relic-potion); }
+.project-chapter:nth-child(4 of .project-chapter)::before { --w: var(--relic-hourglass-w); --h: var(--relic-hourglass-h); --art: var(--relic-hourglass); }
+.project-chapter:nth-child(5 of .project-chapter)::before { --w: 24px; --h: var(--relic-candles-h); --art: var(--relic-candles); background-size: 200% 100%; }
+.project-chapter:nth-child(6 of .project-chapter)::before { --w: var(--relic-scroll-w); --h: var(--relic-scroll-h); --art: var(--relic-scroll); }
+.project-chapter:nth-child(7 of .project-chapter)::before { --w: var(--relic-staff-w); --h: var(--relic-staff-h); --art: var(--relic-staff); }
+.project-chapter:nth-child(8 of .project-chapter)::before { --w: var(--relic-owl-w); --h: var(--relic-owl-h); --art: var(--relic-owl); }
+.project-chapter:nth-child(10 of .project-chapter)::before { --w: var(--relic-tome-w); --h: var(--relic-tome-h); --art: var(--relic-tome); }
+.portfolio-home > #build-big::after { --w: var(--relic-staff-w); --h: var(--relic-staff-h); --art: var(--relic-staff); }
+.portfolio-home > #work::after { --w: var(--relic-scroll-w); --h: var(--relic-scroll-h); --art: var(--relic-scroll); top: 160px; }
+.portfolio-home > #plate::after { --w: var(--relic-potion-w); --h: var(--relic-potion-h); --art: var(--relic-potion); }
+.portfolio-home > #about::after { --w: var(--relic-wizard-w); --h: var(--relic-wizard-h); --art: var(--relic-wizard); top: 30%; }
+/* only where the aisle is wide enough to hold the relic with room to spare */
+@media (min-width: 1360px) {
+  .portfolio-home .project-chapter::before, .portfolio-home > :where(.home-section:not(#selected))::after { display: block; }
+}
+
+/* sigils on the line between principal works */
+.portfolio-home .project-chapter:not(:last-child)::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; translate: -50% 50%; pointer-events: none;
+  width: calc(var(--relic-sigil-w) * 3); height: calc(var(--relic-sigil-h) * 3);
+  background: var(--relic-sigil) center / 100% 100% no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(0 0 5px #eec75a66);
+}
+
+/* motes of light rising in the aisles, painted on the fixed hall behind everything */
+.castle-hall::before, .castle-hall::after {
+  content: ""; position: absolute; top: 0; height: 200%; width: max(0px, var(--aisle)); display: none;
+  background: var(--motes) 0 0 / 480px 960px repeat; image-rendering: pixelated; mix-blend-mode: screen; opacity: .55;
+}
+.castle-hall::before { left: 0; }
+.castle-hall::after { right: 0; background-position: 210px 380px; opacity: .45; }
+@media (min-width: 1100px) { .castle-hall::before, .castle-hall::after { display: block; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .portfolio-home > .entrance::before { animation: vault-twinkle 7s ease-in-out infinite alternate; }
+  .js .portfolio-home > .entrance::after { animation: vault-twinkle 9s ease-in-out -4s infinite alternate-reverse; }
+  .js .entrance-visual::before { animation: magic-turn 160s linear infinite; }
+  .js .entrance-visual::after { animation: magic-turn 220s linear infinite reverse; }
+  .js .portfolio-home .project-chapter::before, .js .portfolio-home > :where(.home-section:not(#selected))::after { animation: relic-float 7s ease-in-out infinite alternate; }
+  .js .portfolio-home .project-chapter:nth-child(odd of .project-chapter)::before { animation-duration: 8.5s; animation-delay: -3s; }
+  .js .portfolio-home .project-chapter:nth-child(5 of .project-chapter)::before { animation: relic-float 7s ease-in-out infinite alternate, candle-flicker .7s steps(1) infinite; }
+  .js .castle-hall::before { animation: motes-rise 90s linear infinite; }
+  .js .castle-hall::after { animation: motes-rise 120s linear -40s infinite; }
+}
+:root[data-castle-motion="paused"] :is(.entrance, .entrance-visual, .project-chapter, .home-section, .castle-hall)::before,
+:root[data-castle-motion="paused"] :is(.entrance, .entrance-visual, .home-section, .castle-hall)::after { animation-play-state: paused; }
+@keyframes vault-twinkle { from { opacity: .45; } to { opacity: .95; } }
+@keyframes magic-turn { to { rotate: 360deg; } }
+@keyframes relic-float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@keyframes candle-flicker { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+@keyframes motes-rise { to { transform: translateY(-50%); } }
+@media print { .portfolio-home > .entrance::before, .portfolio-home > .entrance::after, .entrance .wrap::before, .entrance-visual::before,
+  .entrance-visual::after, .project-chapter::before, .project-chapter::after, .home-section::after, .castle-hall::before, .castle-hall::after { display: none !important; } }
+
+/* ── wizard relics: generated by showcase/tools/wizard-art/relics.py, do not edit by hand ── */
+:root {
+  --relic-orb: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAiCAYAAAA+stv/AAAB90lEQVR42uVXQUsCQRh9u3TVg9h5UCLwoH+gqxCePHQI3GMQQe5lCaJfEEF4WQ8RdDToqKASSLf+QB6ECGXOiQeDrnawEXfZmf1mnerQOy3j57w37/tmvhngv8PSCc6m2YISN51zy7iAbJotCqxKih3xNlmERV21ID93PWX8ld9YiaC4YVFXHUesEqISYVPJyw5D2WFkAUJwgVWVtWNTJlonTiJCBVu1etkEOiKK+R2lC3bSahciRhUW+AaAfGkbANDrdlbxMhG2jn3j4ScAwJ8BgxZfTtznge+ywzB+eV+JES7IsEWxURAAQL7IUOhzZWyv2wG6tBTZOltrVGEBMVFYt71x75oV4GZAJgcAr+Yj13TNCfBnaneiMKn7P+9AeOVhDMdvZgQMWjyw7QR5rulKxanIybtgHYU+x+DbcjcDlB0XXs2Hl4Bc6YBoJjJM6v6SuBbMcf3iiEweKWA655ZopTKIky4Kzcu7SHJZV7TiumH4RExScKqWHFuE66nYpNo3vpCoznMVedyFRPtKFiVEZvvGVzIh4PVxDwBQPc4GfmvfTiPHR7wN8Z/d/WelCK1z4PTgKTRSkoynzL4Lsmm2aHopreKqNz7Mp0AXcfZr94Jff5olsT4qFcaK8PDkjBT3cHNNnlNLgM7ExnYB9UVs4qX8J/gCs9Xya7UvzTMAAAAASUVORK5CYII="); --relic-orb-w: 32px; --relic-orb-h: 34px;
+  --relic-potion: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAiCAYAAABFlhkzAAABSElEQVR42mNgoDFgJEaRCJ/8f2zibz49JKifhRjDp2UZMjAwMDBcu/cCRW7KDob/hCxhonUQDX0LGAmFf1PfdLwG1BVl4o1spgFPpth8cezYKQYGBgaGHWvmM4ymohFgAa5yimAqgmm8tdOaoCVq7kdxpiZGcjMYsRmOCZfhSZGeJFnQ1Dcda3AxEXI5KRZhswRvJCdFejLMW76dOqkIm+vxGY7LZ+i+wOkDQi4n1mdMpLjQQceeoIGwghBrnexzR4MBH5/hzksGHwYNnIZvOXKIwYpBgWEHLYqKLUcOUVZUiNUqMojVKqKIfQkQx2s43mbLq+b7ePkMDAwMPBte4jWcoA/QXUxssGC14M2nh4xG0xwpDvO6S/UoZRITNSOUYBAR4wt8hqO7Hm9xfS5rP8WGE1XhwCzCF+b4WtpEtYvwyRPThKcpAABNt5olwiikjQAAAABJRU5ErkJggg=="); --relic-potion-w: 24px; --relic-potion-h: 34px;
+  --relic-staff: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAA8CAYAAABraOoRAAABRElEQVR42mNgGLlAhE/+vwif/H+KDbFafvJ/9+P/BA1jwmeI2sxVcH751QcM+AxjImTIPj8zogxjItabuUL45ZmwBSyya5w2nWJgYGBgmPwO01XIrmNCNmRKES8DNkPQAcywKUW8cMOYqJVMGNG9NqWIl2GS+lwURYE2Zij8Tm0FhilFvAw5fZ8Z3nx6yIjTRbfSw3Da3KmtQHz039ppjdcb2ORRDHrz6SFjTt9nnK5Cdg2yt/BmjXfHo/6jZxFkcZLyGUwTMYYw0a0IeXc86r+fkRJBLxF00aT+ewwMDAwMau5H8QYu1bxG0CAtJQnqGHTt3gvqGEQsYMEXY4isoAQNcIb/uAKcNsUINlfleEgynLvziuHYnb+j0U9rr40aNBr9I7s8IlivraoI+O9npER+q3Y0+kdz/2j0j0Y/naOfav1+AD9nsiVYzRrGAAAAAElFTkSuQmCC"); --relic-staff-w: 18px; --relic-staff-h: 60px;
+  --relic-tome: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAaCAYAAADfcP5FAAABlElEQVR42u1XMUvDQBh9V9M1IGTPIiXZxEnUsVCoQugPcHBy7h+o4OLo3EV/ggakUHBUcZJuCcHl9oCQtUgcNMclXi53SZsi+Jam7/K99/LxJbkA/5CDyBYt006z4zihpImRqhaRFYaLKeOd3XPohqujRYrFfGEZRIKWaadxQklZiCqtTIeJqRTLBA92tvDy/okmOnFCSafpEIaLKe5vTgGA/TZBp807aDKOMBlH0nMM4VW/Pf1u6d5R7RAAcHndU+KFgUTmqwhZNG+1Q6+PDgBgeOz8/M+v8/x+P1x/h3gTHrfdAQDgbDnfzAzJQoj4VmdI1pnWZggAXNBvDk7unIxHH5uZobJbvfUZ0sHfeA6J3up1X5q6WoZl2qlre4wYeTME1F9JOL5GxLu2hzt/yI4D6qcGH4RNPxdQ92r5tSqdoi8AGHFCSUD9VKVYZDTyZri6MLVCiBBQH3FCCbFMO43mh+gNnktNVbDdfcDH8kQrAI8sA9sxZgS/JVXtkophEbwP753bU+t8WVQF1tVq+lWzNnwB2ZLgqTeOGqsAAAAASUVORK5CYII="); --relic-tome-w: 36px; --relic-tome-h: 26px;
+  --relic-owl: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAgCAYAAAAMq2gFAAABxklEQVR42uVWv0vDQBT+0nbKkCkIkWJKKeogQotTdXAomMlu/hGlCDr5J7gVSul/4NKtW4SM2kkcRESlBOKgDpkydCvnEBKuae5HauriW8Ldu7zv3vfdvXvAvzFdM4mumSSv9SXWT13LAAAMbBA/8BQRiGh94a8YKvB2t4p1LQNpFCoiKkI6voTB6bVp1KVq5AeeMrBB6CDDTn1p3Yv7HW8i+rL0FIrMAomAZEC4QLpmkmGnjlZbjeec8WxhDe3r91wmbcJTRwdKjpO+84sqV0fmYXi/PYzH6v4NykYF9BzLt31yD6l7FFFGW9moMHea9LGON5O6pB70PMvX77nIVILooK22GtPijGewtkIQe4wFHw9ECMTLTCZ4JqDINg/2AABP0XgjnHNGzmq1jgeSegXOWvlm9Pnw/KvqXZLNhpeVDIXSGe02jpi+18e7/KiTCZYJyA88pTPEUnXgaUTTyiqswuot0gdArA+veueikcxdkn74WFk5I0f+4RP1b+71TljfPtSlF/byWAMAVK/emP/7gaeUsnQ90dMtalCSNrBBFF0zSbNWXGtPN5nO5ahbxZq1IibTuVC7XHr300aVrCMJ5qkFgB874tQyc09u/QAAAABJRU5ErkJggg=="); --relic-owl-w: 26px; --relic-owl-h: 32px;
+  --relic-wizard: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAoCAYAAADg+OpoAAAB3UlEQVR42u2Xv2vCQBTHv0kzdRCUgAiFSFsooi6lQ1vo0KHQTacOdujWqT9AB7tJoYuDk4v4JzjVuYPQqXMbcSsKggRCA0Jd0+nkTO5i7lR06AOH3OP85H3fu/cugKTpEcMlv7Psg6tHDNfrp58VGQAApIzcdK03aMMeDxTaX+72UU0nAQD2eKAoohAawIKUu33fvmo6CVUGYjmmD+K1+9jssyoTSTyageWYSBk5Xy6I1X8EQSy5iLWbdmjZFRFQu2kjd6tPfZZjIh7NhCoGVSQaGsIzAvwtneB0fytYOnI+WJK9vx1yc8XLFwBoLEgssjdTXbQdHPnXLMcE2QOACVN5EFnj7dcY+jLfyHx99q1l8pXQL6DxkklHyYIQeCZfYe4JlG6e0RGIRCMMoiPjRRlaOq8Ew1E/8A+GoxvsJJIur+dJRbSICYO+vyarARUL9UD/xfHjaiKSNS1oXF+dl1YH0iOGKwpIGTn0Bm03NEgGwjtnjUZjg8ubV3lhK47ZvVudmrR8dP+7u0ysRjoyjXmtSGWNiVantr4W5M2TSH6EpSsW6tjNbs9tS0tpQZPP6+VIt8ihDboib+48+gdxb6qLziDeJw73FvTy9AEZH++LYz2jnHRvAGh1lgv6AzNazc4jjrP3AAAAAElFTkSuQmCC"); --relic-wizard-w: 26px; --relic-wizard-h: 40px;
+  --relic-scroll: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAUCAYAAADhj08IAAAA30lEQVR42mNkgAIRPvn/MPabTw8ZGegIsNnNCJOwUmGGKzx25y/dHIfLbkYRPvn/07IMGRgYGBiu3XsBVzBlx3OaOw6f3SzEBjG9AU6H3bgwky4O2DdrBlZxJoZBCliIUVRXeItqFjb1q1HPYcQaNqRCjFxP0TXEjoS0MTAwMDDYrKkaPGnM7fEaFAcSchxdQgwWUkZuCxjO7UogynF0LS5gjqKsgD13hHpVT5Udw5u2Qxhi+OygW4iJVNlhZVOUxmjhOLIdFpC0mC6OhbUuSAoxejR7cMkN3obiYG1aAwB9uXFAtimS+gAAAABJRU5ErkJggg=="); --relic-scroll-w: 38px; --relic-scroll-h: 20px;
+  --relic-candles: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAaCAYAAADxNd/XAAABLUlEQVR42mNgGAWjYBSQBET45P8PJXMxLPk0ze0/tS2jlbkYlvz/sIAmlsDMJsd8JlIUf162jCaB8+bTQ0ZRuXqyzGciJT0qVdykabqnivnY0qMIn/z/H1/////x9f//aXO2USUZIdtDiflM2KJTqeImw+tHjUSVDOR4RoRP/v/rR40MvFFRFJdSTJSkdxE++f/3OtTJ8sTnZcsYROXqGd58eshIiT04PUBMeiQ1tshJ74RiiwmbhifPHzA8ef6AoalvOlEOI6X0INd8XLHFRI3ShNqlEynmM1FakpAamtQ2n4lhiINRD4x6YKR7gIXcJgEu9TBx9DKbVuYzwgSnFPFSNWRy+j7DLaGl+UM+CTEiR82tndZUMVTN/SjWJEQL8ylKp/gaebTsuCObDwDtM96sProXzgAAAABJRU5ErkJggg=="); --relic-candles-w: 48px; --relic-candles-h: 26px;
+  --relic-hourglass: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAeCAYAAAAhDE4sAAABGElEQVR42mNkYGBgEOGT/89AAXjz6SEjiwif/P9pWYaUmMOQNY3hPwsDAwPDtXsvGCgFTAxUAoywMLJSYWY4ducvQ1PfdIKa6ooyGRgYGBhget58esjIhEsRVbyWFOmJ1zVvPj1kJMqgecu3U+6iN58eMpLjPRZcEhHaSzDE1NyPYvUWTq+9+fSQUc39KIrYiqsx9ElHTPjyD7KrcMUWSS4i5C28gY1wFcN/BoajeF1D0EUifPL/m/qmM7y+1UiwqKF9YFPNIJi3YKCpbzpe79HWReiuoUoYRWgvYXh/fxdB7zFhc82T5w9wZlySXESV8ggWNuiugfFxeQ+j8CcFIBf+jCJ88v9zPCQpivopO54PwizCSK1GBAC0ancyc+ZgvAAAAABJRU5ErkJggg=="); --relic-hourglass-w: 18px; --relic-hourglass-h: 30px;
+  --relic-moon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAA7ElEQVR42t3WPw6CMBQG8K+Nx2Amzo6NYeAonsCJQzB5Ao/CQExHZ8PMPepgmgi+/qEthfgmEgK/vPbjUWDPVRa1Kotaxbzj4IPoa9k3AABRQQ1jx0JA5sI0oktULUIxAOA5MSO4FkaCFJayuA+WqrsJuHZnztD8F5hrOa0dvp6PvODxdN5uD2XfIHZo7z+lqbrkADCMHRNVmwV1djhPayzqBKm0atQFU/dZ7J/CthX3m8DlKieDn8X+nmwDYo6RS2oL0JLpQ2HGPTShvtPHhFlD4/upLMGcx8QPip9jIoV8PxN8TPSJuQ+yab0BoVuK/mXQv2gAAAAASUVORK5CYII="); --relic-moon-w: 28px; --relic-moon-h: 28px;
+  --relic-sigil: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAJCAYAAAC8G0U0AAAAl0lEQVR42mNgoBC8Ox71n1IzmKjhAEodwkSpA2o6LCgOESZKHZBTmUyxQxiROVtmPfjvk6bAuKJB5z8DAwNDRMMVRpjBu3ZeYmBgYGBwc9djQA4BxSm5DPdzJjMwMDAwtFScYGBgYGAQslwGNwOmHqY/ouEKI8werI4gNyrQHUCX6IBZBLOYEgeQHRLYsie5DqAKoEY5AQAuoE3kaUF84AAAAABJRU5ErkJggg=="); --relic-sigil-w: 33px; --relic-sigil-h: 9px;
+  --vault-stars-a: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAAE50lEQVR42u3dMXLbOhAAUDlVZnJ09SpU+RA6BE+gWjNqfAHNuGOayOPIki1RBLgLvFf95icRCCx2QQBcrQhrP5zGJf/+8e114ym04f00Dh38xtGT1jjdBGgArgTm/XAa30/jeP5vrfJtpj/03ga77WHQE5Cp+ndBxgrfch11AnQP64mADO9u62PcNfb1MV524AUj8MVue7As0F+iYDJIxIYCdLzyQdEyCyDYMb/SOz+yZvVeTHeWpEVcH8UERd4AbUshTWRH115sro92gHA9MNt7D7JVOs6gd9uDihogYoAmKFtrWIJj4MC5fDMJAdDUxNbUuuQSWbvj/wCNsQ0WEAgFQhVABw8x3Rrv+PZqXRoqcICFy6xI8F1wUrNDA5QikJrb/p6OecXbL/USmEwJAAAAaol0hP2RzQ6/PDqAen7/eXnRCp3q6TrR6DfzRd72VTOjXPKkqGtUoSL7yucJWueA1dNv9uRnmlXdGQsClt9rOcBEAIgLFUvgTfaHYbYHUI4hWxwm/D8yzMYDUNqdBiXfzLf6xvnR3+E6gTrVI4KszNLvpAKT2uQKwljrIXDNeaHK1N8psCvPK1SQ2m/V+XbPy6OQt0r/CI30aFlZsvIQoAUckEEHbBenpZhQTVRZFnEbpQDNzO1T4w5crpfOlmFAgEa23HubtDUR7raHsUKjCTKFMrOsfQIAIFKGL/kB/lf7jIOlOUC2BACZPfJJqqVmc298AcCEDLJs47Ax++HkQANAb7Ltb3byEQAArmTJ1uiYpOm91o7zVmnjTeDObfkAoBZXQELRak9SA5UnNYMOJTkA3DMRWQp4gItvPBNilX0ePgQOzudPoS357wh/v4VJMWUjW8ZBsCDlpAiASZFbllgjd3fx1TZRbfEj21sxkYAAC10NzDHQv0W2DmbbH7NigQL9UMP3p/aHOzH5w2UA9rIJgDSZ8xjpzwFJFazm3eBeOkA7xFOsXYfIzx2Kiv4G/NkBth9O4+dAb8CG63+p146zfDRBv6fZDuqtOJTjoFdjpgTMqBmE3Sm0preLoMLPfr6Nxx2TqkHLF7ZH8mwHsrzR/jM2ecjA/UBkIVmUWhKz24cpAd0AJ0M/FdwAgAC8vAFQ3hGvTzUzOfewDp/thfX6aOkUlg7yBiGQgyO1QGtZmOUb4INPwimFAe4ujYeKf5cy/Ln2k/FLMqBMqi9AAxKNeA/E3ch0KeudKm477DRQa4XFyuSm2t49ICBAA/CMyCeHrLcBzZe0AADAZz7g2A/vIoq0qZemGHyNPauNPoL+D4TdD7/UnSxTvhIPOiQyaBkgCPw9BlsBGmO94szdQ6NluJq0xIvW744qf16uMCoA5WiyDDrixLY+ugcc6KfstMUL/pWcBkNA7uyVIVM9MbC0huxYK4SchAQnAChVdptlWZQdHgC0klTNtn5+7RpeX7KHBQclKlkAGrfEC+KU5wWizsCOXXLRT+34aFTWj9/eEvkrTMB8GZ/lC8w2DWUiDw9oa9SIGfOMrWLLNpk3prdWHgEA7WSUkhRQAUA8c71A9u1Fehw8JiCAaBkJ6au78P3Ap7kQjAGgNFdpco2rb4EMgcoEBrV5Q12Hy4tYrezOQhDn5yDx8Tztlc5ZzhiQ0H6gltX37tYMvdQkoFPyRF/Wd2Dm8lwJB5AkYMuCAJjOtibo218qrNP1eQL4aAAAAABJRU5ErkJggg==");
+  --vault-stars-b: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAADN0lEQVR42u3dO47bMBAAUGOv796FKh3Ch9AJXAtwowsIcMetNnCMICvJFsUh36sTbKLlb4bk8HQCmna+p8FXADZLU3/xFZqZMJKvUJjHnHRAAMpy7UaTE9BcqCS3VnbUJJQFgAYjUwsAAOoNc+VfATaGCfK4AFhV+93b2OXYccSZe9iJzgVAOLdhNnmV9zsRMQLxSHUCAEAkTrABEIOEOfyttXoyjlliAoPClXJcMk29PgcApa+QHSuCzNRjBwAAnni5pA520AEAANZwlBMAEyFA5oHHQ60lsKEE+sjr4PyYUzJIA7twIskK2ooACEPZTQDg1yjBvfwXKnppf1GpbwMAABDStRvtoLMrp1wa868ckbwRULo09RZEVreAMQEAWM8NrWZ+z9J7CzmSCAGd7zougNWiVSv/Xyw49QImNgAIRKGnCqg1sSi09Y2gNDZcAAAAgKCu3SitAUQbt+q+zHW+p0X/QbfaqLT9X978+zZSOZ4BmswDp4GPw4Q5wXQb5vT8tLqB+s932bTyWhqxAFhBAxTkyycoNqy3UQuUTXEWAAAAKFHVlQK9sZXtOzeR9pGHp3ZhH57d4+zrY3asjc3tUdsBIOZRVmV761raC1/hJJUDEIqCZQAAADxRM4RAbdUGGwZoAA4emFsui2qDqQ5Od2AFvb7TWJWLXmDPibmNvmOQAJrk2jTvuHajTTEAPh6Cyg0DQA7SoUAVlBV+ezKImd77ed7cbAYAAADwMV4UByDXhDP4twAAAByphlNXt2G++E4VinzlXYPZtV2ETuGsaRvaERigydgufkr1/vbnWi7rC7t1QB2Lo1fQK3+GE1XohKAdgY5FRda+4uPhi5WcSwVqlabe+AYrO03oVZS3HwEAAACApUqsXOeUBRBCi69AG6D3Z3cfWD0wu+mH6BOsoIFCffkEANu4EclHyLUCAFC2azcKfagljLcJCABAnihK3h8AAOAjbsMswnpX5Fe7OazN6HgQ2fmuEwMAok0AAIonjQUAQNnkQEUABOImFwAAQCukGAAAiCNNvQ1HRDcAsHYFZYYE6qSUXrETj+eLACAn72ACALxSCB6y9zkpQYhObp89fAOF/JBUaGWy5AAAAABJRU5ErkJggg==");
+  --vault-figures: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAB4CAYAAADfRGj6AAACA0lEQVR42u3dsW3CUBSGUSMkGtaIKBgAZQUWocxAzMEQTECVIksgpYPWFST2E/59OadMpICM/XH9bELXAQAAAAAAAAAAAAAAAAAAAAAAUN/lfP22FQAC4/x7vd1EGmhpaROMt98dum6x2mw/1x+2BgAA00pdNjgdf77+83OAcnFOWtsVX4BeEPtxFkiAGUypr4r1mMfxhgKIuhDCQ24BJSKwLf6W4FMtzu7TJy6CKaEVfEzQMCKSIgqIZNDzMFXgOITQU74p1uUcHIB36z9G2isEiDLgWMU06sAA/aC3cd1nCeiHd0Cg2FmdfuCgAPs9mCBgSJSFm8g4W4PDhAsmaBB6AFEWd4BJg1stps5oAULj7JoQMOvJcg5fOzf0scQZMFkC0H6CruLRhO5CJUCDmAIg9AAIOsAbBFNkAUy+AAg+wIyCKaIAQXx4BiA0zq/+hKMpHcAEDQAAhVjqAAAAAIqx3MHbcpUe+ymE7vS+yQP7KYSeNtrpMUEDADybmof+HgAATM0prDECBEbdVXpAYE3QAKJc9TkDiCiAeHrOAE1YqwUIjfOUdzsMnX5NzYAJGgBMzQDiC4BwAxRiTRwgNM7+hwaACRoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoLg7bGy9uHUSt5cAAAAASUVORK5CYII=");
+  --magic-outer: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDAgLTEwMCAyMDAgMjAwIj48Y2lyY2xlIHI9Ijk0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZWM3NWEiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I0OWFlMCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIyIDUiLz48Y2lyY2xlIHI9IjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlZWM3NWEiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIuNyIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDApIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0wLC00IEwwLDQgTTAsLTQgTDMsLTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLC00IEwzLDQgTTMsLTQgTC0zLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgzMCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTTAsLTQgTDAsNCBNLTMsMCBMMywwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoNDUpIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0tMyw0IEwwLC00IEwzLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg2MCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLC00IEwzLC00IEwtMyw0IEwzLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg3NSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTTAsLTQgTDAsNCBNMCwwIEwzLC0zIE0wLDAgTC0zLC0zIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoOTApIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0tMywtMiBMMCwtNCBMMywtMiBMMCw0IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxMDUpIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0tMyw0IEwtMywtNCBMMywwIEwtMywwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTIwKSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNMCwtNCBMMCw0IE0wLC00IEwzLC0xIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNLTMsLTQgTDMsNCBNMywtNCBMLTMsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE1MCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTTAsLTQgTDAsNCBNLTMsMCBMMywwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTY1KSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNLTMsNCBMMCwtNCBMMyw0IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNLTMsLTQgTDMsLTQgTC0zLDQgTDMsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE5NSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTTAsLTQgTDAsNCBNMCwwIEwzLC0zIE0wLDAgTC0zLC0zIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjEwKSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNLTMsLTIgTDAsLTQgTDMsLTIgTDAsNCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNkNmM4ZjUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSB0cmFuc2xhdGUoMCAtNzgpIj48cGF0aCBkPSJNLTMsNCBMLTMsLTQgTDMsMCBMLTMsMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI0MCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTTAsLTQgTDAsNCBNMCwtNCBMMywtMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI1NSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLC00IEwzLDQgTTMsLTQgTC0zLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0wLC00IEwwLDQgTS0zLDAgTDMsMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI4NSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLDQgTDAsLTQgTDMsNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDMwMCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLC00IEwzLC00IEwtMyw0IEwzLDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIHRyYW5zbGF0ZSgwIC03OCkiPjxwYXRoIGQ9Ik0wLC00IEwwLDQgTTAsMCBMMywtMyBNMCwwIEwtMywtMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDMzMCkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLC0yIEwwLC00IEwzLC0yIEwwLDQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDZjOGY1IiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDM0NSkgdHJhbnNsYXRlKDAgLTc4KSI+PHBhdGggZD0iTS0zLDQgTC0zLC00IEwzLDAgTC0zLDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q2YzhmNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48Y2lyY2xlIHI9IjIuMiIgZmlsbD0iIzhiZTNmZiIgdHJhbnNmb3JtPSJyb3RhdGUoNy41KSB0cmFuc2xhdGUoMCAtOTQpIi8+PGNpcmNsZSByPSIyLjIiIGZpbGw9IiM4YmUzZmYiIHRyYW5zZm9ybT0icm90YXRlKDUyLjUpIHRyYW5zbGF0ZSgwIC05NCkiLz48Y2lyY2xlIHI9IjIuMiIgZmlsbD0iIzhiZTNmZiIgdHJhbnNmb3JtPSJyb3RhdGUoOTcuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjxjaXJjbGUgcj0iMi4yIiBmaWxsPSIjOGJlM2ZmIiB0cmFuc2Zvcm09InJvdGF0ZSgxNDIuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjxjaXJjbGUgcj0iMi4yIiBmaWxsPSIjOGJlM2ZmIiB0cmFuc2Zvcm09InJvdGF0ZSgxODcuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjxjaXJjbGUgcj0iMi4yIiBmaWxsPSIjOGJlM2ZmIiB0cmFuc2Zvcm09InJvdGF0ZSgyMzIuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjxjaXJjbGUgcj0iMi4yIiBmaWxsPSIjOGJlM2ZmIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzcuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjxjaXJjbGUgcj0iMi4yIiBmaWxsPSIjOGJlM2ZmIiB0cmFuc2Zvcm09InJvdGF0ZSgzMjIuNSkgdHJhbnNsYXRlKDAgLTk0KSIvPjwvc3ZnPg==");
+  --magic-inner: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDAgLTEwMCAyMDAgMjAwIj48cG9seWdvbiBwb2ludHM9IjAuMDAsLTYyLjAwIDUzLjY5LDMxLjAwIC01My42OSwzMS4wMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVjNzVhIiBzdHJva2Utd2lkdGg9IjEuNCIgb3BhY2l0eT0iLjg1Ii8+PHBvbHlnb24gcG9pbnRzPSIwLjAwLDYyLjAwIC01My42OSwtMzEuMDAgNTMuNjksLTMxLjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNDlhZTAiIHN0cm9rZS13aWR0aD0iMS4xIiBvcGFjaXR5PSIuNzUiLz48Y2lyY2xlIHI9IjMxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNDlhZTAiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjciLz48Y2lyY2xlIHI9IjU4IiBmaWxsPSJub25lIiBzdHJva2U9IiM4YmUzZmYiIHN0cm9rZS13aWR0aD0iLjciIHN0cm9rZS1kYXNoYXJyYXk9IjEgNCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=");
+  --motes: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAHgCAYAAACb9OC9AAADW0lEQVR42u3dPa6bQBQG0MFKZdaQxiWSezaWVXgTXs7tLVG6ccMGxnJ3U0XKr57yYucxcM4CkPjgMlcDzJQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA8+V8jpzPIYm/sxMBAAAAAMB/cLplnG65uVlss9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALM0UNaXQLnsjQcM6EWx75D0c9+V6uZdSShnG3v0AWmi00AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB/lfI6cz/HMY9rcDFgXW25Cw8X7qJmKGIzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAbpqgpBWi0eB81UxGDERgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFi7nc+R8DknwzU4EAAAAAAAAAAAAAAAAK+MvIl7F30gAAE93umWcbql910IDAAAAAIswRU0p0Aqz0NCwTgQ/jryH475cL/dSSinD2MsHtNCghQYAAAAAAAAAAAAAAAAAAACWylYjrIkVOTy0aNinrZ3wl8/d6LIDAAAALNvP65bvXnFQoKEnwqNmKmJ4bZ19X2tPrTfFCx/TQgMKGAAAAAAAAAAAAAAAgGZNUWOKahlY1/RN1oUGAAAAAAAAtmbtqzh6DwwN60TAmkfew3Ffrpd7KaWUYezd76CF1kIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwG9NUVMK0GjxPmqmIgYjMAAAAAAAwJpNUWOKGpKAX+1EAAAAAAAAAAAA/+h0yzjd0ldqG+ZLrHeycgY0XLzWrgIjMADAimxlgs8kFgAAAADgnTE0Xby+2lrEdVjl6qZeI73YMPbd9XIvw9h30gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+FBT1JQCNFq8j5qpiN+VXUxRQxLLstvSyQ5j310v9zKMfefSAwAAAAAAAAAAAAAAAADQgK+l1yooLgNTvwAAAABJRU5ErkJggg==");
+}
+/* ── end wizard relics ── */
+
+.work-links { display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px; }
+.work-links a { display:inline-flex; align-items:center; min-height:44px; }
+
+.tool-downloads.arcade-about { max-width:none; }
+.tool-downloads ul { margin:0; padding:0; list-style:none; }
+.tool-downloads li { display:flex; flex-wrap:wrap; gap:.2rem 2rem; align-items:baseline; justify-content:space-between; border-top:1px solid var(--rule); padding:.9rem 0; }
+.tool-downloads li strong { font:400 1.2rem var(--serif); }
+.tool-downloads li div { display:flex; flex-wrap:wrap; gap:0 1.25rem; }
+.tool-downloads .link { display:inline-flex; align-items:center; min-height:44px; }

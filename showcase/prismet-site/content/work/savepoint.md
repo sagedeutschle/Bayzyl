@@ -1,55 +1,55 @@
 ## title
-Savepoint
+Bonfire
 
 ## subtitle
-A creative studio for the pieces of an idea.
+Writing, storyboarding and animation on iPhone and iPad.
 
 ## status
-In development
+Released December 2026
 
 ## year
 2026
 
 ## role
-Native app development, creative workspace design and connected project views.
+Native app development and workspace design.
 
 ## summary
-Savepoint explores a studio for connecting ideas, writing, worldbuilding and drawing. Keep related pieces together and move between a project’s notes, characters, scenes and canvases. A thought can stay small, grow into a story or become part of a larger world.
+Bonfire keeps a manuscript, storyboard panels, artwork and 3D scenes in one project. Link a passage to a drawing, then compare the revised draft with the text you used to plan the shot.
 
-These images are previews of real native interface components, rendered with a sample project in November 2026. They show the design in development, rather than a complete application session or a publicly released product.
+The gallery shows November 2026 component previews of The Lantern Atlas, a sample project. The app was called Savepoint during development. Screenshots of the released version are on the product page.
 
 ## facts
-- Phase: In development
-- Focus: Ideas · writing · worldbuilding · drawing
-- Gallery: Native component previews with sample content
-- Preview date: November 2026
+- Platforms: iPhone · iPad
+- Requires: iOS 17 or iPadOS 17 or later
+- Purchase: All tools included · no subscription
+- Storage: Local projects with editable archive export
 
 ## highlights
-- Gather related creative pieces into a studio
-- See connections between ideas, characters and artwork
-- Keep emerging thoughts beside the projects they may become
-- Explore compact and spacious native layouts
+- Arrange story beats into acts and draft chapters alongside character notes
+- Time storyboard panels and play the sequence to check the pacing
+- Bring dialogue from a storyboard into a comic page
+- Export a manuscript as PDF or EPUB and an animation as GIF or MP4
 
 ## story.focus
-Keep the pieces of an idea within reach.
+What happens to a storyboard when the script changes?
 
 ## story.contribution
-Developed the native creative workspace and its connected studio presentation, bringing different kinds of creative material into a shared visual context.
+Built the links between passages, drawings and panels so a writer can check which version of a scene informed a shot.
 
 ## story.decision.1.title
-Make relationships visible
+Keep the original passage for comparison
 
 ## story.decision.1.text
-A studio can connect a character, a scene and a drawing around the same project. The preview uses a constellation of related pieces to show those relationships at a glance.
+When a writer revises a scene, the storyboard panel still has the reference text. The writer can compare the two before changing the artwork.
 
 ## story.decision.2.title
-Leave space for unfinished work
+Carry dialogue into the page
 
 ## story.decision.2.text
-Ideas do not have to arrive as a finished outline. Small notes and works in progress sit beside larger studios, with a route back to the piece that needs attention.
+A comic artist can place dialogue from a storyboard in speech balloons and edit the lettering on the page without retyping the scene.
 
 ## story.outcome
-The native component previews show the current visual direction using the sample Lantern Atlas project. Savepoint remains in development.
+Bonfire 1.0 shipped for iPhone and iPad in December 2026. The same project can produce a manuscript, a comic page or a short animation.
 
 ## story.evidence
 Native component previews · sample project · November 2026
