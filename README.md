@@ -14,11 +14,9 @@ Selections, brushes, shapes, shared kits, and builder profiles — with a comman
 
 | Paper | Spigot and CraftBukkit | Fabric and Essential-hosted Fabric worlds |
 | --- | --- | --- |
-| [Download Paper ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Paper.zip) | [Download Bukkit ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Bukkit.zip) | [Download Fabric ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.2.0-alpha.3/Bayzyl-0.2.0-alpha.3-MC26.3-Fabric.zip) |
+| [Download Paper ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Paper.zip) | [Download Bukkit ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Bukkit.zip) | [Download Fabric ZIP](https://github.com/sagedeutschle/Bayzyl/releases/download/v0.3.0-alpha.1/Bayzyl-0.3.0-alpha.1-MC26.3-Fabric.zip) |
 
-Paper and Bukkit include the full plugin. Fabric includes its own selection, editing, shape, clipboard, session history and Redstone Audit commands. Each ZIP includes installation instructions. [Release notes and checksums](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.2.0-alpha.3).
-
-Redstone Audit can now turn a backwards repeater in a source-to-lamp circuit and show where a signal indicator or timing change might help. Select the circuit with both corners, then run `/redstoneaudit`. Inspect an eligible result with `/redstoneaudit show 1`, apply it with `/redstoneaudit fix 1`, or ask for ideas with `/redstoneaudit suggest`.
+All three ZIPs include Road Planner, Refit, Build Phases, Leak Test, Walk Test, Vibration Map and Redstone Audit. Paper and Bukkit include the full plugin command set. For an Essential-hosted Fabric world, install the Fabric edition on the host. [Release notes and checksums](https://github.com/sagedeutschle/Bayzyl/releases/tag/v0.3.0-alpha.1).
 
 ---
 
@@ -100,15 +98,9 @@ For Paper 1.21.11 running Java 21, download the [previous release](https://githu
 
 ## Quick start
 
-```
-/wand                        # get the selection wand
-/sphere stone 12             # build a stone sphere centered on you
-/brush sphere stone 5        # bind a stone-sphere brush to your held item
-/mask grass_block,dirt       # mask: only affect grass and dirt
-/paste at:target             # paste your clipboard at the block you're looking at
-/oops                        # undo and broadcast
-/bzlhelp                     # browse all topics
-```
+In the 0.3.0-alpha.1 build, mark opposite corners with `/bayzyl corner1` and `/bayzyl corner2`. Type `/bayzyl measure` to check the area, `/bayzyl set poplar_planks` to fill it and `/bayzyl undo` to reverse the edit. Type `/bayzyl help find water` to search for a command.
+
+Road Planner and Refit preview changes before you apply them. Build Phases lists the supports and items needed to reproduce a build. Leak Test, Walk Test and Vibration Map trace potential water flow, ground routes and sculk signals. [Builder guide](docs/builder-guide.md) · [Full plugin command index](docs/plugin-commands.md).
 
 Paper and Bukkit accept weighted distributions for edits and masks for brushes.
 

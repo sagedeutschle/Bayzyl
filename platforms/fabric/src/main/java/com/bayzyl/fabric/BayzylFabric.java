@@ -37,11 +37,6 @@ import static net.minecraft.commands.Commands.*;
 public final class BayzylFabric implements ModInitializer {
     private static final Map<UUID, BuilderSession> PLAYERS = new HashMap<>();
     private static BuilderSession console = new BuilderSession();
-    private static final String HELP = "Selection: /wand, /pos1 [x y z], /pos2 [x y z], /measure. "
-            + "Edit: /set, /replace, /walls, /outline, /ellipsoid. Shape: /sphere, /dome, /bowl, /cyl, /pyramid (prefix h for hollow). Clipboard: /copy, /cut, /paste [x y z]. "
-            + "History: /undo, /redo. Circuit: /redstoneaudit [show | page | suggest | fix | clear]. "
-            + "Every command is also available under /bzl.";
-
     @Override
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> register(dispatcher, registry));
@@ -65,9 +60,8 @@ public final class BayzylFabric implements ModInitializer {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registry) {
-        var root = literal("bzl").requires(hasPermission(LEVEL_GAMEMASTERS)).executes(c -> say(c.getSource(), HELP));
-        root.then(literal("help").executes(c -> say(c.getSource(), HELP)));
-        root.then(literal("fabric").executes(c -> say(c.getSource(), "Bayzyl Fabric 0.2.0-alpha.3 for Minecraft 26.3")));
+        var root = literal("bzl").requires(hasPermission(LEVEL_GAMEMASTERS));
+        root.then(literal("fabric").executes(c -> say(c.getSource(), "Bayzyl Fabric 0.3.0-alpha.1 for Minecraft 26.3")));
         add(dispatcher, root, literal("wand").executes(c -> giveWand(c.getSource())));
         for (int i = 1; i <= 2; i++) {
             int corner = i;
@@ -105,10 +99,13 @@ public final class BayzylFabric implements ModInitializer {
         }
         root.then(AuditCommands.tree("audit"));
         add(dispatcher, root, AuditCommands.tree("redstoneaudit"));
-        dispatcher.register(root);
+        FabricRoadCommands.register(dispatcher, root, registry);
+        FabricPhaseCommands.register(dispatcher, root, registry);
+        FabricDiagnosticCommands.register(dispatcher, root, registry);
+        FabricGuide.register(dispatcher, root);
     }
 
-    private static void add(CommandDispatcher<CommandSourceStack> dispatcher, LiteralArgumentBuilder<CommandSourceStack> root,
+    static void add(CommandDispatcher<CommandSourceStack> dispatcher, LiteralArgumentBuilder<CommandSourceStack> root,
                             LiteralArgumentBuilder<CommandSourceStack> command) {
         command.requires(hasPermission(LEVEL_GAMEMASTERS));
         root.then(command);

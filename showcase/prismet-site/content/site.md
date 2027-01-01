@@ -270,7 +270,10 @@ Live
 Skills, with the project that proves each
 
 ## hire.doors_title
-Three doors
+Profiles
+
+## hire.door_itch
+Games and downloads
 
 ## hire.door_linkedin
 Roles and collaborations
@@ -381,7 +384,7 @@ The site also hosts services used by Prismet projects: a daily-word endpoint, mu
 
 ## colophon.p3
 
-Marcellus carries the names and prose, with Martian Mono for data. Both are open-licensed and served locally. The six wing colours follow the app’s colour wheel, around a purple-and-gold prism and crystal decoration.
+Marcellus carries the names and prose, with Martian Mono for data. Both are open-licensed and served locally. The six wing colours follow the app’s colour wheel. A prism in a wizard’s hat splits the light inside the pixel-art castle hall.
 
 ## footer.colophon
 Colophon
@@ -430,7 +433,7 @@ Helm gives clocks, system meters and small desktop games a common instrument lan
 A night view of a Minecraft server build: a giant tree hung with lanterns on a stone plinth, a walled farm village with a white beacon beam, cherry trees, a lit castle with a red beam, a dark tower lit purple and a snowy ridge under a starry sky.
 
 ## og.image_alt
-Prismet portfolio share card showing Sage Deutschle and six connected project categories.
+Sage Deutschle’s Prismet portfolio. Inside a pixel-art castle, a glass prism wearing a wizard hat splits white light into a rainbow atop a carved walnut end table.
 
 ## seek.label
 Find a record
@@ -501,6 +504,9 @@ Arcade
 ## nav.tools
 Tools
 
+## nav.shop
+Shop
+
 ## nav.contact
 Contact
 
@@ -531,3 +537,8 @@ Read the engineering story
 
 ## story.gallery
 Explore the project images
+
+<!-- Proposed by an agent on 2027-01-01 for Sage's review: one line for recruiters, shown first under "Hi, I'm Sage."
+     (the About paragraphs are drawn in number order). The authored paragraphs above are unchanged. -->
+## about.p0
+I'm a Computer Science and Engineering student at The Ohio State University, class of 2029, and I'm looking for a software engineering internship or co-op.

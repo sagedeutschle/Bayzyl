@@ -1,5 +1,9 @@
 package com.bayzyl;
 
+import com.bayzyl.planning.CommandNames;
+import com.bayzyl.builder.road.RoadTools;
+import com.bayzyl.builder.phases.PhaseTools;
+import com.bayzyl.builder.diagnostics.DiagnosticTools;
 import com.bayzyl.security.BayzylAccess;
 import com.bayzyl.security.CommandAccessPolicy;
 import com.bayzyl.security.CommandCapability;
@@ -281,6 +285,17 @@ DecoyTabListService decoyTabListService,
         this.globalMaskService = globalMaskService;
     }
 
+    private static final Set<String> BUILDER_TOOLS = Set.of(
+            "roadplan", "refit", "buildphases", "leaktest", "walktest", "vibrationmap");
+
+    private Command nestedCommand(String name) {
+        String canonical = commandAccessPolicy.aliases().getOrDefault(name, name);
+        if (canonical.equals("bzl") || !commandAccessPolicy.explicitRootCapabilities().containsKey(canonical)) {
+            return null;
+        }
+        return plugin.getCommand(canonical);
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (sender instanceof Player player && (editService.hasPasteTask(player.getUniqueId())
@@ -292,6 +307,20 @@ DecoyTabListService decoyTabListService,
         CommandCapability capability = requiredCapability(cmd, args);
         if (!bayzylAccess.allowed(sender, capability)) {
             ChatOutput.send(sender, ChatColor.RED + "You do not have permission to use this Bayzyl command.");
+            return true;
+        }
+        if (BUILDER_TOOLS.contains(cmd)) {
+            if (!(sender instanceof Player player)) {
+                ChatOutput.send(sender, "Join the world as a player to use /" + cmd + ".");
+                return true;
+            }
+            Selection selection = selectionManager.get(player.getUniqueId());
+            switch (cmd) {
+                case "roadplan", "refit" -> RoadTools.run(cmd, player, selection, historyService,
+                        globalMaskService == null ? null : globalMaskService.get(player.getUniqueId()), args);
+                case "buildphases" -> PhaseTools.run(player, selection, args);
+                default -> DiagnosticTools.run(cmd, player, selection, args);
+            }
             return true;
         }
         if (cmd.equals("bzl") || cmd.equals("bayzyl")) {
@@ -414,12 +443,20 @@ DecoyTabListService decoyTabListService,
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         String cmd = command.getName().toLowerCase(Locale.ROOT);
         boolean candidateFiltered = cmd.equals("bzl") || cmd.equals("bayzyl")
-                || cmd.equals("redstoneaudit")
+                || cmd.equals("redstoneaudit") || cmd.equals("roadplan") || cmd.equals("refit")
                 || cmd.equals("brush") || cmd.equals("bzltoggle")
                 || cmd.equals("kit") || cmd.equals("kitmake") || cmd.equals("kitupdate")
                 || cmd.equals("kitconfirm");
         if (!candidateFiltered && !bayzylAccess.allowed(sender, requiredCapability(cmd, args))) {
             return Collections.emptyList();
+        }
+        if (BUILDER_TOOLS.contains(cmd)) {
+            var choices = switch (cmd) {
+                case "roadplan", "refit" -> RoadTools.suggest(cmd, args);
+                case "buildphases" -> PhaseTools.suggest(args);
+                default -> DiagnosticTools.suggest(cmd, args);
+            };
+            return filterProspectiveSuggestions(sender, cmd, args, choices);
         }
         if (cmd.equals("bzltoggle")) {
             List<String> suggestions = commandAccessPolicy.toggleSuggestions(args);
@@ -513,6 +550,15 @@ DecoyTabListService decoyTabListService,
             return Collections.emptyList();
         }
         if (cmd.equals("bzl") || cmd.equals("bayzyl")) {
+            if (args.length > 1) {
+                String name = args[0].toLowerCase(Locale.ROOT);
+                boolean nativeSub = name.equals("select") || CommandRegistry.getBzlSubcommands().stream()
+                        .anyMatch(spec -> spec.name().equals(name));
+                Command nested = nativeSub ? null : nestedCommand(name);
+                if (nested != null) {
+                    return onTabComplete(sender, nested, name, stripFirstArg(args));
+                }
+            }
             return filterProspectiveSuggestions(sender, cmd, args, suggestBzlArgs(args));
         }
         if (detailBrushShortcutRegistry.isShortcutRegistered(cmd) || kitShortcutRegistry.isShortcutRegistered(cmd)) {
@@ -529,19 +575,25 @@ DecoyTabListService decoyTabListService,
 
     private boolean handleBzl(CommandSender sender, String[] args) {
         if (args.length == 0) {
-            sendHeader(sender);
-            ChatOutput.send(sender, ChatColor.WHITE + "Use /bzl help for commands.");
+            sendFirstEdit(sender);
             return true;
         }
 
         String sub = args[0].toLowerCase(Locale.ROOT);
         if (sub.equals("help")) {
             if (args.length == 1) {
-                sendHelpPage(sender, 1);
+                sendFirstEdit(sender);
                 return true;
             }
 
             String topic = args[1].toLowerCase(Locale.ROOT);
+            if (topic.equals("find")) {
+                return findCommands(sender, String.join(" ", Arrays.copyOfRange(args, 2, args.length)));
+            }
+            if (topic.equals("start")) {
+                sendFirstEdit(sender);
+                return true;
+            }
             if (topic.equals("unsorted")) {
                 sendUnsortedHelpCommands(sender);
                 return true;
@@ -552,7 +604,8 @@ DecoyTabListService decoyTabListService,
                 return true;
             }
             if (topic.matches("\\d+")) {
-                int page = Integer.parseInt(topic);
+                int page;
+                try { page = Integer.parseInt(topic); } catch (NumberFormatException ignored) { page = -1; }
                 int pageCount = helpContentService.getPageCount();
                 if (page >= 1 && page <= pageCount) {
                     sendHelpPage(sender, page);
@@ -562,8 +615,9 @@ DecoyTabListService decoyTabListService,
                 return true;
             }
 
-            Optional<CommandSpec> top = CommandRegistry.getTopLevel().stream()
-                    .filter(spec -> spec.name().equals(topic))
+            String canonical = commandAccessPolicy.aliases().getOrDefault(topic, topic);
+            Optional<CommandSpec> top = CommandRegistry.getAllCommands().stream()
+                    .filter(spec -> spec.name().equals(canonical))
                     .findFirst();
             if (top.isPresent()) {
                 sendUsage(sender, top.get());
@@ -578,8 +632,7 @@ DecoyTabListService decoyTabListService,
                 return true;
             }
 
-            ChatOutput.send(sender, ChatColor.RED + "Unknown help topic: " + topic);
-            return true;
+            return findCommands(sender, String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
         }
 
         if (sub.equals("test")) {
@@ -691,12 +744,16 @@ DecoyTabListService decoyTabListService,
             return handleUnstick(sender, remapped);
         }
 
+        Command nested = nestedCommand(sub);
+        if (nested != null) {
+            return onCommand(sender, nested, sub, stripFirstArg(args));
+        }
         if (builderKitService.existsKit(sub)) {
             return handleKitShortcutRoot(sender, sub, new String[0]);
         }
 
-        ChatOutput.send(sender, ChatColor.YELLOW + "Not implemented yet: /bzl " + sub);
-        ChatOutput.send(sender, ChatColor.WHITE + "Use /bzl help to see available topics.");
+        ChatOutput.send(sender, ChatColor.YELLOW + "Unknown Bayzyl command: " + sub);
+        ChatOutput.send(sender, ChatColor.WHITE + "Try /bayzyl help find " + sub + " or press Tab after /bayzyl.");
         return true;
     }
 
@@ -1236,7 +1293,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -1506,12 +1563,12 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
-        ChatOutput.send(sender, ChatColor.GOLD + "Pos1: " + ChatColor.AQUA
+        ChatOutput.send(sender, ChatColor.GOLD + "Corner 1: " + ChatColor.AQUA
                 + selection.getPos1().getBlockX() + "," + selection.getPos1().getBlockY() + "," + selection.getPos1().getBlockZ());
-        ChatOutput.send(sender, ChatColor.GOLD + "Pos2: " + ChatColor.AQUA
+        ChatOutput.send(sender, ChatColor.GOLD + "Corner 2: " + ChatColor.AQUA
                 + selection.getPos2().getBlockX() + "," + selection.getPos2().getBlockY() + "," + selection.getPos2().getBlockZ());
         return true;
     }
@@ -1522,7 +1579,7 @@ DecoyTabListService decoyTabListService,
             return true;
         }
         if (!selectionManager.swap(player.getUniqueId())) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         ChatOutput.send(sender, ChatColor.WHITE + "Swapped selection corners.");
@@ -1530,21 +1587,41 @@ DecoyTabListService decoyTabListService,
     }
 
     private boolean handlePos1(CommandSender sender, String[] args) {
-        return setSelectionCorner(sender, true, parseAnchorMode(args));
+        return setSelectionCorner(sender, true, args);
     }
 
     private boolean handlePos2(CommandSender sender, String[] args) {
-        return setSelectionCorner(sender, false, parseAnchorMode(args));
+        return setSelectionCorner(sender, false, args);
     }
 
-    private boolean setSelectionCorner(CommandSender sender, boolean firstCorner, ShapeAnchorMode anchorMode) {
+    private boolean setSelectionCorner(CommandSender sender, boolean firstCorner, String[] args) {
         if (!(sender instanceof Player player)) {
             ChatOutput.send(sender, ChatColor.RED + "Players only.");
             return true;
         }
-        Location location = resolvePosAnchor(player, anchorMode);
+        Location location;
+        if (args.length == 3) {
+            try {
+                location = new Location(player.getWorld(), Integer.parseInt(args[0]), Integer.parseInt(args[1]), Integer.parseInt(args[2]));
+            } catch (NumberFormatException ex) {
+                ChatOutput.send(sender, "Enter three whole block coordinates, for example 10 64 20.");
+                return true;
+            }
+            if (location.getBlockY() < player.getWorld().getMinHeight() || location.getBlockY() >= player.getWorld().getMaxHeight()
+                    || !player.getWorld().getWorldBorder().isInside(location)) {
+                ChatOutput.send(sender, "Those coordinates are outside the world's build area.");
+                return true;
+            }
+        } else {
+            ShapeAnchorMode mode = parseAnchorMode(args);
+            if (args.length > 1 || mode == null) {
+                ChatOutput.send(sender, "Use /corner" + (firstCorner ? "1" : "2") + " at:target, enter x y z, or leave it blank to mark your feet.");
+                return true;
+            }
+            location = resolvePosAnchor(player, mode);
+        }
         if (location == null) {
-            ChatOutput.send(sender, ChatColor.RED + "Could not resolve " + (firstCorner ? "pos1" : "pos2") + " anchor.");
+            ChatOutput.send(sender, ChatColor.RED + "Could not mark that corner. Aim at a nearby block or use your feet.");
             return true;
         }
         if (firstCorner) {
@@ -1552,7 +1629,7 @@ DecoyTabListService decoyTabListService,
         } else {
             selectionManager.setPos2(player.getUniqueId(), location);
         }
-        ChatOutput.send(player, ChatColor.WHITE + (firstCorner ? "Pos1" : "Pos2") + " set to "
+        ChatOutput.send(player, ChatColor.WHITE + (firstCorner ? "Corner 1" : "Corner 2") + " set to "
                 + ChatColor.GOLD + location.getBlockX() + ", " + location.getBlockY() + ", " + location.getBlockZ());
         return true;
     }
@@ -1563,7 +1640,7 @@ DecoyTabListService decoyTabListService,
         }
         String current = args[args.length - 1].toLowerCase(Locale.ROOT);
         if (!current.startsWith("at:")) {
-            return ShapeAnchorMode.PLAYER;
+            return null;
         }
         return switch (current.substring(3)) {
             case "player", "feet", "here" -> ShapeAnchorMode.PLAYER;
@@ -1914,7 +1991,7 @@ DecoyTabListService decoyTabListService,
         if (args[0].equalsIgnoreCase("share")) {
             Selection current = selectionManager.get(player.getUniqueId());
             if (current == null || !current.isComplete()) {
-                ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+                ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
                 return true;
             }
             String code = SelectionBookmarkService.encodeShareCode(current);
@@ -1929,7 +2006,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         if (!selectionBookmarkService.save(player.getUniqueId(), args[0], selection)) {
@@ -2009,7 +2086,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         boolean enabled;
@@ -2134,7 +2211,7 @@ DecoyTabListService decoyTabListService,
         UUID playerId = player.getUniqueId();
         // Validate before tracking: a copy that never starts must not leave an "interrupted command" behind.
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return;
         }
         if (editService.hasCopyTask(playerId)) {
@@ -2322,7 +2399,7 @@ DecoyTabListService decoyTabListService,
 
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -2640,7 +2717,7 @@ DecoyTabListService decoyTabListService,
         }
 
         if (args.length == 0) {
-        ChatOutput.send(player, ChatColor.GREEN + "" + ChatColor.BOLD + "BZL" + ChatColor.WHITE + " Schematics" + ChatColor.GRAY + " | " + ChatColor.GOLD + "Page 1/1");
+        ChatOutput.send(player, ChatColor.GREEN + "" + ChatColor.BOLD + "Bayzyl" + ChatColor.WHITE + " Schematics" + ChatColor.GRAY + " | " + ChatColor.GOLD + "Page 1/1");
         ChatOutput.send(player, ChatColor.GREEN + "▌ " + ChatColor.GRAY + "save <name> [origin] [entities] [biomes] [confirm]");
         ChatOutput.send(player, ChatColor.GREEN + "▌ " + ChatColor.GRAY + "load <name> [preview:true] [rotation:<0|90|180|270>] [at:<player|target|origin>]");
         ChatOutput.send(player, ChatColor.GREEN + "▌ " + ChatColor.GRAY + "orient [rotation:<0|90|180|270>] [at:<player|target|origin>]");
@@ -2859,7 +2936,7 @@ DecoyTabListService decoyTabListService,
         int start = (page - 1) * perPage;
         int end = Math.min(start + perPage, schems.size());
 
-        ChatOutput.send(player, ChatColor.GREEN + "" + ChatColor.BOLD + "BZL" + ChatColor.WHITE + " Schematic List" + 
+        ChatOutput.send(player, ChatColor.GREEN + "" + ChatColor.BOLD + "Bayzyl" + ChatColor.WHITE + " Schematic List" +
                         ChatColor.GRAY + " | " + ChatColor.GOLD + "Page " + page + "/" + totalPages);
         
         ChatOutput.send(player, ChatColor.GREEN + "▌ " + schems.size() + ChatColor.GRAY + (filter != null ? " matching '" + filter + "'" : " total"));
@@ -4782,7 +4859,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         BlockDistribution distribution;
@@ -4825,7 +4902,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         Material material = EditUtil.parseBlock(args[0]);
@@ -4862,7 +4939,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         int iterations = 1;
@@ -4909,7 +4986,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         World world = selection.getPos1().getWorld();
@@ -4947,7 +5024,7 @@ DecoyTabListService decoyTabListService,
         }
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -5010,7 +5087,7 @@ DecoyTabListService decoyTabListService,
             if (request.live()) {
                 Selection selection = selectionManager.get(player.getUniqueId());
                 if (selection == null || !selection.isComplete()) {
-                    ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+                    ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
                     return true;
                 }
                 long totalVolume = selection.getVolume() * 2L;
@@ -5079,7 +5156,7 @@ DecoyTabListService decoyTabListService,
 
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         SelectionSnapshot beforeSelection = SelectionSnapshot.from(selection);
@@ -5193,7 +5270,7 @@ DecoyTabListService decoyTabListService,
 
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -5234,7 +5311,7 @@ DecoyTabListService decoyTabListService,
 
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -5464,7 +5541,7 @@ DecoyTabListService decoyTabListService,
         }
         if (args.length == 1) {
             ChatOutput.send(sender, ChatColor.WHITE + "Usage: /select cube <size> at:<player|target>");
-            ChatOutput.send(sender, ChatColor.WHITE + "Usage: /bzl select viz <on|off> [intensity:low|medium|high] [grid:on|off|auto] [consistency:1-10] [color:red|green|yellow|blue|purple|bayzyl|#RRGGBB]");
+            ChatOutput.send(sender, ChatColor.WHITE + "Usage: /bayzyl select outline <on|off> [intensity:low|medium|high] [grid:on|off|auto] [consistency:1-10] [color:red|green|yellow|blue|purple|bayzyl|#RRGGBB]");
             return true;
         }
 
@@ -5472,7 +5549,7 @@ DecoyTabListService decoyTabListService,
             return handleSelectCube(player, args);
         }
 
-        if (!args[1].equalsIgnoreCase("viz")) {
+        if (!(args[1].equalsIgnoreCase("outline") || args[1].equalsIgnoreCase("viz"))) {
             ChatOutput.send(sender, ChatColor.RED + "Unknown /bzl select subcommand.");
             return true;
         }
@@ -5776,7 +5853,7 @@ DecoyTabListService decoyTabListService,
 
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
         if (editService.requiresConfirm(selection, shouldBypassConfirm(player, confirm))) {
@@ -5810,7 +5887,7 @@ DecoyTabListService decoyTabListService,
         String sub = args[1].toLowerCase(Locale.ROOT);
         Selection selection = selectionManager.get(player.getUniqueId());
         if (selection == null || !selection.isComplete()) {
-            ChatOutput.send(sender, ChatColor.RED + "Selection is incomplete.");
+            ChatOutput.send(sender, ChatColor.RED + "Mark both corners first with /corner1 and /corner2.");
             return true;
         }
 
@@ -7525,6 +7602,29 @@ DecoyTabListService decoyTabListService,
         return null;
     }
 
+    private void sendFirstEdit(CommandSender sender) {
+        for (String line : CommandNames.FIRST_EDIT) ChatOutput.send(sender, line);
+        ChatOutput.send(sender, "Browse all help topics with /bayzyl help overview.");
+    }
+
+    private boolean findCommands(CommandSender sender, String query) {
+        if (query.isBlank()) {
+            ChatOutput.send(sender, "Type a word to search, for example /bayzyl help find water.");
+            return true;
+        }
+        var matches = CommandRegistry.getAllCommands().stream()
+                .filter(spec -> CommandNames.matches(query, spec.name(), spec.description(), spec.usage()))
+                .toList();
+        if (matches.isEmpty()) {
+            ChatOutput.send(sender, "No commands matched “" + query + "”. Try /bayzyl help overview.");
+        }
+        for (var spec : matches.stream().limit(10).toList()) {
+            ChatOutput.send(sender, "/" + CommandNames.display(spec.name()) + " — " + spec.description());
+        }
+        if (matches.size() > 10) ChatOutput.send(sender, "Showing 10 of " + matches.size() + ". Add a search word to narrow the list.");
+        return true;
+    }
+
     private void sendHelpPage(CommandSender sender, int page) {
         sendHeader(sender);
         helpContentService.sendPage(sender, page, editService.getBackendName(), shapeService.getBackendName());
@@ -7559,13 +7659,15 @@ DecoyTabListService decoyTabListService,
             case "profile", "profiles" -> PROFILES_HELP_PAGE;
             case "kit", "kits" -> KITS_HELP_PAGE;
             case "runtime", "tabmenu" -> TABMENU_HELP_PAGE;
-            case "brush", "brushes" -> 14;
+            case "brush", "brushes", "variants", "saved", "structure-brushes" -> 14;
+            case "undo-last" -> 6;
+            case "paste-safety" -> 7;
             default -> null;
         };
     }
 
     private void sendHeader(CommandSender sender) {
-        ChatOutput.send(sender, messageThemeService.accentCode() + ChatColor.BOLD + "BZL");
+        ChatOutput.send(sender, messageThemeService.accentCode() + ChatColor.BOLD + "Bayzyl");
     }
 
     private boolean shouldBypassConfirm(Player player, boolean explicitConfirm) {
@@ -7596,8 +7698,13 @@ DecoyTabListService decoyTabListService,
     }
 
     private void sendUsage(CommandSender sender, CommandSpec spec) {
-        ChatOutput.send(sender, ChatColor.GOLD + spec.name());
+        ChatOutput.send(sender, ChatColor.GOLD + "/" + CommandNames.display(spec.name()));
+        String example = CommandNames.EXAMPLES.get(spec.name());
+        if (example != null) ChatOutput.send(sender, "Try " + example);
         ChatOutput.send(sender, ChatColor.WHITE + spec.description());
+        if (spec.name().equals("wand")) {
+            ChatOutput.send(sender, "Left-click a block for corner 1. Right-click a block for corner 2.");
+        }
         if (spec.name().equals("paste")) {
             ChatOutput.send(sender, ChatColor.AQUA + "/paste [-aons] [rotation:<0|90|180|270>] [confirm:true]");
             return;
@@ -7827,7 +7934,7 @@ DecoyTabListService decoyTabListService,
             ChatOutput.send(sender, ChatColor.AQUA + "/smooth [iterations|iterations:<n>] [confirm:true]");
             return;
         }
-        ChatOutput.send(sender, ChatColor.AQUA + spec.usage());
+        ChatOutput.send(sender, ChatColor.AQUA + spec.usage().replaceFirst("^/" + spec.name() + "(?= |$)", "/" + CommandNames.display(spec.name())));
     }
 
     private void sendShapeResult(CommandSender sender, ShapeResult result, String label) {
@@ -9020,7 +9127,7 @@ DecoyTabListService decoyTabListService,
             return Collections.emptyList();
         }
         if (args.length == 1) {
-            return filterPrefix(List.of("cube", "viz"), args[0]);
+            return filterPrefix(List.of("cube", "outline", "viz"), args[0]);
         }
         if (args[0].equalsIgnoreCase("cube")) {
             if (args.length == 2) {
@@ -9031,7 +9138,7 @@ DecoyTabListService decoyTabListService,
             }
             return filterPrefix(List.of("at:player", "at:target"), lastArg(args));
         }
-        if (args[0].equalsIgnoreCase("viz")) {
+        if (args[0].equalsIgnoreCase("outline") || args[0].equalsIgnoreCase("viz")) {
             return filterPrefix(List.of("on", "off", "intensity:low", "intensity:medium", "intensity:high", "grid:on", "grid:off", "grid:auto", "consistency:5", "color:bayzyl"), lastArg(args));
         }
         return Collections.emptyList();
@@ -9234,12 +9341,15 @@ DecoyTabListService decoyTabListService,
     }
 
     private List<String> helpTopicSuggestions() {
-        return List.of(
-                "overview", "selection", "selection-tools", "visuals", "qol", "navigation", "editing", "clipboard",
+        List<String> topics = new ArrayList<>(List.of(
+                "start", "find", "overview", "selection", "selection-tools", "visuals", "qol", "navigation", "editing", "clipboard",
                 "flags", "keywords", "shapes", "tools", "generation", "cleanup", "palette", "nudge", "profile",
                 "profiles", "kit", "kits", "runtime", "tabmenu", "brush", "brushes", "brushmenu", "detailbrush",
                 "db", "variants", "saved", "undo-last", "paste-safety", "structure-brushes", "authority", "unsorted"
-        );
+        ));
+        CommandRegistry.getAllCommands().forEach(spec -> topics.add(spec.name()));
+        topics.addAll(commandAccessPolicy.aliases().keySet());
+        return topics.stream().distinct().sorted().toList();
     }
 
     private List<String> biomeSuggestions() {
@@ -9463,6 +9573,9 @@ DecoyTabListService decoyTabListService,
             for (CommandSpec spec : CommandRegistry.getBzlSubcommands()) {
                 suggestions.add(spec.name());
             }
+            suggestions.addAll(commandAccessPolicy.explicitRootCapabilities().keySet());
+            suggestions.addAll(commandAccessPolicy.aliases().keySet());
+            suggestions.removeAll(List.of("bzl", "bayzyl"));
             suggestions.addAll(filterPrefix(builderKitService.listLoadLabels(), args[0]));
             return filterPrefix(mergeSuggestions(suggestions), args[0]);
         }

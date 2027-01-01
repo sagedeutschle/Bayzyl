@@ -5,11 +5,11 @@ api-version: '26.3'
 softdepend: [WorldEdit, FastAsyncWorldEdit]
 commands:
   bzl:
-    description: Bayzyl command root
+    description: Open the Bayzyl building guide
     usage: /bzl
     aliases: [bayzyl]
   bzlhelp:
-    description: Bayzyl help shortcut
+    description: Look up a command, search by task or open a help page
     usage: /bzlhelp [topic]
     aliases: [bayzylhelp, bzyzylhelp]
   kithelp:
@@ -25,7 +25,7 @@ commands:
     description: Confirm a pending shared Bayzyl kit update
     usage: /kitconfirm
   bzltoggle:
-    description: Bayzyl runtime toggles
+    description: Inspect or change administrator mode, memory alerts or command ownership
     usage: /bzltoggle <admin|ramalert|authority>
   ramalert:
     description: Bayzyl RAM alert controls
@@ -43,26 +43,26 @@ commands:
     description: Bayzyl nudge settings
     usage: /nudge <status|invert|step|vertical|reset>
   tabmenu:
-    description: Bayzyl tab menu controls
+    description: Choose which Bayzyl panels appear in the in-game player list
     usage: /tabmenu <all|module|status> [on|off|status]
   profile:
-    description: Bayzyl profile and preset controls
+    description: Save and reload your own builder settings
     usage: /profile <save|update|load|inspect|list|delete|rename|duplicate>
   kit:
-    description: Shared Bayzyl builder kits
+    description: Load or manage a named set of building items shared with other builders
     usage: /kit <name|list|menu|load|inspect|delete|rename|duplicate|update|restoredefaults|confirm|note|theme|icon|alias>
   kitmake:
-    description: Capture a shared Bayzyl builder kit
+    description: Save your hotbar or inventory as a named kit that other builders can load
     usage: /kitmake <hotbar|inventory> <name> [overwrite:true]
   brushmenu:
     description: Open the in-game brush menu
     usage: /brushmenu
     aliases: [bm]
   set:
-    description: Set blocks in a selection
+    description: Fill the space between your two corners with a block or weighted mix of blocks
     usage: /set <block|distribution> [options]
   replace:
-    description: Replace blocks in a selection
+    description: Change matching blocks inside your selection to another block or mix
     usage: /replace <from...> <block|distribution> [options]
   copy:
     description: Copy a selection
@@ -101,45 +101,53 @@ commands:
   hsphere:
     description: Create a hollow sphere
     usage: /hsphere <block|distribution> <radius> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [hollowsphere]
   dome:
     description: Create a dome
     usage: /dome <block|distribution> <radius> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
   hdome:
     description: Create a hollow dome
     usage: /hdome <block|distribution> <radius> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [hollowdome]
   bowl:
     description: Create a bowl
     usage: /bowl <block|distribution> <radius> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
   hbowl:
     description: Create a hollow bowl
     usage: /hbowl <block|distribution> <radius> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [hollowbowl]
   cyl:
     description: Create a cylinder
     usage: /cyl <block|distribution> <radius> [height] [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [cylinder]
   hcyl:
     description: Create a hollow cylinder
     usage: /hcyl <block|distribution> <radius> [height] [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [hollowcylinder]
   pyramid:
     description: Create a pyramid
     usage: /pyramid <block|distribution> <size> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
   hpyramid:
     description: Create a hollow pyramid
     usage: /hpyramid <block|distribution> <size> [mask:<blocks>] [at:<player|target|selection-center>] [confirm:true]
+    aliases: [hollowpyramid]
   brush:
-    description: Bind, save, and load reusable brushes
+    description: Bind a repeatable edit to an item, or save and load a brush
     usage: /brush <save|load|list|delete|sphere|hsphere|cyl|hcyl|pyramid|hpyramid|structure|naturalize|clipboard|paint|spatter|replace|blend|surface|noise|restore|vegetation|decay|gen|erase|smooth|raise|lower|flatten|floatingcleanup|foliagecleanup|liquidcleanup|snowcleanup|lightcleanup|none|info> ...
   brushgen:
-    description: Bind a parametric vanilla-style generation brush
+    description: Bind a terrain brush that creates ridges, plateaus, valleys or caves
     usage: /brushgen <type> [subtype] [size:<n>] [intensity:<0..1>] [height:<n>] [mask:<blocks>] [adapt:on|off] [seed:<n>]
     aliases: [genbrush]
   mask:
-    description: Set or clear the mask of the brush bound to your held item
+    description: Choose which existing blocks the brush on your held item can change
     usage: /mask <blocks|none>
+    aliases: [brushfilter]
   gmask:
-    description: Set, toggle, or clear a global mask that filters every edit you perform
+    description: Choose which existing blocks your edits can change, or switch the filter off
     usage: /gmask [blocks|none|status]
+    aliases: [editfilter]
   material:
-    description: Change the material of the brush bound to your held item
+    description: Choose the block or weighted mix placed by your held brush
     usage: /material <block|distribution>
     aliases: [mat]
   size:
@@ -149,8 +157,9 @@ commands:
     description: Change the scatter density of the paint or pattern brush bound to your held item
     usage: /density <0.0-1.0>
   none:
-    description: Unbind the brush from your held item (alias for /brush none)
+    description: Remove the brush from the item you are holding
     usage: /none
+    aliases: [removebrush]
   generate:
     description: Generate an arbitrary formula-driven shape in a selection
     usage: /generate <block> <expression> [mode:normalized|raw|center|origin] [hollow:true] [confirm:true]
@@ -169,7 +178,7 @@ commands:
     description: Place a vanilla structure at an anchor
     usage: /genstructure <structure_id> [at:<player|target|center|selection-center>] [confirm:true]
   regen:
-    description: Reroll the last generated structure in the exact same place
+    description: Generate the last structure again at the same location
     usage: /regen
   pumpkins:
     description: Generate pumpkin patches around a placement anchor
@@ -187,13 +196,13 @@ commands:
     description: Show your exact position and context
     usage: /whereami
   surface:
-    description: Teleport to the nearest safe surface above
+    description: Teleport to a safe surface above your current position
     usage: /surface
   naturalize:
-    description: Naturalize a selection
+    description: Replace surface layers in the selection with natural terrain
     usage: /naturalize [depth:<n>] [bedrock:on|off] [confirm:true]
   schematic:
-    description: Save the current selection as a schematic file
+    description: Save a build to a file, load it into your clipboard or change its orientation
     usage: /schematic <save|load|orient|list> [args]
     aliases: [schem]
   ascend:
@@ -206,17 +215,17 @@ commands:
     description: Snap your facing to a cardinal direction
     usage: /align [north|south|east|west]
   ceil:
-    description: Report the clearance to the ceiling above you
+    description: Measure the free space between you and the ceiling
     usage: /ceil
   centerme:
     description: Center yourself on the current block
     usage: /centerme
   ghosthand:
-    description: Toggle interact-through mode for containers and buttons
+    description: Pass interactions through containers and buttons while building
     usage: /ghosthand
     aliases: [gh]
   clipboardinfo:
-    description: Show clipboard dimensions and origin
+    description: Show the size and origin of the build you last copied or cut
     usage: /clipboardinfo
   trailclear:
     description: Clear your recent edit trail
@@ -224,42 +233,52 @@ commands:
   selcorners:
     description: Show the current selection corners
     usage: /selcorners
+    aliases: [showcorners]
   selswap:
-    description: Swap pos1 and pos2 for the current selection
+    description: Exchange the first and second corners of your selection
     usage: /selswap
+    aliases: [swapcorners]
   selsave:
     description: Save the current selection server-side
     usage: /selsave <name>
+    aliases: [saveselection]
   selload:
     description: Load a saved selection
     usage: /selload <name>
+    aliases: [loadselection]
   selcenter:
     description: Highlight the center of the current selection
     usage: /selcenter
   pos1:
-    description: Set selection pos1 with an anchor option
-    usage: /pos1 [at:player|at:target|at:selection-center]
+    description: Mark the first corner at your feet, at a target or at coordinates
+    usage: /pos1 [x y z|at:player|at:target|at:selection-center]
+    aliases: [corner1]
   pos2:
-    description: Set selection pos2 with an anchor option
-    usage: /pos2 [at:player|at:target|at:selection-center]
+    description: Mark the opposite corner at your feet, at a target or at coordinates
+    usage: /pos2 [x y z|at:player|at:target|at:selection-center]
+    aliases: [corner2]
   jail:
-    description: Jailed admin-mode prank command
+    description: Confine a player until they are released with /liberate
     usage: /jail <player>
   liberate:
     description: Release a jailed player
     usage: /liberate <player>
   bubu:
-    description: Cute pink chat phrase command
+    description: Broadcast a random pink catchphrase to everyone on the server
     usage: /bubu
+    aliases: [catchphrase]
   lol:
-    description: Broadcasts "haha" — deploy smoke test
+    description: Broadcast “haha” to everyone on the server
     usage: /lol
+    aliases: [laugh]
   susu:
     description: Spawn a calico cat named Susu
     usage: /susu
+    aliases: [spawncalico]
   artie:
     description: Spawn a tuxedo cat named Artie
     usage: /artie
+    aliases: [spawntuxedocat]
   walls:
     description: Create walls around a selection
     usage: /walls <block|distribution> [options]
@@ -270,11 +289,11 @@ commands:
     description: Smooth a terrain selection
     usage: /smooth [options]
   palette:
-    description: Palette utilities
+    description: Count the materials in a selection or swap a material
     usage: /palette <analyze|swap>
   select:
-    description: Selection utilities
-    usage: /select <subcommand>
+    description: Select a cube or change how the selection outline appears
+    usage: /select <cube|outline|viz> ...
   expand:
     description: Expand a selection
     usage: /expand <amount|all amount> [direction|dir:<direction>]
@@ -287,6 +306,7 @@ commands:
   thru:
     description: Teleport through the wall you are looking at
     usage: /thru
+    aliases: [throughwall]
   wand:
     description: Get the selection wand
     usage: /wand
@@ -297,14 +317,14 @@ commands:
     description: Toggle night vision
     usage: /nightvision [on|off|toggle]
   particlevisualtoggle:
-    description: Toggle selection particle visualization
+    description: Show or hide the particles outlining your selection
     usage: /particlevisualtoggle
-    aliases: [pvt]
+    aliases: [pvt, selectionoutline]
   oops:
     description: Undo your latest Bayzyl action with a broadcast
     usage: /oops [steps:<n>]
   cleanup:
-    description: Cleanup floating blocks or other debris
+    description: Remove floating blocks, foliage, liquid, snow or spare lights from the selection
     usage: /cleanup <floatingcleanup|foliagecleanup|liquidcleanup|snowcleanup|lightcleanup|brush>
   detailbrush:
     description: Preset detail brushes (flame, cloud, lightning, vine, bark)
@@ -313,22 +333,42 @@ commands:
   resume:
     description: Resume interrupted command after server restart
     usage: /resume
+  roadplan:
+    description: Preview a road between two marked endpoints, including slopes, cuts and retaining walls
+    usage: /roadplan [preview [width:<blocks>] [slope:<run>] [radius:<blocks>] [cut:<blocks>] [fill:<blocks>] [wallheight:<blocks>] [surface:<block>] [retaining:<block>]|apply|cancel]
+    aliases: [roadplanner]
+  refit:
+    description: Preview changing a material family across a build, including stairs, slabs and fittings
+    usage: /refit [preview <from> <to>|skipped [page]|apply|cancel]
+  buildphases:
+    description: Group a build by placement order and list the materials each phase needs
+    usage: /buildphases [list|materials|show|outline|issues|clear|help]
+  leaktest:
+    description: Trace where water could escape after you remove a plug
+    usage: /leaktest [x y z]
+  walktest:
+    description: Check a walking route for a player or mob and locate doors, steps or gaps that block the way
+    usage: /walktest [villager|baby_villager|player|iron_golem] [x1 y1 z1 x2 y2 z2]
+  vibrationmap:
+    description: Trace a sound-producing game event to sculk sensors and test wool shielding
+    usage: /vibrationmap [event] [x y z] [wool|wool_slab|wool_stairs x y z]
   redstoneaudit:
     description: Find wiring faults, repair a numbered result, or suggest circuit improvements
     usage: /redstoneaudit [clear|show <n>|page <n>|fix <n>|suggest [page]]
   agitate:
-    description: Trigger physics on stuck fluid blocks in the current selection
+    description: Restart water and lava flow in the selection
     usage: /agitate
+    aliases: [refreshfluids]
   accent:
     description: Set, reset, or inspect the Bayzyl menu accent color
     usage: /accent <color|reset|status|#RRGGBB>
     aliases: [bzlaccent]
   authority:
-    description: Bayzyl command authority controls — claim, give up, or inspect contested labels
+    description: Choose which plugin handles a command name shared by multiple plugins
     usage: /authority <status|claim|giveup>
     aliases: [bzlauthority, commandauthority]
   tool:
-    description: Bind a Bayzyl terrain tool (smooth, raise, lower, flatten) to your held slot
+    description: Bind a terrain brush to your held item to smooth, raise, lower or flatten blocks
     usage: /tool <smooth|raise|lower|flatten> <radius> [power] [bedrock:on|off]
     aliases: [bzltool]
   floatingcleanup:

@@ -5,7 +5,7 @@ Command Helm for iPhone and iPad
 A pocket control room for work on your computers.
 
 ## status
-On the App Store · iPhone and iPad
+Free on the App Store · iPhone and iPad
 
 ## year
 2026
@@ -16,7 +16,7 @@ Native companion design, task queues, remote sessions and cross-machine integrat
 ## summary
 Command Helm keeps coding work within reach when you step away from the desk. Choose a paired computer, send a task, follow progress and answer questions as they arrive. Reports stay with the work, and persistent terminal sessions offer a place to return when a job needs closer attention.
 
-The gallery uses the app’s built-in sample data, so you can see the real interface without exposing private computers, commands or reports. A compatible host and a configured connection are required for remote work.
+The gallery uses the app’s built-in sample data, so you can see the real interface without exposing private computers, commands or reports. A compatible host and a configured connection are required for remote work. Follow the bridge setup guide on your Mac or Linux computer. The desktop editor is optional.
 
 ## facts
 - Platforms: iPhone · iPad

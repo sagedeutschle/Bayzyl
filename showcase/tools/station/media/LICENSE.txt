@@ -1,0 +1,6 @@
+Civilian Traffic Sprites — asset license 1.0
+Copyright © 2026 Sage Deutschle. All rights reserved.
+
+The license holder and collaborators on the same production may use, edit and embed these sprites in any number of personal or commercial games, apps, films, illustrations, videos and printed works. You may publish, sell and market those finished works, with no royalties. Attribution is optional. A studio or organization purchasing the full pack may share the files privately with its project team and contractors for that studio's work.
+
+Do not resell, share or distribute the originals, edited sprites or sheets as an asset collection, stock library, public repository, downloadable template or other source of reusable assets. Distribute the art as part of a finished creative work. No ownership of the sprites transfers. The same terms apply to the free Mica taxi sample. Assets are supplied as-is, without warranty. The example code is licensed separately in example/CODE-LICENSE.txt.

@@ -23,3 +23,5 @@
 .theme-strip:focus-visible{outline:3px solid #e7bfff;outline-offset:6px}
 .gallery-guidance{margin:0 0 18px;color:var(--muted);font-size:.88rem}
 @media(max-width:640px){.theme-strip{gap:18px}.theme-strip>figure{flex-basis:94%}}
+
+.hero-heading .game-icon{width:clamp(64px,7vw,90px);border-radius:18%;margin-bottom:18px}

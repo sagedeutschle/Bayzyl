@@ -30,11 +30,11 @@ Each builder has eight undo steps. Selection, clipboard, audit results and histo
 
 ## Edition coverage
 
-This Fabric alpha includes the commands listed above. Paper offers additional brushes, terrain generation, kits, menus, saved schematics and persistent edit history. Fabric uses one block or state per placement command. The Paper settings for weighted palettes, masks, shell thickness and previews are available in the Paper edition.
+This Fabric alpha also includes Road Planner, Refit, Build Phases, Leak Test, Walk Test and Vibration Map. Type `/bayzyl help` for a first edit or `/bayzyl help find water` to search. See the [builder guide](../../docs/builder-guide.md) for commands and examples. Paper offers additional brushes, terrain generation, kits, menus, saved schematics and persistent edit history. Fabric uses one block or state per placement command. The Paper settings for weighted palettes, masks, shell thickness and previews are available in the Paper edition.
 
 ## Build and verify
 
-From this directory, run `./gradlew build` with a Java 25 JDK. The build reads the shared redstone detector sources from the repository root and writes `build/libs/bayzyl-fabric-mc26.3-0.2.0-alpha.3.jar`.
+From this directory, run `./gradlew build` with a Java 25 JDK. The build reads the shared redstone detector sources from the repository root and writes `build/libs/bayzyl-fabric-mc26.3-0.3.0-alpha.1.jar`.
 
 The smoke test creates a new loopback-only world in a temporary directory. It checks block states, block-entity data, undo conflicts, shapes, and a powered lamp before and after a repeater repair. Supply a 26.3 vanilla server jar, a 26.3 Fabric server launcher, the matching Fabric API jar and the built Bayzyl jar.
 
@@ -43,7 +43,7 @@ python3 scripts/smoke-test.py --accept-eula \
   --fabric-launcher /path/to/fabric-server-launch.jar \
   --minecraft-server /path/to/minecraft-server-26.3.jar \
   --fabric-api /path/to/fabric-api.jar \
-  --mod build/libs/bayzyl-fabric-mc26.3-0.2.0-alpha.3.jar
+  --mod build/libs/bayzyl-fabric-mc26.3-0.3.0-alpha.1.jar
 ```
 
 [MIT license](../../LICENSE)

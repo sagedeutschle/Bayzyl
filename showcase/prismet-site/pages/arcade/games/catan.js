@@ -37,6 +37,13 @@ function awards(s){
  }
  if(score(s,s.currentPlayer,true)>=10){s.winner=s.currentPlayer;s.phase='gameOver';addLog(s,`${s.players[s.winner].name} wins with ${score(s,s.winner,true)} points.`);}
 }
+// Low bits of the generator alternate, so consecutive modulo-six dice
+// always sum to an odd number. Use upper bits with rejection sampling.
+function die(rng){
+ let x;
+ do { rng.next(1); x=Number(BigInt(rng.state)>>32n); } while(x>=4294967292);
+ return 1+x%6;
+}
 function mutate(s,a){
  if(!a||s.phase==='gameOver')return false;const p=s.currentPlayer,player=s.players[p];
  if(a.type==='tool'&&['settlement','road','city'].includes(a.value)){s.tool=a.value;return true;}
@@ -56,7 +63,7 @@ function mutate(s,a){
   addLog(s,`${player.name} built a ${a.type}.`);if(!setup)awards(s);return true;
  }
  if(a.type==='roll'&&s.phase==='roll'){
-  const rng=restoredRNG(s.rngState),dice=[rng.next(6)+1,rng.next(6)+1],total=dice[0]+dice[1];s.rngState=rng.state;s.lastRoll=dice;addLog(s,`${player.name} rolled ${total}.`);
+  const rng=restoredRNG(s.rngState),dice=[die(rng),die(rng)],total=dice[0]+dice[1];s.rngState=rng.state;s.lastRoll=dice;addLog(s,`${player.name} rolled ${total}.`);
   if(total===7){for(const person of s.players){const total=countResources(person);if(total>7)for(let n=0;n<Math.floor(total/2);n++){const r=best(RES,r=>person.resources[r]);person.resources[r]--;}}s.phase='moveRobber';}
   else{for(let h=0;h<19;h++){const tile=s.tiles[h];if(h===s.robberHex||tile.number!==total||!tile.resource)continue;for(const v of board.hexVertices[h]){const b=s.buildings[v];if(b)s.players[b.owner].resources[tile.resource]+=b.kind==='city'?2:1;}}s.phase='build';}
   return true;
@@ -87,7 +94,7 @@ export function botAction(s){
  if(!player.playedDevThisTurn&&player.devCards.includes('knight')&&(board.hexVertices[s.robberHex].some(v=>s.buildings[v]?.owner===p)||s.difficulty!=='gentle'&&player.knightsPlayed+1>=3&&s.players.every((other,i)=>i===p||other.knightsPlayed<player.knightsPlayed+1)))return {type:'knight'};
  if(afford(s,COST.road)){
   const potential=e=>Math.max(...board.edges[e].map(v=>!s.buildings[v]&&!board.adjacency[v].some(n=>s.buildings[n])?pipSum(s,v):0));
-  const edge=best(legal(s,'road'),potential);if(edge!==undefined&&potential(edge)>0)return {type:'road',index:edge};
+  const edge=best(legal(s,'road'),potential);if(edge!==undefined&&(potential(edge)>0||(!s.devDeck.length&&!legal(s,'settlement').length&&!legal(s,'city').length)))return {type:'road',index:edge};
  }
  if(s.devDeck.length&&afford(s,COST.development)&&countResources(player)>=(s.difficulty==='clever'?4:s.difficulty==='gentle'?7:5))return {type:'development'};
  if(s.difficulty!=='gentle')for(const type of ['city','settlement'])if(legal(s,type).length){const cost=COST[type],missing=Object.keys(cost).find(r=>player.resources[r]<cost[r]);if(missing){const give=RES.find(r=>r!==missing&&player.resources[r]>=4+(cost[r]||0));if(give)return {type:'trade',give,get:missing};}}

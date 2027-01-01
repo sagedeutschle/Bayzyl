@@ -150,10 +150,10 @@ if (existsSync(join(SITE, 'dist/edit/assets.json'))) {
     url: (p) => { if (!p) return null; const f = manifest.files[p]; if (!f) throw new Error(`missing image: ${p}`); return `${p}?v=${f[2]}`; } };
   const st = createStore({ storage: memory() }); st.load(published());
   const cssUrl = readFileSync(join(SITE, 'dist/index.html'), 'utf8').match(/href="(site\.css\?v=[0-9a-f]+)"/)[1];
-  const out = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { css: cssUrl, js: manifest.urls.js, og: manifest.urls.og }, styles: st.docs.styles, pages: st.docs.pages });
+  const out = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { ...manifest.urls, css: cssUrl }, styles: st.docs.styles, pages: st.docs.pages });
   for (const [path, html] of out.pages) { assert.equal(html, readFileSync(join(SITE, 'dist', path), 'utf8'), `${path}: the editor's render differs from the build's`); checks++; }
   assert.equal(out.missing.size, 0); checks++;
-  const ed = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { css: 'site.css', js: manifest.urls.js, og: manifest.urls.og }, edit: true });
+  const ed = renderSite({ data: st.docs.projects, site: st.docs.site, work: st.docs.work, assets, urls: { ...manifest.urls, css: 'site.css' }, edit: true });
   assert.match(ed.pages.get('index.html'), /data-edit="hero\.title"/, 'edit mode labels the wording'); assert.ok(!ed.pages.get('index.html').includes('editor.js'), 'edit mode loads no preview editor'); checks += 2;
 } else console.log('  (skipped the render check: build first to compare with dist/)');
 
@@ -213,11 +213,24 @@ assert.equal(stripTheme('a{}' + css), 'a{}'); assert.equal(safeValue('url(x)'), 
   const { validAsset } = await import(join(SITE, 'pages/lib/sections.js'));
   assert.deepEqual(['assets/uploads/a.webp', 'assets/../server/x.webp', '../x.webp', 'assets/a"onerror="x.webp', 'https://x/y.webp', 'assets//x.webp'].map(validAsset), [true, false, false, false, false, false]);
   const sneaky = draw({ home: [], pages: [{ slug: 'p', title: 'P', status: 'published', sections: [{ id: 's-p', type: 'split', props: { image: 'assets/../../secret.webp', heading: 'H', body: 'B' } }] }] });
-  assert.ok(!sneaky.pages.get('p.html').includes('<img'), 'an image path that leaves assets/ draws nothing');
+  const splitSection = sneaky.pages.get('p.html').match(/<section id="s-p"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(splitSection && !splitSection.includes('<img'), 'an image path that leaves assets/ draws nothing inside the edited section');
   assert.throws(() => renderSite({ data: { ...st.docs.projects, projects: st.docs.projects.projects.map((p) => (p.slug === 'quark' ? { ...p, cover: '../../x.webp' } : p)) }, site: st.docs.site, work: st.docs.work, assets: fake, urls: { css: 'c', js: 'j', og: 'o' } }), /not an image path/, 'a record cannot name a file outside assets/'); checks += 3;
+  // links: "- Label: address" lines drawn as the profile list; an address that is not https or a site path is left out
+  const linked = draw({ home: [], pages: [{ slug: 'p', title: 'P', status: 'published', sections: [{ id: 's-l', type: 'links', props: { heading: 'Find me', items: '- Code <b>: https://www.github.com/x?a=1&b=2\n- The work: index.html#work\n- Bad: javascript:alert(1)\n- Plain: http://x.y\n- Nowhere' } }] }] }).pages.get('p.html');
+  assert.ok(linked.includes('<section id="s-l" data-section="s-l" class="x-sec x-links"><div class="wrap"><h2>Find me</h2><ul class="doors-list"><li><a href="https://www.github.com/x?a=1&amp;b=2"><strong>Code &lt;b&gt;</strong><span>github.com/x?a=1&amp;b=2</span></a></li><li><a href="index.html#work"><strong>The work</strong><span>index.html#work</span></a></li></ul></div></section>'), 'links draw the safe addresses, escaped, and nothing else'); checks++;
+  // the employer link in the hero and a footer link open the page for recruiters while it is published; otherwise LinkedIn, and no footer link
+  const role = (status, more = {}) => { const o = draw({ home: [], pages: [{ slug: 'recruiters', title: 'For recruiters', status, sections: [], ...more }] }); return { home: o.pages.get('index.html'), work: o.pages.get('work/bayzyl.html') }; };
+  const employer = (html) => html.match(/<div class="ctas"><a class="btn primary"[^>]*>[^<]*<\/a><a class="btn" href="([^"]+)"/)[1];
+  const pub = role('published'), linkedin = st.docs.projects.owner.linkedin;
+  assert.equal(employer(pub.home), 'recruiters.html'); assert.ok(pub.home.includes('<a href="recruiters.html">For recruiters</a>') && pub.work.includes('<a href="../recruiters.html">For recruiters</a>'), 'the footer names the page, from a record too'); checks += 2;
+  for (const status of ['draft', 'hidden']) { const o = role(status); assert.equal(employer(o.home), linkedin, `${status}: the employer link stays on LinkedIn`); assert.ok(!o.home.includes('recruiters.html') && !o.work.includes('recruiters.html'), `${status}: nothing links to the page`); checks += 2; }
+  assert.equal(employer(draw({ home: [], pages: [] }).pages.get('index.html')), linkedin, 'no such page: LinkedIn');
+  assert.equal((role('published', { nav: true, navLabel: 'Hire' }).home.match(/href="recruiters\.html"/g) || []).length, 3, 'in the navigation it is named once in the bar and once in the footer, beside the hero link'); checks += 2;
   assert.equal(renderSection({ id: 's-x', type: 'nope' }, 'home', {}), ''); assert.ok(Object.values(SECTION_TYPES).every((t) => t.label && Array.isArray(t.fields) && t.defaults)); checks += 2;
   st.change('Add', (d) => { d.pages.pages.push({ slug: 'about', title: 'About', status: 'draft', sections: [{ id: 's-a', type: 'hero', props: { title: 'T' } }] }); });
-  st.setText('page.about.s-a.title', 'Typed'); assert.equal(st.text('page.about.s-a.title'), 'Typed'); assert.equal(st.docs.pages.pages[0].sections[0].props.title, 'Typed'); assert.deepEqual(st.changedFiles().map((f) => f.label), ['pages.json']); checks += 3;
+  // the site has pages of its own (the page for recruiters since 2027-01-01), so find the added one rather than assume it is first
+  st.setText('page.about.s-a.title', 'Typed'); assert.equal(st.text('page.about.s-a.title'), 'Typed'); assert.equal(st.docs.pages.pages.find((p) => p.slug === 'about').sections[0].props.title, 'Typed'); assert.deepEqual(st.changedFiles().map((f) => f.label), ['pages.json']); checks += 3;
 }
 
 // ── the draft ──

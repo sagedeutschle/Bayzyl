@@ -45,7 +45,7 @@ for (const page of pages) {
   const html = readFileSync(join(DIST, page), 'utf8');
   for (const m of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"|<link\b[^>]*?rel="icon"[^>]*?href="([^"]+)"/g)) {
     const p = (m[1] || m[2]).replace(/^(\.\.\/)+/, '').replace(/[?#].*$/, '');
-    if (/\.webp$/.test(p)) used.add(p);
+    if (/\.webp$/.test(p) && p.startsWith('assets/')) used.add(p);   // only showcase/assets carries variants (art/ ships as is)
   }
 }
 

@@ -58,3 +58,38 @@ test('daily HTTP route preserves legacy JSON, honors local date, rejects bad dat
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('a second-source answer keeps the JSON contract and is marked only by a response header', async () => {
+  let firstSourceUp = false;
+  const wordle = createDailyWordService({
+    now: () => new Date('2026-11-03T01:00:00Z'),
+    cacheMs: 1000,
+    fallbackUrl: 'https://second.example/wordle/daily.json',
+    fetchImpl: async url => {
+      if (String(url).startsWith('https://second.example/')) {
+        return new Response(JSON.stringify({ answer: 'crane', date: '2026-11-03', sourceName: 'Daily' }));
+      }
+      if (!firstSourceUp) return new Response('denied', { status: 403 });
+      return new Response(JSON.stringify({ id: 12345, solution: 'slate', print_date: '2026-11-02', days_since_launch: 1962, editor: 'Editor' }));
+    },
+  });
+  const server = createPrismetServer({ wordle });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const read = async path => {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}${path}`);
+    return { status: response.status, origin: response.headers.get('x-daily-origin'), body: await response.json() };
+  };
+  try {
+    const second = await read('/api/wordle?date=2026-11-03');
+    assert.equal(second.status, 200);
+    assert.deepEqual(second.body, { answer: 'crane', date: '2026-11-03', sourceName: 'Daily' });
+    assert.equal(second.origin, 'fallback');
+    firstSourceUp = true;
+    const first = await read('/api/wordle');
+    assert.deepEqual(first.body, { answer: 'slate', date: '2026-11-02', sourceName: 'Daily' });
+    assert.equal(first.origin, null, 'a first-source answer carries no marker');
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

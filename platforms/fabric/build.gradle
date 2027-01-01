@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.19.6'
 }
 
-version = '0.2.0-alpha.3'
+version = '0.3.0-alpha.1'
 group = 'com.bayzyl'
 
 dependencies {
@@ -18,7 +18,7 @@ java {
 // Compile the same topology model and detectors as the Paper plugin.
 sourceSets.main.java {
     srcDir '../../src/main/java'
-    include 'com/bayzyl/fabric/**', 'com/bayzyl/redstone/Audit*.java',
+    include 'com/bayzyl/fabric/**', 'com/bayzyl/planning/**', 'com/bayzyl/CommandRegistry.java', 'com/bayzyl/CommandSpec.java', 'com/bayzyl/redstone/Audit*.java',
             'com/bayzyl/redstone/*Detector.java', 'com/bayzyl/redstone/Side.java',
             'com/bayzyl/redstone/Topology.java', 'com/bayzyl/redstone/RedstoneAuditService.java',
             'com/bayzyl/redstone/RedstoneAuditSnapshot.java'

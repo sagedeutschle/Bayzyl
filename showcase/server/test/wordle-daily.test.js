@@ -123,3 +123,145 @@ test('concurrent requests for the same date share one bounded upstream fetch', a
   assert.deepEqual(await first, await second);
   assert.equal(fetches, 1);
 });
+
+// --- Second source -----------------------------------------------------------
+// The daily broker publishes its own copy of the day's word. The service reads
+// that copy only when the released-puzzle fetch fails, and only for the same date.
+const SECOND = 'https://second.example/wordle/daily.json';
+const isSecond = url => String(url).startsWith(SECOND);
+const brokered = (date, answer = 'crane') => new Response(JSON.stringify({ answer, date, sourceName: 'Daily' }), {
+  headers: { 'content-type': 'application/json' },
+});
+const denied = () => new Response('denied', { status: 403 });
+const hangUntilAborted = (signal, onAbort) => new Promise((_resolve, reject) => {
+  signal.addEventListener('abort', () => { onAbort(); reject(signal.reason); }, { once: true });
+});
+
+test('a failed released-puzzle fetch is answered from the second source with the same contract', async () => {
+  const seen = [];
+  const daily = service({ fallbackUrl: SECOND, fetchImpl: async (url, init) => {
+    seen.push({ url: String(url), init });
+    return isSecond(url) ? brokered('2026-11-03') : denied();
+  } });
+  const word = await daily.getDailyWord('2026-11-03');
+  assert.deepEqual(word, { answer: 'crane', date: '2026-11-03', sourceName: 'Daily' });
+  assert.equal(daily.originOf(word), 'fallback');
+  assert.equal(seen.length, 2);
+  const second = new URL(seen[1].url);
+  assert.equal(second.origin + second.pathname, SECOND);
+  assert.match(second.searchParams.get('v') ?? '', /^\d+$/, 'a unique query keeps a CDN from serving an older copy');
+  assert.equal(seen[1].init.redirect, 'error');
+});
+
+test('a healthy released-puzzle fetch never reads the second source', async () => {
+  let secondReads = 0;
+  const daily = service({ fallbackUrl: SECOND, fetchImpl: async url => {
+    if (isSecond(url)) { secondReads++; return brokered('2026-11-03', 'slate'); }
+    return released('2026-11-03');
+  } });
+  const word = await daily.getDailyWord('2026-11-03');
+  assert.equal(word.answer, 'crane');
+  assert.equal(daily.originOf(word), 'primary');
+  assert.equal(secondReads, 0);
+});
+
+test('the second source is refused unless it holds a five-letter answer for exactly the requested date', async () => {
+  const refused = [
+    () => brokered('2026-11-02'), // the copy still holds the previous day
+    () => brokered('2026-11-03', 'c!rane'),
+    () => brokered('2026-11-03', 'cranes'),
+    () => brokered('2026-11-03', 'caféx'),
+    () => new Response(JSON.stringify({ answer: 12345, date: '2026-11-03' })),
+    () => new Response(JSON.stringify([{ answer: 'crane', date: '2026-11-03' }])),
+    () => released('2026-11-03'), // the first source's shape is not this source's shape
+    () => new Response('not json'),
+    () => new Response('missing', { status: 404 }),
+    () => new Response(new Uint8Array(40_000)),
+  ];
+  for (const [index, reply] of refused.entries()) {
+    const daily = service({ fallbackUrl: SECOND, fetchImpl: async url => (isSecond(url) ? reply() : denied()) });
+    await assert.rejects(daily.getDailyWord('2026-11-03'), code('wordleFetch'), `case ${index}`);
+  }
+});
+
+test('a wrong-date released puzzle also falls through to the second source', async () => {
+  const daily = service({ fallbackUrl: SECOND, fetchImpl: async url => (isSecond(url) ? brokered('2026-11-03') : released('2026-11-02', 'slate')) });
+  const word = await daily.getDailyWord('2026-11-03');
+  assert.deepEqual(word, { answer: 'crane', date: '2026-11-03', sourceName: 'Daily' });
+  assert.equal(daily.originOf(word), 'fallback');
+});
+
+test('when both sources fail the released-puzzle failure code is kept', async () => {
+  const daily = service({ fallbackUrl: SECOND, fetchImpl: async url => (isSecond(url) ? new Response('missing', { status: 404 }) : released('2026-11-02')) });
+  await assert.rejects(daily.getDailyWord('2026-11-03'), code('wordleStale'));
+});
+
+test('a second-source answer is cached for at most a minute so the released-puzzle fetch is retried', async () => {
+  let now = instant;
+  let firstReads = 0;
+  let healthy = false;
+  const daily = service({ now: () => now, fallbackUrl: SECOND, fetchImpl: async url => {
+    if (isSecond(url)) return brokered('2026-11-03', 'slate');
+    firstReads++;
+    return healthy ? released('2026-11-03', 'crane') : denied();
+  } });
+  assert.equal((await daily.getDailyWord('2026-11-03')).answer, 'slate');
+  now = new Date(instant.getTime() + 59_000);
+  assert.equal((await daily.getDailyWord('2026-11-03')).answer, 'slate');
+  assert.equal(firstReads, 1, 'inside the minute the cached answer is reused');
+  healthy = true;
+  now = new Date(instant.getTime() + 61_000);
+  const word = await daily.getDailyWord('2026-11-03');
+  assert.equal(word.answer, 'crane');
+  assert.equal(daily.originOf(word), 'primary');
+  assert.equal(firstReads, 2);
+});
+
+test('with a second source the two fetches share one request budget', () => {
+  assert.deepEqual(daily.dailyWordBudget(6000, false), { primaryMs: 6000, fallbackMs: 0 });
+  const shared = daily.dailyWordBudget(6000, true);
+  assert.equal(shared.primaryMs + shared.fallbackMs, 6000, 'the apps stop waiting at 8 s');
+  assert.ok(shared.primaryMs >= 3000 && shared.fallbackMs >= 2000, JSON.stringify(shared));
+});
+
+test('a hung released-puzzle fetch is cut off and the second source still answers', async () => {
+  let firstAborted = false;
+  const daily = service({ timeoutMs: 50, fallbackUrl: SECOND, fetchImpl: async (url, { signal }) => {
+    if (isSecond(url)) {
+      assert.equal(firstAborted, true, 'the first fetch ends before the second starts');
+      return brokered('2026-11-03');
+    }
+    return hangUntilAborted(signal, () => { firstAborted = true; });
+  } });
+  assert.equal((await daily.getDailyWord('2026-11-03')).answer, 'crane');
+});
+
+test('two hung sources end as one retryable failure with both fetches aborted', async () => {
+  const aborted = [];
+  const daily = service({ timeoutMs: 40, fallbackUrl: SECOND, fetchImpl: async (url, { signal }) => (
+    hangUntilAborted(signal, () => aborted.push(isSecond(url) ? 'second' : 'first'))
+  ) });
+  await assert.rejects(daily.getDailyWord('2026-11-03'), code('wordleFetch'));
+  assert.deepEqual(aborted, ['first', 'second']);
+});
+
+test('each second-source answer is reported so a failing first source is never silent', async () => {
+  const reports = [];
+  const daily = service({ fallbackUrl: SECOND, onFallback: report => reports.push(report), fetchImpl: async url => (isSecond(url) ? brokered('2026-11-03') : denied()) });
+  await daily.getDailyWord('2026-11-03');
+  assert.deepEqual(reports, [{ date: '2026-11-03', code: 'wordleFetch' }]);
+});
+
+test('the server takes the second source from its environment and has it on by default', () => {
+  const standard = daily.DAILY_WORD_FALLBACK_URL;
+  assert.match(String(standard), /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/kaleidoscope-public\/wordle\/daily\.json$/);
+  assert.equal(daily.dailyWordOptionsFromEnv({}).fallbackUrl, standard);
+  assert.equal(daily.dailyWordOptionsFromEnv({ WORDLE_FALLBACK_URL: 'off' }).fallbackUrl, null);
+  assert.equal(daily.dailyWordOptionsFromEnv({ WORDLE_FALLBACK_URL: 'https://example.org/daily.json' }).fallbackUrl, 'https://example.org/daily.json');
+  for (const unusable of ['', 'http://example.org/daily.json', 'javascript:alert(1)', 'not a url']) {
+    assert.equal(daily.dailyWordOptionsFromEnv({ WORDLE_FALLBACK_URL: unusable }).fallbackUrl, standard, unusable);
+  }
+  assert.deepEqual(daily.dailyWordOptionsFromEnv({ WORDLE_TIMEOUT_MS: '4000', WORDLE_CACHE_MS: '2000' }), {
+    timeoutMs: '4000', cacheMs: '2000', fallbackUrl: standard,
+  });
+});

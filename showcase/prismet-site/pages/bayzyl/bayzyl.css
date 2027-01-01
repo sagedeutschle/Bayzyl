@@ -154,3 +154,6 @@ body.bayzyl-viewer-open { position: fixed; top: var(--viewer-scroll-top); inset-
 footer { padding-block: 36px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 footer .wrap { display: grid; gap: 10px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.build-links { display:flex; flex-wrap:wrap; gap:0 2rem; }
+.build-links .hero-link { gap:10px; min-height:44px; }
