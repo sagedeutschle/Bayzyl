@@ -125,5 +125,6 @@ final class DetailBrushExecutionSafetyTest {
         mark.invoke(service, preset, settings, changes);
 
         assertEquals(DetailBrushService.MAX_TRACKED_DETAIL_BLOCKS, service.trackedDetailBlockCount());
+        java.lang.ref.Reference.reachabilityFence(world);
     }
 }

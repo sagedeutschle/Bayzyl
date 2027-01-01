@@ -19,11 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BuildMetadataTest {
 
     @Test
-    void builtJarCarriesOneZeroPointTwoVersionInManifestAndDescriptor() throws IOException {
+    void builtJarCarriesTheProjectVersionInManifestAndDescriptor() throws IOException {
         try (JarFile jar = builtJar()) {
             String manifestVersion = jar.getManifest().getMainAttributes().getValue("Implementation-Version");
             assertNotNull(manifestVersion);
-            assertTrue(manifestVersion.startsWith("0.2."), manifestVersion);
+            assertEquals(System.getProperty("bayzyl.version"), manifestVersion);
             assertEquals("version: " + manifestVersion, descriptorVersionLine(jar));
         }
     }
@@ -52,8 +52,9 @@ class BuildMetadataTest {
                 throw new AssertionError("plugin.yml in the jar is not valid YAML", invalid);
             }
             assertEquals(jar.getManifest().getMainAttributes().getValue("Implementation-Version"), descriptor.getString("version"));
+            assertEquals("26.3", descriptor.getString("api-version"));
             assertEquals(CommandRegistry.getAllCommands().size(), descriptor.getConfigurationSection("commands").getKeys(false).size());
-            assertEquals("/redstoneaudit [clear|show <n>|page <n>]", descriptor.getString("commands.redstoneaudit.usage"));
+            assertEquals("/redstoneaudit [clear|show <n>|page <n>|fix <n>|suggest [page]]", descriptor.getString("commands.redstoneaudit.usage"));
         }
     }
 
@@ -73,7 +74,7 @@ class BuildMetadataTest {
     @Test
     void buildInfoReadsTheBuiltJar() {
         BuildInfo info = BuildInfo.of(Path.of(System.getProperty("bayzyl.jar")).toFile());
-        assertTrue(info.version().startsWith("0.2."), info.toString());
+        assertEquals(System.getProperty("bayzyl.version"), info.version());
     }
 
     static JarFile builtJar() throws IOException {

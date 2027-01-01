@@ -23,8 +23,8 @@
     },
     {
       "id": "the-long-now",
-      "title": "The Long Now",
-      "summary": "The Long Now explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement is the floating castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.",
+      "title": "Be The Wizard King",
+      "summary": "Be The Wizard King explores colony-simulation storytelling with civilization-scale technological progression. Above the settlement floats the castle of The Wizard, with rooms, small games and secrets to discover. Moving between the castle and the mortals below is the core idea.",
       "category": "games",
       "status": "Game prototype · in development",
       "platforms": [
@@ -209,16 +209,16 @@
     {
       "id": "yggdrasil",
       "title": "Yggdrasil",
-      "summary": "Yggdrasil explores bringing FromSoftware worlds into one Elden Ring installation, starting with Dark Souls III. Map conversion, collision, materials, lighting and progression all need to work together.",
+      "summary": "Yggdrasil lets one Elden Ring character leave Roundtable Hold, visit Dark Souls III and return. Across two runs on December 14, fresh copies of one test character made 20 round trips, including four arena visits.",
       "category": "experiments",
-      "status": "Experimental mod · in development",
+      "status": "Test results · No playable download",
       "platforms": [
         "Games"
       ],
       "art": "yggdrasil",
       "layout": "tall",
       "featured": false,
-      "updatedAt": "2026-10-31T13:54:15Z",
+      "updatedAt": "2026-12-14T12:55:36Z",
       "action": "https://prismet.xyz/work/yggdrasil.html"
     },
     {

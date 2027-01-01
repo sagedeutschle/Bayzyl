@@ -6,8 +6,11 @@ import { extname, normalize, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serializePublicCatalog, validateCatalog } from './project-catalog.js';
 import { createProjectFeed } from './project-feed.js';
-import { readCurrentDailyWordCache, sanitizeDailyWordPayload } from './wordle-daily.js';
+import { createDailyWordService, dailyWordOptionsFromEnv } from './wordle-daily.js';
+import { createMetricsServer, createPageViews, isArcadeGamePath } from './page-views.js';
+import { serveShorepact, shorepactRooms } from './shorepact.js';
 import { createSignaling } from './signaling.js';
+import { createDashboard } from './dashboard.js';
 import { createEditApi } from './edit-api.js';
 import { createArcadeApi } from './arcade-api.js';
 
@@ -23,15 +26,11 @@ const BUNDLED_CATALOG = validateCatalog(JSON.parse(
 ));
 const PORT = Number(process.env.PORT || 8080);
 const KEY = process.env.STEAM_WEB_API_KEY || '';
-const WORDLE_URL = process.env.WORDLE_DAILY_URL
-  || 'https://cmufcjysgbiqhohozkrf.supabase.co/storage/v1/object/public/kaleidoscope-public/wordle/daily.json';
 const CC = 'us';
 const API = 'https://api.steampowered.com';
 const STORE = 'https://store.steampowered.com/api/appdetails';
 
 const REQUEST_TIMEOUT_MS = Math.max(2_000, Number(process.env.REQUEST_TIMEOUT_MS || 8_000));
-const WORDLE_TIMEOUT_MS = Math.max(1_000, Number(process.env.WORDLE_TIMEOUT_MS || 6_000));
-const WORDLE_CACHE_MS = Math.max(10_000, Number(process.env.WORDLE_CACHE_MS || 5 * 60 * 1000));
 const MAX_QUERY_LENGTH = 128;
 const MAX_GAME_NAME_LENGTH = 64;
 const MAX_STEAM_GAMES = 500;
@@ -67,6 +66,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
 };
 
 const SECURITY_HEADERS = {
@@ -123,8 +123,10 @@ export function createBoundedCache(maxEntries) {
 }
 
 const rateBuckets = createBoundedCache(MAX_RATE_BUCKETS);
+const probeBuckets = createBoundedCache(4096);
 const editApi = createEditApi({ clientAddress, sendJSON });   // prismet.xyz/edit: PIN session + GitHub proxy (edit-api.js)
 const RATE_LIMITS = {
+  probe: { max: 5, windowMs: 60_000 },
   steam: { max: 12, windowMs: 60_000 },
   wordle: { max: 30, windowMs: 60_000 },
   debtRead: { max: 30, windowMs: 60_000 },
@@ -133,8 +135,11 @@ const RATE_LIMITS = {
   arcadeAuth: { max: 8, windowMs: 60_000 },
   static: { max: 600, windowMs: 60_000 },   // one visit is ~70 requests (fonts, plates, tiles); 75 cut real visitors off
   rtc: { max: 20, windowMs: 60_000 },
+  dashboard: { max: 240, windowMs: 60_000 },
+  dashboardCode: { max: 3, windowMs: 60_000 },
+  dashboardLogin: { max: 8, windowMs: 60_000 },
+  dashboardLink: { max: 24, windowMs: 60_000 },
 };
-let cachedWordle = { expiresAt: 0, payload: null };
 
 function securityHeaders(overrides = {}) {
   return {
@@ -203,17 +208,18 @@ function rateLimited(action, req, res) {
   const config = RATE_LIMITS[action] || RATE_LIMITS.static;
   const key = `${action}:${ip}`;
   const now = Date.now();
-  const bucket = rateBuckets.get(key);
+  const buckets = action === 'probe' ? probeBuckets : rateBuckets;
+  const bucket = buckets.get(key);
 
   if (!bucket || now - bucket.start >= config.windowMs) {
-    rateBuckets.set(key, { start: now, count: 1 });
+    buckets.set(key, { start: now, count: 1 });
     return false;
   }
   if (bucket.count >= config.max) {
     return true;
   }
   bucket.count += 1;
-  rateBuckets.set(key, bucket);
+  buckets.set(key, bucket);
   return false;
 }
 
@@ -303,11 +309,18 @@ function setCorsIfAllowed(req, res) {
 
 function safeStaticPath(urlPath, staticRoot) {
   let rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  if (rel === 'virtual-desktop' || rel === 'virtual-desktop/') rel = 'virtual-desktop/index.html';
+  if (rel === 'bonfire' || rel === 'bonfire/') rel = 'bonfire/index.html';
+  if (/^bonfire\/(privacy|support)\/?$/.test(rel)) rel = rel.replace(/\/$/, '') + '.html';
   if (rel === 'steam') rel = 'steam.html';
   if (rel === 'debt') rel = 'debt.html';
-  if (/^(arcade|tools)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;
-  if (/^arcade\/(2048|minesweeper|lights-out|wordle|rubiks-cube|snake|sudoku|sliding-15|nonogram|chess|reversi|checkers|connect-four|gomoku|sea-battle|solitaire|spider|crazy-8|catan|brick-bench)\/?$/.test(rel)) rel = 'arcade/game.html';
+  if (/^(arcade|tools|shop)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;
+  if (/^products\/?$/.test(rel)) rel = 'shop.html';
+  if (/^products\/[a-z0-9-]+\/?$/.test(rel)) rel = rel.replace(/\/$/, '') + '.html';
+  if (isArcadeGamePath('/' + rel)) rel = 'arcade/game.html';
   if (rel === 'edit' || rel === 'privacy' || rel === 'support' || rel === 'scam') rel = `${rel}.html`;   // pages shipped by the site build (site/)
+  if (/^shorepact\/(privacy|support)\/?$/.test(rel)) rel = `${rel.replace(/\/$/, '')}.html`;   // App Store privacy and support pages (pages/shorepact/)
+  if (/^shorepact\/?$/.test(rel)) rel = 'shorepact.html';
   if (/^bayzyl\/?$/.test(rel)) rel = 'bayzyl.html';   // Build Big with Bayzyl (pages/bayzyl.html; its assets live under bayzyl/)
   rel = rel.split('?')[0].split('#')[0];
   if (/%/i.test(rel)) {
@@ -325,11 +338,17 @@ function safeStaticPath(urlPath, staticRoot) {
   return file;
 }
 
-async function serveStatic(req, res, urlPath, versioned = false) {
+const notFoundPage = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Prismet</title>
+<link rel="icon" href="/prismet-mark.svg"><link rel="stylesheet" href="/art/public-pages.css"></head>
+<body class="prism-entry"><main><a class="prism-brand" href="/"><img src="/prismet-mark.svg" width="39" height="39" alt="">Prismet</a>
+<h1>Page not found</h1><a class="back-home" href="/">View portfolio</a></main></body></html>`;
+
+async function serveStatic(req, res, urlPath, versioned, pageViews) {
   // The old site's capture folder (public/shots/) is retired: nothing links it and some
   // captures showed host names. The folder is removed from the image; refuse the path too.
   if (urlPath === '/shots' || urlPath.startsWith('/shots/')) {
-    return sendResponse(req, res, 404, '<h1>404 — not found</h1><p><a href="/">prismet</a></p>', {
+    return sendResponse(req, res, 404, notFoundPage, {
       'content-type': 'text/html; charset=utf-8',
     });
   }
@@ -344,12 +363,13 @@ async function serveStatic(req, res, urlPath, versioned = false) {
     } catch {
       continue;
     }
+    if (extname(file) === '.html') pageViews?.observe(req, res, urlPath);
     return sendResponse(req, res, 200, data, {
       'content-type': file.endsWith('/.well-known/apple-app-site-association') ? 'application/json; charset=utf-8' : MIME[extname(file)] || 'application/octet-stream',
       'cache-control': versioned && file.startsWith(SITE_ROOT) ? VERSIONED_CACHE_CONTROL : file.startsWith(SHOTS_ROOT) ? SHOTS_CACHE_CONTROL : DEFAULT_CACHE_CONTROL,
     });
   }
-  sendResponse(req, res, 404, '<h1>404 — not found</h1><p><a href="/">prismet</a></p>', {
+  sendResponse(req, res, 404, notFoundPage, {
     'content-type': 'text/html; charset=utf-8',
   });
 }
@@ -570,18 +590,6 @@ async function buildSnapshot(input) {
   };
 }
 
-async function getWordlePayload() {
-  const cached = readCurrentDailyWordCache(cachedWordle);
-  if (cached) return cached;
-  const payload = await fetchJSON(WORDLE_URL, WORDLE_TIMEOUT_MS);
-  const cleaned = sanitizeDailyWordPayload(payload);
-  cachedWordle = {
-    payload: cleaned,
-    expiresAt: Date.now() + WORDLE_CACHE_MS,
-  };
-  return cleaned;
-}
-
 const ERR = {
   empty: 'Type a Steam ID, vanity name, or profile URL.',
   notFound: "Couldn't find that profile — check the ID or vanity URL.",
@@ -594,6 +602,7 @@ const ERR = {
   wordleFetch: 'Could not load today\'s daily word right now.',
   wordleFormat: 'The daily word payload is not valid.',
   wordleStale: 'Today\'s daily word is still refreshing.',
+  wordleDate: 'Choose a valid date that is currently active in your time zone.',
   badInput: 'Invalid request input.',
 };
 
@@ -611,20 +620,28 @@ async function handleSteam(req, res, url) {
   }
 }
 
-async function handleWordle(req, res) {
-  if (rateLimited('wordle', req, res)) {
-    sendJSON(req, res, 429, { ok: false, error: ERR.rateLimited });
-    return;
-  }
+async function handleWordle(req, res, url, wordleService) {
   try {
-    const payload = await getWordlePayload();
-    sendJSON(req, res, 200, payload, { 'cache-control': 'no-store' });
+    const dates = url.searchParams.getAll('date');
+    if (dates.length > 1) throw { code: 'wordleDate' };
+    const date = wordleService.resolveDate(dates.length ? dates[0] : undefined);
+    if (req.method === 'HEAD') return sendJSON(req, res, 200, {}, { 'cache-control': 'no-store' });
+    if (rateLimited('wordle', req, res)) {
+      return sendJSON(req, res, 429, { ok: false, error: 'Too many daily puzzle requests. Try again in a minute.' }, { 'cache-control': 'no-store' });
+    }
+    const payload = await wordleService.getDailyWord(date);
+    // The body keeps its three fields. A header marks an answer from the second source.
+    const marker = wordleService.originOf?.(payload) === 'fallback' ? { 'x-daily-origin': 'fallback' } : {};
+    sendJSON(req, res, 200, payload, { 'cache-control': 'no-store', ...marker });
   } catch (e) {
-    sendJSON(req, res, 502, { ok: false, error: ERR[e?.code] || ERR.wordleFetch });
+    sendJSON(req, res, e?.code === 'wordleDate' ? 400 : 502, { ok: false, error: ERR[e?.code] || ERR.wordleFetch }, { 'cache-control': 'no-store' });
   }
 }
 
-async function routeRequest(req, res, projectFeed, debtService, arcadeApi) {
+// These path components have no public use on this site.
+const probePath = /(?:^|\/)(?:\.git|\.svn|\.aws|\.ssh|\.env(?:\.[^/]*)?|wp-login\.php|xmlrpc\.php|phpmyadmin)(?:\/|$)/i;
+
+async function routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews) {
   if (!req.url) return sendText(req, res, 400, 'Bad request.');
   setCorsIfAllowed(req, res);
 
@@ -636,6 +653,24 @@ async function routeRequest(req, res, projectFeed, debtService, arcadeApi) {
     return;
   }
   const method = req.method?.toUpperCase() || 'GET';
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch {
+    return sendText(req, res, 400, 'Bad request.');
+  }
+  if (probePath.test(decodedPath)) {
+    const throttled = rateLimited('probe', req, res);
+    pageViews?.recordProbe?.(throttled);
+    return throttled
+      ? sendText(req, res, 429, 'Too many requests.', { 'retry-after': '60' })
+      : sendText(req, res, 404, 'Not found.');
+  }
+
+  if (url.pathname === '/shorepact/play' || url.pathname.startsWith('/shorepact/play/')) {
+    return serveShorepact(req, res, url);
+  }
 
   if (url.pathname.startsWith('/api/arcade/') && method !== 'OPTIONS') {
     if (await arcadeApi.handle(req, res, url, method)) return;
@@ -695,7 +730,7 @@ async function routeRequest(req, res, projectFeed, debtService, arcadeApi) {
     return handleSteam(req, res, url);
   }
   if (url.pathname === '/api/wordle') {
-    return handleWordle(req, res);
+    return handleWordle(req, res, url, wordleService);
   }
   if (url.pathname === '/api/debt') {
     if (method === 'HEAD') return sendJSON(req, res, 200, {}, { 'cache-control': 'no-store' });
@@ -720,10 +755,10 @@ async function routeRequest(req, res, projectFeed, debtService, arcadeApi) {
     return;
   }
 
-  return serveStatic(req, res, url.pathname, /^[0-9a-f]{6,}$/.test(url.searchParams.get('v') || ''));
+  return serveStatic(req, res, url.pathname, /^[0-9a-f]{6,}$/.test(url.searchParams.get('v') || ''), pageViews);
 }
 
-export function createPrismetServer({ feed, signaling, debt, arcade } = {}) {
+export function createPrismetServer({ feed, signaling, debt, arcade, wordle, pageViews } = {}) {
   const projectFeed = feed ?? createProjectFeed({
     bundledCatalog: BUNDLED_CATALOG,
     projectsUrl: process.env.PROJECTS_URL || undefined,
@@ -748,11 +783,21 @@ export function createPrismetServer({ feed, signaling, debt, arcade } = {}) {
     return (await debtModule).getSnapshot(options);
   } };
   const arcadeApi = arcade ?? createArcadeApi({ sendJSON, rateLimited });
-  const server = createServer((req, res) => routeRequest(req, res, projectFeed, debtService, arcadeApi));
+  const wordleService = wordle ?? createDailyWordService({
+    ...dailyWordOptionsFromEnv(process.env),
+    onFallback: ({ date, code }) => console.warn(`Daily word: first source failed (${code}); served ${date} from the second source.`),
+  });
+  const dashboard = createDashboard({rateLimited});
+  const server = createServer((req, res) => {
+    // Private responses must never pass through public CORS or static-file handling.
+    if (req.url === '/dashboard' || req.url?.startsWith('/dashboard/')) return dashboard.handle(req,res);
+    return routeRequest(req, res, projectFeed, debtService, arcadeApi, wordleService, pageViews);
+  });
 
   // Stateless WebRTC signaling sibling route — /rtc — alongside the HTTP handling
   // above. No table, no row, no persisted game state (universal-room-system
   // design spec §5.4/§16.1); rooms live only in signaling.js's in-memory maps.
+  const rooms = shorepactRooms();
   server.on('upgrade', (req, socket, head) => {
     let pathname;
     try {
@@ -761,13 +806,15 @@ export function createPrismetServer({ feed, signaling, debt, arcade } = {}) {
       socket.destroy();
       return;
     }
+    if (pathname === '/dashboard/link') return dashboard.upgrade(req, socket, head);
+    if (pathname === '/shorepact/play/socket') return rooms.upgrade(req, socket, head);
     if (pathname !== '/rtc') {
       socket.destroy();
       return;
     }
     rtcSignaling.handleUpgrade(req, socket, head);
   });
-  server.on('close', () => rtcSignaling.close());
+  server.on('close', () => { dashboard.close(); rooms.close(); rtcSignaling.close(); });
   server.rtcSignaling = rtcSignaling;
 
   return server;
@@ -777,7 +824,24 @@ const isMainModule = process.argv[1]
   && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isMainModule) {
-  const server = createPrismetServer();
+  let pageViews;
+  if (process.env.PRISMET_METRICS_PORT) {
+    const metricsPort = Number(process.env.PRISMET_METRICS_PORT);
+    // Never let a telemetry misconfiguration take the public HTTP port or prevent site startup.
+    if (Number.isInteger(metricsPort) && metricsPort > 0 && metricsPort <= 65535 && metricsPort !== PORT) {
+      try {
+        pageViews = createPageViews(SITE_ROOT);
+        const metrics = createMetricsServer(pageViews);
+        metrics.on('error', error => console.error('Private page metrics unavailable:', error.code));
+        metrics.listen(metricsPort, '0.0.0.0');
+      } catch (error) {
+        console.error('Private page metrics unavailable:', error.code);
+      }
+    } else {
+      console.error('Private page metrics require a separate valid port.');
+    }
+  }
+  const server = createPrismetServer({ pageViews });
   server.listen(PORT, () => {
     console.log(`prismet listening on :${PORT} (steam key: ${KEY ? 'set' : 'MISSING'})`);
   });

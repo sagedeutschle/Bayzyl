@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060c20">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/prismet-mark.svg">
+<title>Prism Shift · Prismet Arcade</title>
+<link rel="stylesheet" href="/arcade/prism-shift.css">
+</head>
+<body data-mode="menu">
+<main>
+  <header>
+    <a class="button" id="station" href="/arcade">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Station
+    </a>
+    <div id="meters" hidden>
+      <div class="side"><small id="first">You</small><strong id="score0">0</strong><i><b id="fuel0"></b></i></div>
+      <strong id="clock" role="timer">0:45</strong>
+      <div class="side"><small id="second">CPU</small><strong id="score1">0</strong><i><b id="fuel1"></b></i></div>
+    </div>
+    <button id="audio" aria-label="Sound" aria-pressed="false" class="square" title="Turn sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="m17 9 5 6m0-6-5 6"/></svg>
+    </button>
+    <button id="pause" class="square" aria-label="Pause" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+    </button>
+  </header>
+  <div id="stage" aria-hidden="true"></div>
+  <section id="menu">
+    <h1>Prism <em>Shift</em></h1>
+    <p>Capture panels as you fly. Each scores 1 point per second, <strong>gold scores 5</strong>. Pulse to lock the panels around you.</p>
+    <div id="controls"><span><kbd>WASD</kbd> or <kbd>↑ ← ↓ →</kbd> Move</span><span><kbd>Space</kbd> Pulse</span></div>
+    <div id="actions">
+      <button id="solo" class="primary" disabled>Play solo <small>vs CPU</small></button>
+      <button id="duo" disabled>Two players <small>Shared keyboard</small></button>
+    </div>
+  </section>
+  <footer id="hud" hidden>
+    <div id="hints"></div>
+    <span id="gold"></span>
+  </footer>
+  <div id="touch" hidden>
+    <div id="pad" role="group" aria-label="Move with the joystick"><b></b></div>
+    <button id="act" aria-label="Pulse">Pulse</button>
+  </div>
+  <div id="count" hidden></div>
+  <dialog id="modal" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <p id="description"></p>
+    <div id="options"></div>
+  </dialog>
+  <dialog id="error" aria-labelledby="failure">
+    <p id="failure">Prism Shift needs WebGL 2. Enable hardware acceleration and reload.</p>
+    <a class="button" href="/arcade">Return to Arcade</a>
+  </dialog>
+  <noscript>Enable JavaScript to play Prism Shift.</noscript>
+</main>
+<script src="/arcade/prism-shift.js"></script>
+</body>
+</html>

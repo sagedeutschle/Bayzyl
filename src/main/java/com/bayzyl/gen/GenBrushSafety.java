@@ -3,6 +3,7 @@ package com.bayzyl.gen;
 import com.bayzyl.BlockMask;
 import com.bayzyl.safety.OperationLimits;
 import com.bayzyl.safety.WorkEstimate;
+import com.bayzyl.EditUtil;
 import org.bukkit.Material;
 
 import java.util.Locale;
@@ -111,8 +112,8 @@ public final class GenBrushSafety {
                 }
                 continue;
             }
-            Material material = Material.matchMaterial(token);
-            if (material == null || !isBlockMaterial(material)) {
+            Material material = EditUtil.parseBlock(token);
+            if (material == null) {
                 return false;
             }
         }
@@ -385,25 +386,11 @@ public final class GenBrushSafety {
             return null;
         }
         String value = parameters.get(name, "").trim();
-        Material material = Material.matchMaterial(value);
-        if (material == null || !isBlockMaterial(material)) {
+        Material material = EditUtil.parseBlock(value);
+        if (material == null) {
             return "Gen brush parameter '" + name + "' must resolve to a block material.";
         }
         return null;
-    }
-
-    private static boolean isBlockMaterial(Material material) {
-        if (material == Material.AIR) {
-            return true;
-        }
-        try {
-            return material.isBlock();
-        } catch (IllegalStateException | LinkageError noRegistryInUnitTest) {
-            // Paper's Material#isBlock requires a live registry in newer APIs.
-            // matchMaterial above is still a pure, strict name resolution; the
-            // server runtime takes this branch only when its registry is broken.
-            return true;
-        }
     }
 
     private static String positiveFinite(GenBrushParameters parameters, String name) {

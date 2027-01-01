@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # assemble-overlay.sh <out-dir>: build the folder push-overlay.py turns into the image layer, from the repo alone.
 #   out/*.js             current server modules, including debt and Arcade APIs
+#   out/node_modules/ws/ clean install of the lockfile version, replacing the base image copy
 #   out/site/            showcase/prismet-site/dist (build it first: node showcase/prismet-site/build.mjs)
 #   out/public/          Steam and Debt pages/assets from showcase/server/public
 #   out/whiteouts.txt    paths deleted from the image: public/shots (old captures, some with host names)
@@ -14,8 +15,15 @@ dist="$root/showcase/prismet-site/dist"
 grep -q "editor.js\|data-edit" "$dist/index.html" && { echo "assemble-overlay: dist contains the preview editor; refusing" >&2; exit 1; }
 rm -rf "$out"; mkdir -p "$out/public"
 cp "$root/showcase/server/"*.js "$out/"
+cp "$root/showcase/server/"package{,-lock}.json "$out/"
+(
+  cd "$out"
+  unset FLY_API_TOKEN
+  npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+)
 mkdir -p "$out/data"
 cp "$root/showcase/server/data/projects.json" "$out/data/projects.json"
+cp "$root/showcase/server/data/shorepact.pack" "$out/data/"
 cp -r "$dist" "$out/site"
 for asset in steam.html steam.js debt.html debt.js debt.css debt-metrics.js debt-estimate.js debt-discovery.js; do
   cp "$root/showcase/server/public/$asset" "$out/public/"

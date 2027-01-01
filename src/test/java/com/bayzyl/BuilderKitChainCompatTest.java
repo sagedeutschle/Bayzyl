@@ -33,8 +33,8 @@ class BuilderKitChainCompatTest {
         List<Object> kits = (List<Object>) definitions.invoke(service);
         assertFalse(kits.isEmpty());
 
-        Material chain = Material.getMaterial("CHAIN");
-        assertNotNull(chain, "the 1.21 test API has CHAIN");
+        Material chain = com.bayzyl.compat.CompatMaterials.chain();
+        assertNotNull(chain, "the target API must have a supported chain material");
         int chainSlots = 0;
         for (Object kit : kits) {
             Method nameAccessor = kit.getClass().getDeclaredMethod("name");

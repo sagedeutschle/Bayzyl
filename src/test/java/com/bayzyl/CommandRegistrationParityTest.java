@@ -60,10 +60,10 @@ final class CommandRegistrationParityTest {
     void redstoneAuditIsRegisteredAsARootAndUnderBzl() throws IOException {
         CommandSpec root = CommandRegistry.getTopLevel().stream()
                 .filter(spec -> spec.name().equals("redstoneaudit")).findFirst().orElseThrow();
-        assertEquals("/redstoneaudit [clear|show <n>|page <n>]", root.usage());
+        assertEquals("/redstoneaudit [clear|show <n>|page <n>|fix <n>|suggest [page]]", root.usage());
         CommandSpec bzl = CommandRegistry.getBzlSubcommands().stream()
                 .filter(spec -> spec.name().equals("audit")).findFirst().orElseThrow();
-        assertEquals("/bzl audit [clear|show <n>|page <n>]", bzl.usage());
+        assertEquals("/bzl audit [clear|show <n>|page <n>|fix <n>|suggest [page]]", bzl.usage());
 
         List<String> descriptor = Files.readAllLines(Path.of("src", "main", "resources", "plugin.yml"), StandardCharsets.UTF_8);
         int index = descriptor.indexOf("  redstoneaudit:");

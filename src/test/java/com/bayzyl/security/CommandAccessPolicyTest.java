@@ -29,7 +29,7 @@ final class CommandAccessPolicyTest {
         Set<String> registered = new LinkedHashSet<>();
         CommandRegistry.getAllCommands().forEach(spec -> registered.add(spec.name()));
 
-        assertEquals(110, registered.size(), "security review must cover the complete command surface");
+        assertEquals(116, registered.size(), "security review must cover the complete command surface");
         assertEquals(registered, policy.explicitRootCapabilities().keySet());
         registered.forEach(root -> assertNotNull(policy.requiredCapability(root, new String[0]), root));
     }
@@ -50,14 +50,16 @@ final class CommandAccessPolicyTest {
     }
 
     @Test
-    void redstoneAuditIsReadOnlyAndNeedsOnlyUse() {
-        for (String[] args : new String[][]{{}, {"clear"}, {"show", "1"}, {"page", "2"}}) {
+    void auditInspectionAndAdviceNeedUseAndBothFixRoutesRequireEdit() {
+        for (String[] args : new String[][]{{}, {"clear"}, {"show", "1"}, {"page", "2"}, {"suggest", "1"}}) {
             assertEquals(CommandCapability.USE, policy.requiredCapability("redstoneaudit", args));
             String[] bzlArgs = new String[args.length + 1];
             bzlArgs[0] = "audit";
             System.arraycopy(args, 0, bzlArgs, 1, args.length);
             assertEquals(CommandCapability.USE, policy.requiredCapability("bzl", bzlArgs));
         }
+        assertEquals(CommandCapability.EDIT, policy.requiredCapability("bayzyl:redstoneaudit", new String[]{"Fix", "1"}));
+        assertEquals(CommandCapability.EDIT, policy.requiredCapability("bayzyl", new String[]{"Audit", "FIX", "1"}));
     }
 
     @Test

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roundtable routes · Yggdrasil · Prismet</title>
+  <meta name="description" content="Follow 20 test trips from Roundtable Hold to Dark Souls III in Elden Ring. Compare arrival and return captures, inspect placement counts and check the data offline.">
+  <link rel="canonical" href="https://prismet.xyz/yggdrasil/routes.html">
+  <link rel="icon" href="../prismet-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="routes.css">
+  <meta name="theme-color" content="#101417">
+  <meta property="og:image" content="https://prismet.xyz/yggdrasil/captures/21-landing.jpg">
+  <script src="routes.js" defer></script>
+</head>
+<body>
+  <a href="#journeys" class="skip">Skip to destinations</a>
+  <header>
+    <a class="brand" href="../work/yggdrasil.html"><span aria-hidden="true">←</span> Yggdrasil</a>
+    <nav aria-label="Report"><a href="#findings">Findings</a><a href="#data">Downloads</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Elden Ring &nbsp; / &nbsp; Dark Souls III</p>
+        <h1>Roundtable routes</h1>
+      </div>
+      <p>The test character returned to Roundtable Hold from all 20 destinations. Each destination had a test gate close to the landing. The playable mod is still in development.</p>
+    </div>
+    <div id="journeys">
+      <noscript>Enable JavaScript to browse the screenshots, or download the route table below.</noscript>
+      <p id="load" role="status" hidden>Loading destinations…</p>
+      <aside id="picker" hidden>
+        <div class="list-head"><span>Destinations</span><span>20</span></div>
+        <div id="list" role="group" aria-label="Destinations"></div>
+      </aside>
+      <article id="current" hidden aria-labelledby="name">
+        <div class="location">
+          <h2 id="name" aria-live="polite"></h2>
+          <select aria-label="Destination" id="destination"></select>
+          <div class="arrows">
+            <button type="button" id="prev" aria-label="Previous destination">←</button>
+            <span id="index"></span>
+            <button type="button" id="next" aria-label="Next destination">→</button>
+          </div>
+        </div>
+        <figure>
+          <a id="full" href="captures/21-landing.jpg" aria-label="Open full-size capture">
+            <img id="scene" src="captures/21-landing.jpg" width="864" height="486" alt="High Wall of Lothric arrival">
+          </a>
+          <div id="phases" role="group" aria-label="Journey stage">
+            <button type="button" data-phase="landing">Arrival</button>
+            <button type="button" data-phase="gate">Return gate</button>
+            <button type="button" data-phase="home">Back at the Hold</button>
+            <button type="button" data-phase="before" hidden>Earlier build</button>
+          </div>
+          <figcaption aria-live="polite"><strong id="reading"></strong><span id="detail"></span></figcaption>
+        </figure>
+        <div class="counts">
+          <p>R14 placements <span id="map"></span></p>
+          <dl>
+            <div><dt>Hostiles</dt><dd id="enemies"></dd></div>
+            <div><dt>Boss parts</dt><dd id="bossParts"></dd></div>
+            <div><dt>NPC parts</dt><dd id="npcParts"></dd></div>
+            <div><dt>Treasure events</dt><dd id="treasures"></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <section id="findings">
+      <h2>What the tests showed</h2>
+      <div>
+        <h3>Travel</h3>
+        <p>Two runs of Visits v5 used separate copies of the same character to visit 20 destinations, including four arenas. The test character had 2,100 HP at every arrival, gate and return. At <button type="button" data-jump="27">Irithyll Dungeon</button> the first contact registered as both grounded and falling. The next check at the gate was stable.</p>
+        <h3>Combat and saves</h3>
+        <p>In a separate Undead Settlement test, reloading from the title screen restored 368 runes and 1,138 HP. Dying before resting locally sent the character back to the Hold with zero runes. All six sessions across the tested builds crashed on exit under Wine. Continuing after a clean restart remains unverified.</p>
+        <h3>World and encounters</h3>
+        <p>Inspection of the R14 map files found enemies or non-player characters on nine maps. The 646 hostile placements, three boss parts, seven NPC parts and 34 direct treasure events count records. Several records can describe one character. Of 186 matched actors with patrols, 166 lacked a direct patrol link.</p>
+        <p>Dark floor patches remain in <button type="button" data-jump="28">Lothric Castle</button>. Quest progression, damage scaling, hitbox accuracy, the separate world map and co-op still need testing.</p>
+      </div>
+    </section>
+    <section id="data">
+      <h2>Check the results</h2>
+      <div>
+        <p>Download the table for all 20 routes, or run the checker on the recorded travel samples. No game files or saves are included.</p>
+        <div class="downloads">
+          <a href="routes.csv" download>Route table <span>CSV ↓</span></a>
+          <a href="route-check.zip" download>Offline checker + data <span>ZIP ↓</span></a>
+        </div>
+        <p>Extract the ZIP and run <code>python3 verify.py</code> in its folder. The checker verifies the sequence, map, health and ground flags. It reports the mixed landing separately. It cannot test the game itself.</p>
+        <p class="links"><a href="trips.json">Travel samples</a><a href="https://github.com/sagedeutschle/Bayzyl/tree/main/showcase/prismet-site/pages/yggdrasil">Source on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../work/yggdrasil.html">Yggdrasil</a><time datetime="2026-12-14">14 December 2026</time><a href="/">Prismet</a></footer>
+</body>
+</html>

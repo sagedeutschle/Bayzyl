@@ -1,11 +1,11 @@
-/* Uncle Scam (/scam): a counter at night and the receipt it prints. Colours follow the site's slate and brass;
+/* Uncle Scam (/scam): a counter at night and the receipt it prints. Colours follow the site's graphite and lavender;
    the two receipts continue the same paper treatment. */
 :root {
   color-scheme: dark;
-  --ground: #0F161D; --surface: #17212B; --raised: #1E2934;
-  --ink: #E6E1D4; --ink-2: #B5BCC0; --ink-3: #8C959B; --rule: rgba(230, 225, 212, .22);
-  --brass: #C9A260; --brass-ink: #D9B978; --on-brass: #17130A;
-  --paper: #F4F0E4; --paper-ink: #1B1D21; --paper-dim: #5A5D63; --stamp: #B3261E;
+  --ground: #19191C; --surface: #232327; --raised: #2C2D32;
+  --ink: #F2F0F5; --ink-2: #CAC9D0; --ink-3: #ABABB5; --rule: rgba(242, 240, 245, .22);
+  --brass: #A59ACE; --brass-ink: #CBC4E5; --on-brass: #201E29;
+  --paper: #F2F1F4; --paper-ink: #1B1D21; --paper-dim: #5A5D63; --stamp: #B3261E;
   --display: 'Marcellus', Georgia, serif;
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;

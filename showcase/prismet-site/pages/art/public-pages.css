@@ -1,0 +1,105 @@
+/* Shared Prismet page framing. Product art, game boards and tools own their contents. */
+@font-face{font-family:Marcellus;src:url('/assets/fonts/Marcellus.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Hanken;src:url('/assets/fonts/HankenGrotesk.woff2') format('woff2');font-display:swap;font-weight:100 900}
+:root{
+  --prism-hall:url('/art/castle-hall.webp');
+  --prism-wall:linear-gradient(90deg,#100f19cf,#100f1980 54%,#100f1926),var(--prism-hall);
+  --prism-title:Marcellus,Georgia,serif;
+  --prism-text:Hanken,system-ui,sans-serif;
+}
+@media(max-width:640px){:root{--prism-hall:url('/art/castle-hall-mobile.webp')}}
+.prism-band,.game-page .game-heading{
+  position:relative;isolation:isolate;background-color:#18171f;background-image:var(--prism-wall);
+  background-size:cover;background-position:center 42%;color:#f3eff9;
+}
+.prism-band::after,.game-page .game-heading::after{
+  content:"";position:absolute;inset:auto 0 0;height:10px;
+  background:url('/art/castle-shelf.webp') left 58% / 320px 40px repeat-x;pointer-events:none;
+}
+.prism-brand{
+  display:inline-flex;gap:10px;align-items:center;font:400 25px/1.15 var(--prism-title);
+  letter-spacing:-.035em;text-decoration:none;color:#f2f0f5
+}
+.prism-brand img{width:39px;height:39px}
+.prism-brand:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Shop detail navigation stays outside the gallery grid. */
+.prism-band .collection{margin:11px 0 21px;color:#f3eff9;font-weight:680}
+.prism-band + main.shell{padding-top:clamp(22px,3vw,42px)}
+@media(max-width:54rem){.prism-band>.shell{max-width:42rem}}
+.listing .filmstrip{flex-wrap:wrap}
+@media(max-width:420px){
+  .listing .filmstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .listing .filmstrip a{width:100%;min-width:0}
+}
+
+/* Keep the board dimensions independent of the heading. */
+.game-page .game-heading{
+  --ink:#f3eff9;--ink-2:#e1dfea;--brass-ink:#dad3ed;
+  margin-inline:calc(-1 * clamp(18px,2.4vw,38px));padding:14px clamp(18px,2.4vw,38px) 24px;margin-bottom:14px
+}
+.game-heading .game-title h1{color:#f3eff9;font-family:var(--prism-title)}
+.game-heading .game-modes{--ink:#f2f0f5;--ground:#19191c;--surface:#25232e;--raised:#393444;--rule:#76717e}
+.game-heading .game-modes .btn:not([aria-current="page"]){color:#f2f0f5}
+@media(max-width:980px){.game-page .game-heading{margin-inline:-18px;padding-inline:18px}}
+@media(max-width:420px){.game-page .game-heading{margin-inline:-12px;padding-inline:12px}}
+
+/* The calculator keeps its original printable receipt. */
+.calculator .hero{padding:20px 16px 30px}
+.calculator .hero .seal{width:108px;height:auto}
+.calculator .hero .ask{color:#d8cfed}
+.calculator .hero .lede{color:#edebf3}
+.calculator .product-shell .product-brand{font:400 25px var(--prism-title)}
+.calculator .product-shell nav,.calculator .product-subnav{font:500 15px var(--prism-text)}
+@media print{.calculator .hero{background:none;color:inherit}.calculator .hero::after{content:none}}
+
+/* Virtual Desktop and Settlers Creed use their own screenshots. */
+.desktop-page{background:#19191c;color:#f2f0f5;font-family:var(--prism-text)}
+.desktop-page header{align-items:center;padding-block:12px;border:0}
+.desktop-page :is(header span,figcaption,aside span,.facts p){color:#cac9d0}
+.desktop-page :is(h1,h2){font:400 clamp(1.55rem,2.6vw,2.1rem)/1.1 var(--prism-title);letter-spacing:-.04em}
+.desktop-page h1{font-size:clamp(2.75rem,7vw,5.9rem);letter-spacing:-.06em}
+.desktop-page aside{border-color:#cbc4e5}
+.desktop-page :is(aside small,figcaption a){color:#ded6fc}
+.desktop-page .intro{width:min(68rem,90%);margin:auto;padding:clamp(28px,4vw,58px) 0}
+.desktop-page .tools button,.desktop-page figure img{border-color:#605d6a;border-radius:2px}
+.desktop-page .tools button[aria-pressed=true],.desktop-page .buy{background:#cbc4e5;color:#201e29;border-color:#cbc4e5;border-radius:2px}
+:root:has(.coast-page){
+  --sea:#19191c;--sea-deep:#1b1921;--cream:#f2f0f5;--muted:#d0ced9;--gold:#cbc4e5;
+  --ink:#232329;--rule:#f2f0f533
+}
+.coast-page .masthead{align-items:center;padding-block:12px;flex-wrap:wrap;gap:6px 18px}
+.coast-page .masthead nav a{font-size:.94rem}
+.coast-page .hero--panorama{padding-block:clamp(30px,4vw,54px)}
+.coast-page h1{color:#f3eff9}
+.coast-page .hero-copy{max-width:38rem}
+.coast-page .button:hover{background:#e7e2f9}
+.coast-page .paper .eyebrow{color:#574a76}
+.coast-page .hero--panorama .hero-art{margin-top:0}
+.coast-page .hero-art img{box-shadow:none;border-color:var(--rule)}
+.coast-page .hero-art figcaption{color:#d2cfde}
+@media(max-width:640px){.coast-page h1{font-size:clamp(2.6rem,11vw,4.5rem)}}
+
+/* Public entry and recovery pages are distinct from authenticated controls. */
+.prism-entry{
+  margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,5vw,52px);
+  color:#f2f0f5;background:#14131a var(--prism-hall) center/cover no-repeat;
+  font:450 17px/1.5 var(--prism-text);color-scheme:dark
+}
+.prism-entry,.prism-entry *{box-sizing:border-box}
+.prism-entry main{
+  width:min(100%,29rem);min-width:0;padding:clamp(20px,5vw,38px);
+  border:1px solid #676371;background:#19191cf7;box-shadow:0 18px 48px #05031059
+}
+.prism-entry header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prism-entry small{color:#d1c7ef;font-weight:600}
+.prism-entry h1{font:400 clamp(2rem,5vw,2.9rem)/1.07 var(--prism-title);letter-spacing:-.05em;margin:.65em 0 .45em}
+.prism-entry label,.prism-entry input,.prism-entry button{display:block;width:100%;font:inherit}
+.prism-entry input,.prism-entry button{border-radius:2px;padding:11px 13px;margin:6px 0 16px}
+.prism-entry input{border:1px solid #898596;background:#121216;color:inherit}
+.prism-entry button,.prism-entry .back-home{font-weight:680;background:#cbc4e5;border:0;color:#201e29;cursor:pointer}
+.prism-entry .back-home{display:inline-block;text-decoration:none;padding:11px 16px;margin-top:8px}
+.prism-entry summary{color:#d9cefa;cursor:pointer}
+.prism-entry :focus-visible{outline:3px solid #dfd6ff;outline-offset:4px}
+.prism-entry [role=alert]{color:#ffb8a8}
+.prism-entry .back-home:hover,.prism-entry button:hover{background:#e4dcff}

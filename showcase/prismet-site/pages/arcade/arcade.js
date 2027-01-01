@@ -1,3 +1,5 @@
+import { playArcade, cancelArcade } from './sound.js';
+import { soundMove } from './move-sound.js';
 import { preserveImport } from './import-backup.js';
 import { refreshAppSelection, showGameArt } from './app-shell.js';
 import { byID } from './catalog.js';
@@ -22,6 +24,7 @@ try { settings = routeSettings(gameID, new URLSearchParams([...new URLSearchPara
 const initial = newSave(gameID, settings.seed || randomSeed(), settings.mode, settings.dailyDate);
 const resumed = restore(storage, initial);
 let save = resumed.save, undo = [], flagMode = false, focusedCell = 0, lastTick = performance.now(), importPending = false;
+let roomSynced = false;
 let persistent = resumed.persistent, completionRecorded = false, localBeforeRoom = null;
 function currentStatus() { return engines[gameID].status(save.state); }
 function elapsed() {
@@ -94,6 +97,7 @@ function act(action) {
   if (gameID !== 'minesweeper') { undo.push({ state: structuredClone(save.state), moves: save.moves }); if (undo.length > 64) undo.shift(); }
   save.state = next; save.moves++; persist(); recordCompletion(); render(document.activeElement?.closest('#board') !== null); updateNotice();
   playMotion(before, next, action);
+  soundMove(gameID, before, next, action, currentStatus(), playArcade);
   window.dispatchEvent(new CustomEvent('prismet:arcade-save', { detail: structuredClone(save) }));
 }
 // Motion answers the move just made: 2048 tiles slide their real paths before merges and spawns pop; Minesweeper
@@ -145,8 +149,8 @@ $('board').addEventListener('pointerup', (event) => { if (!touchStart || gameID 
 $('board').addEventListener('pointercancel', () => { touchStart = null; });
 document.querySelectorAll('[data-direction]').forEach((button) => button.addEventListener('click', () => act({ direction: button.dataset.direction })));
 $('flag-mode').addEventListener('click', () => { flagMode = !flagMode; $('flag-mode').setAttribute('aria-pressed', String(flagMode)); $('flag-mode').textContent = flagMode ? 'Flag mode on' : 'Flag mode'; });
-$('undo').addEventListener('click', () => { if (localBeforeRoom || !undo.length) return; elapsed(); const previous = undo.pop(); save.state = previous.state; save.moves = previous.moves; persist(); render(); updateNotice(); });
-function restart(fresh) { if (localBeforeRoom) { updateNotice('Leave the room before starting a personal board.'); return; } if (save.moves && !confirm(fresh ? 'Start a new board? Your current board will be replaced.' : 'Restart this board? Your current progress will be replaced.')) return; save = newSave(gameID, fresh ? randomSeed() : save.seed, save.mode, save.dailyDate); undo = []; focusedCell = 0; completionRecorded = false; lastTick = performance.now(); persist(); heading(); render(); updateNotice(); }
+$('undo').addEventListener('click', () => { if (localBeforeRoom || !undo.length) return; elapsed(); const previous = undo.pop(); save.state = previous.state; save.moves = previous.moves; persist(); render(); updateNotice(); cancelArcade(); playArcade('back', { strength: .68 }); });
+function restart(fresh) { if (localBeforeRoom) { updateNotice('Leave the room before starting a personal board.'); return; } if (save.moves && !confirm(fresh ? 'Start a new board? Your current board will be replaced.' : 'Restart this board? Your current progress will be replaced.')) return; save = newSave(gameID, fresh ? randomSeed() : save.seed, save.mode, save.dailyDate); undo = []; focusedCell = 0; completionRecorded = false; lastTick = performance.now(); persist(); heading(); render(); updateNotice(); cancelArcade(); playArcade('coin', { strength: .68 }); }
 $('restart').addEventListener('click', () => restart(false)); $('new-game').addEventListener('click', () => restart(true));
 function challengeURL() { const url = new URL(`/arcade/${gameID}`, location.origin); url.searchParams.set('mode', save.mode === 'daily' ? 'daily' : 'challenge'); url.searchParams.set('seed', save.seed); if (save.mode === 'daily') url.searchParams.set('date', save.dailyDate); return url.href; }
 $('share').addEventListener('click', async () => { const url = challengeURL(); try { await navigator.clipboard.writeText(url); $('share').textContent = 'Challenge link copied'; } catch { $('share-fallback').hidden = false; $('share-url').value = url; $('share-url').focus(); $('share-url').select(); } });
@@ -155,7 +159,7 @@ async function importSave(incoming) {
   if (localBeforeRoom) throw new Error('Leave the room before importing a personal save.');
   if (importPending) return false;
   importPending = true;
-  try { const candidate = parseSave(typeof incoming === 'string' ? incoming : JSON.stringify(incoming)); if (!confirm(`Import ${descriptions[candidate.gameID].title} (${candidate.moves} moves)? This replaces the visible session. Export your current save first if you need a separate copy.`)) return false; elapsed(); const backupID = `${Date.now()}.${crypto.randomUUID()}`; preserveImport(storage,save,slot(candidate),'prismet.arcade.v1.import-backup',backupID); const backedUp = true; save = candidate; gameID = candidate.gameID; undo = []; focusedCell = 0; completionRecorded = currentStatus() === 'won'; lastTick = performance.now(); history.replaceState(null, '', routeForSave(save)); persist(); heading(); render(); updateNotice(); $('transfer-status').textContent = backedUp ? 'Save imported. Your previous session remains in the local import backup.' : 'Save imported. Browser storage is unavailable; export this session before leaving.'; return true; }
+  try { const candidate = parseSave(typeof incoming === 'string' ? incoming : JSON.stringify(incoming)); if (!confirm(`Import ${descriptions[candidate.gameID].title} (${candidate.moves} moves)? This replaces the visible session. Export your current save first if you need a separate copy.`)) return false; elapsed(); const backupID = `${Date.now()}.${crypto.randomUUID()}`; preserveImport(storage,save,slot(candidate),'prismet.arcade.v1.import-backup',backupID); const backedUp = true; cancelArcade(); save = candidate; gameID = candidate.gameID; undo = []; focusedCell = 0; completionRecorded = currentStatus() === 'won'; lastTick = performance.now(); history.replaceState(null, '', routeForSave(save)); persist(); heading(); render(); updateNotice(); $('transfer-status').textContent = backedUp ? 'Save imported. Your previous session remains in the local import backup.' : 'Save imported. Browser storage is unavailable; export this session before leaving.'; return true; }
   finally { importPending = false; }
 }
 $('import-save').addEventListener('change', async (event) => { const file = event.target.files[0]; if (!file) return; try { if (file.size > 65536) throw new Error('Choose a save smaller than 64 KiB.'); await importSave(await file.text()); } catch (error) { $('transfer-status').textContent = error.message; } event.target.value = ''; });
@@ -163,9 +167,26 @@ $('import-save').addEventListener('change', async (event) => { const file = even
 window.PrismetArcade = Object.freeze({
   snapshot: () => { elapsed(); return structuredClone(save); }, importSave, challengeURL,
   isRoomActive: () => !!localBeforeRoom,
-  beginRoom() { if (gameID !== 'lights-out' || localBeforeRoom) return false; if (!confirm('Join a cooperative board? Your personal game will be preserved and restored when you leave. The room host controls the shared state.')) return false; elapsed(); persist(); localBeforeRoom = structuredClone(save); undo = []; $('undo').disabled = true; $('restart').disabled = true; $('new-game').disabled = true; return true; },
-  roomState(envelope) { const next = parseSave(JSON.stringify(envelope)); if (!localBeforeRoom || next.gameID !== 'lights-out') throw new Error('Not in a Lights Out room'); save = next; focusedCell = Math.min(24, focusedCell); lastTick = performance.now(); heading(); render(document.activeElement?.closest('#board') !== null); updateNotice('Cooperative session. Your personal board is safely set aside.'); },
-  endRoom() { if (!localBeforeRoom) return; save = localBeforeRoom; localBeforeRoom = null; undo = []; lastTick = performance.now(); $('restart').disabled = false; $('new-game').disabled = false; heading(); render(); updateNotice('Left the room. Your personal board is restored.'); },
+  beginRoom() { if (gameID !== 'lights-out' || localBeforeRoom) return false; if (!confirm('Join a cooperative board? Your personal game will be preserved and restored when you leave. The room host controls the shared state.')) return false; elapsed(); persist(); localBeforeRoom = structuredClone(save); roomSynced = false; cancelArcade(); undo = []; $('undo').disabled = true; $('restart').disabled = true; $('new-game').disabled = true; return true; },
+  roomState(envelope) {
+    const next = parseSave(JSON.stringify(envelope));
+    if (!localBeforeRoom || next.gameID !== 'lights-out') throw new Error('Not in a Lights Out room');
+    // A room only transmits full snapshots. Sound a single confirmed move,
+    // never the initial sync, an unacknowledged request or a duplicate.
+    const before = roomSynced && next.moves === save.moves + 1 && next.seed === save.seed ? save.state : null;
+    roomSynced = true;
+    save = next; focusedCell = Math.min(24, focusedCell); lastTick = performance.now();
+    heading(); render(document.activeElement?.closest('#board') !== null);
+    updateNotice('Cooperative session. Your personal board is safely set aside.');
+    if (before) {
+      const index = before.grid.findIndex((_, i) => {
+        const moved = engines['lights-out'].apply(before, {type:'press', index:i});
+        return moved.grid.every((lit, j) => lit === next.state.grid[j]);
+      });
+      if (index >= 0) soundMove(gameID, before, next.state, {type:'press', index}, currentStatus(), playArcade);
+    }
+  },
+  endRoom() { if (!localBeforeRoom) return; save = localBeforeRoom; localBeforeRoom = null; cancelArcade(); undo = []; lastTick = performance.now(); $('restart').disabled = false; $('new-game').disabled = false; heading(); render(); updateNotice('Left the room. Your personal board is restored.'); },
 });
 void mountCloud($('cloud-panel'), window.PrismetArcade);
 mountRoom($('room-panel'), window.PrismetArcade);
