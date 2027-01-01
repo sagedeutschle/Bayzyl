@@ -1,0 +1,7 @@
+# GitHub language statistics only (Linguist). Nothing here changes how files are checked out, built or diffed.
+#
+# showcase/ holds the prismet.xyz website and its browser games, a separate product that lives in this repository.
+# Counted together with the plugin, its JavaScript slightly outweighed the Java, so GitHub labelled the whole
+# repository JavaScript, although the repository's subject is the Bayzyl plugin for Minecraft Java Edition.
+# This line leaves the site out of the language statistics. Delete it to count the site again.
+showcase/** linguist-documentation
