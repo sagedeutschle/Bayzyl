@@ -537,3 +537,8 @@ Read the engineering story
 
 ## story.gallery
 Explore the project images
+
+<!-- Proposed by an agent on 2027-01-01 for Sage's review: one line for recruiters, shown first under "Hi, I'm Sage."
+     (the About paragraphs are drawn in number order). The authored paragraphs above are unchanged. -->
+## about.p0
+I'm a Computer Science and Engineering student at The Ohio State University, class of 2029, and I'm looking for a software engineering internship or co-op.

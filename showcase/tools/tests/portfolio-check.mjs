@@ -105,6 +105,22 @@ for (const [path, slug] of [
   check(editions.length > 0 && editions.every(l => containsLink(builtPage(path), l.href)), path + ' links all public editions');
 }
 check(!home.includes('Apple availability follows review') && !builtPage('shorepact.html').includes('Apple availability follows review'), 'no obsolete Apple review messaging');
+// The page for recruiters is a library page (data/pages.json, slug "recruiters"), so its words stay editable at /edit.
+// These contracts hold whatever the words say: the hero's employer link opens it, every record it names is shown
+// with its case study and the same public links as the register, and the profiles are the owner's.
+const recruitersPage = JSON.parse(readFileSync(join(siteRoot, 'data/pages.json'))).pages.find(p => p.slug === 'recruiters');
+check(recruitersPage?.status === 'published', 'the page for recruiters is published');
+const recruiters = builtPage('recruiters.html');
+check(!recruiters.includes('name="robots"'), 'the page for recruiters can be indexed');
+check(/<a class="btn" href="recruiters\.html"[^>]*>/.test(builtPage('index.html')), 'the hero employer link opens the page for recruiters');
+const namedRecords = recruitersPage.sections.filter(s => s.type === 'records' && !s.hidden).flatMap(s => s.props.slugs.split(',').map(slug => slug.trim()).filter(Boolean));
+check(namedRecords.length > 0 && new Set(namedRecords).size === namedRecords.length, 'the page for recruiters names each record once');
+for (const slug of namedRecords) {
+  const record = project(slug);
+  check(!!record && !record.hidden && containsLink(recruiters, 'work/' + slug + '.html'), slug + ' is shown to recruiters with its case study');
+  for (const link of (record?.links || []).filter(l => !l.detailOnly)) check(containsLink(recruiters, link.href), slug + ' keeps its ' + link.label + ' link for recruiters');
+}
+for (const profile of ['linkedin', 'github']) check(containsLink(recruiters, data.owner[profile]), 'the page for recruiters links the ' + profile + ' profile');
 for (const [path, html] of live.pages) {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   check(new Set(ids).size === ids.length, `${path}: unique ids`);

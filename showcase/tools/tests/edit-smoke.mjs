@@ -143,7 +143,9 @@ try {
   { const pg = JSON.parse(gh.written.get('showcase/prismet-site/data/pages.json') || '{}'), pj = JSON.parse(gh.written.get('showcase/prismet-site/data/projects.json') || '{}');
     // the quote joins whatever home sections the site already has (build-big since 2026-10-19), so find it rather than assume it is first
     const quote = (pg.home || []).find((s) => s.type === 'quote');
-    check('pages.json arrives with the page and the home section, and the home order names it', pg.pages?.[0]?.title === 'About' && pg.pages[0].status === 'published' && pg.pages[0].sections[0].props.title === 'About this workshop' && Boolean(quote) && pj.layout.sections.includes(quote.id), JSON.stringify(pg).slice(0, 200)); }
+    // the new page joins whatever pages the site already has (the page for recruiters since 2027-01-01), so find it too
+    const made = (pg.pages || []).find((p) => p.title === 'About');
+    check('pages.json arrives with the page and the home section, and the home order names it', made?.status === 'published' && made.sections[0].props.title === 'About this workshop' && Boolean(quote) && pj.layout.sections.includes(quote.id), JSON.stringify(pg.pages?.at(-1) ?? pg).slice(0, 200)); }
   { const up = [...gh.written.keys()].find((k) => k.startsWith('showcase/assets/uploads/')), bytes = up && gh.written.get(up);
     check('the image arrives as a WebP in the same commit, and the record names it', Boolean(bytes) && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP' && gh.written.get('showcase/prismet-site/data/projects.json').includes(up.replace('showcase/', '')), up || 'no upload'); }
   check('the commit message names the files', /site\.md \(1\); projects\.json; theme\.json/.test(commits[0]?.body.message || ''), commits[0]?.body.message);

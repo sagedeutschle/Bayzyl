@@ -1,5 +1,42 @@
 # prismet.xyz — handoff (2026-10-03)
 
+## A page for recruiters — 2027-01-01 (local branch, not pushed)
+
+`recruiters.html` is the short page for someone hiring: who Sage is (Computer Science and Engineering at The Ohio
+State University, graduating in 2029, looking for a software engineering internship or co-op), four projects with
+their case studies and public links, skills, how he works, and the LinkedIn and GitHub profiles. Sage asked for no
+GPA and no course list; the page also carries no email address and no resume link, because neither exists to publish.
+
+How it is made: a library page in `data/pages.json` (slug `recruiters`, published, not in the navigation), so every
+word, the order of its sections and the records it shows are edited at `/edit` like any other page. The four doors
+come from the `records` section, so their store and source links are the register's. The profile list is a new
+library section, `links` (`pages/lib/sections.js`): `- Label: address` lines drawn as the home page's `.doors-list`,
+with the same address rule as a button (https or a path in the site). `site.css` gained two rules for library
+sections: `**bold**` takes the primary ink, as in About, and the links list keeps the reading width.
+
+What follows the page (`pages/lib/render.js`, `ROLE_PAGE`): while it is published, the hero's "Discuss a role" opens
+it and the footer of every rendered page names it by its title; as a draft or hidden page, or without one, the
+button goes to LinkedIn as before, so unpublishing it at `/edit` cannot leave a dead link. The home page's About has
+one new paragraph, `about.p0` in `content/site.md`, flagged there as proposed; Sage's paragraphs are unchanged.
+
+Facts behind the page's claims, checked on 2027-01-01: 463 annotated test methods under `src/test` (the page says
+"more than 400"); `.github/workflows/plugin.yml` builds, tests and packages the install files; the browser edition of
+Settlers Creed ships the compiled rules as WebAssembly (`tools/deploy/pack-shorepact.mjs`); Command Helm's durable
+queue and persistent terminal sessions, and Prismet Arcade's shared Swift package, are described in their public
+repositories.
+
+Evidence (branch `site/recruiter-page`, based on main `d6fffa3`): the build and `verify.mjs`; `edit-check.mjs` with
+new checks for the `links` section and for the employer link in each page status, three of them after a red run;
+`portfolio-check.mjs` with contracts that hold whatever the words say (the page is published and indexable, each
+record it names is shown with its case study and the register's public links, both profiles are the owner's); the
+other rule checks of the build job; and `gate.sh` against a local server, which now asks for `/recruiters.html`.
+`site-check.mjs` lists the page and `edit-smoke.mjs` now finds the page it makes by title, since the site has a
+page of its own; neither was run, because Playwright is not installed on the Mac the change was made on. In their
+place, headless Chrome loaded the page, the home page, a record and the colophon at 1440 and 390 wide, and the page
+again in the light theme: no console or network errors, no horizontal overflow, no broken image. Not covered: the
+browser job itself, a real phone, and the private word list (no list on that Mac; the Action has it). Nothing was
+pushed or deployed.
+
 ## Wordgame daily board on the web — 2026-12-09
 
 `/arcade/wordle?mode=daily` took its word from the built-in list by date seed, so the web
