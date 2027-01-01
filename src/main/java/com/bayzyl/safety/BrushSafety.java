@@ -7,6 +7,7 @@ import com.bayzyl.PatternBrushMode;
 import com.bayzyl.PatternBrushSettings;
 import com.bayzyl.TerrainBrushType;
 import com.bayzyl.TerrainBrushSettings;
+import com.bayzyl.EditUtil;
 import org.bukkit.Material;
 
 import java.util.List;
@@ -117,8 +118,8 @@ public final class BrushSafety {
                 }
                 continue;
             }
-            Material material = Material.matchMaterial(token);
-            if (!isBlock(material)) {
+            Material material = EditUtil.parseBlock(token);
+            if (material == null) {
                 return false;
             }
         }

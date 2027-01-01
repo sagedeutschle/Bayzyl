@@ -15,5 +15,67 @@
       }
     }
   ],
-  "pages": []
+  "pages": [
+    {
+      "slug": "recruiters",
+      "title": "For recruiters",
+      "description": "Sage Deutschle is a Computer Science and Engineering student at The Ohio State University, graduating in 2029 and looking for a software engineering internship or co-op.",
+      "status": "published",
+      "nav": false,
+      "navLabel": "",
+      "sections": [
+        {
+          "id": "intro",
+          "type": "hero",
+          "props": {
+            "eyebrow": "For recruiters and hiring managers",
+            "title": "Sage Deutschle",
+            "lede": "I'm a Computer Science and Engineering student at The Ohio State University, graduating in 2029, and I'm looking for a software engineering internship or co-op. I build and ship apps, games and developer tools under the Prismet name.",
+            "cta": "Message me on LinkedIn",
+            "href": "https://www.linkedin.com/in/sagedeutschle"
+          }
+        },
+        {
+          "id": "projects",
+          "type": "text",
+          "props": {
+            "heading": "Four projects to open first",
+            "body": "- **Command Helm.** An iPhone and iPad app in Swift, with a Python service that runs on a Mac or Linux computer. Tasks wait in a durable queue while that computer is offline, and terminal sessions survive a dropped connection.\n- **Bayzyl.** An open-source Java toolkit for Minecraft servers. It has more than 400 automated tests, GitHub Actions builds and packages each release, and undo history survives a server restart.\n- **Settlers Creed.** A tabletop game collection for iPhone, iPad and Mac. I wrote the rules engine in Swift, compiled it to WebAssembly for the browser edition and built the bot opponents.\n- **Prismet Arcade.** Classic games for iPhone, iPad and Mac, built with Swift, SwiftUI and SceneKit. One Swift package holds the game logic for both the iOS and macOS apps. Co-developed with Ben."
+          }
+        },
+        {
+          "id": "case-studies",
+          "type": "records",
+          "props": {
+            "heading": "Case studies, downloads and source",
+            "slugs": "command-helm-remote, bayzyl, shorepact, prismet-app"
+          }
+        },
+        {
+          "id": "skills",
+          "type": "text",
+          "props": {
+            "heading": "Skills",
+            "body": "- **Languages:** Swift, Java, Python, TypeScript, JavaScript, C#\n- **Tools:** Git, GitHub Actions, Xcode, Gradle, Docker, Linux"
+          }
+        },
+        {
+          "id": "process",
+          "type": "text",
+          "props": {
+            "heading": "How I work",
+            "body": "I write the spec for each feature, direct AI coding tools to implement it, review every change and test each release on real devices and servers."
+          }
+        },
+        {
+          "id": "contact",
+          "type": "links",
+          "props": {
+            "heading": "Contact",
+            "items": "- LinkedIn: https://www.linkedin.com/in/sagedeutschle\n- GitHub: https://github.com/sagedeutschle"
+          }
+        }
+      ]
+    }
+  ]
 }

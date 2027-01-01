@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "bayzyl",
+  "version": "${version}",
+  "name": "Bayzyl",
+  "description": "Selection editing, clipboard, undo and redstone diagnostics for builders.",
+  "authors": ["Sage Deutschle"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["com.bayzyl.fabric.BayzylFabric"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.167.0",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}

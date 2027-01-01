@@ -8,7 +8,7 @@ Bayzyl
 WorldEdit is the foundation. Various tweaks to make it easier for beginners to learn, and for masters to create at their highest capacity. That is the core thesis behind all design decisions.
 
 ## tag
-Paper Minecraft plugin
+Minecraft Java building toolkit
 
 ## status
 
@@ -25,13 +25,13 @@ Author
 Selections, shapes, brushes, clipboards, persistent undo, shared kits, and builder profiles, in one consistent command set. Options use option:value syntax, with tab completion for masks and block distributions and confirmation around large edits. It integrates with WorldEdit and FastAsyncWorldEdit while retaining native implementations for core building workflows.
 
 ## facts
-- Release: 0.2.0-alpha.2 · public prerelease
-- Target: Paper 1.21.11 · Java 21
-- Language: Java
+- Release: 0.3.0-alpha.1 · public alpha
+- Target: Minecraft 26.3 · Java 25
+- Packages: Paper · Bukkit for Spigot and CraftBukkit · Fabric
 - License: MIT
 
 ## highlights
-- Durable clipboard recovery and /resume for interrupted copies in the published alpha.2
+- Durable clipboard recovery and /resume for interrupted copies in the Paper plugin
 - Read-only Redstone Audit for inspecting a loaded selection
 - Per-player persistent undo and /oops for recovering an edit
 - Shared builder kits with themes, icons, aliases and notes

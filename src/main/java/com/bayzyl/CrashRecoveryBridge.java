@@ -7,6 +7,7 @@ import com.bayzyl.persistence.RecoverySnapshot.EntityRecord;
 import com.bayzyl.persistence.RecoverySnapshot.ItemPayload;
 import com.bayzyl.persistence.RecoverySnapshot.NudgeRecord;
 import com.bayzyl.persistence.RecoverySnapshot.SessionValue;
+import com.bayzyl.platform.PlatformItems;
 import org.bukkit.Art;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -23,7 +24,6 @@ import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -182,7 +182,7 @@ final class CrashRecoveryBridge {
         ItemPayload item = null;
         ItemStack stack = entity.getItem();
         if (stack != null && stack.getType() != Material.AIR && stack.getAmount() > 0) {
-            item = new ItemPayload(ItemPayload.PAPER_BYTES, Base64.getEncoder().encodeToString(stack.serializeAsBytes()));
+            item = PlatformItems.detach(stack);
         }
         return new EntityRecord(entity.isGlow(), entity.getSupportOffsetX(), entity.getSupportOffsetY(),
                 entity.getSupportOffsetZ(),
@@ -357,7 +357,7 @@ final class CrashRecoveryBridge {
 
     private static ItemStack materializeItem(ItemPayload payload) {
         if (ItemPayload.PAPER_BYTES.equals(payload.format())) {
-            return ItemStack.deserializeBytes(Base64.getDecoder().decode((String) payload.value()));
+            return PlatformItems.readPaperBytes((String) payload.value());
         }
         Object legacy = deserializeLegacy(payload.value());
         if (!(legacy instanceof ItemStack stack)) {

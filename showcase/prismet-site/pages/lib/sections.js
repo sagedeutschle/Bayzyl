@@ -24,6 +24,8 @@ export const SECTION_TYPES = {
     defaults: { heading: 'Work with me', body: 'A sentence about what happens next.', cta: 'Get in touch', href: '' } },
   gallery: { label: 'Gallery', fields: [['heading', 'Heading', 'line'], ['images', 'Images', 'text']],
     defaults: { heading: '', images: '' } },
+  links: { label: 'Links', fields: [['heading', 'Heading', 'line'], ['items', 'Links ("- Label: address", one per line)', 'text']],
+    defaults: { heading: 'Links', items: '- The work: index.html#work' } },
   divider: { label: 'Divider', fields: [], defaults: {} },
   spacer: { label: 'Spacer', fields: [['size', 'Height', 'choice:16px,32px,48px,64px,96px,128px']], defaults: { size: '48px' } },
 };
@@ -66,6 +68,8 @@ export function renderSection(s, scope, ctx) {
     quote: () => `<div class="wrap"><figure><blockquote${a('quote')}>${inline(p.quote)}</blockquote>${has('source') ? `<figcaption${a('source')}>${inline(p.source)}</figcaption>` : ''}</figure></div>`,
     cta: () => `<div class="wrap"><div class="x-box">${h2()}${has('body') ? `<div class="prose paras"${a('body')}>${paras(p.body)}</div>` : ''}${button()}</div></div>`,
     gallery: () => `<div class="wrap">${h2()}<div class="grid">${factPairs(p.images).map(([src, alt]) => { const pic = picture(src, alt); return pic ? `<figure>${pic}${alt ? `<figcaption>${inline(alt)}</figcaption>` : ''}</figure>` : ''; }).join('')}</div></div>`,
+    // "- Label: address" lines, drawn as the home page's profile list; an address that is not https or a site path is left out.
+    links: () => `<div class="wrap">${h2()}<ul class="doors-list">${factPairs(p.items).map(([label, to]) => { const href = safeHref(to); return href ? `<li><a href="${esc(href)}"><strong>${inline(label)}</strong><span>${esc(href.replace(/^https:\/\/(?:www\.)?/, ''))}</span></a></li>` : ''; }).join('')}</ul></div>`,
     divider: () => '<div class="wrap"><hr></div>',
     spacer: () => `<div style="height:${/^\d{1,3}px$/.test(p.size) ? p.size : '48px'}"></div>`,
   }[s.type]();

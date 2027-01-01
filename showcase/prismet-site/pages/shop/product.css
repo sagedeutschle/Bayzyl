@@ -1,0 +1,69 @@
+/* Product pages share the catalog’s fonts, theme, navigation and measure. */
+.collection {
+  display:inline-flex; align-items:center; gap:.55em;
+  min-height:44px; margin:clamp(.5rem,2.4vw,2rem) 0 clamp(.5rem,1.7vw,1.5rem);
+  font-size:.95rem; font-weight:620; color:var(--accent); text-decoration:none;
+}
+.collection span {font-size:1.3em}
+.collection:hover,.enlarge:hover {text-decoration:underline}
+.listing {
+  display:grid; grid-template-columns:minmax(0,1.48fr) minmax(21rem,1fr);
+  grid-template-rows:auto 1fr; column-gap:clamp(2rem,5vw,5rem);
+  align-items:start; padding-bottom:clamp(2rem,6vw,6rem);
+}
+.identity,.order {grid-column:2; min-width:0}
+.identity p {margin:0 0 .6rem; font-size:.95rem; color:var(--accent); font-weight:620}
+.identity h1 {
+  margin:0; font:400 clamp(2.6rem,4.2vw,3.9rem)/1.04 Marcellus,Georgia,serif;
+  letter-spacing:-.055em; text-wrap:balance; overflow-wrap:anywhere;
+}
+.order>p {margin:1.2rem 0 1.5rem; font-size:clamp(1.06rem,1.36vw,1.25rem); line-height:1.47; text-wrap:pretty}
+.purchase {display:flex; flex-direction:column; align-items:flex-start; gap:.38rem}
+.shop-action {
+  display:flex; width:100%; min-height:54px; padding:.8rem 1.2rem; align-items:center; justify-content:space-between;
+  background:var(--accent); color:var(--ground); font-weight:720; text-decoration:none;
+}
+.shop-action strong {border-left:1px solid currentColor; padding-left:1.1rem; font-variant-numeric:tabular-nums}
+.shop-action:hover {background:var(--ink)}
+.sample,.enlarge {display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font-weight:620}
+.sample {font-size:1rem}
+.sample:hover,.enlarge:hover {color:var(--ink)}
+.order ul {
+  list-style:none; margin:1.4rem 0 0; padding:1.2rem 0 0; border-top:1px solid var(--rule);
+  display:grid; gap:.8rem; font-size:1rem; line-height:1.5;
+}
+.order li {position:relative; padding-inline-start:1.25rem; text-wrap:pretty}
+.order li::before {
+  content:""; position:absolute; left:.12rem; top:.58rem; width:.34rem; height:.34rem;
+  background:var(--accent); transform:rotate(45deg);
+}
+.showcase {grid-area:1/1/3/2; min-width:0; margin:0}
+.full-image,.filmstrip a {display:block; background:var(--frame); cursor:zoom-in}
+.full-image {aspect-ratio:16/9}
+.full-image.standard {aspect-ratio:3/2}
+.full-image.tall {aspect-ratio:4/3}
+.showcase img {display:block; width:100%; height:100%; object-fit:contain}
+.showcase figcaption {display:flex; gap:1rem; align-items:baseline; justify-content:space-between; margin:.2rem 0 .75rem; font-size:.93rem}
+.caption {color:var(--mute); text-wrap:pretty}
+.enlarge {white-space:nowrap; text-decoration:none; gap:.25rem}
+.filmstrip {display:flex; margin-inline:.25rem; gap:clamp(.8rem,1.3vw,1.25rem)}
+.filmstrip a {width:clamp(68px,17%,116px); aspect-ratio:1.62; min-height:44px}
+.filmstrip a[aria-current] {outline:2px solid var(--accent); outline-offset:3px}
+.filmstrip a:focus-visible {outline:3px solid var(--ink); outline-offset:4px}
+.filmstrip a:hover:not([aria-current]) {outline:1px solid var(--accent); outline-offset:3px}
+.filmstrip.is-ready a {cursor:pointer}
+@media(max-width:54rem){
+  main.shell {max-width:42rem}
+  .listing {display:flex; flex-direction:column; align-items:stretch}
+  .collection {margin:.35rem 0 .65rem}
+  .identity {margin-bottom:1.2rem}
+  .identity h1 {font-size:clamp(2.25rem,8.8vw,3.25rem)}
+  .identity p {margin-bottom:.35rem; font-size:.88rem}
+  .showcase figcaption {font-size:.86rem; margin:.2rem 0 .45rem; gap:.65rem}
+  .filmstrip a {width:clamp(68px,21%,100px)}
+  .order>p {margin:1.45rem 0 1.05rem}
+  .order ul {margin-top:1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .shop-action {transition:background-color .15s}
+}

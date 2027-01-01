@@ -1,13 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Prismet">
-  <rect width="64" height="64" rx="8" fill="#0F161D"/>
-  <path d="M41 30 63 15V20Z" fill="#EF6573"/>
-  <path d="M41 30 63 20V25Z" fill="#F4A24D"/>
-  <path d="M41 30 63 25V30Z" fill="#E7CA65"/>
-  <path d="M41 30 63 30V35Z" fill="#69BB84"/>
-  <path d="M41 30 63 35V40Z" fill="#64A2DA"/>
-  <path d="M41 30 63 40V45Z" fill="#A27CDE"/>
-  <path d="M41 30 63 15" fill="none" stroke="#C9A260" stroke-width="1.5"/>
-  <path d="M2 30H21" fill="none" stroke="#E6E1D4" stroke-width="3"/>
-  <path d="M21 30H41" fill="none" stroke="#E6E1D4" stroke-width="1.5" opacity=".55"/>
-  <path d="M31 9 49 48H13Z" fill="none" stroke="#C9A260" stroke-width="3" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-6 0 76 76">
+  <title>Prismet</title>
+  <desc>An oversized folded indigo wizard hat sits low on a clear triangular prism resting on a carved walnut end table. White light enters on the left and emerges as a spectrum on the right.</desc>
+
+  <!-- A centered walnut tabletop leaves one tenth of the width exposed at each side of the glass. -->
+  <g stroke-linejoin="round" transform="translate(29 0) scale(1.13 1) translate(-29 0)">
+    <path d="M6 61h8v2.2l-1.6 1.4.6 1.5-1.5 1.6-.5 3.5 1.1 1.1-.3 1.6H5.5l-.2-1.6 1.4-1.4.6-3.5-1.2-1.5.9-1.6-1-1.5zM44 61h8l-.7 2.1-1.2 1.1.9 1.7-1.1 1.5.6 3.5 1.4 1.4-.2 1.6h-6.3l-.3-1.6 1.1-1.1-.5-3.5-1.5-1.6.6-1.5-1.6-1.4z" fill="#643f34" stroke="#321f22" stroke-width="1.5"/>
+    <path d="M7 64.6h4.8l-.7 1.2h-3.6zm1 2h1.8l-1.4 4.8h-1zm-1.3 6h3.8v.7H6.7zm39-8h4.2l-.5 1.2H46zm.8 2h1.6l.7 4.8h-1.2zm-.2 6h3.8v.7h-3.8z" fill="#a07058"/>
+
+    <!-- Ogee apron and its shallow leaf and lozenge carving. -->
+    <path d="M6 59h46l-.8 4.2h-3.8l-2.2 2.2-2.4-2.7H33l-3.9 2.5-3.7-2.5H15.3L13 65.4l-2.3-2.2H6.8z" fill="#68453a" stroke="#382529" stroke-width="1"/>
+    <path d="m15.4 61.4 5.2.4 3.4-.9-2.2 1.6h-4.6zm16.9-.4 3.4.9 5.3-.5-1.8 1.1h-4.7z" fill="#b58a6c"/>
+    <path d="m27.4 61.8 1.7-1.4 1.8 1.4-1.8 1.6z" fill="#38292b"/>
+    <path d="m28.5 62 1-.9.5.6-.9.8z" fill="#ad8167"/>
+
+    <!-- The glass rests on the flush, overhanging upper board. -->
+    <path d="M4.8 56.8h48.1l2.7 1.9-.5 2h-52l-.5-2z" fill="#51352f" stroke="#301f21" stroke-width=".85"/>
+    <path d="M4.9 57.4h47.8l1.8 1.1H3.5z" fill="#ab7b5e"/>
+    <path d="M4 59.1h50.5v.7H4z" fill="#84553f"/>
+  </g>
+
+  <!-- A narrow charcoal keyline keeps the clear glass and white ray visible on pale surfaces. -->
+  <g stroke-linejoin="round" fill="none">
+    <path d="m29 20 22 38.1H7z" stroke="#292536" stroke-width="3.8"/>
+    <path d="m29 20 22 38.1H7z" stroke="#fff" stroke-width="2.3"/>
+    <path d="M0 40h17.45l21.65-2.5" stroke="#332d40" stroke-width="2.55"/>
+    <path d="M0 40h17.45" stroke="#fff" stroke-width="1.5"/>
+    <path d="m17.45 40 21.65-2.5" stroke="#e6e3f4" stroke-width="1.15"/>
+  </g>
+
+  <!-- Both ends of the dispersion meet the right-hand glass face. -->
+  <path d="m39.1 37.5 24.9-4.1v21.2L40.4 39.7Z" fill="#292536"/>
+  <path d="m39.15 37.6L64 34v3.3l-24.65.65z" fill="#ff3851"/>
+  <path d="M39.35 37.95 64 37.3v3.3l-24.45-2.3z" fill="#ff9133"/>
+  <path d="M39.55 38.3 64 40.6v3.3l-24.25-5.25z" fill="#ffda33"/>
+  <path d="M39.75 38.65 64 43.9v3.3L39.95 39z" fill="#3cd377"/>
+  <path d="M39.95 39 64 47.2v3.3L40.15 39.35z" fill="#3298f5"/>
+  <path d="M40.15 39.35 64 50.5v3.3L40.35 39.7z" fill="#a767fa"/>
+
+  <!-- The crown folds forward and the rolled brim sits just above the light path. -->
+  <path d="M16.6 30.6c2.1-4 3.5-8.3 4.4-12.5 1.1-5.1 3-9.3 7.1-12.2 2.5-1.8 6.1-2.7 9.5-2.3 4.4.4 7.7 2.7 10.4 6.4l1.7 2.5-6.1-2.7-5.6.9-4.5 4.6-.7 5.9 5.9 8.5-.4 2.5-20.9 1.4z" fill="#554989" stroke="#272337" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M21.4 19.9c1.2-7.9 4.4-12 10.9-14.1 3.5-1.1 6.9-.8 9.9.5-4.7-.5-8.3.4-10.5 2.7-2.5 2.7-4.1 7-6.5 9.2z" fill="#9383c3"/>
+  <path d="M29 8.7c2.8-2.4 5.7-3.1 8.6-3.1l-3.8 1.2-5.3 4.2z" fill="#c4b8dc"/>
+  <path d="m33.2 14.9 3-5 5.2-2.1 4.6 2.6-3.1-1-5 .9z" fill="#403558"/>
+  <path d="M20 25c4.6-.9 8.7-3.4 11.9-7.8l-1.3 5.6 4.4 3.5-8.3-1.4z" fill="#463a69"/>
+  <path d="m17.8 27.6 6.2-.3c4.8-.3 8.5-1.2 11.9-2.2l1.8 3.1c-5.3 1.9-13.2 2.7-21 2.6z" fill="#c8c4d6"/>
+  <path d="M18.5 29.3c6.2-.1 12.1-.8 17.6-2.3" fill="none" stroke="#5c536b" stroke-width=".85" stroke-dasharray="1.6 1.55"/>
+
+  <path d="M8.4 30.1c2.4.9 5.3 1.1 8.4.7l13.4-1.2c3.6-.3 7.1-.4 10.4-.2 2 .1 3.8-.2 5.3-1.1.6 2.1-.5 4.2-2.5 5.3-2.7 1.5-6.7 1.7-11.9 1.7-6.8 0-12.6.6-17.5.4-3.8-.2-6-2.1-5.6-5.6z" fill="#494062" stroke="#292436" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M9 31.4c4.5 1.2 8 .1 13.2-.2l13.6-1.1c3.8-.1 6.6.6 9.1-.7-.8 2.2-3.7 3.2-7.2 3.3-4.7.3-9.7-.1-14.2.2-5.7.3-10.2 1.6-13 .4z" fill="#80759c"/>
+  <path d="M10.1 31.3c4.1 1 8.6.1 13-.3l10.8-.8" fill="none" stroke="#b7a8cb" stroke-linecap="round" stroke-width=".8"/>
 </svg>

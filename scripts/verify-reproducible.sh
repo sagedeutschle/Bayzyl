@@ -9,7 +9,7 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/bayzyl-repro.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 
 revision="$(cd "$here" && git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)"
-if [[ "$revision" != unknown && -n "$(cd "$here" && git status --porcelain -- src build.gradle settings.gradle gradle.properties gradle gradlew scripts 2>/dev/null)" ]]; then
+if [[ "$revision" != unknown && -n "$(cd "$here" && git status --porcelain -- src platforms/bukkit build.gradle settings.gradle gradle.properties gradle gradlew scripts 2>/dev/null)" ]]; then
   revision="$revision-dirty"
 fi
 
@@ -19,7 +19,7 @@ hash_of() {
 
 for side in a b; do
   mkdir -p "$work/$side"
-  (cd "$here" && tar cf - src gradle gradlew build.gradle settings.gradle gradle.properties) | (cd "$work/$side" && tar xf -)
+  (cd "$here" && tar --exclude=build --exclude=.gradle -cf - src platforms/bukkit gradle gradlew build.gradle settings.gradle gradle.properties) | (cd "$work/$side" && tar xf -)
   (cd "$work/$side" && ./gradlew --offline -q jar -Pbayzyl.revision="$revision" >/dev/null)
 done
 
