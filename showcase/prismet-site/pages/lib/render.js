@@ -134,7 +134,7 @@ const bar = (root = '') => {
 
 const footer = (root = '') => `<footer><div class="wrap">
   <span${T('footer.copyright').a}>${T('footer.copyright').h}</span>
-  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="/shop#downloads">App downloads</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a>${[['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].map(([key, label]) => (owner[key] ? `<a href="${esc(owner[key])}">${label}</a>` : '')).join('')}</nav>
+  <nav aria-label="Footer"><a href="/shop">Prismet shop</a><a href="/shop#downloads">App downloads</a><a href="${HOME(root)}#work">${T('nav.work').h}</a><a href="${HOME(root)}#lenses">${T('nav.lenses').h}</a><a href="${root}bayzyl.html">${T('nav.build_big').h}</a><a href="${HOME(root)}#about">${T('nav.about').h}</a>${navPages(root)}${roleFooter(root)}<a href="${root}colophon.html"${T('footer.colophon').a}>${T('footer.colophon').h}</a><a href="${esc(owner.itch)}">itch.io</a><a href="${esc(owner.github)}">GitHub</a><a href="${esc(owner.linkedin)}">LinkedIn</a><a href="${esc(owner.fiverr)}">Fiverr</a>${[['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].map(([key, label]) => (owner[key] ? `<a href="${esc(owner[key])}">${label}</a>` : '')).join('')}</nav>
 </div></footer>`;
 
 const factRows = (slug, extra = [], limit = Infinity) => [...extra, ...factPairs(work(slug, 'facts')).map(([k, v], i) => ({
@@ -175,6 +175,11 @@ const sectionOrder = [...(L.sections || []).filter((id) => ALL_IDS.includes(id))
 const CUSTOM = (PAGES?.pages || []).filter((p) => p && validSlug(p.slug) && (ANNOTATE || DRAFTS || p.status !== 'draft'));
 const NAV_PAGES = CUSTOM.filter((p) => p.nav && p.status === 'published');
 const navPages = (root) => NAV_PAGES.map((p) => `<a href="${root}${p.slug}.html">${esc(p.navLabel || p.title || p.slug)}</a>`).join('');
+// The page written for recruiters is a library page with the slug "recruiters". While it is published, the hero's
+// employer link opens it and the footer names it; without it the employer link goes to LinkedIn, as it did before.
+const ROLE_PAGE = CUSTOM.find((p) => p.slug === 'recruiters' && p.status === 'published');
+const roleHref = (root = '') => (ROLE_PAGE ? `${root}recruiters.html` : owner.linkedin);
+const roleFooter = (root) => (ROLE_PAGE && !NAV_PAGES.includes(ROLE_PAGE) ? `<a href="${roleHref(root)}">${esc(ROLE_PAGE.navLabel || ROLE_PAGE.title || ROLE_PAGE.slug)}</a>` : '');
 const hiddenSections = new Set(L.hiddenSections || []);
 const shown = projects.filter((p) => !p.hidden && !isTodo(p));
 const featuredSlugs = (data.featuredOrder || []).filter((s) => bySlug[s] && shown.includes(bySlug[s]));
@@ -571,7 +576,7 @@ ${castleHall}
     <p class="salute"${k('hero.title').a}>${k('hero.title').h}</p>
     <h1 id="hero-title">${esc(owner.name)}</h1>
     <p class="lede"${k('hero.lede').a}>${k('hero.lede').h}</p>
-    <div class="ctas"><a class="btn primary" href="${hiddenSections.has('selected') ? '#work' : '#selected'}"${k('hero.cta_primary').a}>${k('hero.cta_primary').h}</a><a class="btn" href="${esc(owner.linkedin)}"${k('hero.cta_employer').a}>${k('hero.cta_employer').h}</a><a class="link hero-freelance" href="${esc(owner.fiverr)}"${k('hero.cta_secondary').a}>${k('hero.cta_secondary').h}</a></div>
+    <div class="ctas"><a class="btn primary" href="${hiddenSections.has('selected') ? '#work' : '#selected'}"${k('hero.cta_primary').a}>${k('hero.cta_primary').h}</a><a class="btn" href="${esc(roleHref())}"${k('hero.cta_employer').a}>${k('hero.cta_employer').h}</a><a class="link hero-freelance" href="${esc(owner.fiverr)}"${k('hero.cta_secondary').a}>${k('hero.cta_secondary').h}</a></div>
   </div>
   <div class="entrance-visual">${heroRelic()}</div>
   ${plan()}

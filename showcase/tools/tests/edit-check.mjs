@@ -216,9 +216,21 @@ assert.equal(stripTheme('a{}' + css), 'a{}'); assert.equal(safeValue('url(x)'), 
   const splitSection = sneaky.pages.get('p.html').match(/<section id="s-p"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(splitSection && !splitSection.includes('<img'), 'an image path that leaves assets/ draws nothing inside the edited section');
   assert.throws(() => renderSite({ data: { ...st.docs.projects, projects: st.docs.projects.projects.map((p) => (p.slug === 'quark' ? { ...p, cover: '../../x.webp' } : p)) }, site: st.docs.site, work: st.docs.work, assets: fake, urls: { css: 'c', js: 'j', og: 'o' } }), /not an image path/, 'a record cannot name a file outside assets/'); checks += 3;
+  // links: "- Label: address" lines drawn as the profile list; an address that is not https or a site path is left out
+  const linked = draw({ home: [], pages: [{ slug: 'p', title: 'P', status: 'published', sections: [{ id: 's-l', type: 'links', props: { heading: 'Find me', items: '- Code <b>: https://www.github.com/x?a=1&b=2\n- The work: index.html#work\n- Bad: javascript:alert(1)\n- Plain: http://x.y\n- Nowhere' } }] }] }).pages.get('p.html');
+  assert.ok(linked.includes('<section id="s-l" data-section="s-l" class="x-sec x-links"><div class="wrap"><h2>Find me</h2><ul class="doors-list"><li><a href="https://www.github.com/x?a=1&amp;b=2"><strong>Code &lt;b&gt;</strong><span>github.com/x?a=1&amp;b=2</span></a></li><li><a href="index.html#work"><strong>The work</strong><span>index.html#work</span></a></li></ul></div></section>'), 'links draw the safe addresses, escaped, and nothing else'); checks++;
+  // the employer link in the hero and a footer link open the page for recruiters while it is published; otherwise LinkedIn, and no footer link
+  const role = (status, more = {}) => { const o = draw({ home: [], pages: [{ slug: 'recruiters', title: 'For recruiters', status, sections: [], ...more }] }); return { home: o.pages.get('index.html'), work: o.pages.get('work/bayzyl.html') }; };
+  const employer = (html) => html.match(/<div class="ctas"><a class="btn primary"[^>]*>[^<]*<\/a><a class="btn" href="([^"]+)"/)[1];
+  const pub = role('published'), linkedin = st.docs.projects.owner.linkedin;
+  assert.equal(employer(pub.home), 'recruiters.html'); assert.ok(pub.home.includes('<a href="recruiters.html">For recruiters</a>') && pub.work.includes('<a href="../recruiters.html">For recruiters</a>'), 'the footer names the page, from a record too'); checks += 2;
+  for (const status of ['draft', 'hidden']) { const o = role(status); assert.equal(employer(o.home), linkedin, `${status}: the employer link stays on LinkedIn`); assert.ok(!o.home.includes('recruiters.html') && !o.work.includes('recruiters.html'), `${status}: nothing links to the page`); checks += 2; }
+  assert.equal(employer(draw({ home: [], pages: [] }).pages.get('index.html')), linkedin, 'no such page: LinkedIn');
+  assert.equal((role('published', { nav: true, navLabel: 'Hire' }).home.match(/href="recruiters\.html"/g) || []).length, 3, 'in the navigation it is named once in the bar and once in the footer, beside the hero link'); checks += 2;
   assert.equal(renderSection({ id: 's-x', type: 'nope' }, 'home', {}), ''); assert.ok(Object.values(SECTION_TYPES).every((t) => t.label && Array.isArray(t.fields) && t.defaults)); checks += 2;
   st.change('Add', (d) => { d.pages.pages.push({ slug: 'about', title: 'About', status: 'draft', sections: [{ id: 's-a', type: 'hero', props: { title: 'T' } }] }); });
-  st.setText('page.about.s-a.title', 'Typed'); assert.equal(st.text('page.about.s-a.title'), 'Typed'); assert.equal(st.docs.pages.pages[0].sections[0].props.title, 'Typed'); assert.deepEqual(st.changedFiles().map((f) => f.label), ['pages.json']); checks += 3;
+  // the site has pages of its own (the page for recruiters since 2027-01-01), so find the added one rather than assume it is first
+  st.setText('page.about.s-a.title', 'Typed'); assert.equal(st.text('page.about.s-a.title'), 'Typed'); assert.equal(st.docs.pages.pages.find((p) => p.slug === 'about').sections[0].props.title, 'Typed'); assert.deepEqual(st.changedFiles().map((f) => f.label), ['pages.json']); checks += 3;
 }
 
 // ── the draft ──
