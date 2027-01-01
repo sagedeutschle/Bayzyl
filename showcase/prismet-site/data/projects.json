@@ -6,7 +6,11 @@
     "site": "https://prismet.xyz",
     "github": "https://github.com/sagedeutschle",
     "linkedin": "https://www.linkedin.com/in/sagedeutschle",
-    "fiverr": "https://www.fiverr.com/bayzyl"
+    "fiverr": "https://www.fiverr.com/bayzyl",
+    "itch": "https://gtrktscrb.itch.io",
+    "youtube": "https://www.youtube.com/@PrismetStudio",
+    "tiktok": "https://www.tiktok.com/@gtrktscrb",
+    "instagram": "https://www.instagram.com/prismetxyz/"
   },
   "layout": {
     "sections": [
@@ -20,12 +24,16 @@
     "hiddenSections": []
   },
   "featuredOrder": [
-    "bayzyl",
     "prismet-app",
+    "savepoint",
+    "shorepact",
+    "bayzyl",
+    "command-helm-remote",
+    "third-shift-saints",
+    "virtual-desktop-for-mac",
     "the-helm",
     "prismcode",
-    "the-long-now",
-    "steam-rewind"
+    "the-long-now"
   ],
   "beams": [
     {
@@ -74,6 +82,366 @@
     }
   ],
   "projects": [
+    {
+      "slug": "prismet-app",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "SceneKit",
+        "Game Center",
+        "Supabase",
+        "XcodeGen",
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "App Store",
+          "href": "https://apps.apple.com/us/app/prismet-arcade/id6785993194"
+        },
+        {
+          "label": "Play in the browser",
+          "href": "/arcade"
+        }
+      ],
+      "cover": "assets/portfolio/refresh-20261111/prismet/library-screens--mac.webp",
+      "gallery": [
+        "assets/prismet/iphone-home.webp",
+        "assets/prismet/iphone-chess2d.webp",
+        "assets/prismet/iphone-seabattle.webp",
+        "assets/prismet/iphone-wordle.webp",
+        "assets/live/prismet-5.webp",
+        "assets/prismet/iphone-sudoku.webp",
+        "assets/prismet/raw-checkers.webp",
+        "assets/prismet/iphone-solitaire.webp",
+        "assets/prismet/iphone-2048.webp",
+        "assets/prismet/raw-snake.webp"
+      ],
+      "fiverrGig": "ios-app",
+      "shotAlts": [
+        "The Prismet home screen on iPhone: a dark grid of game tiles with Wordgame under Daily, and 2048, Snake, Minesweeper and Sudoku under Puzzles.",
+        "Chess on iPhone against Stockfish at about 1,200 Elo, with the pieces in their starting position, four board colour swatches, a 2D and 3D switch and an opponent difficulty slider.",
+        "Sea Battle fleet placement on iPhone: an empty ten-by-ten grid with Horizontal and Vertical, Auto, Clear and Begin buttons and Easy, Normal and Hard difficulty.",
+        "The daily Wordgame on iPhone before the first guess: an empty six-row grid, Guess 1/6, the Local Daily date, Daily and Practice tabs, and an A to Z letter strip down the right side.",
+        "A 3D Catan board in the meadow theme: hexagonal terrain tiles with numbered tokens, settlements, roads and the robber on an island surrounded by water.",
+        "Sudoku on iPhone: the Daily Grid, Easy edition, with 30 of 81 cells filled, a number pad, and New Edition and Clear Sheet buttons.",
+        "Checkers on iPhone at the start of a game: a red and black board with red and black pieces, vs AI and 2 Player options, and an opponent difficulty slider.",
+        "Solitaire on iPhone: a green table dealt with seven columns, the stock pile and four empty foundations, with Draw, Collect and New Game buttons.",
+        "2048 on iPhone at the start of a game: a four-by-four board with two 2 tiles, the score and best at 0, and New Game and Shuffle buttons.",
+        "Snake on iPhone: a dark playfield with a three-segment green snake and a pink food pellet, the score and best above, and a New Game button with a swipe hint below."
+      ],
+      "room": "arcade",
+      "tier": "flagship",
+      "related": [
+        "shorepact",
+        "steam-rewind",
+        "debt-clock"
+      ],
+      "aliases": [
+        "wordgame",
+        "chess",
+        "sea battle",
+        "2048",
+        "sudoku",
+        "minesweeper",
+        "snake",
+        "solitaire",
+        "checkers",
+        "reversi",
+        "connect four",
+        "gomoku",
+        "rubik's cube",
+        "lights out",
+        "sliding puzzle",
+        "nonogram",
+        "spider",
+        "crazy eights",
+        "brick bench",
+        "stockfish",
+        "chess hotswap",
+        "catan",
+        "game center",
+        "app store",
+        "iphone",
+        "ipad",
+        "mac",
+        "wordle"
+      ],
+      "tiles": [
+        "wordle",
+        "chess",
+        "seabattle",
+        "2048",
+        "sudoku",
+        "minesweeper",
+        "snake",
+        "solitaire",
+        "checkers",
+        "reversi",
+        "connectfour",
+        "gomoku",
+        "rubiks",
+        "lightsout",
+        "sliding",
+        "nonogram",
+        "spider",
+        "crazyeight",
+        "brickbench",
+        "steamrewind",
+        "debtclock"
+      ],
+      "tileNames": {
+        "2048": "2048",
+        "wordle": "Wordgame",
+        "chess": "Chess",
+        "seabattle": "Sea Battle",
+        "sudoku": "Sudoku",
+        "minesweeper": "Minesweeper",
+        "snake": "Snake",
+        "solitaire": "Solitaire",
+        "checkers": "Checkers",
+        "reversi": "Reversi",
+        "connectfour": "Connect Four",
+        "gomoku": "Gomoku",
+        "rubiks": "Rubik's Cube",
+        "lightsout": "Lights Out",
+        "sliding": "Sliding Puzzle",
+        "nonogram": "Nonogram",
+        "spider": "Spider",
+        "crazyeight": "Crazy Eights",
+        "brickbench": "Brick Bench",
+        "steamrewind": "Steam Rewind",
+        "debtclock": "Debt Clock"
+      },
+      "doorFacts": [
+        2
+      ],
+      "doorCover": "assets/portfolio/refresh-20261111/prismet/library-screens--mac.webp",
+      "portfolio": [
+        {
+          "src": "assets/portfolio/refresh-20261111/prismet/library-screens--mac.webp",
+          "alt": "Prismet Arcade Mac library with woodcut game illustrations and a selected 2048 preview.",
+          "caption": "A new illustrated arcade",
+          "evidence": "Local Mac design preview · 9 November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/prismet/solitaire--phone.webp",
+          "alt": "Prismet Solitaire on iPhone with illustrated deck backs, a green card table and Draw, Collect and New Game controls.",
+          "caption": "An original deck on green felt",
+          "evidence": "Local iPhone design preview · 9 November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/prismet/sudoku--mac.webp",
+          "alt": "Prismet Sudoku on Mac with a paper-style grid and number controls.",
+          "caption": "A quiet Sudoku sheet",
+          "evidence": "Local Mac design preview · 9 November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/prismet/seabattle--web-desktop.webp",
+          "alt": "Prismet Sea Battle in a desktop browser with a nautical placement board and ship controls.",
+          "caption": "A browser table for Sea Battle",
+          "evidence": "Local browser design preview · 9 November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/prismet/2048--phone.webp",
+          "alt": "Prismet 2048 on iPhone with large serif tile values and score controls.",
+          "caption": "A clearer number puzzle",
+          "evidence": "Local iPhone design preview · 9 November 2026"
+        }
+      ],
+      "story": {
+        "decisions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "slug": "savepoint",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "Swift"
+      ],
+      "links": [
+        {
+          "label": "App Store",
+          "href": "https://apps.apple.com/us/app/bonfire-creative-studio/id6829991855"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/bonfire"
+        }
+      ],
+      "cover": "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
+      "gallery": [
+        "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
+        "assets/portfolio/refresh-20261111/savepoint/savepoint-home-wide-dark.webp",
+        "assets/portfolio/refresh-20261111/savepoint/savepoint-ideas-phone-dark.webp"
+      ],
+      "shotAlts": [
+        "Early Studio view showing six linked pieces of the sample project The Lantern Atlas.",
+        "Early Home view with sample studios around the original Savepoint emblem.",
+        "Small-screen preview of the ideas linked to The Lantern Atlas."
+      ],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-studio-wide-light.webp",
+          "alt": "Early Studio view showing six linked pieces of the sample project The Lantern Atlas.",
+          "caption": "Six linked pieces of The Lantern Atlas",
+          "evidence": "Native component preview · sample project · November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-home-wide-dark.webp",
+          "alt": "Early Home view with sample studios around the original Savepoint emblem.",
+          "caption": "Choosing a studio in the early Home view",
+          "evidence": "Native component preview · sample project · November 2026"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/savepoint/savepoint-ideas-phone-dark.webp",
+          "alt": "Small-screen preview of the ideas linked to The Lantern Atlas.",
+          "caption": "Drawing, writing and research ideas on a phone",
+          "evidence": "Native component preview · sample project · November 2026"
+        }
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "prismet-app",
+        "music-helm"
+      ],
+      "aliases": [
+        "creative studio",
+        "ideas",
+        "writing",
+        "worldbuilding",
+        "drawing",
+        "savepoint",
+        "storyboard",
+        "comics",
+        "animation",
+        "3D"
+      ],
+      "story": {
+        "decisions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "slug": "shorepact",
+      "appIcon": "/shorepact/media/settlers-creed-icon",
+      "appIconAlt": "Settlers Creed coastal tower with a red flag and golden road",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "Swift",
+        "Game Center",
+        "WebSocket"
+      ],
+      "links": [
+        {
+          "label": "Play free on itch.io",
+          "href": "https://gtrktscrb.itch.io/settlers-creed"
+        },
+        {
+          "label": "Meet Settlers Creed",
+          "href": "/shorepact"
+        },
+        {
+          "label": "Invite-only browser playtest",
+          "href": "/shorepact/play/"
+        }
+      ],
+      "cover": "assets/portfolio/refresh-20261111/shorepact/board-blockprint.webp",
+      "gallery": [
+        "assets/portfolio/refresh-20261111/shorepact/board-blockprint.webp",
+        "assets/portfolio/refresh-20261111/shorepact/board-neon.webp",
+        "assets/portfolio/refresh-20261111/shorepact/board-stainedglass.webp",
+        "assets/portfolio/refresh-20261111/shorepact/01-home-blockprint.webp",
+        "assets/portfolio/refresh-20261111/shorepact/03-breakwater-neon.webp",
+        "assets/portfolio/refresh-20261111/shorepact/02-library-paintedwood.webp",
+        "assets/portfolio/refresh-20261111/shorepact/iphone-coast.webp"
+      ],
+      "shotAlts": [
+        "Original Settlers Creed on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
+        "Original Settlers Creed on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
+        "Original Settlers Creed on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
+        "Settlers Creed Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
+        "Breakwater Run in the neon theme, with three rolled dice and cargo choices in a local sample round.",
+        "Settlers Creed Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
+        "Settlers Creed on iPhone with a raised island board, player standings and resource cards."
+      ],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/board-blockprint.webp",
+          "alt": "Original Settlers Creed on Mac in Block Print: textured sea, illustrated terrain, settlements, player standings and resource cards.",
+          "caption": "The original coast in Block Print",
+          "evidence": "Native Mac 1.1 candidate · legal sample game"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/board-neon.webp",
+          "alt": "Original Settlers Creed on Mac in the neon theme, with glowing terrain edges, bright settlements and matching resource cards.",
+          "caption": "The coast, lit in neon",
+          "evidence": "Native Mac 1.1 candidate · legal sample game"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/board-stainedglass.webp",
+          "alt": "Original Settlers Creed on Mac in Stained Glass, with colored panes for terrain, architectural pieces and a patterned sea.",
+          "caption": "A table of Stained Glass",
+          "evidence": "Native Mac 1.1 candidate · legal sample game"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/01-home-blockprint.webp",
+          "alt": "Settlers Creed Mac home in the Block Print theme, with an illustrated coast, resource cards and the four-game library.",
+          "caption": "A game night in Block Print",
+          "evidence": "Native Mac 1.1 candidate · sample game state"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/03-breakwater-neon.webp",
+          "alt": "Breakwater Run in the neon theme, with three rolled dice and cargo choices in a local sample round.",
+          "caption": "Push your luck in Breakwater Run",
+          "evidence": "Native Mac 1.1 candidate · sample game state"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/02-library-paintedwood.webp",
+          "alt": "Settlers Creed Mac library in Painted Wood, showing the original game, Harbor Charter, Breakwater Run and Lantern Bluff.",
+          "caption": "Four ways to gather around the table",
+          "evidence": "Native Mac 1.1 candidate · sample game state"
+        },
+        {
+          "src": "assets/portfolio/refresh-20261111/shorepact/iphone-coast.webp",
+          "alt": "Settlers Creed on iPhone with a raised island board, player standings and resource cards.",
+          "caption": "The same coast, in your hand",
+          "evidence": "Native iPhone 1.1 candidate · simulator"
+        }
+      ],
+      "room": "cabinet",
+      "tier": "flagship",
+      "related": [
+        "prismet-app",
+        "command-helm-remote"
+      ],
+      "aliases": [
+        "hextable",
+        "tabletop",
+        "board game",
+        "harbor charter",
+        "breakwater run",
+        "lantern bluff",
+        "crossplay"
+      ],
+      "story": {
+        "decisions": [
+          1,
+          2
+        ]
+      },
+      "doorFacts": [
+        0,
+        1
+      ]
+    },
     {
       "slug": "bayzyl",
       "beam": "minecraft",
@@ -244,194 +612,78 @@
       }
     },
     {
-      "slug": "prismet-app",
+      "slug": "command-helm-remote",
       "beam": "apps",
       "stack": [
         "SwiftUI",
-        "SceneKit",
-        "Game Center",
-        "Supabase",
-        "XcodeGen",
-        "Python"
+        "Python",
+        "JavaScript",
+        "HTTPS"
       ],
       "links": [
         {
           "label": "App Store",
-          "href": "https://apps.apple.com/us/app/prismet-arcade/id6785993194"
+          "href": "https://apps.apple.com/us/app/command-helm/id6829226962"
         }
       ],
-      "cover": "assets/prismet/iphone-home.webp",
+      "cover": "assets/portfolio/refresh-20261111/command-helm/05-your-computers.webp",
       "gallery": [
-        "assets/prismet/iphone-home.webp",
-        "assets/prismet/iphone-chess2d.webp",
-        "assets/prismet/iphone-seabattle.webp",
-        "assets/prismet/iphone-wordle.webp",
-        "assets/live/prismet-5.webp",
-        "assets/prismet/iphone-sudoku.webp",
-        "assets/prismet/raw-checkers.webp",
-        "assets/prismet/iphone-solitaire.webp",
-        "assets/prismet/iphone-2048.webp",
-        "assets/prismet/raw-snake.webp"
+        "assets/portfolio/refresh-20261111/command-helm/05-your-computers.webp",
+        "assets/portfolio/refresh-20261111/command-helm/01-task-console.webp",
+        "assets/portfolio/refresh-20261111/command-helm/06-agent-question.webp",
+        "assets/portfolio/refresh-20261111/command-helm/03-saved-report.webp",
+        "assets/portfolio/refresh-20261111/command-helm/04-persistent-terminal.webp"
       ],
-      "fiverrGig": "ios-app",
       "shotAlts": [
-        "The Prismet home screen on iPhone: a dark grid of game tiles with Wordgame under Daily, and 2048, Snake, Minesweeper and Sudoku under Puzzles.",
-        "Chess on iPhone against Stockfish at about 1,200 Elo, with the pieces in their starting position, four board colour swatches, a 2D and 3D switch and an opponent difficulty slider.",
-        "Sea Battle fleet placement on iPhone: an empty ten-by-ten grid with Horizontal and Vertical, Auto, Clear and Begin buttons and Easy, Normal and Hard difficulty.",
-        "The daily Wordgame on iPhone before the first guess: an empty six-row grid, Guess 1/6, the Local Daily date, Daily and Practice tabs, and an A to Z letter strip down the right side.",
-        "A 3D Catan board in the meadow theme: hexagonal terrain tiles with numbered tokens, settlements, roads and the robber on an island surrounded by water.",
-        "Sudoku on iPhone: the Daily Grid, Easy edition, with 30 of 81 cells filled, a number pad, and New Edition and Clear Sheet buttons.",
-        "Checkers on iPhone at the start of a game: a red and black board with red and black pieces, vs AI and 2 Player options, and an opponent difficulty slider.",
-        "Solitaire on iPhone: a green table dealt with seven columns, the stock pile and four empty foundations, with Draw, Collect and New Game buttons.",
-        "2048 on iPhone at the start of a game: a four-by-four board with two 2 tiles, the score and best at 0, and New Game and Shuffle buttons.",
-        "Snake on iPhone: a dark playfield with a three-segment green snake and a pink food pellet, the score and best above, and a New Game button with a swipe hint below."
+        "Command Helm iPhone computer list showing sample hosts and connection information.",
+        "Command Helm task console on iPhone with a sample dispatch form and queue counts.",
+        "Command Helm on iPhone showing a question from an agent and response controls.",
+        "Command Helm on iPhone showing a saved task report.",
+        "Command Helm persistent terminal on iPhone showing a sample session."
       ],
-      "room": "arcade",
-      "tier": "flagship",
+      "room": "cabinet",
+      "tier": "featured",
       "related": [
-        "steam-rewind",
-        "debt-clock"
+        "command-helm",
+        "helm-ios"
       ],
       "aliases": [
-        "wordgame",
-        "chess",
-        "sea battle",
-        "2048",
-        "sudoku",
-        "minesweeper",
-        "snake",
-        "solitaire",
-        "checkers",
-        "reversi",
-        "connect four",
-        "gomoku",
-        "rubik's cube",
-        "lights out",
-        "sliding puzzle",
-        "nonogram",
-        "spider",
-        "crazy eights",
-        "brick bench",
-        "stockfish",
-        "chess hotswap",
-        "catan",
-        "game center",
-        "app store",
-        "iphone",
-        "ipad",
-        "mac",
-        "wordle"
+        "command helm iphone",
+        "remote terminal",
+        "coding agent",
+        "ssh",
+        "mobile companion"
       ],
-      "tiles": [
-        "wordle",
-        "chess",
-        "seabattle",
-        "2048",
-        "sudoku",
-        "minesweeper",
-        "snake",
-        "solitaire",
-        "checkers",
-        "reversi",
-        "connectfour",
-        "gomoku",
-        "rubiks",
-        "lightsout",
-        "sliding",
-        "nonogram",
-        "spider",
-        "crazyeight",
-        "brickbench",
-        "steamrewind",
-        "debtclock"
-      ],
-      "tileNames": {
-        "2048": "2048",
-        "wordle": "Wordgame",
-        "chess": "Chess",
-        "seabattle": "Sea Battle",
-        "sudoku": "Sudoku",
-        "minesweeper": "Minesweeper",
-        "snake": "Snake",
-        "solitaire": "Solitaire",
-        "checkers": "Checkers",
-        "reversi": "Reversi",
-        "connectfour": "Connect Four",
-        "gomoku": "Gomoku",
-        "rubiks": "Rubik's Cube",
-        "lightsout": "Lights Out",
-        "sliding": "Sliding Puzzle",
-        "nonogram": "Nonogram",
-        "spider": "Spider",
-        "crazyeight": "Crazy Eights",
-        "brickbench": "Brick Bench",
-        "steamrewind": "Steam Rewind",
-        "debtclock": "Debt Clock"
-      },
-      "doorFacts": [
-        2
-      ],
-      "doorCover": "assets/prismet/iphone-home.webp",
       "portfolio": [
         {
-          "src": "assets/portfolio/inventory-20261031/prismet-home.webp",
-          "alt": "Prismet running on an iPhone, with search, favorites, Continue Playing and a 25-entry Arcade library.",
-          "caption": "Current installed development build, captured on an iPhone; older iPhone and iPad views follow.",
-          "evidence": "Physical iPhone runtime · 31 October 2026"
+          "src": "assets/portfolio/refresh-20261111/command-helm/05-your-computers.webp",
+          "alt": "Command Helm iPhone computer list showing sample hosts and connection information.",
+          "caption": "Keep your computers close",
+          "evidence": "Native iPhone capture · built-in sample data"
         },
         {
-          "src": "assets/prismet/iphone-home.webp",
-          "alt": "Prismet iPhone home screen with game and puzzle tiles.",
-          "caption": "A pocket arcade",
-          "evidence": "Co-developed"
+          "src": "assets/portfolio/refresh-20261111/command-helm/01-task-console.webp",
+          "alt": "Command Helm task console on iPhone with a sample dispatch form and queue counts.",
+          "caption": "Give a task, follow its progress",
+          "evidence": "Native iPhone capture · built-in sample data"
         },
         {
-          "src": "assets/prismet/iphone-chess2d.webp",
-          "alt": "Prismet chess board with Stockfish opponent settings and board themes.",
-          "caption": "Chess with adjustable opposition",
-          "evidence": "Co-developed"
+          "src": "assets/portfolio/refresh-20261111/command-helm/06-agent-question.webp",
+          "alt": "Command Helm on iPhone showing a question from an agent and response controls.",
+          "caption": "Answer when the work needs you",
+          "evidence": "Native iPhone capture · built-in sample data"
         },
         {
-          "src": "assets/prismet/iphone-seabattle.webp",
-          "alt": "Prismet Sea Battle ship-placement screen with a ten-by-ten ocean grid.",
-          "caption": "Place a fleet",
-          "evidence": "Co-developed"
+          "src": "assets/portfolio/refresh-20261111/command-helm/03-saved-report.webp",
+          "alt": "Command Helm on iPhone showing a saved task report.",
+          "caption": "Keep the result with the task",
+          "evidence": "Native iPhone capture · built-in sample data"
         },
         {
-          "src": "assets/prismet/iphone-sudoku.webp",
-          "alt": "Prismet Sudoku interface with difficulty controls and a number pad.",
-          "caption": "A daily Sudoku sheet",
-          "evidence": "Co-developed"
-        },
-        {
-          "src": "assets/prismet/iphone-solitaire.webp",
-          "alt": "Prismet Solitaire interface with a dealt card tableau and game controls.",
-          "caption": "Cards on green felt",
-          "evidence": "Co-developed"
-        },
-        {
-          "src": "assets/prismet/raw-checkers.webp",
-          "alt": "Prismet checkers board with opponent controls.",
-          "caption": "Checkers in red and black",
-          "evidence": "Co-developed"
-        },
-        {
-          "src": "assets/prismet/raw-snake.webp",
-          "alt": "Prismet Snake interface with a green snake and pink target.",
-          "caption": "Snake after dark",
-          "evidence": "Co-developed"
-        },
-        {
-          "src": "assets/portfolio/prismet-app/ipad-library.webp",
-          "alt": "Prismet iPad library with puzzles, board games and card games arranged in wide rows.",
-          "caption": "Room for the whole collection",
-          "evidence": "Co-developed"
-        },
-        {
-          "src": "assets/portfolio/prismet-app/ipad-chess.webp",
-          "alt": "Prismet iPad chess screen with a centered board, theme choices and opponent controls.",
-          "caption": "Chess on a larger canvas",
-          "evidence": "Co-developed"
+          "src": "assets/portfolio/refresh-20261111/command-helm/04-persistent-terminal.webp",
+          "alt": "Command Helm persistent terminal on iPhone showing a sample session.",
+          "caption": "Return to a running terminal",
+          "evidence": "Native iPhone capture · built-in sample data"
         }
       ],
       "story": {
@@ -440,6 +692,121 @@
           2
         ]
       }
+    },
+    {
+      "slug": "third-shift-saints",
+      "beam": "apps",
+      "stack": [
+        "JavaScript",
+        "HTML Canvas",
+        "Pixel art"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/third-shift-saints"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/third-shift-saints"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/third-shift-saints/third-shift-saints-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/third-shift-saints/third-shift-saints-1.webp",
+        "assets/portfolio/additions-20261230/third-shift-saints/third-shift-saints-2.webp"
+      ],
+      "shotAlts": [
+        "Third Shift Saints: a confrontation on a rain-dark city street, in pixel art.",
+        "Third Shift Saints: a fight inside a glasshouse, in pixel art."
+      ],
+      "room": "cabinet",
+      "tier": "flagship",
+      "related": [],
+      "aliases": [
+        "third shift saints",
+        "run and gun",
+        "run-and-gun",
+        "pixel art",
+        "bosses",
+        "parry",
+        "night garage"
+      ],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/additions-20261230/third-shift-saints/third-shift-saints-1.webp",
+          "alt": "Third Shift Saints: a confrontation on a rain-dark city street, in pixel art.",
+          "caption": "A confrontation on a rain-dark city street",
+          "evidence": "Game capture · shown on the itch.io store page"
+        },
+        {
+          "src": "assets/portfolio/additions-20261230/third-shift-saints/third-shift-saints-2.webp",
+          "alt": "Third Shift Saints: a fight inside a glasshouse, in pixel art.",
+          "caption": "A fight in the glasshouse",
+          "evidence": "Game capture · shown on the itch.io store page"
+        }
+      ]
+    },
+    {
+      "slug": "virtual-desktop-for-mac",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "macOS",
+        "ScreenCaptureKit"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/virtual-desktop-for-mac"
+        },
+        {
+          "label": "Product page",
+          "href": "/virtual-desktop/index.html"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/virtual-desktop-for-mac/virtual-desktop-for-mac-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/virtual-desktop-for-mac/virtual-desktop-for-mac-1.webp",
+        "assets/portfolio/additions-20261230/virtual-desktop-for-mac/virtual-desktop-for-mac-2.webp",
+        "assets/portfolio/additions-20261230/virtual-desktop-for-mac/overview.webp"
+      ],
+      "shotAlts": [
+        "Virtual Desktop for Mac: the menu-bar viewer showing six sample reference windows.",
+        "Virtual Desktop for Mac: a closer view inside the virtual display.",
+        "Virtual Desktop for Mac: the live overview fitted to the viewer, with sample windows."
+      ],
+      "room": "cabinet",
+      "tier": "flagship",
+      "related": [],
+      "aliases": [
+        "virtual desktop",
+        "extra display",
+        "mac",
+        "menu bar",
+        "zoom",
+        "second monitor"
+      ],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/additions-20261230/virtual-desktop-for-mac/virtual-desktop-for-mac-1.webp",
+          "alt": "Virtual Desktop for Mac: the menu-bar viewer showing six sample reference windows.",
+          "caption": "The Mac menu-bar viewer with six reference windows",
+          "evidence": "Product capture · sample windows"
+        },
+        {
+          "src": "assets/portfolio/additions-20261230/virtual-desktop-for-mac/virtual-desktop-for-mac-2.webp",
+          "alt": "Virtual Desktop for Mac: a closer view inside the virtual display.",
+          "caption": "A closer view inside the virtual display",
+          "evidence": "Product capture · sample windows"
+        },
+        {
+          "src": "assets/portfolio/additions-20261230/virtual-desktop-for-mac/overview.webp",
+          "alt": "Virtual Desktop for Mac: the live overview fitted to the viewer, with sample windows.",
+          "caption": "The live overview with sample windows, fitted to the viewer",
+          "evidence": "Product capture · sample windows"
+        }
+      ]
     },
     {
       "slug": "the-helm",
@@ -696,7 +1063,7 @@
         "assets/worlds/long-now-dyson.webp"
       ],
       "shotAlts": [
-        "The medieval era of The Long Now, seen from above: a pixel-art river with a wooden bridge and a campfire on a sandbank, two huts, crops and a pink blossom tree on one bank, and a two-towered stone gatehouse on the other.",
+        "The medieval era of Be The Wizard King, seen from above: a pixel-art river with a wooden bridge and a campfire on a sandbank, two huts, crops and a pink blossom tree on one bank, and a two-towered stone gatehouse on the other.",
         "The same scene dressed for its industrial era: three brick factories with smoking chimneys, one of them over the river, and a metal rail across the water where the bridge was.",
         "The same scene in the far-future Dyson era: golden orbital rings and radiating constructs above the river."
       ],
@@ -735,46 +1102,140 @@
       "portfolio": [
         {
           "src": "assets/portfolio/the-long-now/stone-era.webp",
-          "alt": "Early Long Now prototype scene with tents, forage, trees and a river crossing.",
+          "alt": "Early prototype scene with tents, forage, trees and a river crossing.",
           "caption": "Before the first city",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-medieval.webp",
-          "alt": "Early Long Now medieval prototype scene with huts, a river bridge and a gate.",
+          "alt": "Early prototype of the medieval era, with huts, a river bridge and a gate.",
           "caption": "A bridge into the medieval era",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-industrial.webp",
-          "alt": "Early Long Now industrial prototype scene with factories and a rail crossing.",
+          "alt": "Early prototype of the industrial era, with factories and a rail crossing.",
           "caption": "The industrial turn",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/worlds/long-now-dyson.webp",
-          "alt": "Early Long Now far-future prototype scene with large golden energy structures.",
+          "alt": "Early prototype of the far-future era, with large golden energy structures.",
           "caption": "A far-future horizon",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/castle-hall.webp",
-          "alt": "September Long Now prototype showing the castle hall, pixel-art characters and travel controls.",
+          "alt": "September prototype showing the castle hall, pixel-art characters and travel controls.",
           "caption": "The Wizard King’s castle",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/settlement-valley.webp",
-          "alt": "September Long Now prototype with named fictional settlers foraging beside a river and settlement controls.",
+          "alt": "September prototype with named fictional settlers foraging beside a river and settlement controls.",
           "caption": "Life in the valley",
           "evidence": "Historical prototype"
         },
         {
           "src": "assets/portfolio/the-long-now/gaming-parlor.webp",
-          "alt": "September Long Now prototype showing the furnished gaming parlor and travel controls.",
+          "alt": "September prototype showing the furnished gaming parlor and travel controls.",
           "caption": "Inside the gaming parlor",
           "evidence": "Historical prototype"
         }
+      ]
+    },
+    {
+      "slug": "littlebigville",
+      "beam": "apps",
+      "stack": [
+        "JavaScript",
+        "WebGL 2"
+      ],
+      "links": [
+        {
+          "label": "Free on itch.io",
+          "href": "https://gtrktscrb.itch.io/littlebigville"
+        },
+        {
+          "label": "Support",
+          "href": "/littlebigville/support.html"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/littlebigville/littlebigville-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/littlebigville/littlebigville-1.webp",
+        "assets/portfolio/additions-20261230/littlebigville/littlebigville-2.webp"
+      ],
+      "shotAlts": [
+        "Littlebigville: Pip the field mouse and villagers on the village green.",
+        "Littlebigville: fishing at the village pond."
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "littlebigville",
+        "pip",
+        "field mouse",
+        "village",
+        "cozy",
+        "fishing",
+        "stickers"
+      ]
+    },
+    {
+      "slug": "livedesk",
+      "beam": "desktop",
+      "stack": [
+        "QML",
+        "Qt Quick",
+        "KDE Plasma 6",
+        "Kirigami"
+      ],
+      "links": [
+        {
+          "label": "Night City on itch.io",
+          "href": "https://gtrktscrb.itch.io/livedesk-night-city"
+        },
+        {
+          "label": "All scenes in the shop",
+          "href": "/shop"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/livedesk/livedesk-night-city-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/livedesk/livedesk-night-city-1.webp",
+        "assets/portfolio/additions-20261230/livedesk/livedesk-bramblewick-1.webp",
+        "assets/portfolio/additions-20261230/livedesk/livedesk-asterport-1.webp",
+        "assets/portfolio/additions-20261230/livedesk/livedesk-canopy-1.webp",
+        "assets/portfolio/additions-20261230/livedesk/livedesk-pelagia-1.webp",
+        "assets/portfolio/additions-20261230/livedesk/livedesk-signal-garden-1.webp"
+      ],
+      "shotAlts": [
+        "Night City: The neon-lit west avenue",
+        "Bramblewick: Shop-lined bridges over the village gorge",
+        "Asterport: The ring station above a planet",
+        "Canopy: Treehouse villages and bridges on floating islands",
+        "Pelagia: The underwater settlement in clear water",
+        "Signal Garden: Amber leaves beneath the moon"
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "the-helm"
+      ],
+      "aliases": [
+        "livedesk",
+        "live wallpaper",
+        "animated wallpaper",
+        "kde",
+        "plasma",
+        "night city",
+        "bramblewick",
+        "asterport",
+        "canopy",
+        "pelagia",
+        "signal garden"
       ]
     },
     {
@@ -901,6 +1362,74 @@
       ]
     },
     {
+      "slug": "uncle-scam",
+      "beam": "web",
+      "stack": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Public data"
+      ],
+      "links": [
+        {
+          "label": "Open the receipt",
+          "href": "/scam"
+        }
+      ],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "debt-clock",
+        "prismet-app"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "team-awards",
+      "beam": "web",
+      "stack": [
+        "HTML",
+        "JavaScript",
+        "Print CSS"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/team-awards"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/team-awards"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/team-awards/team-awards-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/team-awards/team-awards-1.webp",
+        "assets/portfolio/additions-20261230/team-awards/team-awards-2.webp",
+        "assets/portfolio/additions-20261230/team-awards/team-awards-3.webp"
+      ],
+      "shotAlts": [
+        "A basketball certificate, player card and speaking note for the same player",
+        "Edit a player’s award and see the certificate before printing",
+        "Six soccer cards on one sheet, with cut guides"
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "team awards",
+        "certificate",
+        "player card",
+        "coach",
+        "basketball",
+        "soccer",
+        "printable"
+      ]
+    },
+    {
       "slug": "qr-tools",
       "beam": "web",
       "stack": [
@@ -972,6 +1501,190 @@
       ]
     },
     {
+      "slug": "the-borrowed-sea",
+      "beam": "apps",
+      "stack": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "links": [
+        {
+          "label": "Support",
+          "href": "/borrowed-sea/support.html"
+        },
+        {
+          "label": "Privacy",
+          "href": "/borrowed-sea/privacy.html"
+        }
+      ],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "the borrowed sea",
+        "borrowed sea",
+        "strategy",
+        "nations",
+        "hex map",
+        "outposts",
+        "map editor"
+      ]
+    },
+    {
+      "slug": "volhaven",
+      "beam": "apps",
+      "stack": [
+        "Mobile",
+        "iOS",
+        "Android"
+      ],
+      "links": [
+        {
+          "label": "Support",
+          "href": "/volhaven/support.html"
+        },
+        {
+          "label": "Privacy",
+          "href": "/volhaven/privacy.html"
+        }
+      ],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "volhaven",
+        "settlement",
+        "colony",
+        "digging",
+        "idle",
+        "bloodline"
+      ]
+    },
+    {
+      "slug": "artorias-godot-companion",
+      "beam": "worlds",
+      "stack": [
+        "Godot",
+        "GDScript",
+        "Pixel art"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/artorias-godot-companion"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/artorias-godot-companion"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/artorias-godot-companion/artorias-godot-companion-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/artorias-godot-companion/artorias-godot-companion-1.webp",
+        "assets/portfolio/additions-20261230/artorias-godot-companion/artorias-godot-companion-2.webp"
+      ],
+      "shotAlts": [
+        "Artorias in his wizard hat",
+        "Eight poses from the companion pack"
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "artorias",
+        "wizard cat",
+        "godot",
+        "companion",
+        "hints",
+        "sprite"
+      ]
+    },
+    {
+      "slug": "civilian-traffic-sprites",
+      "beam": "worlds",
+      "stack": [
+        "Sprites",
+        "JSON"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/civilian-traffic-sprites"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/civilian-traffic-sprites"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/civilian-traffic-sprites/civilian-traffic-sprites-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/civilian-traffic-sprites/civilian-traffic-sprites-1.webp",
+        "assets/portfolio/additions-20261230/civilian-traffic-sprites/civilian-traffic-sprites-2.webp"
+      ],
+      "shotAlts": [
+        "Four vehicles crossing an isometric intersection",
+        "Vehicle direction and pitch variations"
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [
+        "civilian traffic",
+        "isometric",
+        "vehicles",
+        "sprites",
+        "taxi",
+        "bus"
+      ]
+    },
+    {
+      "slug": "settlers-creed-tabletop-audio",
+      "beam": "worlds",
+      "stack": [
+        "Audio",
+        "WAV",
+        "CSV"
+      ],
+      "links": [
+        {
+          "label": "Buy on itch.io",
+          "href": "https://gtrktscrb.itch.io/settlers-creed-tabletop-audio"
+        },
+        {
+          "label": "Screenshots and details",
+          "href": "/products/settlers-creed-tabletop-audio"
+        }
+      ],
+      "cover": "assets/portfolio/additions-20261230/settlers-creed-tabletop-audio/settlers-creed-tabletop-audio-1.webp",
+      "gallery": [
+        "assets/portfolio/additions-20261230/settlers-creed-tabletop-audio/settlers-creed-tabletop-audio-1.webp",
+        "assets/portfolio/additions-20261230/settlers-creed-tabletop-audio/settlers-creed-tabletop-audio-2.webp"
+      ],
+      "shotAlts": [
+        "The same trade cue in four sound palettes",
+        "Durations of the eleven looping scores"
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "shorepact"
+      ],
+      "aliases": [
+        "tabletop audio",
+        "sound effects",
+        "music",
+        "palettes",
+        "settlers creed",
+        "dice"
+      ]
+    },
+    {
       "slug": "cicero",
       "beam": "ai",
       "stack": [
@@ -1036,6 +1749,827 @@
         "game stream",
         "standings board"
       ]
+    },
+    {
+      "slug": "castra",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "Tk",
+        "tmux",
+        "Ollama"
+      ],
+      "links": [],
+      "cover": "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp",
+      "gallery": [
+        "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp"
+      ],
+      "shotAlts": [
+        "Cropped Castra development interface with its camp navigation, Labienus panel and work-order guidance."
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "labienus-qlora",
+        "kyzer"
+      ],
+      "aliases": [],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp",
+          "alt": "Cropped Castra development interface with its camp navigation, Labienus panel and work-order guidance.",
+          "caption": "October development interface excerpt; machine details omitted.",
+          "evidence": "Historical runtime · 14 October 2026"
+        }
+      ]
+    },
+    {
+      "slug": "music-helm",
+      "beam": "apps",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "MusicKit",
+        "XcodeGen"
+      ],
+      "links": [],
+      "cover": "assets/portfolio/inventory-20261031/music-helm-now.webp",
+      "gallery": [
+        "assets/portfolio/inventory-20261031/music-helm-now.webp"
+      ],
+      "shotAlts": [
+        "Installed Music Helm Now screen with its personal listening command and Current Watch in standby."
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": [],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/inventory-20261031/music-helm-now.webp",
+          "alt": "Installed Music Helm Now screen with its personal listening command and Current Watch in standby.",
+          "caption": "The installed 1.0 prototype opened on an iPhone. Newer Route Studio source is a separate candidate.",
+          "evidence": "Physical iPhone runtime · 31 October 2026"
+        }
+      ]
+    },
+    {
+      "slug": "labienus-qlora",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "PEFT",
+        "QLoRA",
+        "SDPA"
+      ],
+      "links": [],
+      "cover": "assets/portfolio/inventory-20261031/labienus-preparation.webp",
+      "gallery": [
+        "assets/portfolio/inventory-20261031/labienus-preparation.webp"
+      ],
+      "shotAlts": [
+        "Labienus QLoRA monitor showing preparation, steps pending and an empty loss trace."
+      ],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "castra"
+      ],
+      "aliases": [],
+      "portfolio": [
+        {
+          "src": "assets/portfolio/inventory-20261031/labienus-preparation.webp",
+          "alt": "Labienus QLoRA monitor showing preparation, steps pending and an empty loss trace.",
+          "caption": "A preflight monitor before training updates; this is not a completed training result.",
+          "evidence": "Historical preflight · 26 October 2026"
+        }
+      ]
+    },
+    {
+      "slug": "command-helm",
+      "beam": "desktop",
+      "stack": [
+        "VSCodium",
+        "TypeScript",
+        "Electron",
+        "Shell"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "command-helm-remote",
+        "account-helm"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "prismet-lab",
+      "beam": "apps",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "Swift Package Manager"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "cohort",
+      "beam": "ai",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "OpenCode"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "block-by-block",
+      "beam": "minecraft",
+      "stack": [
+        "Java",
+        "Paper",
+        "Gradle",
+        "SQLite"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "bayzyl"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "account-helm",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "Shell"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "helmscanner",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "WidgetKit"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "blue-team",
+      "beam": "desktop",
+      "stack": [
+        "Shell",
+        "Python",
+        "launchd",
+        "systemd"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "spellbook-deck",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "AppKit",
+        "Shell"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "server-monitor",
+      "beam": "desktop",
+      "stack": [
+        "Python",
+        "HTTP",
+        "HTML"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "esc-revert",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "AppKit",
+        "CoreGraphics"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "usage-tracker",
+      "beam": "desktop",
+      "stack": [
+        "Python",
+        "HTML",
+        "HTTP",
+        "pywebview"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "spelltower-mc",
+      "beam": "minecraft",
+      "stack": [
+        "SwiftUI",
+        "Python",
+        "Shell",
+        "Paper",
+        "systemd"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "spltwr",
+      "beam": "desktop",
+      "stack": [
+        "Shell",
+        "Python",
+        "Wine",
+        "Game Porting Toolkit"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "meshrecall",
+      "beam": "minecraft",
+      "stack": [
+        "Java",
+        "Velocity",
+        "Paper",
+        "Gradle"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "bayzylbridge"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "bayzylbridge",
+      "beam": "minecraft",
+      "stack": [
+        "Java",
+        "Paper",
+        "Fabric",
+        "Python",
+        "Gradle"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "bayzyl",
+        "meshrecall"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "fable-skills",
+      "beam": "ai",
+      "stack": [
+        "Markdown",
+        "Agent workflows"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "local-persona-agents",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "Shell",
+        "Ollama"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "taberna",
+        "kyzer"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "paige",
+      "beam": "ai",
+      "stack": [
+        "TypeScript",
+        "HTML",
+        "Bun"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "taberna",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "JavaScript",
+        "PWA",
+        "Ollama"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "local-persona-agents"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "prismet-station",
+      "beam": "ai",
+      "stack": [
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "ComfyUI"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "yggdrasil-launch-menu",
+      "beam": "desktop",
+      "stack": [
+        "C++",
+        "Python",
+        "Shell",
+        "Wine",
+        "Proton"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "yggdrasil"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "rimworld-pack",
+      "beam": "worlds",
+      "stack": [
+        "Python",
+        "RimWorld",
+        "XML",
+        "HTML"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "linkedin-connect",
+      "beam": "web",
+      "stack": [
+        "Browser automation",
+        "Python"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "local-api-proxy",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "HTTP",
+        "API tooling"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "audio-transcription",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "GPU processing",
+        "JSON status tracking"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "helm-vm",
+      "beam": "desktop",
+      "stack": [
+        "Shell",
+        "Arch Linux ARM",
+        "ext4",
+        "zstd",
+        "SHA-256"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "atv-remote",
+      "beam": "desktop",
+      "stack": [
+        "Electron",
+        "JavaScript",
+        "Python",
+        "Companion protocol"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "audiobookshelf-ios-build",
+      "beam": "apps",
+      "stack": [
+        "Nuxt",
+        "Vue",
+        "Capacitor",
+        "iOS",
+        "Shell",
+        "Xcode"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "alarmclock",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "Swift",
+        "UserNotifications",
+        "XcodeGen"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "alexei-chat-v2",
+      "beam": "apps",
+      "stack": [
+        "Electron",
+        "Node.js",
+        "WebSocket",
+        "SQLite"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "council-room",
+      "beam": "ai",
+      "stack": [
+        "Swift",
+        "WKWebView",
+        "Python",
+        "Server-Sent Events",
+        "Ollama"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "cicero-ios",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "Swift",
+        "XcodeGen"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "cicero",
+        "prismcode"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "helm-ios",
+      "beam": "apps",
+      "stack": [
+        "SwiftUI",
+        "Swift",
+        "Go",
+        "XcodeGen"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "the-helm",
+        "command-helm-remote",
+        "plexsquish"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "kyzer",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Ollama"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "castra",
+        "council-room",
+        "local-persona-agents"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "plexsquish",
+      "beam": "desktop",
+      "stack": [
+        "Swift",
+        "AppKit",
+        "Go",
+        "FFmpeg",
+        "NVENC"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "axiomextd",
+      "beam": "minecraft",
+      "stack": [
+        "Java",
+        "Fabric",
+        "Gradle"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [],
+      "aliases": []
+    },
+    {
+      "slug": "helix-med",
+      "beam": "ai",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "PEFT",
+        "TRL",
+        "bitsandbytes",
+        "QLoRA"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "record",
+      "related": [
+        "helix-research-desk"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "yggdrasil",
+      "beam": "worlds",
+      "stack": [
+        "Games"
+      ],
+      "links": [
+        {
+          "label": "Explore all 20 routes",
+          "href": "/yggdrasil/routes.html"
+        }
+      ],
+      "cover": "assets/worlds/yggdrasil-high-wall.webp",
+      "gallery": [
+        "assets/worlds/yggdrasil-high-wall.webp"
+      ],
+      "shotAlts": [
+        "A hooded Tarnished stands on broken stone above Dark Souls III's High Wall of Lothric, rebuilt inside a running Elden Ring: a long arched stone bridge leads into fog toward the castle towers, under Elden Ring's own health bars, compass and flask."
+      ],
+      "fiverrGig": null,
+      "room": "cabinet",
+      "tier": "cabinet",
+      "aliases": [
+        "elden ring",
+        "dark souls iii",
+        "dark souls 3",
+        "high wall of lothric",
+        "fromsoftware",
+        "map port"
+      ],
+      "related": []
     },
     {
       "slug": "civ5-mod-profiles",
@@ -1126,6 +2660,64 @@
       ]
     },
     {
+      "slug": "wizard-king-simulator",
+      "beam": "apps",
+      "stack": [
+        "iOS",
+        "macOS"
+      ],
+      "links": [
+        {
+          "label": "Support",
+          "href": "/wizard-king-simulator/support.html"
+        },
+        {
+          "label": "Privacy",
+          "href": "/wizard-king-simulator/privacy.html"
+        }
+      ],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "room": "cabinet",
+      "tier": "cabinet",
+      "related": [],
+      "aliases": [
+        "wizard king simulator",
+        "wizard king",
+        "castle"
+      ]
+    },
+    {
+      "slug": "westeros-uebs2",
+      "beam": "worlds",
+      "stack": [
+        "UEBS 2 map editor"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "fiverrGig": null,
+      "room": "cabinet",
+      "tier": "cabinet",
+      "related": []
+    },
+    {
+      "slug": "helix-research-desk",
+      "beam": "desktop",
+      "stack": [
+        "Desktop"
+      ],
+      "links": [],
+      "cover": null,
+      "gallery": [],
+      "shotAlts": [],
+      "fiverrGig": null,
+      "room": "cabinet",
+      "tier": "cabinet",
+      "related": []
+    },
+    {
       "slug": "wizard-kings-decree",
       "beam": "ai",
       "stack": [
@@ -1163,898 +2755,6 @@
       "room": "cabinet",
       "tier": "cabinet",
       "related": []
-    },
-    {
-      "slug": "yggdrasil",
-      "beam": "worlds",
-      "stack": [
-        "Games"
-      ],
-      "links": [],
-      "cover": "assets/worlds/yggdrasil-high-wall.webp",
-      "gallery": [
-        "assets/worlds/yggdrasil-high-wall.webp"
-      ],
-      "shotAlts": [
-        "A hooded Tarnished stands on broken stone above Dark Souls III's High Wall of Lothric, rebuilt inside a running Elden Ring: a long arched stone bridge leads into fog toward the castle towers, under Elden Ring's own health bars, compass and flask."
-      ],
-      "fiverrGig": null,
-      "room": "cabinet",
-      "tier": "cabinet",
-      "aliases": [
-        "elden ring",
-        "dark souls iii",
-        "dark souls 3",
-        "high wall of lothric",
-        "fromsoftware",
-        "map port"
-      ],
-      "related": []
-    },
-    {
-      "slug": "westeros-uebs2",
-      "beam": "worlds",
-      "stack": [
-        "UEBS 2 map editor"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "fiverrGig": null,
-      "room": "cabinet",
-      "tier": "cabinet",
-      "related": []
-    },
-    {
-      "slug": "helix-research-desk",
-      "beam": "desktop",
-      "stack": [
-        "Desktop"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "fiverrGig": null,
-      "room": "cabinet",
-      "tier": "cabinet",
-      "related": []
-    },
-    {
-      "slug": "command-helm",
-      "beam": "desktop",
-      "stack": [
-        "VSCodium",
-        "TypeScript",
-        "Electron",
-        "Shell"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "command-helm-remote",
-        "account-helm"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "command-helm-remote",
-      "beam": "apps",
-      "stack": [
-        "SwiftUI",
-        "Python",
-        "JavaScript",
-        "HTTPS"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "command-helm",
-        "helm-ios"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "castra",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "Tk",
-        "tmux",
-        "Ollama"
-      ],
-      "links": [],
-      "cover": "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp",
-      "gallery": [
-        "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp"
-      ],
-      "shotAlts": [
-        "Cropped Castra development interface with its camp navigation, Labienus panel and work-order guidance."
-      ],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "labienus-qlora",
-        "kyzer"
-      ],
-      "aliases": [],
-      "portfolio": [
-        {
-          "src": "assets/portfolio/inventory-20261031/castra-interface-excerpt.webp",
-          "alt": "Cropped Castra development interface with its camp navigation, Labienus panel and work-order guidance.",
-          "caption": "October development interface excerpt; machine details omitted.",
-          "evidence": "Historical runtime · 14 October 2026"
-        }
-      ]
-    },
-    {
-      "slug": "prismet-station",
-      "beam": "ai",
-      "stack": [
-        "TypeScript",
-        "HTML",
-        "CSS",
-        "ComfyUI"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "account-helm",
-      "beam": "desktop",
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "Shell"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "block-by-block",
-      "beam": "minecraft",
-      "stack": [
-        "Java",
-        "Paper",
-        "Gradle",
-        "SQLite"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "bayzyl"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "blue-team",
-      "beam": "desktop",
-      "stack": [
-        "Shell",
-        "Python",
-        "launchd",
-        "systemd"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "paige",
-      "beam": "ai",
-      "stack": [
-        "TypeScript",
-        "HTML",
-        "Bun"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "cohort",
-      "beam": "ai",
-      "stack": [
-        "TypeScript",
-        "Node.js",
-        "OpenCode"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "prismet-lab",
-      "beam": "apps",
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "Swift Package Manager"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "council-room",
-      "beam": "ai",
-      "stack": [
-        "Swift",
-        "WKWebView",
-        "Python",
-        "Server-Sent Events",
-        "Ollama"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "helmscanner",
-      "beam": "desktop",
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "WidgetKit"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "spelltower-mc",
-      "beam": "minecraft",
-      "stack": [
-        "SwiftUI",
-        "Python",
-        "Shell",
-        "Paper",
-        "systemd"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "cicero-ios",
-      "beam": "apps",
-      "stack": [
-        "SwiftUI",
-        "Swift",
-        "XcodeGen"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "cicero",
-        "prismcode"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "esc-revert",
-      "beam": "desktop",
-      "stack": [
-        "Swift",
-        "AppKit",
-        "CoreGraphics"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "usage-tracker",
-      "beam": "desktop",
-      "stack": [
-        "Python",
-        "HTML",
-        "HTTP",
-        "pywebview"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "axiomextd",
-      "beam": "minecraft",
-      "stack": [
-        "Java",
-        "Fabric",
-        "Gradle"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "kyzer",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "Ollama"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "castra",
-        "council-room",
-        "local-persona-agents"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "labienus-qlora",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Transformers",
-        "PEFT",
-        "QLoRA",
-        "SDPA"
-      ],
-      "links": [],
-      "cover": "assets/portfolio/inventory-20261031/labienus-preparation.webp",
-      "gallery": [
-        "assets/portfolio/inventory-20261031/labienus-preparation.webp"
-      ],
-      "shotAlts": [
-        "Labienus QLoRA monitor showing preparation, steps pending and an empty loss trace."
-      ],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "castra"
-      ],
-      "aliases": [],
-      "portfolio": [
-        {
-          "src": "assets/portfolio/inventory-20261031/labienus-preparation.webp",
-          "alt": "Labienus QLoRA monitor showing preparation, steps pending and an empty loss trace.",
-          "caption": "A preflight monitor before training updates; this is not a completed training result.",
-          "evidence": "Historical preflight · 26 October 2026"
-        }
-      ]
-    },
-    {
-      "slug": "helix-med",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "Transformers",
-        "PEFT",
-        "TRL",
-        "bitsandbytes",
-        "QLoRA"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "helix-research-desk"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "alexei-chat-v2",
-      "beam": "apps",
-      "stack": [
-        "Electron",
-        "Node.js",
-        "WebSocket",
-        "SQLite"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "fable-skills",
-      "beam": "ai",
-      "stack": [
-        "Markdown",
-        "Agent workflows"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "yggdrasil-launch-menu",
-      "beam": "desktop",
-      "stack": [
-        "C++",
-        "Python",
-        "Shell",
-        "Wine",
-        "Proton"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "yggdrasil"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "rimworld-pack",
-      "beam": "worlds",
-      "stack": [
-        "Python",
-        "RimWorld",
-        "XML",
-        "HTML"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "spltwr",
-      "beam": "desktop",
-      "stack": [
-        "Shell",
-        "Python",
-        "Wine",
-        "Game Porting Toolkit"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "helm-ios",
-      "beam": "apps",
-      "stack": [
-        "SwiftUI",
-        "Swift",
-        "Go",
-        "XcodeGen"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "the-helm",
-        "command-helm-remote",
-        "plexsquish"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "alarmclock",
-      "beam": "apps",
-      "stack": [
-        "SwiftUI",
-        "Swift",
-        "UserNotifications",
-        "XcodeGen"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "server-monitor",
-      "beam": "desktop",
-      "stack": [
-        "Python",
-        "HTTP",
-        "HTML"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "music-helm",
-      "beam": "apps",
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "MusicKit",
-        "XcodeGen"
-      ],
-      "links": [],
-      "cover": "assets/portfolio/inventory-20261031/music-helm-now.webp",
-      "gallery": [
-        "assets/portfolio/inventory-20261031/music-helm-now.webp"
-      ],
-      "shotAlts": [
-        "Installed Music Helm Now screen with its personal listening command and Current Watch in standby."
-      ],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": [],
-      "portfolio": [
-        {
-          "src": "assets/portfolio/inventory-20261031/music-helm-now.webp",
-          "alt": "Installed Music Helm Now screen with its personal listening command and Current Watch in standby.",
-          "caption": "The installed 1.0 prototype opened on an iPhone. Newer Route Studio source is a separate candidate.",
-          "evidence": "Physical iPhone runtime · 31 October 2026"
-        }
-      ]
-    },
-    {
-      "slug": "meshrecall",
-      "beam": "minecraft",
-      "stack": [
-        "Java",
-        "Velocity",
-        "Paper",
-        "Gradle"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "bayzylbridge"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "bayzylbridge",
-      "beam": "minecraft",
-      "stack": [
-        "Java",
-        "Paper",
-        "Fabric",
-        "Python",
-        "Gradle"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "bayzyl",
-        "meshrecall"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "atv-remote",
-      "beam": "desktop",
-      "stack": [
-        "Electron",
-        "JavaScript",
-        "Python",
-        "Companion protocol"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "spellbook-deck",
-      "beam": "desktop",
-      "stack": [
-        "Swift",
-        "AppKit",
-        "Shell"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "plexsquish",
-      "beam": "desktop",
-      "stack": [
-        "Swift",
-        "AppKit",
-        "Go",
-        "FFmpeg",
-        "NVENC"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "taberna",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "SQLite",
-        "JavaScript",
-        "PWA",
-        "Ollama"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "local-persona-agents"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "local-persona-agents",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "Shell",
-        "Ollama"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "taberna",
-        "kyzer"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "helm-vm",
-      "beam": "desktop",
-      "stack": [
-        "Shell",
-        "Arch Linux ARM",
-        "ext4",
-        "zstd",
-        "SHA-256"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "audio-transcription",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "GPU processing",
-        "JSON status tracking"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "uncle-scam",
-      "beam": "web",
-      "stack": [
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Public data"
-      ],
-      "links": [
-        {
-          "label": "Open the receipt",
-          "href": "/scam"
-        }
-      ],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [
-        "debt-clock",
-        "prismet-app"
-      ],
-      "aliases": []
-    },
-    {
-      "slug": "linkedin-connect",
-      "beam": "web",
-      "stack": [
-        "Browser automation",
-        "Python"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "local-api-proxy",
-      "beam": "ai",
-      "stack": [
-        "Python",
-        "HTTP",
-        "API tooling"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
-    },
-    {
-      "slug": "audiobookshelf-ios-build",
-      "beam": "apps",
-      "stack": [
-        "Nuxt",
-        "Vue",
-        "Capacitor",
-        "iOS",
-        "Shell",
-        "Xcode"
-      ],
-      "links": [],
-      "cover": null,
-      "gallery": [],
-      "shotAlts": [],
-      "room": "cabinet",
-      "tier": "record",
-      "related": [],
-      "aliases": []
     }
   ],
   "skills": [

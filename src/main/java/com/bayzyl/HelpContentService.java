@@ -8,7 +8,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -28,7 +27,7 @@ public final class HelpContentService {
     }
 
     public void sendPage(CommandSender sender, int page, String editBackend, String shapeBackend) {
-        List<String> lines = configuration.getStringList("pages." + page);
+        List<String> lines = getPageLines(page);
         if (lines.isEmpty()) {
             ChatOutput.error(sender, "Unknown help page.");
             return;
@@ -46,7 +45,8 @@ public final class HelpContentService {
         if (lines.isEmpty()) {
             return Collections.emptyList();
         }
-        return new ArrayList<>(lines);
+        String total = Integer.toString(getPageCount());
+        return lines.stream().map(line -> line.replace("%PAGE_COUNT%", total)).toList();
     }
 
     public boolean mentionsCommand(String command) {

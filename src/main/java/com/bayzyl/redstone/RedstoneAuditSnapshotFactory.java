@@ -172,6 +172,9 @@ public final class RedstoneAuditSnapshotFactory {
             return AuditCell.wallTorch(side(torch.getFacing()));
         }
         String name = data.getMaterial().name();
+        if (name.equals("REDSTONE_LAMP")) {
+            return AuditCell.lamp();
+        }
         if (name.equals("REDSTONE_TORCH")) {
             return AuditCell.torch();
         }
@@ -179,13 +182,15 @@ public final class RedstoneAuditSnapshotFactory {
             return AuditCell.EMPTY;
         }
         boolean occluding = data.isOccluding();
-        boolean fullSource = FULL_SOURCES.contains(name) || name.endsWith("_BUTTON")
+        boolean fullSource = FULL_SOURCES.contains(name) || name.endsWith("_LIGHTNING_ROD") || name.endsWith("_BUTTON")
                 || (name.endsWith("_PRESSURE_PLATE") && !ANALOG_SOURCES.contains(name));
         boolean analogSource = ANALOG_SOURCES.contains(name);
         boolean pistonLike = PISTON_LIKE.contains(name);
-        boolean receiver = pistonLike || RECEIVERS.contains(name) || name.endsWith("_DOOR")
+        boolean shelf = data instanceof org.bukkit.block.data.type.Shelf;
+        boolean receiver = shelf || pistonLike || RECEIVERS.contains(name) || name.endsWith("_DOOR")
                 || name.endsWith("_TRAPDOOR") || name.endsWith("_FENCE_GATE") || name.endsWith("COPPER_BULB");
-        boolean readable = READABLE.contains(name) || name.endsWith("SHULKER_BOX") || name.endsWith("CANDLE_CAKE");
+        boolean readable = shelf || name.endsWith("COPPER_CHEST") || name.endsWith("COPPER_GOLEM_STATUE")
+                || name.endsWith("COPPER_BULB") || READABLE.contains(name) || name.endsWith("SHULKER_BOX") || name.endsWith("CANDLE_CAKE");
         if (!fullSource && !analogSource && !receiver && !readable) {
             return occluding ? AuditCell.conductorBlock() : AuditCell.nonConductorBlock();
         }

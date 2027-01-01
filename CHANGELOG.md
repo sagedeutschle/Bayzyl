@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0-alpha.1
+
+- Preview roads and material refits, apply a plan explicitly and undo it in one step.
+- Turn a build into construction phases with item counts and a private outline projected onto another plot.
+- Trace a potential water leak, compare ground routes for four body types, and preview sculk reception with wool.
+- Use `/bayzyl help find <words>`, descriptive aliases and the correct wand directions. [Examples and install packages](docs/releases/0.3.0-alpha.1.md).
+
+## 0.2.0-alpha.3
+
+- Target Minecraft Java 26.3 and Java 25. Paper, Spigot/CraftBukkit and Fabric now have individual install ZIPs.
+- Use the current block catalog in editing, masks, palettes and brush inputs. Complete namespaced and weighted materials, grow all three poplar varieties, and clean up red shrubs and shelf mushrooms.
+- Inspect wiring with `/redstoneaudit`, repair an eligible backwards repeater with `fix <n>`, and get indicator or latency suggestions with `suggest`. Repeater repairs support undo and redo.
+
 ## 0.2.0-alpha.2 — 2026-10-04
 
 Builder reliability pre-release. [Full update notes](docs/releases/0.2.0-alpha.2.md).

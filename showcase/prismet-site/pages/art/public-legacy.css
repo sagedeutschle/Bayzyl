@@ -1,0 +1,75 @@
+/* The two tools share Prismet's public header and hall. Chart colors are local to Debt Clock. */
+:is(.rewind,.debt-clock){
+  --hall:url('/art/castle-hall.webp');
+  --prism:#cbc4e5;
+  --paper:#f2f0f5;
+  --graphite:#19191c;
+  --titles:Marcellus,Georgia,serif;
+  --words:"Hanken Grotesk",system-ui,sans-serif;
+}
+.debt-clock .site-header,.rewind .product-shell{
+  padding:10px max(4vw,calc((100% - 1230px)/2));
+  background:var(--graphite);color:var(--paper);border-bottom:1px solid #55555f;
+}
+.debt-clock .site-header .brand,.rewind .product-shell .product-brand{
+  font:400 1.6rem var(--titles);gap:10px;
+}
+.debt-clock .site-header .brand img,.rewind .product-brand img{width:39px;height:auto}
+.debt-clock .site-header nav,.rewind .product-shell nav,.rewind .product-subnav{font:500 .94rem/1.4 var(--words)}
+.debt-clock .site-header nav{flex-wrap:wrap}
+.debt-clock .site-header nav a[aria-current],.debt-clock #theme{color:var(--prism)}
+.debt-clock .site-header nav a:hover,.rewind .product-subnav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.debt-clock #theme{border-color:#797389}
+.debt-clock #theme:hover{background:#2c2d32}
+.debt-clock .intro,.rewind .head{
+  background:linear-gradient(90deg,#100e1aee,#14121fc7 62%,#120f1a55),var(--hall) center/cover no-repeat;
+  color:var(--paper);padding:clamp(28px,4vw,54px) clamp(18px,3vw,42px);gap:18px;
+}
+.debt-clock .intro h1,.rewind .head h1{
+  font:400 clamp(2.25rem,5.7vw,5rem)/1.06 var(--titles);letter-spacing:-.055em;margin:0;
+}
+.debt-clock .intro .intro-note .muted,.rewind .head .muted{
+  color:var(--paper);font:400 1.06rem/1.45 var(--words);margin:0;text-wrap:pretty;
+}
+.debt-clock .intro .text-link{color:var(--prism);margin-top:10px;font-weight:600}
+.debt-clock .intro{grid-template-columns:1.15fr 1fr;align-items:center}
+.debt-clock #refresh{background:var(--violet);color:var(--bg);font-weight:700}
+.debt-clock #refresh:hover{filter:brightness(1.09)}
+.rewind{
+  --max:1270px;--panel:#232327;--panel2:#19191c;--line:#55555f;--line2:#777780;
+  --ink:#f2f0f5;--ink2:#dad9e0;--ink3:#c4c2cf;--accent:var(--prism);--accent2:var(--prism);
+  background:var(--graphite);font:400 1rem/1.5 var(--words);
+}
+.rewind::before,.rewind::after{display:none}
+.rewind .wrap{padding-top:0}
+.rewind .panel,.rewind .result,.rewind .game,.rewind .controls :is(input,select),.rewind .btn{border-radius:2px}
+.rewind .panel{padding:clamp(14px,1.8vw,24px);margin:18px 0}
+.rewind .row{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;align-items:stretch}
+.rewind .controls,.rewind .controls :is(input,select){min-width:0}
+.rewind .controls input::placeholder{color:var(--ink3)}
+.rewind .btn{font:700 1rem/1.4 var(--words);cursor:pointer}
+.rewind :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rewind .result,.rewind .pill{background:var(--panel2)}
+.rewind .result-head{background:var(--panel);padding:16px}
+.rewind .result-grid{padding:0;gap:0}
+.rewind .game{padding:16px;background:var(--panel2);border:0;border-bottom:1px solid var(--line)}
+.rewind .game:last-child{border-bottom:0}
+.rewind .title{font-size:1.12rem}
+.rewind .value{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.rewind .pill{color:var(--ink2);font-size:.84rem;border:0;border-radius:2px;background:#2c2d32}
+.rewind .subline,.rewind .legend{font-size:.86rem;margin-block:4px}
+.rewind .legend{margin-top:14px}
+@media(max-width:860px){
+  .debt-clock .intro{grid-template-columns:1fr}
+  .rewind .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rewind .controls{grid-column:1/-1}
+}
+@media(max-width:650px){
+  :is(.debt-clock,.rewind){--hall:url('/art/castle-hall-mobile.webp')}
+  .rewind .wrap{padding-inline:14px}
+  .rewind .toolbar .meta{margin-left:0}
+  .rewind .btn{padding-inline:6px}
+  .debt-clock .site-header,.rewind .product-shell{padding:10px 16px;gap:8px}
+  .debt-clock .site-header nav{gap:6px 12px}
+  .rewind .product-subnav{gap:4px 14px;padding-inline:16px;font-size:.85rem}
+}

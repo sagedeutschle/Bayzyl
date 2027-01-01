@@ -1,5 +1,6 @@
 package com.bayzyl;
 
+import com.bayzyl.platform.PlatformChat;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
@@ -58,11 +59,7 @@ public final class ChatOutput {
             return;
         }
         String text = railPrefixSupplier.get() + ChatColor.translateAlternateColorCodes('&', line == null ? "" : line);
-        sender.sendMessage(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection()
-                .deserialize(text)
-                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand(command))
-                .hoverEvent(net.kyori.adventure.text.event.HoverEvent.showText(
-                        net.kyori.adventure.text.Component.text(hover == null ? command : hover))));
+        PlatformChat.clickable(sender, text, command, hover == null ? command : hover);
     }
 
     public static void railBlock(CommandSender sender, List<String> lines) {

@@ -40,7 +40,10 @@ final class PersistentEditHistoryServiceTest {
         when(stone.getAsString()).thenReturn("minecraft:stone");
         BlockData air = mock(BlockData.class);
         when(air.getAsString()).thenReturn("minecraft:air");
-        EditAction action = new EditAction(List.of(new BlockChange(new Location(world, 1, 2, 3), air, stone)));
+        Location location = new Location(world, 1, 2, 3);
+        EditAction action = new EditAction(List.of(
+                new BlockChange(location, air, stone), new BlockChange(location, stone, air, true)));
+        UUID player = UUID.randomUUID();
 
         try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
             BukkitScheduler scheduler = mock(BukkitScheduler.class);
@@ -49,7 +52,13 @@ final class PersistentEditHistoryServiceTest {
                     .thenThrow(new IllegalPluginAccessException("Plugin attempted to register task while disabled"));
             bukkit.when(Bukkit::getScheduler).thenReturn(scheduler);
 
-            new PersistentEditHistoryService(plugin).save(UUID.randomUUID(), List.of(action), List.of());
+            new PersistentEditHistoryService(plugin).save(player, List.of(action), List.of());
+            bukkit.when(() -> Bukkit.getWorld("world")).thenReturn(world);
+            bukkit.when(() -> Bukkit.createBlockData("minecraft:air")).thenReturn(air);
+            bukkit.when(() -> Bukkit.createBlockData("minecraft:stone")).thenReturn(stone);
+            List<BlockChange> restored = new PersistentEditHistoryService(plugin).load(player).undoActions().getFirst().getChanges();
+            assertFalse(restored.get(0).appliesPhysics());
+            assertTrue(restored.get(1).appliesPhysics());
         }
 
         File file = new File(dataFolder, "edit-history.yml");

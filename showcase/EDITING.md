@@ -16,10 +16,13 @@ site rebuilds and goes live by itself in about three minutes. No HTML, no server
    applies: Desktop is every width, Tablet is 900px and narrower, Mobile is 600px and narrower, and a narrower width
    inherits whatever it does not set. A greyed value is what the page draws now; a dot marks what you set; ↺ removes it.
 5. Pages and sections: **+ Page** makes a page (blank, article, showcase) out of library sections: hero, text, image +
-   text, records, statistics, quote, call to action, gallery, divider, spacer. A page has a title, an address, a
-   status (Draft is not built; Hidden is reachable by its address only; Published is on the site), and can join the
-   navigation. **+ Section** under a page, or under Home, adds a section; on the home page it sits in the same order
-   as the built-in sections. **Site settings** holds your name, the three links and the search description.
+   text, records, statistics, quote, call to action, gallery, links (`- Label: address` lines), divider, spacer. A
+   page has a title, an address, a status (Draft is not built; Hidden is reachable by its address only; Published is
+   on the site), and can join the navigation. The page named **For recruiters** (address `recruiters`) is one of
+   these: while it is Published, "Discuss a role" in the hero opens it and the footer names it; as a Draft or Hidden,
+   that button goes to LinkedIn again. **+ Section** under a page, or under Home, adds a section; on the home page it
+   sits in the same order as the built-in sections. **Site settings** holds your name, the three links and the search
+   description.
 6. Images: wherever an image is chosen (a record's cover and gallery, a section's image) the media library opens.
    **Add images** (or drop files on it) takes any picture, resizes it, turns it into WebP and removes camera data. A new
    image shows at once and goes to the site with the next Publish. Describe each picture: the description is its alt text.

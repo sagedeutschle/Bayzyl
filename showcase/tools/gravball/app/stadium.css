@@ -1,0 +1,135 @@
+/* Gravball */
+#practiceBar,#practiceLabel{display:none}
+.training #practiceBar{display:flex;gap:8px;margin-right:auto}
+.training #logo{display:none!important}
+.training #practiceBar button,.stadium #camToggle{height:39px;padding:0 15px;font-size:14px}
+#camToggle[aria-pressed=true]{background:#ffe19c;color:#10172e;border-color:#ffe19c}
+#football{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;font-variant-numeric:tabular-nums}
+.training #practiceLabel{position:absolute;display:flex;align-items:center;gap:15px;left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top));background:#03091cd9;border:1px solid #c5d9ff4a;border-radius:10px;padding:5px 13px;font:800 21px Barlow;text-transform:uppercase}
+#trainingScore{font-size:17px;color:var(--gold)}
+#practiceBar .cta{background:var(--mint)}
+#divider{position:absolute;background:#050714;box-shadow:0 0 6px #0009}
+#divider.row{left:calc(50% - 1px);top:0;bottom:0;width:3px}
+#divider.column{top:calc(50% - 1px);left:0;right:0;height:3px}
+.stadium #playbar{z-index:2;justify-content:center;bottom:max(14px,env(safe-area-inset-bottom))}
+.stadium #hints{box-shadow:0 1px 14px #05081b75;background:#03091cdc;border:1px solid #9eb6ff38;border-radius:12px;padding:7px 13px;gap:14px}
+.stadium #stat{position:fixed;left:50%;transform:translateX(-50%);top:80px;font-size:13px}
+#dial{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));right:max(32px,env(safe-area-inset-right));width:105px;display:grid;justify-items:center}
+#charge{position:relative;isolation:isolate;width:98px;height:98px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(from 224deg,var(--color) var(--amount),#5e6f8966 var(--amount) 272deg,transparent 272deg);box-shadow:0 0 16px #08102377}
+#charge:before{content:'';position:absolute;inset:6px;z-index:-1;background:#050c20e8;border-radius:50%;border:1px solid #ffffff33}
+#amount{font:800 36px/.86 Barlow}
+#charge small{font-size:10px;text-transform:uppercase;font-weight:770;letter-spacing:.09em;margin:6px 0 4px;color:var(--color)}
+#speed{font-size:13px;letter-spacing:.02em;font-weight:720;background:#070d1fe8;border-radius:5px;padding:3px 8px;margin-top:-6px;z-index:2}
+.edge{position:absolute;display:block;transform:translate(-50%,-50%) rotate(var(--direction));border:2px solid #fff2c1;border-radius:50%;background:#ffd16d;width:16px;height:16px;box-shadow:0 0 0 2px #1f1938,0 0 13px #ffbf22}
+.edge:after{content:'';position:absolute;left:17px;top:-3px;height:0;width:0;border-left:10px solid #fff2c1;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(1px 0px 1px #02060c)}
+.stadium #touch{z-index:3}
+.stadium #touch #brake{width:65px;height:65px;margin-left:auto;margin-right:13px;align-self:flex-end;background:#0a1331d9;color:#ffdf91;border:1.5px solid #ffdf91}
+.stadium #touch #drift{position:absolute;bottom:94px;right:3px;width:52px;height:52px;font-size:13px}
+.stadium #touch #act{align-self:flex-end}
+.stadium #touch #act:active,.stadium #touch #brake:active,.stadium #touch #drift:active{background:#fff5}
+.stadium #touch #pad{border-color:#b9d4ffad}
+body[data-mode=menu][data-game=gravball] #actions{gap:9px}
+body[data-mode=menu][data-game=gravball] #actions button{min-width:0;padding:0 clamp(11px,1.35vw,25px);font-size:clamp(14px,1.16vw,19px);gap:9px}
+@media(max-width:1080px) and (min-width:741px){
+ body[data-mode=menu][data-game=gravball] #actions button{font-size:13px;padding:0 9px;gap:5px}
+ body[data-mode=menu][data-game=gravball] #actions{gap:7px}
+ body[data-mode=menu][data-game=gravball] #controls{gap:6px;font-size:12px}
+ .stadium #hints{font-size:11px;gap:8px}
+ #dial{right:8px;bottom:10px;scale:.85;transform-origin:bottom right}
+}
+@media(max-width:880px){
+ .stadium #logo{display:none!important}
+ .stadium:not(.training) #meters{left:0;transform:none}
+ .training #practiceLabel{display:none}
+ .stadium #options,.training #practiceBar{gap:5px}
+ .training #practiceBar button,.stadium #camToggle,.stadium #options .square{padding:0 10px;font-size:13px;height:36px}
+ .stadium #options .square{width:36px}
+ .stadium #stat{top:65px}
+ .stadium #hints{display:none}
+}
+@media(pointer:coarse),(max-width:740px){
+ #dial{bottom:calc(164px + env(safe-area-inset-bottom));right:4%;width:82px;scale:.71;transform-origin:bottom right}
+ .stadium #touch #drift{bottom:93px}
+ .stadium #touch #pad{align-self:flex-end}
+ .stadium #options button{flex-shrink:0}
+ .stadium #options .square{width:33px}
+ .stadium #camToggle,.training #practiceBar button{height:34px;font-size:12px;padding:0 8px}
+ .stadium header{left:9px!important;right:9px!important}
+ .stadium #meters{gap:5px;padding-left:6px;padding-right:6px}
+ .stadium .side{min-width:53px}
+ .stadium #clock{min-width:35px}
+ .stadium #meters .side small{letter-spacing:0}
+ body[data-mode=menu][data-game=gravball] #actions button{padding:0 7px;font-size:13px;gap:4px}
+}
+@media(max-width:361px){
+ .stadium .side{min-width:43px}
+ .stadium #meters{gap:5px}
+ .stadium #camToggle,.training #practiceBar button{height:32px;font-size:11px;padding:0 6px}
+ .stadium #options .square{height:32px;width:30px;padding:0 5px}
+ body[data-mode=menu][data-game=gravball] #actions button{font-size:12px}
+}
+@media(max-height:605px) and (orientation:landscape){
+ .stadium #touch #drift{bottom:72px;width:43px;height:43px}
+ .stadium #touch #brake{width:54px;height:54px}
+ .stadium #dial{bottom:126px;right:2%;scale:.58}
+ .stadium #stat{top:55px}
+ .stadium:not(.training) #meters{left:0;transform:none}
+ .stadium #logo{display:none!important}
+ .training #practiceBar button,.stadium #camToggle{height:34px;font-size:12px}
+ body[data-mode=menu][data-game=gravball] #actions{gap:6px}
+ body[data-mode=menu][data-game=gravball] #actions button{padding:0 7px;font-size:12px}
+}
+
+/* Team selection and local matchmaking */
+dialog.fixtures{width:min(460px,94vw);background:linear-gradient(152deg,#142644,#080f24 64%);border-color:#9ecff260;padding:25px 26px 14px}
+dialog.fixtures h2{font-size:39px;line-height:1.08;letter-spacing:.015em}
+#inside .brackets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 8px}
+.bracket{display:flex;flex-direction:column;gap:5px;background:#070f24;border:1px solid #667ba963;border-radius:14px;height:108px;color:#cfdbf5}
+.bracket[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:linear-gradient(158deg,#193e4d,#0c2635);box-shadow:inset 0 0 0 1px var(--mint)}
+.bracket:hover{background:#173552}
+.bracket b{font:800 34px/1 Barlow;text-transform:uppercase}
+.teamTime,.roomCaption{font-size:12px;color:#c0cfe5;font-weight:650}
+.dots,.seatRow{display:flex;align-items:center;justify-content:center;gap:11px}
+.sea,.rose{display:flex;gap:3px;color:var(--mint)}
+.rose{color:var(--pink)}
+.dots i,.seatRow i{border-radius:50%;background:currentColor;width:7px;height:7px}
+.seatRow{gap:28px;margin:4px auto 14px}
+.seatRow div{gap:8px}
+.seatRow i{width:22px;height:22px;border:2px solid currentColor;box-shadow:0 0 18px #62f9e425}
+.seatRow i.out{background:transparent;opacity:.42}
+.roomCaption{display:flex;gap:12px;align-items:center;margin:10px 0 1px;letter-spacing:.03em}
+.roomCaption:after,.roomCaption:before{content:'';height:1px;background:var(--stroke);flex:1}
+.localWays{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fixtures .localWays .glass{flex-direction:column;gap:1px}
+.localWays .keyboardNote{display:block;font-size:12px;font-weight:500;line-height:1.25}
+.stadium #hints.splitKeys{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+@media(max-width:470px){
+ .stadium #hints.splitKeys{font-size:11px;padding:4px 8px}
+ .stadium #hints.splitKeys span{white-space:nowrap}
+}
+.fixtures .glass,.fixtures .cta,.fixtures .plain{padding:0 6px;min-width:0;font-size:15px}
+.fixtures .find{color:var(--mint);background:#14435277;border-color:#50fce080}
+.fixtures .find:hover{background:#205662}
+.fixtures .plain{height:36px;color:#b4c6e0;font-size:14px}
+.fixtures .plain:hover{color:white}
+@media(max-width:445px),(max-height:560px){
+ dialog.fixtures{padding:15px 13px 7px}
+ dialog.fixtures h2{font-size:32px;margin-bottom:12px}
+ .bracket{height:88px}
+ .bracket b{font-size:28px}
+ .fixtures .dots{gap:6px}
+ .fixtures .glass,.fixtures .cta{height:40px;font-size:13px}
+ .fixtures .plain{height:29px}
+ .fixtures #inside{gap:7px}
+ .roomCaption{margin-top:4px}
+}
+#radar{position:absolute;width:clamp(88px,10vw,127px);height:auto;left:max(24px,env(safe-area-inset-left));bottom:24px;filter:drop-shadow(0 2px 4px #0208124d)}
+#gameType{position:absolute;top:67px;left:50%;transform:translateX(-50%);background:#05091ed9;border:1px solid #bfdfff35;border-radius:0 0 9px 9px;font-size:12px;font-weight:700;white-space:nowrap;padding:4px 12px}
+.stadium:not(.training) #stat{top:96px}
+#topup{position:absolute;bottom:100%;margin-bottom:8px;font-size:15px;font-weight:750;color:#ffdb92;text-shadow:0 0 2px black;border-radius:9px;background:#101221e6;padding:4px 10px;white-space:nowrap}
+@media(max-width:880px),(max-height:605px) and (orientation:landscape){
+ #gameType{left:max(18px,env(safe-area-inset-left));top:57px;transform:none}
+ .stadium:not(.training) #stat{top:66px}
+ #radar{display:none}
+}
+@media(pointer:coarse) and (min-width:881px){#radar{bottom:165px}}

@@ -198,7 +198,8 @@ public final class CleanupService {
             return true;
         }
         String name = material.name();
-        return name.equals("SHORT_GRASS")
+        return material == Material.RED_SHRUB || material == Material.SHELF_MUSHROOM
+                || name.equals("SHORT_GRASS")
                 || name.equals("TALL_GRASS")
                 || name.equals("FERN")
                 || name.equals("LARGE_FERN")

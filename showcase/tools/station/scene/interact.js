@@ -1,0 +1,4 @@
+// Interaction helpers (Lane 5, item A). Landed verbatim in step 0. No DOM access at import.
+export const still=()=>typeof document!=='undefined'&&(document.body.classList.contains('station-paused')||matchMedia('(prefers-reduced-motion:reduce)').matches);
+export function focus(items,p,above,prev){const [px,py,pz,,yaw]=p,fx=-Math.sin(yaw),fz=-Math.cos(yaw),ey=above?11.698:1.67;if(Math.abs(py-ey)>.9)return null;let best=null,bs=Infinity;for(const it of items){if(!!it.deck!==!!above||(it.enabled&&!it.enabled()))continue;const dx=it.x-px,dz=it.z-pz,d=Math.hypot(dx,dz);if(d>it.reach)continue;const c=it.held?.()||d<.6?1:(dx*fx+dz*fz)/d;if(c<Math.cos(it.cone))continue;const s=d+1.6*(1-c)-(it===prev?.35:0);if(s<bs-1e-6||(Math.abs(s-bs)<=1e-6&&it.id<best.id)){best=it;bs=s;}}return best;}
+export const pan=(x,z,p)=>Math.max(-.6,Math.min(.6,((x-p[0])*Math.cos(p[4])-(z-p[2])*Math.sin(p[4]))/Math.max(1,Math.hypot(x-p[0],z-p[2]))*.6));

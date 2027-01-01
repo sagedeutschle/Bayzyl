@@ -38,7 +38,7 @@ public final class DirectionalComponentDetector implements RedstoneAuditDetector
         return findings;
     }
 
-    private static Boolean inputOk(RedstoneAuditSnapshot snapshot, AuditPosition position, AuditCell diode) {
+    static Boolean inputOk(RedstoneAuditSnapshot snapshot, AuditPosition position, AuditCell diode) {
         AuditPosition input = position.relative(diode.inputSide());
         AuditCell behind = snapshot.at(input);
         if (behind == null) {

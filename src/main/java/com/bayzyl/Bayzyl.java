@@ -206,7 +206,8 @@ public final class Bayzyl extends JavaPlugin {
         com.bayzyl.redstone.RedstoneAuditCommand redstoneAudit = new com.bayzyl.redstone.RedstoneAuditCommand(
                 com.bayzyl.redstone.RedstoneAuditService.standard(),
                 new RedstoneAuditSelectionCapture(selectionManager),
-                redstoneAuditMarkers);
+                redstoneAuditMarkers,
+                new com.bayzyl.redstone.RedstoneAuditRepairService(historyService, globalMaskService, bayzylAccess));
         handler.setRedstoneAuditCommand(redstoneAudit);
         Bukkit.getPluginManager().registerEvents(new com.bayzyl.redstone.RedstoneAuditListener(redstoneAudit), this);
         handler.setGlobalMaskService(globalMaskService);
@@ -232,6 +233,7 @@ public final class Bayzyl extends JavaPlugin {
         BayzylListener listener = new BayzylListener(toolManager, selectionManager, visualizationManager, eraserService, clipboardManager, editHistory, historyService, editService, nightVisionService, autoUnstickService, ghostHandService, stackLookDirectionService, stackAutoMoveService, movementAssistService, terrainBrushService, proceduralGenerationService, detailBrushService, shapeService, selectionService, nudgeSettingsService, adminModeService, bayzylAccess, commandAccessPolicy, runtimePreferencesService, tabMenuSettingsService, tabInfoPanelService, recentEditTrailService, decoyPlayerCountService, decoyTabListService, kitMenuService, brushMenuService);
         listener.setGenBrushService(genBrushService);
         Bukkit.getPluginManager().registerEvents(listener, this);
+        Bukkit.getPluginManager().registerEvents(new com.bayzyl.platform.PlatformChat(brushMenuService), this);
         
         // Add crash recovery listener
         if (crashRecoveryService != null) {

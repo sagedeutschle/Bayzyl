@@ -45,7 +45,6 @@ class CompatMaterialsTest {
     void chainResolvesToANonNullBlockOnTheTestClasspath() {
         Material chain = CompatMaterials.chain();
         assertNotNull(chain);
-        // The compile/test API is Paper 1.21, which only has CHAIN.
-        assertEquals(Material.getMaterial("CHAIN"), chain);
+        assertEquals(Material.getMaterial("IRON_CHAIN"), chain);
     }
 }

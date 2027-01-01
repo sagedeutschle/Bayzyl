@@ -90,7 +90,7 @@ export function mountAppShell() {
   if (index) {
     const details = el('details', 'app-index-disclosure'), summary = el('summary', '', 'Browse the collection'); details.append(summary);
     const inner = el('nav'); inner.setAttribute('aria-label', 'Prismet collection');
-    const home = el('a', 'app-home-link', 'Prismet · turn the lens.'); home.href = '/arcade'; inner.append(home);
+    const home = el('a', 'app-home-link', 'Station overview'); home.href = '/arcade'; inner.append(home);
     for (const category of categories) { const group = el('div', 'index-category'); group.append(el('h2', '', category)); for (const entry of catalog.filter((e) => e.category === category)) group.append(row(entry)); inner.append(group); }
     details.append(inner); index.append(details); responsiveDisclosure(details, matchMedia('(min-width:981px)'));
   }
@@ -110,12 +110,24 @@ export function mountAppShell() {
       section.append(el('h2', '', category), grid); library.append(section);
     }
     const search = document.getElementById('facet-search'), clear = document.getElementById('facet-clear');
+    const stationGames = document.querySelector('.station-games');
     function filterLibrary() {
       const query = search?.value || '', seen = new Set();
       for (const node of library.querySelectorAll('.facet-card')) { const match = matchesCatalog(byID[node.dataset.card], query); node.hidden = !match; if (match) seen.add(node.dataset.card); }
       for (const section of library.children) section.hidden = ![...section.querySelectorAll('.facet-card')].some((node) => !node.hidden);
-      document.getElementById('facet-count').textContent = collectionCount(query, seen.size);
-      document.getElementById('facet-empty').hidden = seen.size !== 0;
+      // Standalone 3D titles have no library save engine or favorite ID.
+      let extra = 0;
+      if (stationGames) {
+        for (const link of stationGames.children) {
+          link.hidden = !matchesCatalog({title:link.textContent, category:'3D games', description:link.dataset.tags}, query);
+          if (!link.hidden) extra++;
+        }
+        stationGames.hidden = !extra;
+      }
+      const total = seen.size + extra;
+      document.getElementById('facet-count').textContent =
+        collectionCount(query, total, catalog.length + (stationGames?.childElementCount || 0));
+      document.getElementById('facet-empty').hidden = total > 0;
       if (clear) clear.hidden = !query;
     }
     function syncFavorites() {

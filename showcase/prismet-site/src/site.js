@@ -1,4 +1,4 @@
-// prismet.xyz — theme, the register (wing filter, seek line, threads), the hall plan's lantern, the bench stepper, the
+// prismet.xyz — theme, the register (wing filter, seek line, threads), the castle lanterns, the bench stepper, the
 // Wordgame note. No dependencies.
 // Loaded in <head> without defer so the saved theme applies before first paint; everything that touches the DOM
 // waits for DOMContentLoaded.
@@ -14,10 +14,28 @@
   const tint = () => { if (!root.dataset.theme) return; const c = getComputedStyle(root).getPropertyValue('--ground').trim(); if (c) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', c)); };
   tint();
   root.classList.add('js');
+  if (store.get('prismet.castleMotion') === 'paused') root.dataset.castleMotion = 'paused';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionOK = () => !reducedMotion.matches;
 
   document.addEventListener('DOMContentLoaded', () => {
+    const castleMotion = document.getElementById('castle-motion');
+    if (castleMotion) {
+      const labelMotion = () => {
+        const label = root.dataset.castleMotion === 'paused' ? 'Resume castle animation' : 'Pause castle animation';
+        castleMotion.setAttribute('aria-label', label);
+        castleMotion.title = label;
+      };
+      labelMotion();
+      castleMotion.hidden = false;
+      castleMotion.addEventListener('click', () => {
+        const state = root.dataset.castleMotion === 'paused' ? 'running' : 'paused';
+        root.dataset.castleMotion = state;
+        store.set('prismet.castleMotion', state);
+        labelMotion();
+      });
+    }
+
     // Day / night
     const toggle = document.getElementById('theme-toggle');
     const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
@@ -29,142 +47,25 @@
       tint(); labelToggle();
     });
 
-    // The hall plan: fixed navigation, with responsive glass and light in its centre.
-    const plan = document.getElementById('plan');
-    if (plan && !plan.classList.contains('plan-strip')) {
-      if (motionOK()) {
-        let drawn = false;
-        try { drawn = sessionStorage.getItem('prismet.plan') === '1'; } catch { /* no session storage */ }
-        if (!drawn) { plan.classList.add('draw'); try { sessionStorage.setItem('prismet.plan', '1'); } catch { /* ignore */ } }
-      }
-      const svg = plan.querySelector('svg');
-      const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-      const lantern = (wing) => {
-        if (!wing || !motionOK()) { plan.style.setProperty('--lo', '.55'); plan.style.setProperty('--lx', '50%'); plan.style.setProperty('--ly', '50%'); return; }
-        const r = wing.querySelector('.room').getBBox(), vb = svg.viewBox.baseVal;
-        plan.style.setProperty('--lx', `${((r.x + r.width / 2) / vb.width * 100).toFixed(1)}%`);
-        plan.style.setProperty('--ly', `${((r.y + r.height / 2) / vb.height * 100 * (svg.clientHeight / plan.clientHeight)).toFixed(1)}%`);
-        plan.style.setProperty('--lo', '.9');
+    // The entrance relic follows the pointer slightly on fine-pointer displays.
+    const relic = document.querySelector('[data-relic-motion] .hero-relic');
+    if (relic) {
+      const slot = relic.parentElement;
+      const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+      const rest = () => {
+        relic.style.removeProperty('--relic-x');
+        relic.style.removeProperty('--relic-y');
       };
-      plan.querySelectorAll('a.wing').forEach((w) => {
-        w.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch' && finePointer.matches) lantern(w); });
-        w.addEventListener('focus', () => lantern(w));
-        w.addEventListener('pointerleave', () => lantern(null));
-        w.addEventListener('blur', () => lantern(null));
+      slot.addEventListener('pointermove', (event) => {
+        if (!motion.matches || event.pointerType === 'touch') return;
+        const bounds = slot.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        relic.style.setProperty('--relic-x', `${8 * ((event.clientX - bounds.left) / bounds.width - .5)}px`);
+        relic.style.setProperty('--relic-y', `${6 * ((event.clientY - bounds.top) / bounds.height - .5)}px`);
       });
-
-      // One update per pointer frame, never a perpetual animation loop. CSS eases to the new pose.
-      let lightFrame = 0, pointerX = 0, pointerY = 0;
-      const opticsProperties = ['--prism-x', '--prism-y', '--prism-turn', '--fan-turn', '--fan-spread', '--prism-light'];
-      const resetOptics = () => {
-        if (lightFrame) cancelAnimationFrame(lightFrame);
-        lightFrame = 0;
-        opticsProperties.forEach((name) => plan.style.removeProperty(name));
-        lantern(null);
-      };
-      svg.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch' || !finePointer.matches || !motionOK() || document.hidden) return;
-        const rect = svg.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        pointerX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-        pointerY = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-        if (lightFrame) return;
-        lightFrame = requestAnimationFrame(() => {
-          lightFrame = 0;
-          plan.style.setProperty('--prism-x', `${(pointerX * 7).toFixed(2)}px`);
-          plan.style.setProperty('--prism-y', `${(pointerY * 5).toFixed(2)}px`);
-          plan.style.setProperty('--prism-turn', `${(pointerX * 7).toFixed(2)}deg`);
-          plan.style.setProperty('--fan-turn', `${(pointerY * 15).toFixed(2)}deg`);
-          plan.style.setProperty('--fan-spread', (1.15 + pointerX * .22).toFixed(2));
-          plan.style.setProperty('--prism-light', '.85');
-        });
-      });
-      svg.addEventListener('pointerleave', resetOptics);
-      svg.addEventListener('pointercancel', resetOptics);
-      window.addEventListener('blur', resetOptics);
-      document.addEventListener('visibilitychange', resetOptics);
-      window.addEventListener('resize', resetOptics);
-      finePointer.addEventListener('change', resetOptics);
-      reducedMotion.addEventListener('change', () => {
-        if (!motionOK()) plan.classList.remove('draw');
-        resetOptics();
-      });
-    }
-
-    // Homepage optics: sparse local transforms on input only. Editor previews retain the static artwork.
-    const opticalHome = document.querySelector('.portfolio-home[data-optical-motion]');
-    if (opticalHome) {
-      const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-      const entrance = opticalHome.querySelector('.entrance');
-      const heroArt = entrance.querySelector('.hero-optics');
-      const layers = [...opticalHome.querySelectorAll('.hero-optics, .optical-rail')];
-      const visible = new Set(), lastDrift = new WeakMap();
-      let frame = 0, focused = true, scrollDirty = true, pointerDirty = false, x = 0, y = 0, overHero = false;
-      const enabled = () => motionOK() && finePointer.matches && !document.hidden && focused && !root.classList.contains('pe-on');
-      const draw = () => {
-        frame = 0;
-        if (!enabled()) return;
-        if (scrollDirty) {
-          visible.forEach((layer) => {
-            const rect = layer.parentElement.getBoundingClientRect();
-            const progress = Math.max(-1, Math.min(1, (innerHeight / 2 - rect.top - rect.height / 2) / (innerHeight / 2 + rect.height / 2)));
-            const drift = Math.round(progress * 10);
-            if (lastDrift.get(layer) !== drift) {
-              layer.style.setProperty('--decor-scroll', `${drift}px`);
-              lastDrift.set(layer, drift);
-            }
-          });
-          scrollDirty = false;
-        }
-        if (pointerDirty) {
-          heroArt.style.setProperty('--decor-x', `${(x * 8).toFixed(1)}px`);
-          heroArt.style.setProperty('--decor-y', `${(y * 6).toFixed(1)}px`);
-          heroArt.style.setProperty('--decor-light', overHero ? '1' : '.85');
-          heroArt.style.setProperty('--hero-prism-turn', `${(x * 6).toFixed(1)}deg`);
-          heroArt.style.setProperty('--hero-beam-turn', `${(y * 12).toFixed(1)}deg`);
-          heroArt.style.setProperty('--hero-fan-spread', (1 + x * .16).toFixed(2));
-          pointerDirty = false;
-        }
-      };
-      const schedule = () => { if (!frame && enabled()) frame = requestAnimationFrame(draw); };
-      const reset = () => {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0; x = 0; y = 0; overHero = false; pointerDirty = false; scrollDirty = true;
-        layers.forEach((layer) => {
-          ['--decor-scroll', '--decor-x', '--decor-y', '--decor-light', '--hero-prism-turn', '--hero-beam-turn', '--hero-fan-spread'].forEach((key) => layer.style.removeProperty(key));
-          lastDrift.delete(layer);
-        });
-      };
-      // Observe the reserved illustration/heading slots, so drift cannot change intersection state.
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const layer = layers.find((item) => item.parentElement === entry.target);
-            if (entry.isIntersecting) visible.add(layer); else visible.delete(layer);
-          });
-          scrollDirty = true; schedule();
-        }, { rootMargin: '80px' });
-        layers.forEach((layer) => observer.observe(layer.parentElement));
-      } else layers.forEach((layer) => visible.add(layer));
-      entrance.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch' || !enabled()) return;
-        const rect = entrance.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-        y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-        overHero = true; pointerDirty = true; schedule();
-      });
-      const leaveHero = () => { x = 0; y = 0; overHero = false; pointerDirty = true; schedule(); };
-      entrance.addEventListener('pointerleave', leaveHero);
-      entrance.addEventListener('pointercancel', leaveHero);
-      window.addEventListener('scroll', () => { scrollDirty = true; schedule(); }, { passive: true });
-      window.addEventListener('resize', () => { scrollDirty = true; schedule(); }, { passive: true });
-      window.addEventListener('blur', () => { focused = false; reset(); });
-      window.addEventListener('focus', () => { focused = true; scrollDirty = true; schedule(); });
-      document.addEventListener('visibilitychange', () => { reset(); schedule(); });
-      reducedMotion.addEventListener('change', () => { reset(); schedule(); });
-      finePointer.addEventListener('change', () => { reset(); schedule(); });
-      schedule();
+      slot.addEventListener('pointerleave', rest);
+      slot.addEventListener('pointercancel', rest);
+      motion.addEventListener('change', rest);
     }
 
     // Native scrolling remains available without JavaScript; links always name the full image.
@@ -247,7 +148,7 @@
       gallery.classList.add('is-ready'); refresh();
     });
 
-    // The register: the wing (plan, chips, #hash) and the seek line compose into one view. Only the wing reaches the URL.
+    // The register: the wing (books, chips, #hash) and the seek line compose into one view. Only the wing reaches the URL.
     const ledger = document.getElementById('grid');
     if (ledger) {
       const rows = [...ledger.querySelectorAll('.row')];

@@ -9,6 +9,7 @@
 //   pages     data/pages.json ({ home, pages }: sections and pages made from the section library)
 // The published copy of each is kept beside it (store.base), so every field can say whether it differs and go back.
 // The draft autosaves to this browser and survives a reload; nothing reaches the site until Publish.
+import { withPublicLinks } from '../lib/public-links.js';
 import { parseSections, writeSections, editTarget, workUpdate, workValue } from '../lib/format.js';
 
 export const ROOT = 'showcase/prismet-site/';
@@ -42,7 +43,7 @@ export function createStore({ storage = globalThis.localStorage, now = Date.now 
     return {
       site: parseSections(from.get(SITE_FILE)?.text || ''),
       work,
-      projects: JSON.parse(from.get(PROJECTS_FILE)?.text || '{"projects":[]}'),
+      projects: withPublicLinks(JSON.parse(from.get(PROJECTS_FILE)?.text || '{"projects":[]}')),
       theme: (() => { const t = JSON.parse(from.get(THEME_FILE)?.text || '{}'); return { ...t, root: t.root || {}, day: t.day || {} }; })(),
       styles: (() => { const t = JSON.parse(from.get(STYLES_FILE)?.text || '{}'); return { ...t, rules: t.rules || {} }; })(),
       pages: (() => { const t = JSON.parse(from.get(PAGES_FILE)?.text || '{}'); return { ...t, home: t.home || [], pages: t.pages || [] }; })(),
